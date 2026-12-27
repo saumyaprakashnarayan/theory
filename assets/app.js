@@ -861,10 +861,108 @@
     const toggle = document.getElementById("menu-toggle");
     const sidebar = document.getElementById("sidebar");
     if (!toggle || !sidebar) return;
-    toggle.addEventListener("click", () => sidebar.classList.toggle("open"));
+
+    let backdrop = document.querySelector(".sidebar-backdrop");
+    if (!backdrop) {
+      backdrop = document.createElement("div");
+      backdrop.className = "sidebar-backdrop";
+      document.body.appendChild(backdrop);
+    }
+
+    function setDrawerOpen(open) {
+      sidebar.classList.toggle("open", open);
+      backdrop.classList.toggle("open", open);
+      document.body.classList.toggle("drawer-open", open);
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+
+    toggle.setAttribute("aria-controls", "sidebar");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.addEventListener("click", () => setDrawerOpen(!sidebar.classList.contains("open")));
+    backdrop.addEventListener("click", () => setDrawerOpen(false));
     sidebar.addEventListener("click", (e) => {
-      if (e.target.closest("a")) sidebar.classList.remove("open");
+      if (e.target.closest("a")) setDrawerOpen(false);
     });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && sidebar.classList.contains("open")) setDrawerOpen(false);
+    });
+  }
+
+  function initDiagramLightbox() {
+    const imgs = Array.from(document.querySelectorAll(".doc-content .visual-figure img"));
+    if (!imgs.length) return;
+
+    const modal = document.createElement("div");
+    modal.className = "img-lightbox";
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+    modal.setAttribute("aria-label", "Expanded diagram viewer");
+    modal.innerHTML = `
+      <div class="img-lightbox-bar">
+        <span class="img-lightbox-caption" id="lightbox-caption"></span>
+        <div class="img-lightbox-actions">
+          <button type="button" class="icon-btn" id="lightbox-zoom-btn">Zoom 1.8×</button>
+          <button type="button" class="icon-btn" id="lightbox-close-btn" aria-label="Close diagram viewer">✕ Close</button>
+        </div>
+      </div>
+      <div class="img-lightbox-stage">
+        <img id="lightbox-img" alt="">
+      </div>
+    `;
+    document.body.appendChild(modal);
+
+    const lbImg = modal.querySelector("#lightbox-img");
+    const lbCap = modal.querySelector("#lightbox-caption");
+    const zoomBtn = modal.querySelector("#lightbox-zoom-btn");
+    const closeBtn = modal.querySelector("#lightbox-close-btn");
+
+    function close() {
+      modal.classList.remove("open", "zoomed");
+      document.body.classList.remove("drawer-open");
+      if (zoomBtn) zoomBtn.textContent = "Zoom 1.8×";
+    }
+
+    imgs.forEach(img => {
+      img.classList.add("zoomable-img");
+      img.addEventListener("click", () => {
+        if (!lbImg) return;
+        lbImg.src = img.currentSrc || img.src;
+        lbImg.alt = img.alt || "Diagram";
+        if (lbCap) lbCap.textContent = img.alt || "Diagram";
+        modal.classList.remove("zoomed");
+        if (zoomBtn) zoomBtn.textContent = "Zoom 1.8×";
+        modal.classList.add("open");
+        document.body.classList.add("drawer-open");
+      });
+    });
+
+    zoomBtn?.addEventListener("click", () => {
+      const z = modal.classList.toggle("zoomed");
+      zoomBtn.textContent = z ? "Fit Screen" : "Zoom 1.8×";
+    });
+    closeBtn?.addEventListener("click", close);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal || e.target.classList.contains("img-lightbox-stage")) close();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal.classList.contains("open")) close();
+    });
+  }
+
+  function initBackToTop() {
+    if (document.getElementById("back-to-top-btn")) return;
+    const btn = document.createElement("button");
+    btn.id = "back-to-top-btn";
+    btn.type = "button";
+    btn.className = "back-to-top";
+    btn.setAttribute("aria-label", "Scroll back to top");
+    btn.textContent = "↑ Top";
+    document.body.appendChild(btn);
+
+    btn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    window.addEventListener("scroll", () => {
+      btn.classList.toggle("visible", window.scrollY > 520);
+    }, { passive: true });
   }
 
   function initHashDetails() {
@@ -943,6 +1041,8 @@
     initPhaseCompletion();
     initQuickSearch();
     initMobileMenu();
+    initDiagramLightbox();
+    initBackToTop();
     initHashDetails();
     initDiagramsFilter();
   });
