@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 355" width="100%" style="max-width:860px;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="860" height="355" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="430" y="28" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0f172a">Two Pointers &amp; Sliding Window Visual Patterns</text>
+  <rect x="25" y="50" width="810" height="130" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+<text x="430" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#075985">Two Pointers (Opposite Direction on Sorted Array / Container With Most Water)</text>
+<rect x="130" y="86" width="68" height="42" rx="9" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+  <text x="164.0" y="100.7" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">1</text>
+  <text x="164.0" y="118.7" text-anchor="middle" font-size="9" fill="#334155">idx 0</text>
+<rect x="216" y="86" width="68" height="42" rx="9" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+  <text x="250.0" y="100.7" text-anchor="middle" font-size="12" font-weight="700" fill="#3730a3">3</text>
+  <text x="250.0" y="118.7" text-anchor="middle" font-size="9" fill="#334155">idx 1</text>
+<rect x="302" y="86" width="68" height="42" rx="9" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+  <text x="336.0" y="100.7" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">5</text>
+  <text x="336.0" y="118.7" text-anchor="middle" font-size="9" fill="#334155">idx 2</text>
+<rect x="388" y="86" width="68" height="42" rx="9" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+  <text x="422.0" y="100.7" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">7</text>
+  <text x="422.0" y="118.7" text-anchor="middle" font-size="9" fill="#334155">idx 3</text>
+<rect x="474" y="86" width="68" height="42" rx="9" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+  <text x="508.0" y="100.7" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">10</text>
+  <text x="508.0" y="118.7" text-anchor="middle" font-size="9" fill="#334155">idx 4</text>
+<rect x="560" y="86" width="68" height="42" rx="9" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="594.0" y="100.7" text-anchor="middle" font-size="12" font-weight="700" fill="#115e59">14</text>
+  <text x="594.0" y="118.7" text-anchor="middle" font-size="9" fill="#334155">idx 5</text>
+<rect x="646" y="86" width="68" height="42" rx="9" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+  <text x="680.0" y="100.7" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">18</text>
+  <text x="680.0" y="118.7" text-anchor="middle" font-size="9" fill="#334155">idx 6</text>
+<text x="250" y="152" text-anchor="middle" font-size="10" font-weight="700" fill="#3730a3">^ L (move if sum &lt; target)</text>
+<text x="594" y="152" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">^ R (move if sum &gt; target)</text>
+<rect x="25" y="195" width="810" height="145" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+<text x="430" y="217" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">Variable Sliding Window (Expand R -&gt; Shrink L While Invalid)</text>
+<rect x="130" y="232" width="68" height="42" rx="9" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+  <text x="164.0" y="246.7" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">a</text>
+  <text x="164.0" y="264.7" text-anchor="middle" font-size="9" fill="#334155">[0]</text>
+<rect x="216" y="232" width="68" height="42" rx="9" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="250.0" y="246.7" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">b</text>
+  <text x="250.0" y="264.7" text-anchor="middle" font-size="9" fill="#334155">[1]</text>
+<rect x="302" y="232" width="68" height="42" rx="9" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="336.0" y="246.7" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">c</text>
+  <text x="336.0" y="264.7" text-anchor="middle" font-size="9" fill="#334155">[2]</text>
+<rect x="388" y="232" width="68" height="42" rx="9" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="422.0" y="246.7" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">a</text>
+  <text x="422.0" y="264.7" text-anchor="middle" font-size="9" fill="#334155">[3]</text>
+<rect x="474" y="232" width="68" height="42" rx="9" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="508.0" y="246.7" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">b</text>
+  <text x="508.0" y="264.7" text-anchor="middle" font-size="9" fill="#334155">[4]</text>
+<rect x="560" y="232" width="68" height="42" rx="9" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+  <text x="594.0" y="246.7" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">c</text>
+  <text x="594.0" y="264.7" text-anchor="middle" font-size="9" fill="#334155">[5]</text>
+<rect x="646" y="232" width="68" height="42" rx="9" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+  <text x="680.0" y="246.7" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">b</text>
+  <text x="680.0" y="264.7" text-anchor="middle" font-size="9" fill="#334155">[6]</text>
+<rect x="210" y="226" width="340" height="54" rx="8" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-dasharray="6,3"/>
+<text x="380" y="304" text-anchor="middle" font-size="10.8" font-weight="700" fill="#166534">Window [L..R] = &#x27;bcab&#x27; -&gt; Shrink L past &#x27;b&#x27; -&gt; Prefix Sum handles negative numbers!</text>
+</svg>

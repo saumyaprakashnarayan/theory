@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 355" width="100%" style="max-width:860px;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="860" height="355" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="430" y="28" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0f172a">LLD Case Studies: Vending Machine (State) &amp; Elevator (LOOK Strategy)</text>
+  <rect x="25" y="52" width="400" height="285" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+<text x="225" y="76" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400e">Vending Machine (State Pattern)</text>
+<rect x="65" y="96" width="320" height="42" rx="9" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+  <text x="225.0" y="118.8" text-anchor="middle" font-size="11" font-weight="700" fill="#075985">IdleState (insertCoin)</text>
+<line x1="225" y1="138" x2="225" y2="152" stroke="#d97706" stroke-width="2" marker-end="url(#arr-amber)"/>
+<rect x="65" y="154" width="320" height="42" rx="9" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+  <text x="225.0" y="176.8" text-anchor="middle" font-size="11" font-weight="700" fill="#075985">HasMoneyState (selectItem)</text>
+<line x1="225" y1="196" x2="225" y2="210" stroke="#d97706" stroke-width="2" marker-end="url(#arr-amber)"/>
+<rect x="65" y="212" width="320" height="42" rx="9" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="225.0" y="234.8" text-anchor="middle" font-size="11" font-weight="700" fill="#115e59">DispenseState (ejectProduct)</text>
+<rect x="65" y="270" width="320" height="42" rx="9" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+  <text x="225.0" y="292.9" text-anchor="middle" font-size="11" font-weight="700" fill="#075985">OutOfStockState</text>
+<rect x="445" y="52" width="390" height="285" rx="12" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+<text x="640" y="76" text-anchor="middle" font-size="12.5" font-weight="700" fill="#3730a3">Elevator System (State + Strategy)</text>
+<rect x="465" y="96" width="350" height="56" rx="9" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+  <text x="640.0" y="110.3" text-anchor="middle" font-size="11" font-weight="700" fill="#3730a3">ElevatorController</text>
+  <text x="640.0" y="127.3" text-anchor="middle" font-size="9.5" fill="#334155">Holds List&lt;ElevatorCar&gt; + SchedulerStrategy</text>
+  <text x="640.0" y="140.8" text-anchor="middle" font-size="9.5" fill="#334155">(LOOK / Nearest-Car / Odd-Even Strategy)</text>
+<rect x="465" y="170" width="350" height="66" rx="9" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="640.0" y="182.8" text-anchor="middle" font-size="10.8" font-weight="700" fill="#115e59">ElevatorCar (Each runs Min/Max Heaps)</text>
+  <text x="640.0" y="199.6" text-anchor="middle" font-size="9.3" fill="#334155">upStops: MinHeap (ascending)</text>
+  <text x="640.0" y="212.9" text-anchor="middle" font-size="9.3" fill="#334155">downStops: MaxHeap (descending)</text>
+  <text x="640.0" y="226.2" text-anchor="middle" font-size="9.3" fill="#334155">State: IDLE | MOVING_UP | MOVING_DOWN</text>
+<rect x="465" y="254" width="350" height="64" rx="9" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="640.0" y="279.0" text-anchor="middle" font-size="10.8" font-weight="700" fill="#166534">ExternalButton &amp; InternalButton</text>
+  <text x="640.0" y="295.8" text-anchor="middle" font-size="9.5" fill="#334155">Observer notifies ElevatorController of floor requests</text>
+</svg>

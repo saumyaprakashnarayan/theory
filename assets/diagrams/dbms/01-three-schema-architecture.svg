@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 370" width="100%" style="max-width:860px;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="860" height="370" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="430" y="28" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0f172a">ANSI-SPARC Three-Schema Architecture &amp; Data Independence</text>
+  <rect x="75" y="52" width="200" height="52" rx="9" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+  <text x="175.0" y="71.2" text-anchor="middle" font-size="12" font-weight="700" fill="#075985">External View 1</text>
+  <text x="175.0" y="89.2" text-anchor="middle" font-size="10" fill="#334155">Student Portal UI</text>
+<rect x="330" y="52" width="200" height="52" rx="9" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+  <text x="430.0" y="71.2" text-anchor="middle" font-size="12" font-weight="700" fill="#075985">External View 2</text>
+  <text x="430.0" y="89.2" text-anchor="middle" font-size="10" fill="#334155">Admin Payroll UI</text>
+<rect x="585" y="52" width="200" height="52" rx="9" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+  <text x="685.0" y="71.2" text-anchor="middle" font-size="12" font-weight="700" fill="#075985">External View 3</text>
+  <text x="685.0" y="89.2" text-anchor="middle" font-size="10" fill="#334155">Analytics BI View</text>
+<line x1="175" y1="106" x2="360" y2="146" stroke="#4f46e5" stroke-width="2" marker-start="url(#arr)" marker-end="url(#arr)"/>
+<line x1="430" y1="106" x2="430" y2="146" stroke="#4f46e5" stroke-width="2" marker-start="url(#arr)" marker-end="url(#arr)"/>
+<line x1="685" y1="106" x2="500" y2="146" stroke="#4f46e5" stroke-width="2" marker-start="url(#arr)" marker-end="url(#arr)"/>
+<rect x="170" y="148" width="520" height="60" rx="9" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+  <text x="430.0" y="171.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="#3730a3">Conceptual Level (Logical Schema)</text>
+  <text x="430.0" y="189.9" text-anchor="middle" font-size="10" fill="#334155">Tables, columns, data types, relationships &amp; constraints (What data is stored)</text>
+<rect x="55" y="118" width="220" height="26" rx="9" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="165.0" y="132.3" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">Logical Data Independence</text>
+<line x1="430" y1="210" x2="430" y2="248" stroke="#0d9488" stroke-width="2" marker-start="url(#arr-teal)" marker-end="url(#arr-teal)"/>
+<rect x="55" y="216" width="220" height="26" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="165.0" y="230.3" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">Physical Data Independence</text>
+<rect x="170" y="250" width="520" height="60" rx="9" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="430.0" y="273.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="#115e59">Internal Level (Physical Schema)</text>
+  <text x="430.0" y="291.9" text-anchor="middle" font-size="10" fill="#334155">Slotted pages, B+ Tree files, compression, disk blocks (How data is stored)</text>
+<rect x="170" y="322" width="520" height="32" rx="9" fill="#0f172a" stroke="#0f172a" stroke-width="1.8"/>
+  <text x="430.0" y="339.9" text-anchor="middle" font-size="11" font-weight="700" fill="#f8fafc">Stored Database on Disk (SSD / NVMe / HDD)</text>
+</svg>

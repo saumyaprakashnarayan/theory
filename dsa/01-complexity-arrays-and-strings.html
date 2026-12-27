@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 1: Complexity Analysis, Arrays &amp; Strings Mastery | Data Structures &amp; Algorithms | SDE Mastery Book</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-root-prefix="../" data-subject="dsa">
+  <div id="read-progress"></div>
+<header class="topbar">
+  <div class="topbar-left">
+    <button id='menu-toggle' class='icon-btn menu-toggle' type='button'>☰ Menu</button>
+    <a class="brand" href="../index.html">
+      <span class="brand-badge">CS</span>
+      <span>SDE Mastery Book</span>
+    </a>
+    <nav class="topbar-nav">
+      <a class="nav-pill " href="../index.html">All 7 Subjects</a>
+      <a class="nav-pill " href="../dsa/index.html">DSA Index</a>
+      <a class="nav-pill " href="../practice.html?subject=dsa">Practice Bank</a>
+      <a class="nav-pill hide-mobile " href="../diagrams.html?subject=dsa">Visual Diagrams</a>
+      <a class="nav-pill hide-mobile " href="../revision.html">Revision Hub</a>
+    </nav>
+  </div>
+  <div class="topbar-controls">
+    <button id="search-open-btn" class="icon-btn" type="button" title="Quick Search Across All 7 Subjects (Ctrl+K or /)">Search (/)</button>
+    <button id="font-dec" class="icon-btn" type="button" title="Decrease font size">A-</button>
+    <button id="font-inc" class="icon-btn" type="button" title="Increase font size">A+</button>
+    <button id="theme-toggle" class="icon-btn" type="button" title="Switch color mode">☀ Light</button>
+    <button id="focus-toggle" class="icon-btn" type="button" title="Toggle focus reading mode (F)">Focus (F)</button>
+  </div>
+</header>
+<div id="search-modal-backdrop" class="search-modal-backdrop">
+  <div class="search-modal">
+    <div class="search-modal-head">
+      <span>🔎</span>
+      <input id="search-modal-input" class="search-modal-input" type="text" placeholder="Search any topic across OS, CN, DBMS, OOP, LLD, HLD, DSA... (Esc to close)">
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</div>
+  <div class="study-shell">
+    <aside id="sidebar" class="sidebar">
+  <div class="sidebar-section-title">Switch Subject</div>
+  <div class="subject-switcher-pills"><a class="subj-chip " href="../os/index.html" title="Operating Systems">OS</a><a class="subj-chip " href="../cn/index.html" title="Computer Networks">CN</a><a class="subj-chip " href="../dbms/index.html" title="Database Management Systems">DBMS</a><a class="subj-chip " href="../oop/index.html" title="Object-Oriented Programming">OOP</a><a class="subj-chip " href="../lld/index.html" title="Low-Level Design">LLD</a><a class="subj-chip " href="../hld/index.html" title="High-Level System Design">HLD</a><a class="subj-chip active" href="../dsa/index.html" title="Data Structures &amp; Algorithms">DSA</a></div>
+  <div class="sidebar-section-title">DSA Navigation</div>
+  <a class="sidebar-link" href="../index.html"><span>📚 All 7 Subjects Home</span></a>
+  <a class="sidebar-link" href="./index.html"><span>📖 DSA Subject &amp; Topic Index</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=dsa#mcqs-section"><span>📝 DSA MCQs</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=dsa#interview-section"><span>💬 DSA Interview Qs</span></a>
+  <a class="sidebar-link" href="../diagrams.html?subject=dsa"><span>🎨 DSA Visual Diagrams</span></a>
+  <div class="sidebar-section-title">Chapters (1–10)</div>
+  <a class="sidebar-link active" href="./01-complexity-arrays-and-strings.html"><span>1. Complexity, Arrays &amp; Strings</span><span class="done-dot" data-phase-dot="dsa:1"></span></a><a class="sidebar-link " href="./02-binary-search-and-sorting.html"><span>2. Binary Search &amp; Sorting</span><span class="done-dot" data-phase-dot="dsa:2"></span></a><a class="sidebar-link " href="./03-linked-lists-stacks-and-queues.html"><span>3. Linked Lists, Stacks &amp; Queues</span><span class="done-dot" data-phase-dot="dsa:3"></span></a><a class="sidebar-link " href="./04-hashing-recursion-and-backtracking.html"><span>4. Hashing, Recursion &amp; Backtracking</span><span class="done-dot" data-phase-dot="dsa:4"></span></a><a class="sidebar-link " href="./05-trees-bst-and-heaps.html"><span>5. Trees, BST &amp; Heaps</span><span class="done-dot" data-phase-dot="dsa:5"></span></a><a class="sidebar-link " href="./06-greedy-and-intervals.html"><span>6. Greedy &amp; Intervals</span><span class="done-dot" data-phase-dot="dsa:6"></span></a><a class="sidebar-link " href="./07-graphs-and-shortest-paths.html"><span>7. Graphs, Dijkstra, MST &amp; DSU</span><span class="done-dot" data-phase-dot="dsa:7"></span></a><a class="sidebar-link " href="./08-dynamic-programming.html"><span>8. Dynamic Programming Patterns</span><span class="done-dot" data-phase-dot="dsa:8"></span></a><a class="sidebar-link " href="./09-tries-bits-advanced-ds-and-math.html"><span>9. Tries, Range Trees, Bits &amp; Math</span><span class="done-dot" data-phase-dot="dsa:9"></span></a><a class="sidebar-link " href="./10-dsa-patterns-java-cheatsheet-and-roadmap.html"><span>10. 20 Patterns, Java &amp; 12-Week Plan</span><span class="done-dot" data-phase-dot="dsa:10"></span></a>
+</aside>
+    <main class="doc-main">
+      <div class="doc-header-bar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <a class="nav-pill" href="./index.html">&larr; DSA Index</a>
+          <span class="badge badge-vhigh">Priority: P0 — Must Know</span>
+          <a class="nav-pill" href="../practice.html?subject=dsa&amp;phase=dsa:1#mcqs-section">Practice Ch.1 Qs &rarr;</a>
+        </div>
+        <button type="button" class="phase-complete-btn" data-toggle-phase="dsa:1">○ Mark Completed</button>
+      </div>
+      <article class="doc-content">
+        <h1 id="chapter-1-complexity-analysis-arrays-strings-mastery">Chapter 1: Complexity Analysis, Arrays &amp; Strings Mastery</h1>
+<p><strong>Priority:</strong> P0 — Must Know &nbsp;&bull;&nbsp; <strong>Core Goal:</strong> Analyze time/space trade-offs reliably and solve array/string problems in optimal O(N) time and minimal space.</p>
+<hr>
+<figure class="visual-figure"><img src="../assets/illustrations/hero-dsa-algorithms.jpg" alt="Visual Concept — Algorithmic Structures: Trees, Shortest Paths, Dynamic Tables &amp;amp; Stacks" loading="lazy"><figcaption>Visual Concept — Algorithmic Structures: Trees, Shortest Paths, Dynamic Tables &amp;amp; Stacks</figcaption></figure><h2 id="dsa-1-complexity-and-memory" class="topic-banner">1. Asymptotic Complexity, Memory Model &amp; Master Theorem<a class="heading-anchor" href="#dsa-1-complexity-and-memory" aria-label="Link to section">#</a></h2><figure class="visual-figure"><img src="../assets/diagrams/dsa/01-big-o-growth-curves.svg" alt="Diagram 1.1 — Big-O Time Growth Curves, Amortized Dynamic Array Resizing &amp;amp; Master Theorem Limits" loading="lazy"><figcaption>Diagram 1.1 — Big-O Time Growth Curves, Amortized Dynamic Array Resizing &amp;amp; Master Theorem Limits</figcaption></figure><ul class="def-list"><li><strong>Memory Foundations:</strong> Primitives pass by <em>value</em>; Objects pass reference-pointers by value. <em>Stack</em> allocates fast short-lived method call frames (<code>O(recursion depth)</code>); <em>Heap</em> stores <code>new</code> objects/arrays. <em>Static Arrays</em> fix contiguous size; <em>Dynamic Arrays</em> (<code>ArrayList</code> / <code>vector</code>) double capacity (<code>2x</code>) on full &rarr; rare <code>O(N)</code> copies amortize cleanly to <strong><code>O(1)</code> amortized append</strong>!</li><li><strong>Asymptotic Notations:</strong> <code>O(g)</code> (upper bound—worst-case focus!), <code>&Omega;(g)</code> (lower bound), <code>&Theta;(g)</code> (tight bound). Distinguish <strong>Auxiliary Space</strong> (extra working RAM excluding inputs) from <strong>Total Space</strong>.</li><li><strong>Master Theorem (<code>T(n) = aT(n/b) + f(n)</code>):</strong> Compare subproblem leaf growth <code>n<sup>log_b(a)</sup></code> vs merge work <code>f(n)</code>: (1) Leaves dominate (<code>T(n) = 2T(n/2) + O(1)</code> &rarr; <code>O(N)</code>), (2) Balanced (<code>T(n) = 2T(n/2) + O(N)</code> Merge Sort &rarr; <code>O(N log N)</code>), (3) Root dominates (<code>T(n) = T(n/2) + O(1)</code> Binary Search &rarr; <code>O(log N)</code>).</li></ul><blockquote class="callout-tip"><span class="callout-label">⏱️ Constraint-to-Complexity Instant Translator (Assuming ~10^8 ops/sec)</span><p><code>N &le; 12</code> &rarr; <code>O(N!)</code> permutations &bull; <code>N &le; 20</code> &rarr; <code>O(2<sup>N</sup>)</code> bitmask/subsets &bull; <code>N &le; 500</code> &rarr; <code>O(N<sup>3</sup>)</code> Floyd/MCM &bull; <code>N &le; 5,000</code> &rarr; <code>O(N<sup>2</sup>)</code> DP/pairs &bull; <code>N &le; 10<sup>5</sup></code> &rarr; <code>O(N log N)</code> or <code>O(N)</code> &bull; <code>N &ge; 10<sup>7</sup></code> &rarr; strictly <code>O(N)</code>, <code>O(log N)</code>, or <code>O(1)</code>!</p></blockquote><section class="topic-mcq-section" id="mcqs-topic-dsa-1" data-mcq-topic="dsa-1" data-mcq-title="1. Complexity, Amortized Analysis &amp; Master Theorem"></section><hr><h2 id="dsa-2-arrays-mastery" class="topic-banner">2. Arrays Mastery: Two Pointers, Sliding Window, Prefix Sum &amp; Kadane's<a class="heading-anchor" href="#dsa-2-arrays-mastery" aria-label="Link to section">#</a></h2><figure class="visual-figure"><img src="../assets/diagrams/dsa/02-two-pointers-sliding-window.svg" alt="Diagram 1.2 — Two-Pointer Convergence, Variable Sliding Window Expand/Shrink &amp;amp; Kadane&#x27;s Trace" loading="lazy"><figcaption>Diagram 1.2 — Two-Pointer Convergence, Variable Sliding Window Expand/Shrink &amp;amp; Kadane&#x27;s Trace</figcaption></figure><ul class="def-list"><li><strong>Two Pointers:</strong> (1) <em>Opposite Ends</em> on sorted/symmetric arrays (<code>Two Sum II</code>, <code>3Sum</code> sort + dedup loops, <code>Container With Most Water</code> move shorter wall inward, <code>Trapping Rain Water</code> compare <code>leftMax &lt; rightMax</code> in <code>O(1)</code> space!), (2) <em>Same Direction Fast/Slow</em> (<code>Remove Duplicates</code>, <code>Move Zeroes</code>, <code>Dutch National Flag</code> 3-way 0/1/2 partition!).</li><li><strong>Sliding Window (Contiguous Subarrays/Strings!):</strong> Fixed-size window adds new <code>right</code> and drops outgoing <code>left</code>. Variable-size window advances <code>right</code> to satisfy goal (<code>&ge; target</code> / <code>unique chars</code>) and shrinks <code>left</code> whenever invalid/reducible (<code>Longest Substring Without Repeating Chars</code>, <code>Minimum Window Substring</code> using <code>have == need</code> counters, <code>Longest Repeating Char Replacement</code> tracking <code>maxFreq</code>!).</li><li><strong>Prefix Sums &amp; Difference Arrays:</strong> <code>prefix[r+1] - prefix[l]</code> answers static range sums in <code>O(1)</code>. <strong>Difference Array (<code>diff[l]+=v, diff[r+1]-=v</code>)</strong> applies <code>Q</code> batch range additions in <code>O(1)</code> each! Pair Prefix Sum with a <code>HashMap</code> whenever negative numbers break Sliding Window (<code>Subarray Sum Equals K</code> counts <code>prefix - k</code> in <code>O(N)</code>!). Also master <code>Product of Array Except Self</code> (Left * Right suffix pass).</li><li><strong>High-Frequency Array Classics:</strong> <strong>Kadane's</strong> (<code>curr = max(x, curr + x)</code>, plus Circular Variant = <code>max(maxSum, total - minSum)</code> if <code>&gt;0</code>!), <strong>Boyer-Moore Majority Vote</strong> (<code>count==0 ? cand=x : count += (x==cand?1:-1)</code>), <strong>Next Permutation</strong> (find rightmost dip <code>a[i]&lt;a[i+1]</code> &rarr; swap next greater on right &rarr; reverse suffix!), <strong>Matrix Rotate 90&deg;</strong> (Transpose + Reverse each row), <strong>Missing &amp; Repeating</strong> (Math <code>S, S^2</code> or XOR split!).</li></ul><div class="code-wrap"><div class="code-toolbar"><span>JAVA</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-cmt">// Variable Sliding Window (Min Window Substring / Longest No-Repeat) + Kadane&#x27;s Template</span>
+<span class="tok-type">int</span> maxSubArrayKadane(<span class="tok-type">int</span>[] nums) {
+    <span class="tok-type">int</span> best = nums[<span class="tok-num">0</span>], cur = nums[<span class="tok-num">0</span>];
+    <span class="tok-kw">for</span> (<span class="tok-type">int</span> i = <span class="tok-num">1</span>; i &lt; nums.length; i++) {
+        cur = Math.max(nums[i], cur + nums[i]);
+        best = Math.max(best, cur);
+    }
+    <span class="tok-kw">return</span> best;
+}
+
+<span class="tok-type">int</span> longestUniqueSubstring(<span class="tok-type">String</span> s) {
+    <span class="tok-type">int</span>[] lastIdx = <span class="tok-kw">new</span> <span class="tok-type">int</span>[<span class="tok-num">256</span>];
+    java.util.Arrays.fill(lastIdx, -<span class="tok-num">1</span>);
+    <span class="tok-type">int</span> left = <span class="tok-num">0</span>, best = <span class="tok-num">0</span>;
+    <span class="tok-kw">for</span> (<span class="tok-type">int</span> right = <span class="tok-num">0</span>; right &lt; s.length(); right++) {
+        <span class="tok-type">char</span> c = s.charAt(right);
+        <span class="tok-kw">if</span> (lastIdx[c] &gt;= left) left = lastIdx[c] + <span class="tok-num">1</span>; <span class="tok-cmt">// Jump left past duplicate cleanly!</span>
+        lastIdx[c] = right;
+        best = Math.max(best, right - left + <span class="tok-num">1</span>);
+    }
+    <span class="tok-kw">return</span> best;
+}</code></pre></div><section class="topic-mcq-section" id="mcqs-topic-dsa-2" data-mcq-topic="dsa-2" data-mcq-title="2. Arrays: Two Pointers, Sliding Window &amp; Prefix Sums"></section><hr><h2 id="dsa-3-strings-and-kmp" class="topic-banner">3. Strings, Expand-Around-Center &amp; Exact Linear Pattern Matching (KMP, Rabin-Karp, Z)<a class="heading-anchor" href="#dsa-3-strings-and-kmp" aria-label="Link to section">#</a></h2><figure class="visual-figure"><img src="../assets/diagrams/dsa/03-kmp-pattern-matching.svg" alt="Diagram 1.3 — KMP Prefix-Suffix (LPS) Failure Jump Eliminating Text Backtracking in O(N + M)" loading="lazy"><figcaption>Diagram 1.3 — KMP Prefix-Suffix (LPS) Failure Jump Eliminating Text Backtracking in O(N + M)</figcaption></figure><ul class="def-list"><li><strong>String Foundations:</strong> Strings are immutable in Java/Python—ALWAYS assemble strings in loops via <code>StringBuilder</code> (<code>O(N)</code> vs <code>O(N^2)</code> garbage!). Represent lowercase ASCII frequencies with <code>int[26]</code> (<code>Group Anagrams</code> key or sort), track nested delimiters via <code>Stack</code> (<code>Valid Parentheses</code>), and find <strong>Longest Palindromic Substring</strong> by expanding from all <code>2N - 1</code> centers (<code>O(N^2)</code> time, <code>O(1)</code> space; Manacher achieves <code>O(N)</code> using mirror bounds!).</li><li><strong>KMP (Knuth-Morris-Pratt — <code>O(N + M)</code> guaranteed!):</strong> Precomputes the <strong>LPS (Longest Proper Prefix also a Suffix)</strong> table over the Pattern (<code>M</code>). On mismatch at <code>pat[j]</code>, text pointer <code>i</code> NEVER walks backward—only <code>j = lps[j - 1]</code> jumps to the longest matching border!</li><li><strong>Rabin-Karp (Rolling Hash):</strong> Slides a polynomial hash window across the text (<code>hash = (hash * base + next) % mod</code>), verifying character-by-character ONLY on hash matches (<code>O(N+M)</code> avg)—ideal for multi-pattern substring search &amp; plagiarism detection!</li><li><strong>Z-Algorithm:</strong> Computes <code>Z[k]</code> = length of longest substring starting at <code>k</code> matching prefix of <code>"pat$text"</code> in strict <code>O(N + M)</code> using a <code>[L, R]</code> Z-box window!</li></ul><div class="code-wrap"><div class="code-toolbar"><span>JAVA</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-cmt">// KMP LPS Table Construction in O(M)</span>
+<span class="tok-type">int</span>[] buildLPS(<span class="tok-type">String</span> pat) {
+    <span class="tok-type">int</span> m = pat.length();
+    <span class="tok-type">int</span>[] lps = <span class="tok-kw">new</span> <span class="tok-type">int</span>[m];
+    <span class="tok-type">int</span> len = <span class="tok-num">0</span>, i = <span class="tok-num">1</span>;
+    <span class="tok-kw">while</span> (i &lt; m) {
+        <span class="tok-kw">if</span> (pat.charAt(i) == pat.charAt(len)) {
+            lps[i++] = ++len;
+        } <span class="tok-kw">else</span> <span class="tok-kw">if</span> (len &gt; <span class="tok-num">0</span>) {
+            len = lps[len - <span class="tok-num">1</span>]; <span class="tok-cmt">// Fall back via already computed border!</span>
+        } <span class="tok-kw">else</span> {
+            lps[i++] = <span class="tok-num">0</span>;
+        }
+    }
+    <span class="tok-kw">return</span> lps;
+}</code></pre></div><section class="topic-mcq-section" id="mcqs-topic-dsa-3" data-mcq-topic="dsa-3" data-mcq-title="3. Strings, Palindromes &amp; KMP / Rabin-Karp"></section>
+      </article>
+      <nav class="pager-nav">
+        <div></div>
+        <a class="pager-card next" href="./02-binary-search-and-sorting.html"><span class="pager-label">Next &rarr;</span><span class="pager-title">2. Binary Search &amp; Sorting</span></a>
+      </nav>
+    </main>
+    <aside class="toc-rail">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-list">
+        <li class="toc-h2"><a href="#dsa-1-complexity-and-memory">1. Asymptotic Complexity, Memory Model &amp; Master Theorem</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-dsa-1">📝 Practice MCQs (1)</a></li>
+<li class="toc-h2"><a href="#dsa-2-arrays-mastery">2. Arrays Mastery: Two Pointers, Sliding Window, Prefix Sum &amp; Kadane&#x27;s</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-dsa-2">📝 Practice MCQs (2)</a></li>
+<li class="toc-h2"><a href="#dsa-3-strings-and-kmp">3. Strings, Expand-Around-Center &amp; Exact Linear Pattern Matching (KMP, Rabin-Karp, Z)</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-dsa-3">📝 Practice MCQs (3)</a></li>
+      </ul>
+    </aside>
+  </div>
+  <script src="../assets/search-index.js"></script>
+  <script src="../assets/data/mcqs-dsa.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

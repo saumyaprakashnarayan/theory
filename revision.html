@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rapid Revision Hub &amp; Interview Study Roadmaps | SDE Mastery Book</title>
+  <link rel="stylesheet" href="./assets/styles.css">
+</head>
+<body data-root-prefix="./">
+  <div id="read-progress"></div>
+<header class="topbar">
+  <div class="topbar-left">
+    
+    <a class="brand" href="./index.html">
+      <span class="brand-badge">CS</span>
+      <span>SDE Mastery Book</span>
+    </a>
+    <nav class="topbar-nav">
+      <a class="nav-pill " href="./index.html">All 7 Subjects</a>
+      
+      <a class="nav-pill " href="./practice.html">Practice Bank</a>
+      <a class="nav-pill hide-mobile " href="./diagrams.html">Visual Diagrams</a>
+      <a class="nav-pill hide-mobile active" href="./revision.html">Revision Hub</a>
+    </nav>
+  </div>
+  <div class="topbar-controls">
+    <button id="search-open-btn" class="icon-btn" type="button" title="Quick Search Across All 7 Subjects (Ctrl+K or /)">Search (/)</button>
+    <button id="font-dec" class="icon-btn" type="button" title="Decrease font size">A-</button>
+    <button id="font-inc" class="icon-btn" type="button" title="Increase font size">A+</button>
+    <button id="theme-toggle" class="icon-btn" type="button" title="Switch color mode">☀ Light</button>
+    <button id="focus-toggle" class="icon-btn" type="button" title="Toggle focus reading mode (F)">Focus (F)</button>
+  </div>
+</header>
+<div id="search-modal-backdrop" class="search-modal-backdrop">
+  <div class="search-modal">
+    <div class="search-modal-head">
+      <span>🔎</span>
+      <input id="search-modal-input" class="search-modal-input" type="text" placeholder="Search any topic across OS, CN, DBMS, OOP, LLD, HLD, DSA... (Esc to close)">
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</div>
+  <main class="index-container">
+    <section class="hero-card">
+      <div class="hero-flex">
+        <div>
+          <span class="badge badge-vhigh" style="margin-bottom:10px;display:inline-block">Last-Minute Exam &amp; Interview Revision</span>
+          <h1 class="hero-title">Rapid Revision &amp; Roadmaps Hub</h1>
+          <p class="hero-sub">Jump directly into side-by-side comparison tables, Big-O/capacity formulas, pattern selectors, priority tiers, and high-yield Interview Q&amp;As across every one of the 7 subjects.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px">
+            <a class="btn btn-primary" href="./practice.html#interview-section">All 195 Interview Q&amp;As &rarr;</a>
+            <a class="btn" href="./practice.html#mcqs-section">All 1,688 MCQs</a>
+            <a class="btn" href="./diagrams.html">Visual Diagrams Atlas</a>
+            <a class="btn" href="./index.html">&larr; Master Home</a>
+          </div>
+        </div>
+        <div>
+          <img class="hero-art" src="./assets/illustrations/illust-lld-patterns.jpg" alt="Rapid Revision Patterns and Blueprints">
+        </div>
+      </div>
+    </section>
+
+    <h2 style="margin:0 0 14px">One-Click Revision Guides by Subject</h2>
+    <section class="phase-grid">
+      <article class="phase-card">
+  <div class="phase-card-top">
+    <span class="phase-num">OS &bull; 19 Chapters</span>
+    <span class="badge badge-vhigh">Very High</span>
+  </div>
+  <h3><a href="./os/index.html">Operating Systems</a></h3>
+  <p style="font-size:0.88rem;color:var(--text-muted);margin:0 0 14px">Process vs Thread, Mutex vs Semaphore, Paging vs Segmentation, Thrashing, Page Replacement FIFO/LRU, Deadlock Coffman conditions & Zero-Copy I/O.</p>
+  <div class="topic-pills" style="margin-bottom:14px">
+    <a class="topic-pill" href="./os/16-os-comparisons.html">📊 Comparisons &amp; Cheat Sheets</a>
+    <a class="topic-pill" href="./os/18-study-plan-and-roadmap.html">📅 Roadmap &amp; Priorities</a>
+    <a class="topic-pill" href="./os/17-interview-practice-and-scenarios.html">💬 Top Interview Q&amp;As</a>
+    <a class="topic-pill topic-pill-mcq" href="./practice.html?subject=os#mcqs-section">📝 900 MCQs</a>
+  </div>
+  <div class="phase-card-foot">
+    <a class="nav-pill" href="./diagrams.html?subject=os">View Diagrams (53)</a>
+    <a class="nav-pill primary" href="./os/index.html">Open OS Topic Index &rarr;</a>
+  </div>
+</article><article class="phase-card">
+  <div class="phase-card-top">
+    <span class="phase-num">CN &bull; 10 Chapters</span>
+    <span class="badge badge-vhigh">Very High</span>
+  </div>
+  <h3><a href="./cn/index.html">Computer Networks</a></h3>
+  <p style="font-size:0.88rem;color:var(--text-muted);margin:0 0 14px">OSI vs TCP/IP, Subnetting math, TCP 3-way & 4-way (<code>TIME_WAIT</code>), Congestion AIMD, TLS 1.3 vs DNS recursive lookup, CORS/CSRF & Linux <code>dig/ss/tcpdump</code>.</p>
+  <div class="topic-pills" style="margin-bottom:14px">
+    <a class="topic-pill" href="./cn/10-cn-comparisons-and-roadmap.html#master-cn-comparison-tables">📊 Comparisons &amp; Cheat Sheets</a>
+    <a class="topic-pill" href="./cn/10-cn-comparisons-and-roadmap.html#10-day-cn-study-plan">📅 Roadmap &amp; Priorities</a>
+    <a class="topic-pill" href="./cn/09-cn-troubleshooting-and-qa.html">💬 Top Interview Q&amp;As</a>
+    <a class="topic-pill topic-pill-mcq" href="./practice.html?subject=cn#mcqs-section">📝 160 MCQs</a>
+  </div>
+  <div class="phase-card-foot">
+    <a class="nav-pill" href="./diagrams.html?subject=cn">View Diagrams (16)</a>
+    <a class="nav-pill primary" href="./cn/index.html">Open CN Topic Index &rarr;</a>
+  </div>
+</article><article class="phase-card">
+  <div class="phase-card-top">
+    <span class="phase-num">DBMS &bull; 12 Chapters</span>
+    <span class="badge badge-vhigh">Very High</span>
+  </div>
+  <h3><a href="./dbms/index.html">Database Management Systems</a></h3>
+  <p style="font-size:0.88rem;color:var(--text-muted);margin:0 0 14px">Keys Super&rarr;Foreign, 20 Worked SQL Queries (<code>ROW_NUMBER/RANK/DENSE_RANK</code>), 1NF&rarr;BCNF Decomposition, ACID/MVCC, Read Phenomena, B+ Tree & ARIES WAL.</p>
+  <div class="topic-pills" style="margin-bottom:14px">
+    <a class="topic-pill" href="./dbms/12-dbms-comparisons-and-roadmap.html#dbms-33-comparisons">📊 Comparisons &amp; Cheat Sheets</a>
+    <a class="topic-pill" href="./dbms/12-dbms-comparisons-and-roadmap.html#dbms-priority-and-study-roadmap">📅 Roadmap &amp; Priorities</a>
+    <a class="topic-pill" href="./dbms/04-sql-window-functions-and-problems.html#dbms-9-top-20-sql-interview-problems">💬 Top Interview Q&amp;As</a>
+    <a class="topic-pill topic-pill-mcq" href="./practice.html?subject=dbms#mcqs-section">📝 180 MCQs</a>
+  </div>
+  <div class="phase-card-foot">
+    <a class="nav-pill" href="./diagrams.html?subject=dbms">View Diagrams (16)</a>
+    <a class="nav-pill primary" href="./dbms/index.html">Open DBMS Topic Index &rarr;</a>
+  </div>
+</article><article class="phase-card">
+  <div class="phase-card-top">
+    <span class="phase-num">OOP &bull; 9 Chapters</span>
+    <span class="badge badge-vhigh">Very High</span>
+  </div>
+  <h3><a href="./oop/index.html">Object-Oriented Programming</a></h3>
+  <p style="font-size:0.88rem;color:var(--text-muted);margin:0 0 14px">Encapsulation vs Abstraction, Diamond Problem & Interfaces, Overload vs Override vs Hide, Init Order, <code>equals/hashCode</code>, Immutability & GC Roots.</p>
+  <div class="topic-pills" style="margin-bottom:14px">
+    <a class="topic-pill" href="./oop/07-solid-coupling-and-design-patterns.html">📊 Comparisons &amp; Cheat Sheets</a>
+    <a class="topic-pill" href="./oop/09-oop-coding-problems-qa-roadmap.html#oop-priority-and-7day-plan">📅 Roadmap &amp; Priorities</a>
+    <a class="topic-pill" href="./oop/09-oop-coding-problems-qa-roadmap.html#oop-top-30-interview-questions">💬 Top Interview Q&amp;As</a>
+    <a class="topic-pill topic-pill-mcq" href="./practice.html?subject=oop#mcqs-section">📝 76 MCQs</a>
+  </div>
+  <div class="phase-card-foot">
+    <a class="nav-pill" href="./diagrams.html?subject=oop">View Diagrams (12)</a>
+    <a class="nav-pill primary" href="./oop/index.html">Open OOP Topic Index &rarr;</a>
+  </div>
+</article><article class="phase-card">
+  <div class="phase-card-top">
+    <span class="phase-num">LLD &bull; 10 Chapters</span>
+    <span class="badge badge-vhigh">Very High</span>
+  </div>
+  <h3><a href="./lld/index.html">Low-Level Design</a></h3>
+  <p style="font-size:0.88rem;color:var(--text-muted);margin:0 0 14px">SOLID Refactors, 6 UML Arrow Symbols, 22 Design Patterns Decision Table, Per-Resource Lock Ordering, Parking Lot, BookMyShow, Splitwise, LRU & Rate Limiter.</p>
+  <div class="topic-pills" style="margin-bottom:14px">
+    <a class="topic-pill" href="./lld/05-behavioral-design-patterns.html#lld-10-chain-iterator-mediator-memento-visitor">📊 Comparisons &amp; Cheat Sheets</a>
+    <a class="topic-pill" href="./lld/10-architecture-testing-and-roadmap.html#lld-20-priorities-roadmap-and-qa">📅 Roadmap &amp; Priorities</a>
+    <a class="topic-pill" href="./lld/10-architecture-testing-and-roadmap.html#lld-top-interview-qa">💬 Top Interview Q&amp;As</a>
+    <a class="topic-pill topic-pill-mcq" href="./practice.html?subject=lld#mcqs-section">📝 120 MCQs</a>
+  </div>
+  <div class="phase-card-foot">
+    <a class="nav-pill" href="./diagrams.html?subject=lld">View Diagrams (17)</a>
+    <a class="nav-pill primary" href="./lld/index.html">Open LLD Topic Index &rarr;</a>
+  </div>
+</article><article class="phase-card">
+  <div class="phase-card-top">
+    <span class="phase-num">HLD &bull; 11 Chapters</span>
+    <span class="badge badge-vhigh">Very High</span>
+  </div>
+  <h3><a href="./hld/index.html">High-Level System Design</a></h3>
+  <p style="font-size:0.88rem;color:var(--text-muted);margin:0 0 14px">8-Step Interview Framework, Sizing Constants (<code>86,400 ~ 10^5</code>), Consistent Hashing, Cache Stampede/Penetration, CAP/Raft/Saga, Kafka ISR & 30 Case Studies.</p>
+  <div class="topic-pills" style="margin-bottom:14px">
+    <a class="topic-pill" href="./hld/07-reliability-security-search-realtime-cloud.html#hld-14-patterns-table-cloud-k8s-deployments">📊 Comparisons &amp; Cheat Sheets</a>
+    <a class="topic-pill" href="./hld/11-hld-framework-patterns-and-roadmap.html#hld-22-roadmap-priorities-and-top-qa">📅 Roadmap &amp; Priorities</a>
+    <a class="topic-pill" href="./hld/11-hld-framework-patterns-and-roadmap.html#hld-top-20-iq">💬 Top Interview Q&amp;As</a>
+    <a class="topic-pill topic-pill-mcq" href="./practice.html?subject=hld#mcqs-section">📝 132 MCQs</a>
+  </div>
+  <div class="phase-card-foot">
+    <a class="nav-pill" href="./diagrams.html?subject=hld">View Diagrams (16)</a>
+    <a class="nav-pill primary" href="./hld/index.html">Open HLD Topic Index &rarr;</a>
+  </div>
+</article><article class="phase-card">
+  <div class="phase-card-top">
+    <span class="phase-num">DSA &bull; 10 Chapters</span>
+    <span class="badge badge-vhigh">Very High</span>
+  </div>
+  <h3><a href="./dsa/index.html">Data Structures &amp; Algorithms</a></h3>
+  <p style="font-size:0.88rem;color:var(--text-muted);margin:0 0 14px">Constraint-to-Big-O Guide, 20 Pattern Recognition Table, Java Gotchas (<code>ArrayDeque</code>, <code>Integer.compare</code>), 400-Problem Plan, Shortest Paths & DP Loop Order.</p>
+  <div class="topic-pills" style="margin-bottom:14px">
+    <a class="topic-pill" href="./dsa/10-dsa-patterns-java-cheatsheet-and-roadmap.html#dsa-20-patterns-java-and-roadmap">📊 Comparisons &amp; Cheat Sheets</a>
+    <a class="topic-pill" href="./dsa/10-dsa-patterns-java-cheatsheet-and-roadmap.html#dsa-9step-and-roadmap">📅 Roadmap &amp; Priorities</a>
+    <a class="topic-pill" href="./dsa/10-dsa-patterns-java-cheatsheet-and-roadmap.html#dsa-top-revision-qa">💬 Top Interview Q&amp;As</a>
+    <a class="topic-pill topic-pill-mcq" href="./practice.html?subject=dsa#mcqs-section">📝 120 MCQs</a>
+  </div>
+  <div class="phase-card-foot">
+    <a class="nav-pill" href="./diagrams.html?subject=dsa">View Diagrams (15)</a>
+    <a class="nav-pill primary" href="./dsa/index.html">Open DSA Topic Index &rarr;</a>
+  </div>
+</article>
+    </section>
+
+    <section class="directory-box">
+      <h2>Ultra-Compact Formula &amp; Rule Pocket Card (Across All 7 Subjects)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Subject</th><th>Critical Numbers / Rules to Memorize Cold</th></tr></thead>
+          <tbody>
+            <tr><td><strong>OS</strong></td><td><code>EAT = (1-&alpha;)(M) + &alpha;(TLB+M)</code>; Effective Fault Time <code>= (1-p)&middot;ma + p&middot;pf</code>; Round Robin small quantum &rarr; high context switch; Banker's Algorithm Needs = Max - Alloc.</td></tr>
+            <tr><td><strong>CN</strong></td><td>CIDR hosts = <code>2^(32-p) - 2</code>; TCP closes cleanly after <code>2 MSL</code> in <code>TIME_WAIT</code>; Slow Start doubles <code>cwnd</code> per RTT up to <code>ssthresh</code>; HTTPS TLS 1.3 handshake = <code>1 RTT</code>.</td></tr>
+            <tr><td><strong>DBMS</strong></td><td><code>ROW_NUMBER</code> (<code>1,2,3</code>), <code>RANK</code> (<code>1,1,3</code>), <code>DENSE_RANK</code> (<code>1,1,2</code>); BCNF: LHS of every non-trivial FD must be a Superkey; Snapshot Isolation stops phantom reads yet allows Write Skew (fixed by <code>SERIALIZABLE</code> / SSI).</td></tr>
+            <tr><td><strong>OOP</strong></td><td>Static init top-down once &rarr; Instance blocks + constructors top-down; <code>a.equals(b) &rArr; a.hashCode() == b.hashCode()</code>; Always defend mutable constructor args (<code>List.copyOf</code>) inside <code>final</code> Immutable classes.</td></tr>
+            <tr><td><strong>LLD</strong></td><td>Singleton = Bill Pugh Holder / <code>enum</code>; LSP forbids breaking parent invariants (<code>Square extends Rectangle</code>); Deadlock-free multi-seat locks sort IDs canonically first; LRU = <code>HashMap + Doubly Linked List</code>.</td></tr>
+            <tr><td><strong>HLD</strong></td><td><code>1 day = 86,400s &approx; 10^5s</code>; <code>1M/day &approx; 12 QPS</code>; <code>99.99% = 52.6m/yr</code>; Consistent Hash moves ~<code>1/N</code> keys; Quorum <code>W + R &gt; N</code>; Dual-Write fix = <strong>Transactional Outbox + CDC</strong>; Celebrity feed = Hybrid Push/Pull.</td></tr>
+            <tr><td><strong>DSA</strong></td><td><code>N&le;20 &rarr; 2^N</code>, <code>N&le;10^3 &rarr; N^2</code>, <code>N&le;10^5 &rarr; N log N</code>; <code>mid = lo + (hi - lo)/2</code>; BFS marks <code>visited</code> on enqueue; Directed cycle uses OnStack state <code>1</code>; 0/1 Knapsack loops weight backward; Floyd loops intermediate <code>k</code> outside.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="./assets/search-index.js"></script>
+  <script src="./assets/data/mcqs-os.js"></script>
+  <script src="./assets/data/mcqs-cn.js"></script>
+  <script src="./assets/data/mcqs-dbms.js"></script>
+  <script src="./assets/data/mcqs-oop.js"></script>
+  <script src="./assets/data/mcqs-lld.js"></script>
+  <script src="./assets/data/mcqs-hld.js"></script>
+  <script src="./assets/data/mcqs-dsa.js"></script>
+  <script src="./assets/app.js"></script>
+</body>
+</html>

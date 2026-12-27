@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 225" width="100%" style="max-width:860px;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="860" height="225" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="430" y="28" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0f172a">Enterprise Payment System: Idempotency, Double-Entry Ledger &amp; Reconciliation</text>
+  <rect x="25" y="68" width="180" height="108" rx="9" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+  <text x="115.0" y="101.2" text-anchor="middle" font-size="12" font-weight="700" fill="#075985">Client Retry Loop</text>
+  <text x="115.0" y="119.2" text-anchor="middle" font-size="10" fill="#334155">X-Idempotency-Key:</text>
+  <text x="115.0" y="133.2" text-anchor="middle" font-size="10" fill="#334155">uuid-8f91</text>
+  <text x="115.0" y="147.2" text-anchor="middle" font-size="10" fill="#334155">Zero double charge!</text><line x1="205" y1="122" x2="250" y2="122" stroke="#4f46e5" stroke-width="2" marker-end="url(#arr)"/><rect x="250" y="56" width="290" height="132" rx="9" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="395.0" y="94.2" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">Double-Entry Ledger DB (ACID)</text>
+  <text x="395.0" y="112.2" text-anchor="middle" font-size="10" fill="#334155">Append-Only Immutable Rows:</text>
+  <text x="395.0" y="126.2" text-anchor="middle" font-size="10" fill="#334155">Row 1: Account=UserA  -50.00 (DEBIT)</text>
+  <text x="395.0" y="140.2" text-anchor="middle" font-size="10" fill="#334155">Row 2: Account=MerchB +50.00 (CREDIT)</text>
+  <text x="395.0" y="154.2" text-anchor="middle" font-size="10" fill="#334155">Sum globally ALWAYS == 0.00!</text><line x1="540" y1="122" x2="585" y2="122" stroke="#d97706" stroke-width="2" marker-end="url(#arr-amber)"/><rect x="585" y="56" width="250" height="132" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="710.0" y="101.2" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">PSP Router + Reconciliation</text>
+  <text x="710.0" y="119.2" text-anchor="middle" font-size="10" fill="#334155">Adapters + Circuit Breakers -&gt; PSPs</text>
+  <text x="710.0" y="133.2" text-anchor="middle" font-size="10" fill="#334155">Transactional Outbox -&gt; Webhooks</text>
+  <text x="710.0" y="147.2" text-anchor="middle" font-size="10" fill="#334155">Nightly Recon heals crash drifts!</text>
+</svg>

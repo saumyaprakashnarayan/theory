@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 355" width="100%" style="max-width:860px;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="860" height="355" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="430" y="28" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0f172a">Dynamic Programming Pipeline: Memoization → Tabulation → Space Optimization</text>
+  <rect x="25" y="52" width="255" height="118" rx="9" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+  <text x="152.5" y="90.6" text-anchor="middle" font-size="11" font-weight="700" fill="#075985">1. Top-Down Memoization</text>
+  <text x="152.5" y="107.6" text-anchor="middle" font-size="9.5" fill="#334155">Start at f(n), recurse down</text>
+  <text x="152.5" y="121.1" text-anchor="middle" font-size="9.5" fill="#334155">Cache results in dp[state]</text>
+  <text x="152.5" y="134.6" text-anchor="middle" font-size="9.5" fill="#334155">Natural to write from recursion</text>
+<line x1="280" y1="111" x2="300" y2="111" stroke="#4f46e5" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="302" y="52" width="255" height="118" rx="9" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+  <text x="429.5" y="90.6" text-anchor="middle" font-size="11" font-weight="700" fill="#3730a3">2. Bottom-Up Tabulation</text>
+  <text x="429.5" y="107.6" text-anchor="middle" font-size="9.5" fill="#334155">Fill dp[] iteratively from base case</text>
+  <text x="429.5" y="121.1" text-anchor="middle" font-size="9.5" fill="#334155">Eliminates recursion call stack</text>
+  <text x="429.5" y="134.6" text-anchor="middle" font-size="9.5" fill="#334155">Usually faster constants</text>
+<line x1="557" y1="111" x2="577" y2="111" stroke="#0d9488" stroke-width="2" marker-end="url(#arr-teal)"/>
+<rect x="580" y="52" width="255" height="118" rx="9" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="707.5" y="91.0" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">3. Space Optimization</text>
+  <text x="707.5" y="108.0" text-anchor="middle" font-size="9.2" fill="#334155">If row i depends ONLY on row i-1:</text>
+  <text x="707.5" y="121.2" text-anchor="middle" font-size="9.2" fill="#334155">Compress O(N*W) 2D table -&gt; O(W) 1D!</text>
+  <text x="707.5" y="134.4" text-anchor="middle" font-size="9.2" fill="#334155">(Watch loop direction in 0/1 Knapsack)</text>
+<rect x="25" y="186" width="810" height="152" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+<text x="430" y="208" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Classic DP State Transitions Cheat Sheet</text>
+<rect x="45" y="222" width="250" height="100" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="170.0" y="252.2" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">0/1 Knapsack (Backward j!)</text>
+  <text x="170.0" y="268.7" text-anchor="middle" font-size="9" fill="#334155">dp[i][w] = max(skip, val[i] + dp[i-1][w-wt])</text>
+  <text x="170.0" y="281.7" text-anchor="middle" font-size="9" fill="#334155">1D Space: loop w from W DOWN to wt[i]</text>
+  <text x="170.0" y="294.7" text-anchor="middle" font-size="9" fill="#334155">Unbounded: loop w from wt[i] UP to W</text>
+<rect x="310" y="222" width="250" height="100" rx="9" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="435.0" y="252.2" text-anchor="middle" font-size="10.5" font-weight="700" fill="#115e59">LCS &amp; Edit Distance</text>
+  <text x="435.0" y="268.7" text-anchor="middle" font-size="9" fill="#334155">If s1[i]==s2[j]: 1 + dp[i-1][j-1]</text>
+  <text x="435.0" y="281.7" text-anchor="middle" font-size="9" fill="#334155">Else: max(dp[i-1][j], dp[i][j-1])</text>
+  <text x="435.0" y="294.7" text-anchor="middle" font-size="9" fill="#334155">Edit Dist: 1 + min(ins, del, replace)</text>
+<rect x="575" y="222" width="240" height="100" rx="9" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.8"/>
+  <text x="695.0" y="252.2" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6b21a8">Interval / Tree / Bitmask</text>
+  <text x="695.0" y="268.7" text-anchor="middle" font-size="9" fill="#334155">Interval (MCM/Balloons): dp[l][r]</text>
+  <text x="695.0" y="281.7" text-anchor="middle" font-size="9" fill="#334155">Tree DP: return {rob, skip} tuple</text>
+  <text x="695.0" y="294.7" text-anchor="middle" font-size="9" fill="#334155">Bitmask (TSP): dp[mask][lastCity]</text>
+</svg>

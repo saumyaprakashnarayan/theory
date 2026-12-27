@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Units 7 &amp; 8: Practical Web Networking, Sockets, I/O Models &amp; Distributed Systems | Computer Networks | SDE Mastery Book</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-root-prefix="../" data-subject="cn">
+  <div id="read-progress"></div>
+<header class="topbar">
+  <div class="topbar-left">
+    <button id='menu-toggle' class='icon-btn menu-toggle' type='button'>☰ Menu</button>
+    <a class="brand" href="../index.html">
+      <span class="brand-badge">CS</span>
+      <span>SDE Mastery Book</span>
+    </a>
+    <nav class="topbar-nav">
+      <a class="nav-pill " href="../index.html">All 7 Subjects</a>
+      <a class="nav-pill " href="../cn/index.html">CN Index</a>
+      <a class="nav-pill " href="../practice.html?subject=cn">Practice Bank</a>
+      <a class="nav-pill hide-mobile " href="../diagrams.html?subject=cn">Visual Diagrams</a>
+      <a class="nav-pill hide-mobile " href="../revision.html">Revision Hub</a>
+    </nav>
+  </div>
+  <div class="topbar-controls">
+    <button id="search-open-btn" class="icon-btn" type="button" title="Quick Search Across All 7 Subjects (Ctrl+K or /)">Search (/)</button>
+    <button id="font-dec" class="icon-btn" type="button" title="Decrease font size">A-</button>
+    <button id="font-inc" class="icon-btn" type="button" title="Increase font size">A+</button>
+    <button id="theme-toggle" class="icon-btn" type="button" title="Switch color mode">☀ Light</button>
+    <button id="focus-toggle" class="icon-btn" type="button" title="Toggle focus reading mode (F)">Focus (F)</button>
+  </div>
+</header>
+<div id="search-modal-backdrop" class="search-modal-backdrop">
+  <div class="search-modal">
+    <div class="search-modal-head">
+      <span>🔎</span>
+      <input id="search-modal-input" class="search-modal-input" type="text" placeholder="Search any topic across OS, CN, DBMS, OOP, LLD, HLD, DSA... (Esc to close)">
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</div>
+  <div class="study-shell">
+    <aside id="sidebar" class="sidebar">
+  <div class="sidebar-section-title">Switch Subject</div>
+  <div class="subject-switcher-pills"><a class="subj-chip " href="../os/index.html" title="Operating Systems">OS</a><a class="subj-chip active" href="../cn/index.html" title="Computer Networks">CN</a><a class="subj-chip " href="../dbms/index.html" title="Database Management Systems">DBMS</a><a class="subj-chip " href="../oop/index.html" title="Object-Oriented Programming">OOP</a><a class="subj-chip " href="../lld/index.html" title="Low-Level Design">LLD</a><a class="subj-chip " href="../hld/index.html" title="High-Level System Design">HLD</a><a class="subj-chip " href="../dsa/index.html" title="Data Structures &amp; Algorithms">DSA</a></div>
+  <div class="sidebar-section-title">CN Navigation</div>
+  <a class="sidebar-link" href="../index.html"><span>📚 All 7 Subjects Home</span></a>
+  <a class="sidebar-link" href="./index.html"><span>📖 CN Subject &amp; Topic Index</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=cn#mcqs-section"><span>📝 CN MCQs</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=cn#interview-section"><span>💬 CN Interview Qs</span></a>
+  <a class="sidebar-link" href="../diagrams.html?subject=cn"><span>🎨 CN Visual Diagrams</span></a>
+  <div class="sidebar-section-title">Chapters (1–10)</div>
+  <a class="sidebar-link " href="./01-network-fundamentals.html"><span>1. Fundamentals &amp; OSI/TCP-IP</span><span class="done-dot" data-phase-dot="cn:1"></span></a><a class="sidebar-link " href="./02-physical-and-data-link.html"><span>2. Physical &amp; Data Link Layer</span><span class="done-dot" data-phase-dot="cn:2"></span></a><a class="sidebar-link " href="./03-network-layer-ip-subnetting.html"><span>3. IP Addressing &amp; Subnetting</span><span class="done-dot" data-phase-dot="cn:3"></span></a><a class="sidebar-link " href="./04-network-protocols-and-routing.html"><span>4. DHCP, NAT, ICMP &amp; Routing</span><span class="done-dot" data-phase-dot="cn:4"></span></a><a class="sidebar-link " href="./05-transport-layer-tcp-udp.html"><span>5. TCP, UDP &amp; Congestion Control</span><span class="done-dot" data-phase-dot="cn:5"></span></a><a class="sidebar-link " href="./06-application-layer-http-dns.html"><span>6. HTTP, HTTPS/TLS &amp; DNS</span><span class="done-dot" data-phase-dot="cn:6"></span></a><a class="sidebar-link " href="./07-network-security.html"><span>7. Network Security &amp; Attacks</span><span class="done-dot" data-phase-dot="cn:7"></span></a><a class="sidebar-link active" href="./08-practical-web-networking.html"><span>8. Web, Sockets &amp; Distributed Net</span><span class="done-dot" data-phase-dot="cn:8"></span></a><a class="sidebar-link " href="./09-cn-troubleshooting-and-qa.html"><span>9. Troubleshooting &amp; 45 Q&amp;As</span><span class="done-dot" data-phase-dot="cn:9"></span></a><a class="sidebar-link " href="./10-cn-comparisons-and-roadmap.html"><span>10. Revision &amp; 10-Day Plan</span><span class="done-dot" data-phase-dot="cn:10"></span></a>
+</aside>
+    <main class="doc-main">
+      <div class="doc-header-bar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <a class="nav-pill" href="./index.html">&larr; CN Index</a>
+          <span class="badge badge-vhigh">Priority: Very High</span>
+          <a class="nav-pill" href="../practice.html?subject=cn&amp;phase=cn:8#mcqs-section">Practice Ch.8 Qs &rarr;</a>
+        </div>
+        <button type="button" class="phase-complete-btn" data-toggle-phase="cn:8">○ Mark Completed</button>
+      </div>
+      <article class="doc-content">
+        <h1 id="units-7-8-practical-web-networking-sockets-io-models-distributed-systems">Units 7 &amp; 8: Practical Web Networking, Sockets, I/O Models &amp; Distributed Systems</h1>
+<p><strong>Priority:</strong> Very High &nbsp;&bull;&nbsp; <strong>Core Goal:</strong> Bridge kernel socket I/O and web browser security directly to scalable backend, reverse proxy, and distributed microservice architectures.</p>
+<hr>
+
+<h2 id="18-how-the-internet-works-and-sockets" class="topic-banner">18. End-to-End URL Flow, Sockets &amp; Kernel I/O Models<a class="heading-anchor" href="#18-how-the-internet-works-and-sockets" aria-label="Link to section">#</a></h2>
+
+<div class="topic-prereq-bar"><p><strong>Why it exists:</strong> Knowing OSI layers in isolation isn't enough—SDE interviews test how DNS, TCP, TLS, HTTP, OS sockets, and threads fit together from the instant you hit Enter in a browser to the millisecond an API server multiplexes 100,000 concurrent connections. <strong>How it works:</strong> Clients resolve and connect through sockets, while high-scale servers swap thread-per-connection blocking for kernel-driven <code>epoll</code> event loops and connection pools.</p><div class="topic-prereq-list"><span class="prereq-pill">Prereq: 9. TCP Handshake &amp; Queues</span><span class="prereq-pill">Prereq: 13. TLS 1.3</span><span class="prereq-pill">Prereq: 14. DNS</span></div></div>
+
+<figure class="visual-figure"><img src="../assets/diagrams/cn/14-url-to-page-journey.svg" alt="Diagram 8.1 — Complete End-to-End Journey: Typing https://www.google.com into a Browser" loading="lazy"><figcaption>Diagram 8.1 — Complete End-to-End Journey: Typing https://www.google.com into a Browser</figcaption></figure>
+
+<h3 id="url-to-webpage-walkthrough">What Happens When You Type <code>https://www.google.com</code> (Complete 8-Step Trace)<a class="heading-anchor" href="#url-to-webpage-walkthrough" aria-label="Link to section">#</a></h3>
+<ol class="step-list">
+<li><strong>1. URL Parse, HSTS &amp; Browser Cache:</strong> Browser extracts scheme/host/path, checks its built-in <strong>HSTS preload list</strong> (forcing HTTPS even if you typed <code>http://</code>), and checks Service Worker / memory / disk caches (returning instantly if <code>Cache-Control: max-age</code> is fresh!).</li>
+<li><strong>2. DNS Resolution (with Happy Eyeballs):</strong> Checks Browser cache &rarr; OS stub cache &rarr; <code>/etc/hosts</code> &rarr; Recursive Resolver &rarr; Root &rarr; <code>.com</code> TLD &rarr; Authoritative NS (getting IPv6 <code>AAAA</code> + IPv4 <code>A</code> records). If both return, Chrome races IPv6 vs IPv4 connections via <strong>Happy Eyeballs</strong>!</li>
+<li><strong>3. TCP 3-Way Handshake (or QUIC for HTTP/3):</strong> Client initiates <code>SYN &rarr; SYN-ACK &rarr; ACK</code> to the edge IP on port <code>443</code> (often hitting an Anycast CDN PoP 15 ms away!). If cached <code>Alt-Svc</code> advertises HTTP/3, browser skips TCP and opens a 1-RTT/0-RTT QUIC tunnel over UDP!</li>
+<li><strong>4. TLS 1.3 Handshake:</strong> Browser sends <code>ClientHello</code> (with SNI <code>www.google.com</code>, ALPN <code>h2</code>, and ECDHE <code>KeyShare</code>); edge returns certificate chain + signature; browser validates Root CA trust and derives symmetric AES-GCM keys.</li>
+<li><strong>5. HTTP/2 Request Dispatch:</strong> Browser sends encrypted HTTP/2 <code>GET /</code> headers (HPACK compressed, carrying matching <code>Cookie</code> headers).</li>
+<li><strong>6. Edge Proxy, Load Balancer &amp; Backend Processing:</strong> Reverse Proxy/LB terminates TLS, enforces WAF/rate limits, forwards over a pooled persistent internal TCP/gRPC socket to a healthy backend pod, which queries Redis/DB and renders HTML/JSON.</li>
+<li><strong>7. HTTP Response Return:</strong> Server streams compressed response (<code>Content-Encoding: br</code>, <code>200 OK</code>, <code>Cache-Control</code>, <code>ETag</code>) back across the encrypted tunnel.</li>
+<li><strong>8. Browser Critical Rendering Path:</strong> Browser tokenizes HTML into the <strong>DOM</strong>, parses CSS into <strong>CSSOM</strong>, spawns parallel HTTP/2 multiplexed fetches for JS/images/fonts (often from CDN edge!), executes JS, builds Render Tree, and composites pixels on GPU!</li>
+</ol>
+
+<h3 id="sockets-ports-and-io-models">Sockets, Port Ranges, Connection Pooling &amp; Kernel I/O Models<a class="heading-anchor" href="#sockets-ports-and-io-models" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>IP Address vs. Port Number (16-bit: <code>0–65535</code>):</strong> IP identifies the <em>host</em>; Port identifies the <em>process endpoint</em>. Ranges: <code>0–1023</code> (Well-Known privileged: 22 SSH, 53 DNS, 80 HTTP, 443 HTTPS), <code>1024–49151</code> (Registered: 3306 MySQL, 5432 Postgres, 6379 Redis), <code>49152–65535</code> (IANA Dynamic/Ephemeral; Linux defaults <code>32768–60999</code>).</li>
+<li><strong>What is a Socket &amp; Client-Server Syscall Lifecycle?</strong> A <strong>Socket</strong> is a kernel file descriptor representing one communication endpoint bound to <code>(Protocol, LocalIP, LocalPort, RemoteIP, RemotePort)</code>:
+  <ul>
+  <li><strong>TCP Server:</strong> <code>socket(AF_INET, SOCK_STREAM)</code> &rarr; <code>bind(0.0.0.0:443)</code> &rarr; <code>listen(backlog)</code> &rarr; loop calling <code>accept()</code> (returns a brand-new connected FD per client!).</li>
+  <li><strong>TCP Client:</strong> <code>socket()</code> &rarr; kernel auto-assigns ephemeral source port on <code>connect(server_ip, 443)</code> (triggers 3-way handshake).</li>
+  <li><strong>UDP Server/Client:</strong> No <code>listen()</code> or <code>accept()</code>—uses connectionless <code>sendto()</code> and <code>recvfrom()</code> directly on one socket FD!</li>
+  </ul>
+</li>
+</ul>
+
+<figure class="visual-figure"><img src="../assets/diagrams/cn/17-socket-io-models.svg" alt="Diagram 8.2 — Kernel Socket I/O Evolution: Blocking vs. Non-Blocking vs. epoll Event Loop" loading="lazy"><figcaption>Diagram 8.2 — Kernel Socket I/O Evolution: Blocking vs. Non-Blocking vs. epoll Event Loop</figcaption></figure>
+
+<p><strong>How High-Concurrency Servers Scale (C10K &rarr; C1M Problem):</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Socket I/O Model</th><th>How Kernel &amp; Threads Work</th><th>Scalability &amp; Real-World Engines</th></tr></thead><tbody><tr><td><strong>1. Blocking I/O</strong><br>(1 Thread / Connection)</td><td>Thread calls <code>recv()</code> and sleeps inside kernel until packet arrives. Needs 10,000 threads for 10,000 idle Keep-Alive users!</td><td>Poor above ~2k conns: GBs of thread stacks + massive OS context-switch thrashing (Apache prefork/worker).</td></tr><tr><td><strong>2. Non-Blocking Busy-Poll</strong><br>(<code>O_NONBLOCK</code>)</td><td><code>recv()</code> returns <code>-1 (EAGAIN)</code> immediately if buffer empty; app loops endlessly checking every socket.</td><td>Terrible CPU waste (100% CPU spinning on idle sockets!).</td></tr><tr><td><strong>3. I/O Multiplexing</strong><br>(<code>epoll</code> / <code>kqueue</code> Event Loop)</td><td><code>select()</code>/<code>poll()</code> scan all N FDs (<code>O(N)</code>). Linux <strong><code>epoll</code></strong> / macOS <strong><code>kqueue</code></strong> maintain a kernel callback ready-list (<code>O(1)</code> wakeup!), returning ONLY sockets ready to read/write (Level-Triggered <code>EPOLLLT</code> vs Edge-Triggered <code>EPOLLET</code>)!</td><td><strong>Industry Standard!</strong> 1 thread handles 100k+ mostly-idle Keep-Alive/WebSocket connections! Powers <strong>Nginx, Node.js, Redis, Netty, Go runtime</strong>.</td></tr><tr><td><strong>4. True Async I/O</strong><br>(Linux <code>io_uring</code> / IOCP)</td><td>Under <code>epoll</code>, the app still performs a synchronous <code>read()</code> syscall copy once notified. <code>io_uring</code> shares lockless submission/completion ring buffers with kernel—kernel copies buffers asynchronously!</td><td>Maximum zero-syscall-overhead storage &amp; proxy throughput.</td></tr></tbody></table></div>
+
+<ul class="def-list">
+<li><strong>Synchronous vs. Asynchronous Communication:</strong> At the app/API level, <em>Synchronous</em> calls block waiting for a response before continuing (standard REST/gRPC); <em>Asynchronous</em> communication dispatches events/messages (Kafka/SQS/callbacks) and moves on immediately without waiting for downstream completion.</li>
+<li><strong>Persistent Connections &amp; Connection Pooling:</strong> Opening a fresh DB or downstream HTTP socket costs TCP 3-way handshake + TLS 1.3 + DB auth + Slow Start warm-up (~5–150 ms) AND risks <code>TIME_WAIT</code> port exhaustion! <strong>Connection Pools</strong> (HikariCP, PgBouncer, Go <code>http.Transport</code>) pre-keep warm persistent sockets checked out per query and returned cleanly—making microservices 10&times; faster!</li>
+</ul>
+
+<div class="code-wrap"><div class="code-toolbar"><span>PYTHON</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-kw">import</span> selectors
+<span class="tok-kw">import</span> socket
+
+<span class="tok-cmt"># Single-threaded event loop (uses epoll on Linux, kqueue on macOS) handling 10k+ conns!</span>
+sel = selectors.DefaultSelector()
+
+<span class="tok-kw">def</span> accept_conn(srv_sock):
+    conn, _ = srv_sock.accept()
+    conn.setblocking(False)
+    sel.register(conn, selectors.EVENT_READ, read_data)
+
+<span class="tok-kw">def</span> read_data(conn):
+    data = conn.recv(<span class="tok-num">4096</span>)  <span class="tok-cmt"># Non-blocking read after epoll signals socket is readable</span>
+    <span class="tok-kw">if</span> data:
+        conn.sendall(data)
+    <span class="tok-kw">else</span>:
+        sel.unregister(conn)
+        conn.close()
+
+srv = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, <span class="tok-num">1</span>)
+srv.bind((<span class="tok-str">&quot;0.0.0.0&quot;</span>, <span class="tok-num">8080</span>))
+srv.listen(<span class="tok-num">4096</span>)
+srv.setblocking(False)
+sel.register(srv, selectors.EVENT_READ, accept_conn)
+
+<span class="tok-kw">while</span> True:
+    <span class="tok-kw">for</span> key, _ <span class="tok-kw">in</span> sel.select():   <span class="tok-cmt"># Sleeps until kernel signals 1+ active sockets</span>
+        key.data(key.fileobj)</code></pre></div>
+
+<div class="worked-card"><h4 id="worked-math-why-1-threadconnection-fails-at-50000-idle-websockets">Worked Math: Why 1 Thread/Connection Fails at 50,000 Idle WebSockets<a class="heading-anchor" href="#worked-math-why-1-threadconnection-fails-at-50000-idle-websockets" aria-label="Link to section">#</a></h4>
+<ul class="def-list">
+<li><strong>Blocking Thread-per-Connection:</strong> 50,000 WebSockets &times; <code>1 MB</code> default Linux/JVM thread stack = <strong>50 GB RAM wasted purely on idle stacks</strong> before handling a single chat message, plus catastrophic scheduler context-switching!</li>
+<li><strong>Single-Threaded <code>epoll</code> Event Loop:</strong> 50,000 file descriptors &times; ~<code>4 KB</code> kernel socket + user state = <strong>~200 MB RAM total</strong>! When only 400 users type in a given second, <code>epoll_wait()</code> returns strictly those 400 active FDs in <code>O(1)</code> time!</li>
+</ul>
+</div>
+
+<div class="pros-cons-grid"><div class="pros-box"><h4 id="epoll-connection-pooling">✓ epoll &amp; Connection Pooling<a class="heading-anchor" href="#epoll-connection-pooling" aria-label="Link to section">#</a></h4><ul><li><strong><code>epoll</code> Event Loop:</strong> Tiny memory footprint, scales past 100k concurrent I/O-bound connections per core, zero lock contention in single-threaded loops (Redis/Node).</li><li><strong>Connection Pooling:</strong> Eliminates TCP/TLS setup latency, prevents Slow Start stalls, shields DBs from unbounded connection storms.</li></ul></div><div class="cons-box"><h4 id="blocking-oversizing-traps">✗ Blocking &amp; Oversizing Traps<a class="heading-anchor" href="#blocking-oversizing-traps" aria-label="Link to section">#</a></h4><ul><li><strong>Event Loop Pitfall:</strong> A single blocking CPU loop or synchronous disk/DB call stalls ALL 50,000 sockets sharing that thread (offload heavy CPU work to worker pools!).</li><li><strong>Connection Pool Pitfall:</strong> Setting pool max too large starves DB RAM/CPU (PostgreSQL hates 5,000 connections—keep pools small + use PgBouncer!).</li></ul></div></div>
+
+<blockquote class="callout-warn"><span class="callout-label">⚠ Common Misconceptions — Sockets &amp; epoll</span><ul><li><strong>Misconception:</strong> "Port 443 can only accept one client connection at a time because one server binds port 443." <strong>Truth:</strong> The OS demultiplexes connections by the full <strong>4-tuple</strong> <code>(ClientIP, ClientPort, ServerIP, 443)</code>! One server listening on <code>:443</code> simultaneously handles millions of unique client sockets!</li><li><strong>Misconception:</strong> "<code>epoll</code> is POSIX Asynchronous I/O." <strong>Truth:</strong> Technically <code>epoll</code> is <strong>Synchronous I/O Multiplexing</strong>—the thread blocks in <code>epoll_wait()</code> and still runs <code>recv()</code> synchronously to copy kernel bytes. Linux <code>io_uring</code> is true Asynchronous I/O!</li></ul></blockquote>
+
+<details class="qa-card"><summary id="cn-qa-18-1"><span><span class="qa-tag">Conceptual</span>Trace the exact syscalls a TCP server executes vs a UDP server, and explain what <code>accept()</code> actually returns.</span></summary><div class="qa-card-body"><p>A TCP server calls <code>socket() &rarr; bind(IP:Port) &rarr; listen(backlog) &rarr; accept()</code>. Crucially, <code>accept()</code> leaves the listening socket open for future SYNs and returns a <strong>brand-new connected socket FD</strong> bound to that specific client's 4-tuple! A UDP server skips <code>listen()</code> and <code>accept()</code> completely, reading/replying datagrams directly via <code>recvfrom()</code>/<code>sendto()</code> on its single socket.</p></div></details>
+<details class="qa-card"><summary id="cn-qa-18-2"><span><span class="qa-tag qa-tag-scenario">Scenario</span>Why does Node.js / Nginx handle 50,000 concurrent connections with 1–4 worker processes, whereas a naive blocking Java thread-per-request server crashes?</span></summary><div class="qa-card-body"><p>Blocking servers allocate 1 OS thread per active socket—consuming gigabytes of thread stack RAM and thrashing the CPU scheduler across mostly-idle network waits. Nginx/Node register all 50,000 sockets with Linux <strong><code>epoll</code></strong> (or <code>kqueue</code>), sleeping until the kernel signals ONLY the sockets that actually have readable bytes in <code>O(1)</code> time!</p></div></details>
+<details class="qa-card"><summary id="cn-qa-18-3"><span><span class="qa-tag qa-tag-trap">Tricky Follow-up</span>In Linux <code>epoll</code>, what is the difference between Level-Triggered (<code>EPOLLLT</code>) and Edge-Triggered (<code>EPOLLET</code>), and what classic bug happens with <code>EPOLLET</code>?</span></summary><div class="qa-card-body"><p><strong>Level-Triggered</strong> keeps notifying you on every <code>epoll_wait()</code> as long as unread bytes remain in the socket buffer (safe, default). <strong>Edge-Triggered</strong> notifies you <em>only once</em> when state transitions from empty to readable! If you read only 1 KB out of 4 KB and return without draining the buffer until <code>EAGAIN</code>, <code>EPOLLET</code> will never notify you again—hanging the remaining 3 KB forever!</p></div></details>
+<details class="qa-card"><summary id="cn-qa-18-4"><span><span class="qa-tag qa-tag-company">Product Company</span>Your microservice uses a PostgreSQL connection pool of size 50 per pod, and you autoscale from 10 pods to 200 pods during Black Friday. Suddenly PostgreSQL crashes! Why?</span></summary><div class="qa-card-body"><p><code>200 pods &times; 50 conns = 10,000</code> open TCP connections slamming PostgreSQL—exceeding <code>max_connections</code> and thrashing Postgres backend processes! Fix by keeping per-pod pools small (10–20) and putting a transaction-mode connection pooler like <strong>PgBouncer</strong> in front of the database.</p></div></details>
+
+<div class="quick-revision-box"><h4 id="quick-revision-notes-key-takeaways">📝 Quick Revision Notes &amp; Key Takeaways<a class="heading-anchor" href="#quick-revision-notes-key-takeaways" aria-label="Link to section">#</a></h4><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem">Fast Memory Checklist:</p><ul style="margin:0 0 12px"><li>URL Flow: Cache/HSTS &rarr; DNS &rarr; TCP 3-way (or QUIC) &rarr; TLS 1.3 &rarr; HTTP Request &rarr; LB/App/DB &rarr; DOM/CSS Render.</li><li>TCP Server Syscalls: <code>socket() &rarr; bind() &rarr; listen() &rarr; accept()</code>; Client calls <code>connect()</code>.</li><li>I/O Models: Blocking (1 thread/conn) &rarr; Non-blocking spin &rarr; <code>epoll</code> O(1) readiness &rarr; <code>io_uring</code> true async.</li></ul><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem;color:var(--success)">Critical Interview Takeaways:</p><ul style="margin:0"><li>One listening port (:443) supports millions of clients because kernels route by full 4-tuple.</li><li>Connection pooling eliminates per-request TCP+TLS handshakes and prevents <code>TIME_WAIT</code> port exhaustion.</li></ul></div>
+
+<section class="topic-mcq-section" id="mcqs-topic-cn-18" data-mcq-topic="cn-18" data-mcq-title="18. URL Journey &amp; Socket Programming"></section>
+
+<hr>
+<h2 id="19-web-and-distributed-networking" class="topic-banner">19. Web Networking, Edge Infrastructure, Performance &amp; Distributed Systems<a class="heading-anchor" href="#19-web-and-distributed-networking" aria-label="Link to section">#</a></h2>
+
+<div class="topic-prereq-bar"><p><strong>Why it exists:</strong> Modern web apps run untrusted third-party scripts in browsers while talking to dozens of distributed cloud microservices, CDNs, caches, and message brokers. <strong>How it works:</strong> Browsers enforce Same-Origin Policy + CORS + CSRF defenses, edge proxies balance and cache global traffic, and backend systems survive partial network failures using retries with jitter, circuit breakers, and idempotency keys.</p><div class="topic-prereq-list"><span class="prereq-pill">Prereq: 12. HTTP Caching &amp; Methods</span><span class="prereq-pill">Prereq: 18. Sockets &amp; Connection Pools</span></div></div>
+
+<h3 id="cookies-sessions-cors-and-csrf">Cookies vs. Sessions, Auth Headers, Same-Origin Policy, CORS &amp; CSRF<a class="heading-anchor" href="#cookies-sessions-cors-and-csrf" aria-label="Link to section">#</a></h3>
+<figure class="visual-figure"><img src="../assets/diagrams/cn/16-http-caching-etag-cors.svg" alt="Diagram 8.3 — HTTP ETag 304 Conditional Validation &amp; CORS Preflight Flow" loading="lazy"><figcaption>Diagram 8.3 — HTTP ETag 304 Conditional Validation &amp; CORS Preflight Flow</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th>Mechanism</th><th>Where State Lives &amp; Security Controls</th></tr></thead><tbody><tr><td><strong>Cookies</strong></td><td>Small key-value pairs (&le;4 KB) stored <em>inside the browser</em> via <code>Set-Cookie</code> and attached automatically to matching domain requests! Hardening flags: <strong><code>HttpOnly</code></strong> (blocks JS <code>document.cookie</code> XSS theft), <strong><code>Secure</code></strong> (HTTPS only), <strong><code>SameSite=Lax/Strict</code></strong> (CSRF guard).</td></tr><tr><td><strong>Sessions</strong></td><td>Server-side state stored in Redis/DB containing user roles/cart; browser holds only an opaque random <code>session_id</code> cookie! Easy instant server-side logout/revocation (unlike stateless JWTs!).</td></tr><tr><td><strong>Authorization &amp; Bearer Tokens (JWT)</strong></td><td>Sent explicitly via <code>Authorization: Bearer &lt;jwt&gt;</code> header (NOT sent automatically by browsers like cookies—immune to CSRF!). Stateless signed claims; harder to revoke early before expiry without a Redis blocklist.</td></tr><tr><td><strong>Same-Origin Policy (SOP) &amp; CORS</strong></td><td><strong>Origin = <code>scheme + host + port</code></strong> (<code>http://a.com</code> &ne; <code>https://a.com</code> &ne; <code>https://api.a.com</code>!). SOP blocks JS on <code>evil.com</code> from reading responses fetched from <code>bank.com</code>. <strong>CORS</strong> lets APIs whitelist trusted origins via <code>Access-Control-Allow-Origin</code>!</td></tr><tr><td><strong>CORS Preflight (<code>OPTIONS</code>)</strong></td><td>Triggered automatically by browsers for <em>non-simple</em> cross-origin requests (<code>PUT</code>/<code>DELETE</code>, <code>Content-Type: application/json</code>, or custom <code>Authorization</code> header!). Browser sends <code>OPTIONS</code> asking permission before firing the real call!</td></tr><tr><td><strong>CSRF (Cross-Site Request Forgery)</strong></td><td>Attacker page tricks victim's browser into submitting a forged form/request to <code>bank.com/transfer</code> carrying the victim's automatic session cookie! Defend with <strong><code>SameSite=Strict/Lax</code></strong> + secret <strong>CSRF tokens</strong> validated server-side.</td></tr></tbody></table></div>
+
+<div class="code-wrap"><div class="code-toolbar"><span>HTTP</span><button type="button" class="copy-btn">Copy</button></div><pre><code># Browser at https://app.shop.com calls PUT https://api.shop.com/orders/42 with JSON + Bearer token
+# Step 1: Browser automatically holds PUT and fires CORS Preflight:
+OPTIONS /orders/42 HTTP/1.1
+Host: api.shop.com
+Origin: https://app.shop.com
+Access-Control-Request-Method: PUT
+Access-Control-Request-Headers: authorization, content-type
+
+# Step 2: Server approves Origin + Methods + Headers (and caches preflight for 24h!):
+HTTP/1.1 204 No Content
+Access-Control-Allow-Origin: https://app.shop.com
+Access-Control-Allow-Methods: GET, POST, PUT, DELETE
+Access-Control-Allow-Headers: authorization, content-type
+Access-Control-Allow-Credentials: true
+Access-Control-Max-Age: 86400
+
+# Step 3: Browser now dispatches the actual PUT /orders/42 request!</code></pre></div>
+
+<h3 id="realtime-web-proxies-lb-cdn">Real-Time Web, Proxies, Load Balancers, API Gateways &amp; CDNs<a class="heading-anchor" href="#realtime-web-proxies-lb-cdn" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Short Polling vs. Long Polling vs. SSE vs. WebSockets:</strong>
+  <div class="table-wrap"><table><thead><tr><th>Pattern</th><th>Direction &amp; Protocol</th><th>Best Real-World Fit &amp; Trade-Off</th></tr></thead><tbody><tr><td><strong>Short Polling</strong></td><td>Client polls HTTP every N sec</td><td>Dead simple; wastes bandwidth &amp; server CPU returning empty 200 responses.</td></tr><tr><td><strong>Long Polling</strong></td><td>Client sends HTTP GET; server holds open until event arrives</td><td>Near-real-time over plain HTTP; high header/reconnect churn under heavy streams.</td></tr><tr><td><strong>SSE (Server-Sent Events)</strong></td><td><strong>Unidirectional Server &rarr; Client</strong> persistent HTTP stream</td><td>Native browser <code>EventSource</code> auto-reconnect, firewall-friendly; ideal for <strong>LLM token streaming</strong>, live sports/stock tickers!</td></tr><tr><td><strong>WebSockets</strong></td><td><strong>Full-Duplex Bidirectional</strong> over upgraded TCP (<code>101</code>)</td><td>Ultra-low overhead binary/text frames both ways; ideal for Slack chat, multiplayer games, Google Docs collaboration.</td></tr></tbody></table></div>
+</li>
+<li><strong>Forward Proxy vs. Reverse Proxy:</strong> A <strong>Forward Proxy</strong> sits in front of <em>clients</em> (corporate egress filtering, caching, hiding client IPs from external websites). A <strong>Reverse Proxy</strong> (Nginx, Envoy, HAProxy) sits in front of <em>servers</em>—handling TLS termination, gzip/brotli compression, static caching, WAF, and hiding internal server IPs!</li>
+<li><strong>Load Balancers (L4 vs. L7) &amp; Algorithms:</strong>
+  <ul>
+  <li><strong>L4 Load Balancer (TCP/UDP):</strong> Routes packets based strictly on IP + Port without decrypting TLS or parsing HTTP (ultra-fast million-PPS packet forwarding via NAT/DSR).</li>
+  <li><strong>L7 Load Balancer (HTTP/gRPC):</strong> Terminates TLS, inspects URL path (<code>/api</code> vs <code>/images</code>), headers, and cookies for smart routing + retries!</li>
+  <li><strong>Algorithms:</strong> <strong>Round Robin</strong> (equal cyclic rotation), <strong>Weighted Round Robin</strong> (larger servers get more weight), <strong>Least Connections</strong> (picks node with fewest active requests—best when request durations vary wildly!), <strong>IP Hash / Consistent Hashing</strong> (sticky routing / maximizes local cache hit rates!), plus <strong>DNS Load Balancing</strong> (global multi-region routing).</li>
+  </ul>
+</li>
+<li><strong>API Gateway:</strong> Specialized L7 entry door for microservices enforcing JWT AuthN/AuthZ, Token-Bucket Rate Limiting, Request Transformation, Versioning, and Circuit Breaking.</li>
+<li><strong>CDN (Content Delivery Network) &amp; Performance Optimization:</strong>
+  <ul>
+  <li><strong>CDN Edge Caching:</strong> Serves static bundles, images, and HLS video segments from 300+ global Anycast PoPs 10–25 ms from users (<em>Pull CDN</em> fetches on cache miss from Origin; <em>Push CDN</em> pre-uploads; invalidation via versioned hashed filenames + <code>Purge</code> APIs).</li>
+  <li><strong>Latency &amp; Bandwidth Optimization Checklist:</strong> Edge caching (CDN + <code>ETag</code>/<code>Cache-Control</code>), HTTP/2–3 multiplexing, Gzip/Brotli compression (70%+ JSON/HTML shrink), persistent Keep-Alive pooling, BBR congestion pacing, and image WebP/AVIF resizing.</li>
+  </ul>
+</li>
+</ul>
+
+<h3 id="distributed-systems-networking">Distributed Systems Networking &amp; Fault Tolerance<a class="heading-anchor" href="#distributed-systems-networking" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>RPC, gRPC vs. REST:</strong> <strong>REST</strong> uses JSON over HTTP (human-readable, browser-native, great for public APIs). <strong>gRPC</strong> uses compact binary Protocol Buffers + HTTP/2 streaming + strict schemas (2–10&times; faster serialization, ideal for internal microservice-to-microservice RPC!).</li>
+<li><strong>Message Queues &amp; Kafka Networking:</strong> Brokers (RabbitMQ, SQS, <strong>Kafka</strong>) decouple producers from consumers asynchronously to absorb traffic bursts. Kafka achieves millions of msgs/sec via sequential disk appends, <strong>producer batching</strong>, partitioned consumer-group parallelism, and Linux <strong>zero-copy <code>sendfile()</code></strong> (transferring page cache directly to NIC socket buffer without user-space copies!).</li>
+<li><strong>Service Discovery &amp; Heartbeats:</strong> Ephemeral container IPs register in etcd / Consul / Kubernetes DNS and emit periodic <strong>Heartbeats</strong> (or respond to active health checks) so dead instances get evicted from LB pools within seconds.</li>
+<li><strong>Timeouts, Retries, Exponential Backoff + Jitter &amp; Circuit Breakers:</strong>
+  <ul>
+  <li><strong>Explicit Timeouts Always:</strong> Never leave default infinite socket timeouts! Separate <em>Connect Timeout</em> (fast: 1–3s) from <em>Read Timeout</em>.</li>
+  <li><strong>Exponential Backoff + Full Jitter:</strong> Wait <code>random(0, min(cap, base * 2^attempt))</code> before retrying transient errors—preventing synchronized thundering-herd retry waves from knocking out a recovering service!</li>
+  <li><strong>Circuit Breaker:</strong> Monitors failure rates across calls: <strong>Closed</strong> (normal) &rarr; trips <strong>Open</strong> (fails fast in microseconds without wasting threads on dead downstream!) &rarr; probes <strong>Half-Open</strong> after cooldown to recover cleanly!</li>
+  </ul>
+</li>
+<li><strong>Idempotency &amp; Delivery Semantics (Two Generals' Problem):</strong>
+  <ul>
+  <li><strong>At-Most-Once:</strong> Fire-and-forget without retries (may lose messages, never duplicates—metrics/logs).</li>
+  <li><strong>At-Least-Once:</strong> Producer retries until receiving an ACK (never loses messages, CAN deliver duplicates if ACK drops!).</li>
+  <li><strong>Exactly-Once Processing (Effectively-Once):</strong> True "exactly-once packet delivery" across unreliable networks is mathematically impossible! Systems achieve <strong>effective exactly-once state updates</strong> by combining <em>At-Least-Once delivery</em> + unique <strong>Idempotency Keys</strong> (so replayed <code>POST /pay</code> returns the saved first receipt without double-charging!) or Kafka transactional commits.</li>
+  </ul>
+</li>
+</ul>
+
+<div class="code-wrap"><div class="code-toolbar"><span>PYTHON</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-kw">import</span> random
+<span class="tok-kw">import</span> time
+
+<span class="tok-kw">def</span> call_with_backoff_and_jitter(fn, max_retries=<span class="tok-num">4</span>, base_delay=<span class="tok-num">0.1</span>, cap=<span class="tok-num">5.0</span>):
+    <span class="tok-str">&quot;&quot;</span><span class="tok-str">&quot;Full-jitter exponential backoff avoids synchronized retry storms after outages.&quot;</span><span class="tok-str">&quot;&quot;</span>
+    <span class="tok-kw">for</span> attempt <span class="tok-kw">in</span> range(max_retries):
+        <span class="tok-kw">try</span>:
+            <span class="tok-kw">return</span> fn()  <span class="tok-cmt"># Caller MUST pass an Idempotency-Key header for non-idempotent POSTs!</span>
+        except TimeoutError:
+            <span class="tok-kw">if</span> attempt == max_retries - <span class="tok-num">1</span>:
+                <span class="tok-kw">raise</span>
+            exp = min(cap, base_delay * (<span class="tok-num">2</span> ** attempt))
+            time.sleep(random.uniform(<span class="tok-num">0</span>, exp))  <span class="tok-cmt"># Full jitter spreads client wakeups evenly</span></code></pre></div>
+
+<div class="worked-card"><h4 id="worked-scenario-tracing-a-cross-origin-authenticated-checkout-call-retry-safety">Worked Scenario: Tracing a Cross-Origin Authenticated Checkout Call + Retry Safety<a class="heading-anchor" href="#worked-scenario-tracing-a-cross-origin-authenticated-checkout-call-retry-safety" aria-label="Link to section">#</a></h4>
+<ol class="step-list">
+<li>React app at <code>https://shop.com</code> sends <code>POST https://api.shop.com/checkout</code> with <code>Authorization: Bearer ...</code>, <code>Content-Type: application/json</code>, and <code>Idempotency-Key: req-9941</code>.</li>
+<li>Because origin differs (<code>shop.com</code> vs <code>api.shop.com</code>) and header uses JSON + Authorization, browser first sends <strong><code>OPTIONS</code> Preflight</strong>; API Gateway checks CORS origin whitelist and replies <code>204 No Content</code>.</li>
+<li>Browser sends real <code>POST</code>; L7 Load Balancer routes via <strong>Least Connections</strong> over pooled HTTP/2 socket to Payment Pod, which executes the charge once atomically against <code>req-9941</code>.</li>
+<li>Suppose the Wi-Fi drops right before the <code>200 OK</code> reaches the phone! Client retries with exponential backoff + jitter carrying the exact same <code>Idempotency-Key: req-9941</code>—server sees <code>req-9941</code> already committed in Redis/Postgres and safely returns the original <code>200 OK</code> receipt without charging twice!</li>
+</ol>
+</div>
+
+<div class="pros-cons-grid"><div class="pros-box"><h4 id="grpc-sse-strengths">✓ gRPC &amp; SSE Strengths<a class="heading-anchor" href="#grpc-sse-strengths" aria-label="Link to section">#</a></h4><ul><li><strong>gRPC:</strong> Ultra-compact binary Protobuf, HTTP/2 bidirectional streaming, auto-generated strongly typed client stubs across Go/Java/Python.</li><li><strong>SSE:</strong> Simple text/event-stream over regular HTTP/2 with native reconnect; works effortlessly behind standard LBs.</li></ul></div><div class="cons-box"><h4 id="rest-websocket-scaling-trade-offs">✗ REST &amp; WebSocket Scaling Trade-Offs<a class="heading-anchor" href="#rest-websocket-scaling-trade-offs" aria-label="Link to section">#</a></h4><ul><li><strong>REST/JSON:</strong> Larger payloads &amp; slower parsing than Protobuf, though unmatched for browser/public API debuggability.</li><li><strong>WebSockets:</strong> Stateful long-lived TCP sockets complicate horizontal autoscaling &amp; L7 sticky draining during deploys.</li></ul></div></div>
+
+<blockquote class="callout-warn"><span class="callout-label">⚠ Common Misconceptions — CORS, JWTs &amp; Exactly-Once</span><ul><li><strong>Misconception:</strong> "Enabling CORS secures my backend API against hackers." <strong>Truth:</strong> CORS is enforced <strong>strictly by web browsers</strong>! Attackers using <code>curl</code>, Python scripts, or Postman ignore CORS headers completely—always enforce AuthN/AuthZ on the server!</li><li><strong>Misconception:</strong> "Setting <code>Access-Control-Allow-Origin: *</code> works with <code>Access-Control-Allow-Credentials: true</code>." <strong>Truth:</strong> Browsers strictly reject wildcard <code>*</code> whenever credentials (cookies/Authorization) are enabled—the server MUST echo the exact verified origin!</li><li><strong>Misconception:</strong> "Kafka/networks guarantee magic zero-duplicate exactly-once delivery by default." <strong>Truth:</strong> Network packets can always duplicate on ACK drops—always design consumers to be <strong>idempotent</strong>!</li></ul></blockquote>
+
+<details class="qa-card"><summary id="cn-qa-19-1"><span><span class="qa-tag">Conceptual</span>Why does a browser send an <code>OPTIONS</code> CORS preflight request, and why doesn't <code>curl</code> trigger it?</span></summary><div class="qa-card-body"><p>Browsers enforce the <strong>Same-Origin Policy</strong> so malicious scripts on one origin cannot silently fire state-mutating cross-origin calls (like <code>DELETE</code> or JSON APIs with cookies/headers) to another origin. For non-simple cross-origin requests, the browser sends an <code>OPTIONS</code> preflight asking whether the target server permits that origin, method, and headers. <code>curl</code> is not a multi-tab browser sandbox and sends the request directly.</p></div></details>
+<details class="qa-card"><summary id="cn-qa-19-2"><span><span class="qa-tag qa-tag-scenario">Scenario</span>You're designing an AI chatbot interface like ChatGPT streaming tokens word-by-word to browsers. Would you pick Long Polling, SSE, or WebSockets?</span></summary><div class="qa-card-body"><p><strong>SSE (Server-Sent Events)!</strong> Token generation is strictly unidirectional (Server &rarr; Browser) once the user submits a prompt via standard HTTP <code>POST</code>. SSE runs over standard HTTP/2 (zero extra proxy complexity, automatic multiplexing, native <code>EventSource</code> reconnection, easy CDN/LB compatibility) without maintaining complex stateful WebSocket servers.</p></div></details>
+<details class="qa-card"><summary id="cn-qa-19-3"><span><span class="qa-tag qa-tag-trap">Tricky Follow-up</span>Explain how Cookies + Sessions differ from Stateless JWTs, and how CSRF vs XSS affect each.</span></summary><div class="qa-card-body"><p><strong>Cookies + Sessions</strong> store user state on the server (Redis) keyed by an opaque cookie ID—instant revocation, tiny cookie size, but vulnerable to CSRF unless protected by <code>SameSite</code> + CSRF tokens (protect against XSS theft via <code>HttpOnly</code>). <strong>Bearer JWTs</strong> in headers are immune to CSRF (never attached automatically by browsers), scale statelessly, but cannot be revoked cleanly before expiry without a shared blocklist and are exposed if stored in XSS-accessible <code>localStorage</code>.</p></div></details>
+<details class="qa-card"><summary id="cn-qa-19-4"><span><span class="qa-tag qa-tag-company">Product Company</span>A downstream recommendation service slows down from 10 ms to 8 seconds, and suddenly your entire API gateway freezes with 503 errors. Explain what happened and the 3 networking patterns that prevent this cascade.</span></summary><div class="qa-card-body"><p>Classic <strong>Cascading Failure via Thread/Socket Pool Exhaustion</strong>! Inbound requests hang waiting on the slow recommendation calls until every worker thread and socket in the API Gateway is blocked. Prevent it with: (1) strict aggressive <strong>Timeouts</strong>, (2) a <strong>Circuit Breaker</strong> that trips Open to fail-fast or serve cached fallbacks instantly, and (3) <strong>Bulkhead isolation</strong> + <strong>Retries with Exponential Backoff &amp; Jitter</strong>!</p></div></details>
+<details class="qa-card"><summary id="cn-qa-19-5"><span><span class="qa-tag">Conceptual</span>Compare L4 vs L7 Load Balancing and Round Robin vs Least Connections.</span></summary><div class="qa-card-body"><p>An <strong>L4 LB</strong> routes by IP+Port at ultra-high packet speed without inspecting HTTP or terminating TLS. An <strong>L7 LB</strong> terminates TLS and routes smartly by HTTP URL path, cookies, or headers. <strong>Round Robin</strong> rotates evenly (assuming uniform request work); <strong>Least Connections</strong> picks whichever backend has the fewest active inflight requests—dramatically better when some queries take 5 ms and others take 2 seconds!</p></div></details>
+
+<div class="quick-revision-box"><h4 id="quick-revision-notes-key-takeaways-2">📝 Quick Revision Notes &amp; Key Takeaways<a class="heading-anchor" href="#quick-revision-notes-key-takeaways-2" aria-label="Link to section">#</a></h4><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem">Fast Memory Checklist:</p><ul style="margin:0 0 12px"><li>Cookies (browser-stored, auto-sent) vs Sessions (Redis/DB server state); secure with <code>HttpOnly</code>, <code>Secure</code>, <code>SameSite</code>.</li><li>CORS = browser Same-Origin guard (<code>scheme+host+port</code>); non-simple calls fire <code>OPTIONS</code> preflight.</li><li>Reverse Proxy shields servers (TLS/cache); Load Balancer spreads traffic (RR/Weighted/Least-Conn/IP-Hash); CDN caches at edge PoPs.</li><li>Resilience = Connect/Read Timeouts + Backoff w/ Full Jitter + Circuit Breaker + Idempotency Keys.</li></ul><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem;color:var(--success)">Critical Interview Takeaways:</p><ul style="margin:0"><li>CORS never secures an API against non-browser clients like <code>curl</code>—always enforce AuthN/AuthZ!</li><li>Effective Exactly-Once processing = At-Least-Once delivery + Idempotent consumers.</li></ul></div>
+
+<section class="topic-mcq-section" id="mcqs-topic-cn-19" data-mcq-topic="cn-19" data-mcq-title="19. Web, Proxies, CDN &amp; Distributed Networking"></section>
+
+      </article>
+      <nav class="pager-nav">
+        <a class="pager-card prev" href="./07-network-security.html"><span class="pager-label">&larr; Previous</span><span class="pager-title">7. Network Security &amp; Attacks</span></a>
+        <a class="pager-card next" href="./09-cn-troubleshooting-and-qa.html"><span class="pager-label">Next &rarr;</span><span class="pager-title">9. Troubleshooting &amp; 45 Q&amp;As</span></a>
+      </nav>
+    </main>
+    <aside class="toc-rail">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-list">
+        <li class="toc-h2"><a href="#18-how-the-internet-works-and-sockets">18. End-to-End URL Flow, Sockets &amp; Kernel I/O Models</a></li>
+<li class="toc-h3"><a href="#url-to-webpage-walkthrough">What Happens When You Type https://www.google.com (Complete 8-Step Trace)</a></li>
+<li class="toc-h3"><a href="#sockets-ports-and-io-models">Sockets, Port Ranges, Connection Pooling &amp; Kernel I/O Models</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-cn-18">📝 Practice MCQs (18)</a></li>
+<li class="toc-h2"><a href="#19-web-and-distributed-networking">19. Web Networking, Edge Infrastructure, Performance &amp; Distributed Systems</a></li>
+<li class="toc-h3"><a href="#cookies-sessions-cors-and-csrf">Cookies vs. Sessions, Auth Headers, Same-Origin Policy, CORS &amp; CSRF</a></li>
+<li class="toc-h3"><a href="#realtime-web-proxies-lb-cdn">Real-Time Web, Proxies, Load Balancers, API Gateways &amp; CDNs</a></li>
+<li class="toc-h3"><a href="#distributed-systems-networking">Distributed Systems Networking &amp; Fault Tolerance</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-cn-19">📝 Practice MCQs (19)</a></li>
+      </ul>
+    </aside>
+  </div>
+  <script src="../assets/search-index.js"></script>
+  <script src="../assets/data/mcqs-cn.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phase 3: CPU Scheduling | Operating Systems | SDE Mastery Book</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-root-prefix="../" data-subject="os">
+  <div id="read-progress"></div>
+<header class="topbar">
+  <div class="topbar-left">
+    <button id='menu-toggle' class='icon-btn menu-toggle' type='button'>☰ Menu</button>
+    <a class="brand" href="../index.html">
+      <span class="brand-badge">CS</span>
+      <span>SDE Mastery Book</span>
+    </a>
+    <nav class="topbar-nav">
+      <a class="nav-pill " href="../index.html">All 7 Subjects</a>
+      <a class="nav-pill " href="../os/index.html">OS Index</a>
+      <a class="nav-pill " href="../practice.html?subject=os">Practice Bank</a>
+      <a class="nav-pill hide-mobile " href="../diagrams.html?subject=os">Visual Diagrams</a>
+      <a class="nav-pill hide-mobile " href="../revision.html">Revision Hub</a>
+    </nav>
+  </div>
+  <div class="topbar-controls">
+    <button id="search-open-btn" class="icon-btn" type="button" title="Quick Search Across All 7 Subjects (Ctrl+K or /)">Search (/)</button>
+    <button id="font-dec" class="icon-btn" type="button" title="Decrease font size">A-</button>
+    <button id="font-inc" class="icon-btn" type="button" title="Increase font size">A+</button>
+    <button id="theme-toggle" class="icon-btn" type="button" title="Switch color mode">☀ Light</button>
+    <button id="focus-toggle" class="icon-btn" type="button" title="Toggle focus reading mode (F)">Focus (F)</button>
+  </div>
+</header>
+<div id="search-modal-backdrop" class="search-modal-backdrop">
+  <div class="search-modal">
+    <div class="search-modal-head">
+      <span>🔎</span>
+      <input id="search-modal-input" class="search-modal-input" type="text" placeholder="Search any topic across OS, CN, DBMS, OOP, LLD, HLD, DSA... (Esc to close)">
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</div>
+  <div class="study-shell">
+    <aside id="sidebar" class="sidebar">
+  <div class="sidebar-section-title">Switch Subject</div>
+  <div class="subject-switcher-pills"><a class="subj-chip active" href="../os/index.html" title="Operating Systems">OS</a><a class="subj-chip " href="../cn/index.html" title="Computer Networks">CN</a><a class="subj-chip " href="../dbms/index.html" title="Database Management Systems">DBMS</a><a class="subj-chip " href="../oop/index.html" title="Object-Oriented Programming">OOP</a><a class="subj-chip " href="../lld/index.html" title="Low-Level Design">LLD</a><a class="subj-chip " href="../hld/index.html" title="High-Level System Design">HLD</a><a class="subj-chip " href="../dsa/index.html" title="Data Structures &amp; Algorithms">DSA</a></div>
+  <div class="sidebar-section-title">OS Navigation</div>
+  <a class="sidebar-link" href="../index.html"><span>📚 All 7 Subjects Home</span></a>
+  <a class="sidebar-link" href="./index.html"><span>📖 OS Subject &amp; Topic Index</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=os#mcqs-section"><span>📝 OS MCQs</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=os#interview-section"><span>💬 OS Interview Qs</span></a>
+  <a class="sidebar-link" href="../diagrams.html?subject=os"><span>🎨 OS Visual Diagrams</span></a>
+  <div class="sidebar-section-title">Chapters (1–19)</div>
+  <a class="sidebar-link " href="./01-os-fundamentals.html"><span>1. OS Fundamentals</span><span class="done-dot" data-phase-dot="os:1"></span></a><a class="sidebar-link " href="./02-processes-and-threads.html"><span>2. Processes &amp; Threads</span><span class="done-dot" data-phase-dot="os:2"></span></a><a class="sidebar-link active" href="./03-cpu-scheduling.html"><span>3. CPU Scheduling</span><span class="done-dot" data-phase-dot="os:3"></span></a><a class="sidebar-link " href="./04-process-synchronization.html"><span>4. Synchronization</span><span class="done-dot" data-phase-dot="os:4"></span></a><a class="sidebar-link " href="./05-deadlocks.html"><span>5. Deadlocks</span><span class="done-dot" data-phase-dot="os:5"></span></a><a class="sidebar-link " href="./06-memory-management.html"><span>6. Memory Management</span><span class="done-dot" data-phase-dot="os:6"></span></a><a class="sidebar-link " href="./07-virtual-memory.html"><span>7. Virtual Memory</span><span class="done-dot" data-phase-dot="os:7"></span></a><a class="sidebar-link " href="./08-file-systems.html"><span>8. File Systems</span><span class="done-dot" data-phase-dot="os:8"></span></a><a class="sidebar-link " href="./09-disk-scheduling.html"><span>9. Disk &amp; RAID</span><span class="done-dot" data-phase-dot="os:9"></span></a><a class="sidebar-link " href="./10-ipc.html"><span>10. IPC</span><span class="done-dot" data-phase-dot="os:10"></span></a><a class="sidebar-link " href="./11-system-calls-and-interrupts.html"><span>11. Syscalls &amp; Interrupts</span><span class="done-dot" data-phase-dot="os:11"></span></a><a class="sidebar-link " href="./12-io-management.html"><span>12. I/O Management</span><span class="done-dot" data-phase-dot="os:12"></span></a><a class="sidebar-link " href="./13-protection-and-security.html"><span>13. Protection &amp; Security</span><span class="done-dot" data-phase-dot="os:13"></span></a><a class="sidebar-link " href="./14-linux-fundamentals.html"><span>14. Linux Fundamentals</span><span class="done-dot" data-phase-dot="os:14"></span></a><a class="sidebar-link " href="./15-advanced-os-concepts.html"><span>15. Advanced OS</span><span class="done-dot" data-phase-dot="os:15"></span></a><a class="sidebar-link " href="./16-os-comparisons.html"><span>16. All 40 Comparisons</span><span class="done-dot" data-phase-dot="os:16"></span></a><a class="sidebar-link " href="./17-interview-practice-and-scenarios.html"><span>17. Practice &amp; Scenarios</span><span class="done-dot" data-phase-dot="os:17"></span></a><a class="sidebar-link " href="./18-study-plan-and-roadmap.html"><span>18. 21-Day Study Plan</span><span class="done-dot" data-phase-dot="os:18"></span></a><a class="sidebar-link " href="./19-extra-topics-and-formulas.html"><span>19. Extra Topics &amp; Formulas</span><span class="done-dot" data-phase-dot="os:19"></span></a>
+</aside>
+    <main class="doc-main">
+      <div class="doc-header-bar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <a class="nav-pill" href="./index.html">&larr; OS Index</a>
+          <span class="badge badge-vhigh">Priority: Very High</span>
+          <a class="nav-pill" href="../practice.html?subject=os&amp;phase=os:3#mcqs-section">Practice Ch.3 Qs &rarr;</a>
+        </div>
+        <button type="button" class="phase-complete-btn" data-toggle-phase="os:3">○ Mark Completed</button>
+      </div>
+      <article class="doc-content">
+        <h1 id="phase-3-cpu-scheduling">Phase 3: CPU Scheduling</h1>
+<p><strong>Priority:</strong> Very High   <strong>Core Goal:</strong> Master CPU scheduling concepts, criteria, all major scheduling algorithms, real-time scheduling, and step-by-step Gantt chart numerical problem solving.</p>
+<hr>
+<h2 id="6-cpu-scheduling-fundamentals" class="topic-banner">6. CPU Scheduling Fundamentals<a class="heading-anchor" href="#6-cpu-scheduling-fundamentals" aria-label="Link to section">#</a></h2>
+<h3 id="what-is-cpu-scheduling-and-why-we-need-it">What is CPU Scheduling and Why We Need It<a class="heading-anchor" href="#what-is-cpu-scheduling-and-why-we-need-it" aria-label="Link to section">#</a></h3>
+<p><strong>CPU scheduling</strong> is the mechanism by which the OS selects one process/thread from the <strong>Ready Queue</strong> and assigns it to an available CPU core.</p>
+<p><strong>Why it is essential:</strong></p>
+<ul>
+<li>In a multiprogramming system, more runnable threads exist than physical CPU cores.</li>
+<li>Without intelligent scheduling, CPU cores sit idle during I/O waits, interactive applications freeze behind heavy background batch jobs, or lower-priority jobs starve forever.</li>
+</ul>
+<hr>
+<h3 id="cpu-burst-and-io-burst-cycle">CPU Burst and I/O Burst Cycle<a class="heading-anchor" href="#cpu-burst-and-io-burst-cycle" aria-label="Link to section">#</a></h3>
+<p>Process execution alternates strictly between two phases:</p>
+<ol class="step-list">
+<li><strong>CPU Burst:</strong> Executing instructions on the CPU.</li>
+<li><strong>I/O Burst:</strong> Waiting for disk, network, terminal, or device completion.</li>
+</ol>
+<figure class="visual-figure"><img src="../assets/diagrams/os/d10-cpu-io-burst.svg" alt="Diagram 3.1 — Alternating CPU Burst and I/O Burst Cycle" loading="lazy"><figcaption>Diagram 3.1 — Alternating CPU Burst and I/O Burst Cycle</figcaption></figure>
+<ul>
+<li><strong>Typical Distribution:</strong> Across real workloads, there is a <strong>large number of very short CPU bursts</strong> (I/O-bound interactive tasks: <code>&lt; 8 ms</code>) and a <strong>small number of very long CPU bursts</strong> (CPU-bound compute tasks). Schedulers use this asymmetry to favor interactive responsiveness without starving batch work.</li>
+</ul>
+<hr>
+<h3 id="the-cpu-scheduler-and-decision-points">The CPU Scheduler and Decision Points<a class="heading-anchor" href="#the-cpu-scheduler-and-decision-points" aria-label="Link to section">#</a></h3>
+<p>Whenever the CPU becomes idle or a priority/timer event occurs, the <strong>short-term CPU scheduler</strong> selects the next runnable task from the Ready Queue.</p>
+<p>Scheduling decisions take place under <strong>four circumstances</strong>:</p>
+<ol class="step-list">
+<li><strong>Running → Waiting:</strong> Process issues an I/O request, acquires a contended mutex, or calls <code>wait()</code>.</li>
+<li><strong>Running → Ready:</strong> A timer interrupt expires (time slice ends) or a higher-priority task preempts.</li>
+<li><strong>Waiting → Ready:</strong> I/O completes or a waited-on lock/event fires.</li>
+<li><strong>Running → Terminated:</strong> Process calls <code>exit()</code> or crashes.</li>
+</ol>
+<hr>
+<h3 id="preemptive-vs-non-preemptive-scheduling">Preemptive vs. Non-Preemptive Scheduling<a class="heading-anchor" href="#preemptive-vs-non-preemptive-scheduling" aria-label="Link to section">#</a></h3>
+<p>Look at the 4 decision points above:</p>
+<ul class="def-list">
+<li><strong>Non-Preemptive (Cooperative) Scheduling:</strong> Scheduling ONLY happens at <strong>1 and 4</strong>. Once a process gets the CPU, it keeps the CPU until it either terminates or voluntarily yields/blocks for I/O.<ul>
+<li><em>Pros:</em> Simple implementation, minimal context-switching overhead, fewer race conditions in non-preemptive kernels.</li>
+<li><em>Cons:</em> Poor interactive response time; a single infinite <code>while(1)</code> loop hangs the whole core.</li>
+</ul></li>
+<li><strong>Preemptive Scheduling:</strong> Scheduling happens at <strong>all four points (1, 2, 3, and 4)</strong>. A timer interrupt or high-priority wakeup can forcibly suspend a running process and hand the core to another process.<ul>
+<li><em>Pros:</em> Essential for multitasking, real-time deadlines, and interactive systems; prevents CPU hogging.</li>
+<li><em>Cons:</em> Higher context-switch overhead; kernel data structures (and shared resources) require careful synchronization because a task can be preempted mid-operation.</li>
+</ul></li>
+</ul>
+<hr>
+<h3 id="scheduling-criteria">Scheduling Criteria<a class="heading-anchor" href="#scheduling-criteria" aria-label="Link to section">#</a></h3>
+<p>Different workloads optimize different metrics:</p>
+<div class="table-wrap"><table><thead><tr><th>Criterion</th><th>Definition</th><th>Goal</th></tr></thead><tbody><tr><td><strong>CPU Utilization</strong></td><td>Percentage of time CPU cores are actively executing useful work (typically 40%–90%)</td><td><strong>Maximize</strong></td></tr>
+<tr><td><strong>Throughput</strong></td><td>Number of processes completed per unit time</td><td><strong>Maximize</strong></td></tr>
+<tr><td><strong>Turnaround Time (TAT)</strong></td><td>Total time from process submission (arrival) to completion</td><td><strong>Minimize</strong></td></tr>
+<tr><td><strong>Waiting Time (WT)</strong></td><td>Total time a process spends waiting in the <strong>Ready Queue</strong> (excluding I/O &amp; execution)</td><td><strong>Minimize</strong></td></tr>
+<tr><td><strong>Response Time (RT)</strong></td><td>Time from submission (arrival) until the <strong>first CPU response</strong> (first execution on CPU), crucial for interactive apps</td><td><strong>Minimize</strong></td></tr>
+<tr><td><strong>Scheduling Overhead</strong></td><td>CPU cycles wasted running the scheduler and performing context switches</td><td><strong>Minimize</strong></td></tr></tbody></table></div>
+<hr>
+<h3 id="scheduling-overhead-starvation-and-aging">Scheduling Overhead, Starvation, and Aging<a class="heading-anchor" href="#scheduling-overhead-starvation-and-aging" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Scheduling Overhead:</strong> Time lost saving/restoring registers, flushing/warming CPU caches &amp; TLB, and executing the scheduler itself. If the Round Robin quantum is set too small (e.g., equal to context switch time), throughput collapses.</li>
+<li><strong>Starvation (Indefinite Blocking):</strong> A ready process waits indefinitely in the Ready Queue because higher-priority or shorter processes keep arriving and jumping ahead of it (occurs in SJF, SRTF, Priority, and fixed-priority MLQ).</li>
+<li><strong>Aging:</strong> The standard solution to starvation—<strong>gradually increasing the priority</strong> (or decreasing effective burst estimate) of a process the longer it waits in the Ready Queue, guaranteeing it will eventually run.</li>
+</ul>
+<hr>
+<h3 id="essential-scheduling-formulas">Essential Scheduling Formulas<a class="heading-anchor" href="#essential-scheduling-formulas" aria-label="Link to section">#</a></h3>
+<p>Let:</p>
+<ul>
+<li><span class="math-inline">AT<sub>i</sub></span> = Arrival Time of process <span class="math-inline">i</span></li>
+<li><span class="math-inline">BT<sub>i</sub></span> = Total CPU Burst Time of process <span class="math-inline">i</span></li>
+<li><span class="math-inline">CT<sub>i</sub></span> = Completion Time of process <span class="math-inline">i</span></li>
+<li><span class="math-inline">ST<sub>i</sub></span> = First time process <span class="math-inline">i</span> starts running on the CPU</li>
+</ul>
+<p><strong>Turnaround Time (TAT):</strong></p>
+<div class="math-block">TAT<sub>i</sub> = CT<sub>i</sub> - AT<sub>i</sub></div>
+<p><strong>Waiting Time (WT):</strong></p>
+<div class="math-block">WT<sub>i</sub> = TAT<sub>i</sub> - BT<sub>i</sub></div>
+<p><strong>Response Time (RT):</strong></p>
+<div class="math-block">RT<sub>i</sub> = ST<sub>i</sub> - AT<sub>i</sub></div>
+<p><strong>Average Waiting Time (AWT):</strong></p>
+<div class="math-block">AWT = <span class="frac"><span class="num"><span class="op-lim"><span class="op-top">n</span><span class="op-sym">&Sigma;</span><span class="op-bot">i=1</span></span> WT<sub>i</sub></span><span class="den">n</span></span></div>
+<p><strong>Average Turnaround Time (ATAT):</strong></p>
+<div class="math-block">ATAT = <span class="frac"><span class="num"><span class="op-lim"><span class="op-top">n</span><span class="op-sym">&Sigma;</span><span class="op-bot">i=1</span></span> TAT<sub>i</sub></span><span class="den">n</span></span></div>
+<p><strong>Average Response Time (ART):</strong></p>
+<div class="math-block">ART = <span class="frac"><span class="num"><span class="op-lim"><span class="op-top">n</span><span class="op-sym">&Sigma;</span><span class="op-bot">i=1</span></span> RT<sub>i</sub></span><span class="den">n</span></span></div>
+<p><strong>CPU Utilization &amp; Throughput (over total schedule duration <span class="math-inline">T<sub><span style="font-family:var(--font-sans);font-style:normal">total</span></sub> = max CT - min AT</span>):</strong></p>
+<div class="math-block"><span style="font-family:var(--font-sans);font-style:normal">CPU Utilization</span> = <span class="frac"><span class="num">T<sub><span style="font-family:var(--font-sans);font-style:normal">total</span></sub> - T<sub><span style="font-family:var(--font-sans);font-style:normal">idle</span></sub></span><span class="den">T<sub><span style="font-family:var(--font-sans);font-style:normal">total</span></sub></span></span> &times; 100%, &emsp;&emsp; <span style="font-family:var(--font-sans);font-style:normal">Throughput</span> = <span class="frac"><span class="num">n</span><span class="den">T<sub><span style="font-family:var(--font-sans);font-style:normal">total</span></sub></span></span></div>
+<blockquote class="callout-warn"><span class="callout-label">⚠ Watch Out / Trap</span><p><strong>Interview Tip:</strong> For <strong>non-preemptive</strong> algorithms, <code>Response Time == Waiting Time</code> because once a process starts executing on the CPU, it never stops until completion! For <strong>preemptive</strong> algorithms, <code>Response Time &lt;= Waiting Time</code> because the process may be preempted after starting and wait again later.</p></blockquote>
+<section class="topic-mcq-section" id="mcqs-topic-6" data-mcq-topic="os-6" data-mcq-title="6. CPU Scheduling Fundamentals"></section>
+
+<hr>
+<h2 id="7-cpu-scheduling-algorithms" class="topic-banner">7. CPU Scheduling Algorithms<a class="heading-anchor" href="#7-cpu-scheduling-algorithms" aria-label="Link to section">#</a></h2>
+<h3 id="first-come-first-serve-fcfs">First Come First Serve (FCFS)<a class="heading-anchor" href="#first-come-first-serve-fcfs" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Mechanism:</strong> Processes are executed strictly in the order they arrive in the Ready Queue (simple FIFO queue).</li>
+<li><strong>Preemptive?</strong> Strictly <strong>Non-preemptive</strong>.</li>
+<li><strong>Advantages:</strong> Trivial to implement (<span class="math-inline">O(1)</span> enqueue/dequeue), zero starvation (every job eventually runs), minimal context-switch overhead.</li>
+<li><strong>Disadvantages:</strong><ul>
+<li><strong>Poor average waiting time</strong> (especially if long jobs arrive right before short ones).</li>
+<li><strong>Convoy Effect:</strong> Short I/O-bound processes pile up behind one massive CPU-bound process holding the CPU, causing both the CPU and I/O devices to become poorly utilized.</li>
+</ul></li>
+</ul>
+<hr>
+<h3 id="shortest-job-first-sjf">Shortest Job First (SJF)<a class="heading-anchor" href="#shortest-job-first-sjf" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Mechanism:</strong> Selects the waiting process with the <strong>smallest next CPU burst</strong>. Ties are broken by FCFS.</li>
+<li><strong>Preemptive?</strong> Usually <strong>Non-preemptive</strong> (its preemptive variant is SRTF).</li>
+<li><strong>Advantages:</strong> <strong>Provably optimal</strong> (gives the <strong>minimum possible Average Waiting Time</strong> among all non-preemptive schedulers for a given set of jobs!).</li>
+<li><strong>Disadvantages:</strong><ul>
+<li><strong>Cannot know future CPU burst times in advance!</strong> Must be predicted using <strong>exponential averaging</strong> of past bursts:</li>
+</ul></li>
+</ul>
+<div class="math-block">&tau;<sub>n+1</sub> = &alpha; &nbsp; t<sub>n</sub> + (1 - &alpha;) &nbsp; &tau;<sub>n</sub></div>
+<p>  where <span class="math-inline">t<sub>n</sub></span> is the most recent observed CPU burst, <span class="math-inline">&tau;<sub>n</sub></span> is the previous prediction, and <span class="math-inline">&alpha; in [0, 1]</span> (often <span class="math-inline">0.5</span>) controls how fast recent history outweighs older history.</p>
+<ul>
+
+</ul>
+<hr>
+<h3 id="shortest-remaining-time-first-srtf">Shortest Remaining Time First (SRTF)<a class="heading-anchor" href="#shortest-remaining-time-first-srtf" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Mechanism:</strong> The <strong>preemptive version of SJF</strong>. Whenever a new process arrives in the Ready Queue, the scheduler compares its burst time against the <strong>remaining burst time</strong> of the currently running process. If the new arrival has a strictly smaller remaining time, the OS preempts the running process.</li>
+<li><strong>Preemptive?</strong> <strong>Yes</strong>.</li>
+<li><strong>Advantages:</strong> Achieves the <strong>global minimum Average Waiting Time</strong> across <em>all</em> scheduling algorithms (preemptive or non-preemptive). Great turnaround time for short interactive bursts.</li>
+<li><strong>Disadvantages:</strong> Long jobs can <strong>starve</strong>; requires remaining-time tracking and causes more context switches than SJF.</li>
+</ul>
+<hr>
+<h3 id="priority-scheduling-preemptive-and-non-preemptive">Priority Scheduling (Preemptive and Non-Preemptive)<a class="heading-anchor" href="#priority-scheduling-preemptive-and-non-preemptive" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Mechanism:</strong> Each process has a priority number (note convention: in Linux/textbooks, lower numbers like <code>0</code> often mean highest priority—always check problem statement!). The scheduler picks the highest-priority ready process.<ul>
+<li><strong>Non-preemptive Priority:</strong> Wait until the running process finishes/blocks before switching to a newly arrived higher-priority process.</li>
+<li><strong>Preemptive Priority:</strong> Immediately preempts the running process if a higher-priority process arrives.</li>
+</ul></li>
+<li><strong>Priority Assignment:</strong><ul>
+<li><em>Internal:</em> Time limits, memory requirements, ratio of average I/O burst to CPU burst.</li>
+<li><em>External:</em> User importance, paid tier, admin policy (<code>nice</code>/<code>renice</code>).</li>
+</ul></li>
+<li><strong>Disadvantages &amp; Fixes:</strong><ul>
+<li><strong>Starvation (Indefinite Blocking):</strong> Low-priority jobs may never run → solved by <strong>Aging</strong> (increment priority periodically while waiting).</li>
+<li><strong>Priority Inversion:</strong> A low-priority process holds a mutex needed by a high-priority process while medium-priority processes preempt the low-priority one → solved by <strong>Priority Inheritance</strong> (see <a href="./04-process-synchronization.html#priority-inversion-and-priority-inheritance">Phase 4</a>).</li>
+</ul></li>
+</ul>
+<hr>
+<h3 id="round-robin-rr">Round Robin (RR)<a class="heading-anchor" href="#round-robin-rr" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Mechanism:</strong> Designed specifically for <strong>time-sharing interactive systems</strong>. Each process gets a small fixed <strong>time quantum (<span class="math-inline">q</span>)</strong> (typically <code>10–100 ms</code>). When <span class="math-inline">q</span> expires, the process is preempted via a timer interrupt and moved to the <strong>tail</strong> of the circular FIFO ready queue. If it blocks or finishes before <span class="math-inline">q</span> expires, the CPU immediately switches to the next process.</li>
+<li><strong>Preemptive?</strong> <strong>Yes</strong> (by timer quantum).</li>
+<li><strong>Advantages:</strong> Fair CPU sharing, <strong>zero starvation</strong>, guarantees bounded <strong>response time</strong> (<span class="math-inline">RT &le; (n-1)q</span> if all <span class="math-inline">n</span> processes are present).</li>
+<li><strong>Disadvantages &amp; Quantum Sizing Trade-off:</strong><ul>
+<li>If <strong><span class="math-inline">q</span> is too large</strong> (<span class="math-inline">q &rarr; &infin;</span>): Degenerates into <strong>FCFS</strong> (poor response time).</li>
+<li>If <strong><span class="math-inline">q</span> is too small</strong>: Excessive <strong>context-switching overhead</strong> dominates CPU time, destroying throughput.</li>
+<li><strong>Rule of Thumb:</strong> Choose <span class="math-inline">q</span> so that <strong>~80% of CPU bursts finish within a single quantum</strong> (and <span class="math-inline">q &gg;</span> context-switch time).</li>
+</ul></li>
+</ul>
+<hr>
+<h3 id="multilevel-queue-scheduling-mlq">Multilevel Queue Scheduling (MLQ)<a class="heading-anchor" href="#multilevel-queue-scheduling-mlq" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Mechanism:</strong> Partitions the Ready Queue into <strong>separate fixed queues</strong> based on permanent process type (e.g., System/Real-time → Interactive → Batch → Student background jobs).</li>
+<li><strong>Two-Level Decisions:</strong><ol>
+<li>Each queue uses its own scheduling algorithm (e.g., RR for Interactive, FCFS for Batch).</li>
+<li>Scheduling <strong>between queues</strong>:<ul>
+<li><em>Fixed-priority preemptive:</em> Higher queue must be completely empty before lower queue runs (risks <strong>starvation</strong> of batch queues!).</li>
+<li><em>Time-sliced across queues:</em> e.g., Interactive queue gets 80% CPU time, Batch queue gets 20%.</li>
+</ul></li>
+</ol></li>
+<li><strong>Limitation:</strong> Processes <strong>cannot move</strong> between queues—inflexible if a job changes behavior.</li>
+</ul>
+<hr>
+<h3 id="multilevel-feedback-queue-scheduling-mlfq">Multilevel Feedback Queue Scheduling (MLFQ)<a class="heading-anchor" href="#multilevel-feedback-queue-scheduling-mlfq" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Mechanism:</strong> Eliminates the rigidity of MLQ by allowing processes to <strong>move dynamically between priority queues</strong> based on observed CPU behavior—requiring <strong>zero advance knowledge of burst times</strong>!</li>
+<li><strong>Typical MLFQ Rules:</strong><ol>
+<li>New jobs start in the <strong>highest-priority queue</strong> (shortest quantum <span class="math-inline">q</span>, e.g., <code>8 ms</code>).</li>
+<li>If a job uses its <strong>entire quantum</strong>, it appears CPU-bound → <strong>demoted</strong> to a lower queue with a larger quantum (e.g., <code>16 ms</code>, then FCFS at bottom).</li>
+<li>If a job <strong>yields/blocks for I/O before its quantum expires</strong>, it stays at high priority (fast interactive response!).</li>
+<li><strong>Priority Boost (Aging):</strong> Periodically (e.g., every <span class="math-inline">S</span> milliseconds), move all processes back to the top queue to prevent starvation and adapt if a CPU-bound phase transitions to an interactive phase.</li>
+</ol></li>
+<li><strong>Significance:</strong> MLFQ is the foundation of general-purpose modern schedulers (BSD, Windows, classic Unix; Linux uses <strong>CFS / EEVDF</strong> based on virtual runtime fairness).</li>
+</ul>
+<hr>
+<h3 id="highest-response-ratio-next-hrrn">Highest Response Ratio Next (HRRN)<a class="heading-anchor" href="#highest-response-ratio-next-hrrn" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Mechanism:</strong> A <strong>non-preemptive</strong> refinement of SJF that eliminates starvation by factoring in how long each waiting process has waited!</li>
+<li><strong>Response Ratio Formula:</strong></li>
+</ul>
+<div class="math-block"><span style="font-family:var(--font-sans);font-style:normal">Response Ratio </span> (R) = <span class="frac"><span class="num"><span style="font-family:var(--font-sans);font-style:normal">Waiting Time So Far </span> (W) + <span style="font-family:var(--font-sans);font-style:normal">Burst Time </span> (S)</span><span class="den">S</span></span> = 1 + <span class="frac"><span class="num">W</span><span class="den">S</span></span></div>
+<ul>
+<li>Whenever the CPU is free, pick the ready process with the <strong>highest <span class="math-inline">R</span></strong>.</li>
+<li><strong>Why it works:</strong> Short jobs start with high ratio (<span class="math-inline">1/S</span> denominator is large), while long jobs that sit waiting see <span class="math-inline">W</span> grow continuously until their ratio beats incoming short jobs—<strong>preventing starvation</strong> naturally!</li>
+</ul>
+<hr>
+<h3 id="real-time-scheduling-basics-rms-and-edf">Real-Time Scheduling Basics (RMS and EDF)<a class="heading-anchor" href="#real-time-scheduling-basics-rms-and-edf" aria-label="Link to section">#</a></h3>
+<p>Real-time tasks are often <strong>periodic</strong>, with period <span class="math-inline">T<sub>i</sub></span>, CPU execution time <span class="math-inline">C<sub>i</sub></span>, and deadline <span class="math-inline">D<sub>i</sub> = T<sub>i</sub></span>. System CPU utilization is:</p>
+<div class="math-block">U = <span class="op-lim"><span class="op-top">n</span><span class="op-sym">&Sigma;</span><span class="op-bot">i=1</span></span> <span class="frac"><span class="num">C<sub>i</sub></span><span class="den">T<sub>i</sub></span></span></div>
+<ol>
+<li><strong>Rate Monotonic Scheduling (RMS):</strong><ul>
+<li><strong>Static-priority preemptive</strong> algorithm: priority is inversely proportional to period <span class="math-inline">T<sub>i</sub></span> (<strong>shorter period = higher priority</strong>).</li>
+<li>Optimal among <em>fixed-priority</em> algorithms.</li>
+<li><strong>Liu &amp; Layland Schedulability Bound (Sufficient Condition):</strong> A set of <span class="math-inline">n</span> periodic tasks is guaranteed schedulable if:</li>
+</ul></li>
+</ol>
+<div class="math-block">U = <span class="op-lim"><span class="op-top">n</span><span class="op-sym">&Sigma;</span><span class="op-bot">i=1</span></span> <span class="frac"><span class="num">C<sub>i</sub></span><span class="den">T<sub>i</sub></span></span> &le; n(2<sup>1/n</sup> - 1)</div>
+<ul>
+
+</ul>
+<ol>
+<li><strong>Earliest Deadline First (EDF):</strong><ul>
+<li><strong>Dynamic-priority preemptive</strong> algorithm: whichever runnable task has the <strong>earliest absolute deadline</strong> gets highest priority.</li>
+<li><strong>Optimal</strong> on a single CPU: can achieve up to <strong><span class="math-inline">100%</span> CPU utilization</strong> (<span class="math-inline">U &le; 1.0</span>) with zero missed deadlines!</li>
+<li>Higher runtime overhead than RMS (priorities dynamically change), and under overload (<span class="math-inline">U &gt; 1</span>), EDF can suffer cascading deadline misses (domino effect), whereas RMS degrades predictably by dropping only lowest-priority tasks.</li>
+</ul></li>
+</ol>
+<hr>
+<h3 id="comparison-of-major-scheduling-algorithms">Comparison of Major Scheduling Algorithms<a class="heading-anchor" href="#comparison-of-major-scheduling-algorithms" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Algorithm</th><th>Preemptive?</th><th>Main Concept</th><th>Starvation Possible?</th><th>Common Issue / Trade-off</th></tr></thead><tbody><tr><td><strong>FCFS</strong></td><td>No</td><td>Execute strictly in arrival order</td><td>No</td><td><strong>Convoy effect</strong>; poor AWT if long job arrives first</td></tr>
+<tr><td><strong>SJF</strong></td><td>No</td><td>Shortest next CPU burst first</td><td>Yes (long jobs)</td><td>Needs burst prediction; starves long jobs</td></tr>
+<tr><td><strong>SRTF</strong></td><td>Yes</td><td>Shortest remaining burst first</td><td>Yes (long jobs)</td><td>Optimal AWT, but starves long jobs + more switches</td></tr>
+<tr><td><strong>Priority</strong></td><td>Either</td><td>Highest priority executes first</td><td>Yes (low priority)</td><td>Starvation (fixed by <strong>aging</strong>); priority inversion</td></tr>
+<tr><td><strong>Round Robin</strong></td><td>Yes</td><td>Fixed time quantum <span class="math-inline">q</span> per turn</td><td>No</td><td>Too small <span class="math-inline">q &rArr;</span> high switch overhead; too large <span class="math-inline">&rArr;</span> FCFS</td></tr>
+<tr><td><strong>Multilevel Queue</strong></td><td>Depends</td><td>Permanent separate queues per class</td><td>Yes (lower queues)</td><td>Rigid; low queues can starve without time slicing</td></tr>
+<tr><td><strong>MLFQ</strong></td><td>Yes</td><td>Dynamic queue promotion/demotion</td><td>No (with boost)</td><td>Complex tuning (number of queues, quanta, boost interval)</td></tr>
+<tr><td><strong>HRRN</strong></td><td>No</td><td>Maximize <span class="math-inline">(W + S) / S</span></td><td>No</td><td>Needs burst estimate <span class="math-inline">S</span>; non-preemptive</td></tr>
+<tr><td><strong>RMS</strong></td><td>Yes</td><td>Static priority <span class="math-inline">&prop; 1 / <span style="font-family:var(--font-sans);font-style:normal">Period</span></span></td><td>Yes (low-rate under overload)</td><td>Limited to ~69.3% general utilization bound</td></tr>
+<tr><td><strong>EDF</strong></td><td>Yes</td><td>Dynamic earliest absolute deadline</td><td>No (if <span class="math-inline">U &le; 1</span>)</td><td>Unpredictable behavior under &gt;100% overload</td></tr></tbody></table></div>
+<section class="topic-mcq-section" id="mcqs-topic-7" data-mcq-topic="os-7" data-mcq-title="7. CPU Scheduling Algorithms"></section>
+
+<hr>
+<h2 id="worked-numerical-problems-and-gantt-charts" class="practice-banner-h2">Worked Numerical Problems and Gantt Charts<a class="heading-anchor" href="#worked-numerical-problems-and-gantt-charts" aria-label="Link to section">#</a></h2>
+<h3 id="master-process-set-comparison">Master Process Set Comparison<a class="heading-anchor" href="#master-process-set-comparison" aria-label="Link to section">#</a></h3>
+<figure class="visual-figure"><img src="../assets/diagrams/os/03-scheduling-gantt.svg" alt="Figure 3.1 — Gantt Chart Comparison Across FCFS, SJF, SRTF, and Round Robin (q = 2)" loading="lazy"><figcaption>Figure 3.1 — Gantt Chart Comparison Across FCFS, SJF, SRTF, and Round Robin (q = 2)</figcaption></figure>
+<p>We solve <strong>FCFS, SJF, SRTF, Non-Preemptive Priority, Preemptive Priority, Round Robin (<span class="math-inline">q=2</span>), and HRRN</strong> on the exact same process set so you can compare them directly!</p>
+<p><strong>Given Process Table:</strong> <em>(Lower priority number = higher priority)</em></p>
+<div class="table-wrap"><table><thead><tr><th>Process</th><th>Arrival Time (<span class="math-inline">AT</span>)</th><th>Burst Time (<span class="math-inline">BT</span>)</th><th>Priority</th></tr></thead><tbody><tr><td><span class="math-inline">P<sub>1</sub></span></td><td>0</td><td>7</td><td>3</td></tr>
+<tr><td><span class="math-inline">P<sub>2</sub></span></td><td>2</td><td>4</td><td>1 <em>(highest)</em></td></tr>
+<tr><td><span class="math-inline">P<sub>3</sub></span></td><td>4</td><td>1</td><td>4 <em>(lowest)</em></td></tr>
+<tr><td><span class="math-inline">P<sub>4</sub></span></td><td>5</td><td>4</td><td>2</td></tr></tbody></table></div>
+<p>Total Burst Time = <span class="math-inline">7 + 4 + 1 + 4 = 16</span> units.</p>
+<hr>
+<h4 id="1-fcfs-non-preemptive">1. FCFS (Non-Preemptive)<a class="heading-anchor" href="#1-fcfs-non-preemptive" aria-label="Link to section">#</a></h4>
+<p><strong>Execution Order:</strong> <span class="math-inline">P<sub>1</sub></span> arrives at 0, runs <span class="math-inline">0 &rarr; 7</span>; <span class="math-inline">P<sub>2</sub></span> runs <span class="math-inline">7 &rarr; 11</span>; <span class="math-inline">P<sub>3</sub></span> runs <span class="math-inline">11 &rarr; 12</span>; <span class="math-inline">P<sub>4</sub></span> runs <span class="math-inline">12 &rarr; 16</span>.</p>
+<figure class="visual-figure"><img src="../assets/diagrams/os/d11-gantt-fcfs.svg" alt="Diagram 3.2 — FCFS Scheduling Gantt Chart" loading="lazy"><figcaption>Diagram 3.2 — FCFS Scheduling Gantt Chart</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th>Process</th><th><span class="math-inline">AT</span></th><th><span class="math-inline">BT</span></th><th><span class="math-inline">CT</span></th><th><span class="math-inline">TAT = CT - AT</span></th><th><span class="math-inline">WT = TAT - BT</span></th><th><span class="math-inline">RT = ST - AT</span></th></tr></thead><tbody><tr><td><span class="math-inline">P<sub>1</sub></span></td><td>0</td><td>7</td><td>7</td><td><span class="math-inline">7 - 0 = 7</span></td><td><span class="math-inline">7 - 7 = 0</span></td><td><span class="math-inline">0 - 0 = 0</span></td></tr>
+<tr><td><span class="math-inline">P<sub>2</sub></span></td><td>2</td><td>4</td><td>11</td><td><span class="math-inline">11 - 2 = 9</span></td><td><span class="math-inline">9 - 4 = 5</span></td><td><span class="math-inline">7 - 2 = 5</span></td></tr>
+<tr><td><span class="math-inline">P<sub>3</sub></span></td><td>4</td><td>1</td><td>12</td><td><span class="math-inline">12 - 4 = 8</span></td><td><span class="math-inline">8 - 1 = 7</span></td><td><span class="math-inline">11 - 4 = 7</span></td></tr>
+<tr><td><span class="math-inline">P<sub>4</sub></span></td><td>5</td><td>4</td><td>16</td><td><span class="math-inline">16 - 5 = 11</span></td><td><span class="math-inline">11 - 4 = 7</span></td><td><span class="math-inline">12 - 5 = 7</span></td></tr></tbody></table></div>
+<ul class="def-list">
+<li><strong>Average Turnaround Time (ATAT)</strong> <span class="math-inline">= (7 + 9 + 8 + 11) / 4 = 35 / 4 = <strong>8.75</strong></span></li>
+<li><strong>Average Waiting Time (AWT)</strong> <span class="math-inline">= (0 + 5 + 7 + 7) / 4 = 19 / 4 = <strong>4.75</strong></span></li>
+</ul>
+<hr>
+<h4 id="2-sjf-non-preemptive">2. SJF (Non-Preemptive)<a class="heading-anchor" href="#2-sjf-non-preemptive" aria-label="Link to section">#</a></h4>
+<p><strong>Step-by-Step Trace:</strong></p>
+<ul>
+<li><span class="math-inline">t = 0</span>: Only <span class="math-inline">P<sub>1</sub></span> is ready → runs to completion (<span class="math-inline">0 &rarr; 7</span>).</li>
+<li><span class="math-inline">t = 7</span>: <span class="math-inline">P<sub>2</sub>(4), P<sub>3</sub>(1), P<sub>4</sub>(4)</span> are all ready. Shortest burst is <span class="math-inline">P<sub>3</sub>(1)</span> → runs <span class="math-inline">7 &rarr; 8</span>.</li>
+<li><span class="math-inline">t = 8</span>: Ready: <span class="math-inline">P<sub>2</sub>(4), P<sub>4</sub>(4)</span>. Tie broken by earlier arrival (<span class="math-inline">P<sub>2</sub></span>) → <span class="math-inline">P<sub>2</sub></span> runs <span class="math-inline">8 &rarr; 12</span>.</li>
+<li><span class="math-inline">t = 12</span>: <span class="math-inline">P<sub>4</sub></span> runs <span class="math-inline">12 &rarr; 16</span>.</li>
+</ul>
+<figure class="visual-figure"><img src="../assets/diagrams/os/d12-gantt-sjf.svg" alt="Diagram 3.3 — Non-Preemptive SJF Scheduling Gantt Chart" loading="lazy"><figcaption>Diagram 3.3 — Non-Preemptive SJF Scheduling Gantt Chart</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th>Process</th><th><span class="math-inline">AT</span></th><th><span class="math-inline">BT</span></th><th><span class="math-inline">CT</span></th><th><span class="math-inline">TAT</span></th><th><span class="math-inline">WT</span></th><th><span class="math-inline">RT</span></th></tr></thead><tbody><tr><td><span class="math-inline">P<sub>1</sub></span></td><td>0</td><td>7</td><td>7</td><td>7</td><td>0</td><td>0</td></tr>
+<tr><td><span class="math-inline">P<sub>2</sub></span></td><td>2</td><td>4</td><td>12</td><td>10</td><td>6</td><td>6</td></tr>
+<tr><td><span class="math-inline">P<sub>3</sub></span></td><td>4</td><td>1</td><td>8</td><td>4</td><td>3</td><td>3</td></tr>
+<tr><td><span class="math-inline">P<sub>4</sub></span></td><td>5</td><td>4</td><td>16</td><td>11</td><td>7</td><td>7</td></tr></tbody></table></div>
+<ul class="def-list">
+<li><strong>ATAT</strong> <span class="math-inline">= (7 + 10 + 4 + 11) / 4 = 32 / 4 = <strong>8.00</strong></span></li>
+<li><strong>AWT</strong> <span class="math-inline">= (0 + 6 + 3 + 7) / 4 = 16 / 4 = <strong>4.00</strong></span></li>
+</ul>
+<hr>
+<h4 id="3-srtf-preemptive-sjf">3. SRTF (Preemptive SJF)<a class="heading-anchor" href="#3-srtf-preemptive-sjf" aria-label="Link to section">#</a></h4>
+<p><strong>Step-by-Step Trace:</strong></p>
+<ul>
+<li><span class="math-inline">t = 0</span>: <span class="math-inline">P<sub>1</sub></span> starts (remaining = 7).</li>
+<li><span class="math-inline">t = 2</span>: <span class="math-inline">P<sub>2</sub>(4)</span> arrives. <span class="math-inline">P<sub>1</sub></span> has remaining <span class="math-inline">5 &gt; 4 &rArr;</span> <strong>preempt <span class="math-inline">P<sub>1</sub></span></strong>, run <span class="math-inline">P<sub>2</sub></span>.</li>
+<li><span class="math-inline">t = 4</span>: <span class="math-inline">P<sub>3</sub>(1)</span> arrives. <span class="math-inline">P<sub>2</sub></span> has remaining <span class="math-inline">2 &gt; 1 &rArr;</span> <strong>preempt <span class="math-inline">P<sub>2</sub></span></strong>, run <span class="math-inline">P<sub>3</sub></span>.</li>
+<li><span class="math-inline">t = 5</span>: <span class="math-inline">P<sub>3</sub></span> finishes (<span class="math-inline">CT=5</span>). <span class="math-inline">P<sub>4</sub>(4)</span> arrives. Ready remaining: <span class="math-inline">P<sub>1</sub>(5), P<sub>2</sub>(2), P<sub>4</sub>(4)</span>. Shortest is <span class="math-inline">P<sub>2</sub>(2) &rArr;</span> run <span class="math-inline">P<sub>2</sub></span> from <span class="math-inline">5 &rarr; 7</span> (<span class="math-inline">CT=7</span>).</li>
+<li><span class="math-inline">t = 7</span>: Ready remaining: <span class="math-inline">P<sub>1</sub>(5), P<sub>4</sub>(4)</span>. Shortest is <span class="math-inline">P<sub>4</sub>(4) &rArr;</span> run <span class="math-inline">P<sub>4</sub></span> from <span class="math-inline">7 &rarr; 11</span> (<span class="math-inline">CT=11</span>).</li>
+<li><span class="math-inline">t = 11</span>: Run <span class="math-inline">P<sub>1</sub>(5)</span> from <span class="math-inline">11 &rarr; 16</span> (<span class="math-inline">CT=16</span>).</li>
+</ul>
+<figure class="visual-figure"><img src="../assets/diagrams/os/d13-gantt-srtf.svg" alt="Diagram 3.4 — Preemptive SRTF Scheduling Gantt Chart" loading="lazy"><figcaption>Diagram 3.4 — Preemptive SRTF Scheduling Gantt Chart</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th>Process</th><th><span class="math-inline">AT</span></th><th><span class="math-inline">BT</span></th><th><span class="math-inline">CT</span></th><th><span class="math-inline">TAT</span></th><th><span class="math-inline">WT</span></th><th><span class="math-inline">RT = ST - AT</span></th></tr></thead><tbody><tr><td><span class="math-inline">P<sub>1</sub></span></td><td>0</td><td>7</td><td>16</td><td><span class="math-inline">16 - 0 = 16</span></td><td><span class="math-inline">16 - 7 = 9</span></td><td><span class="math-inline">0 - 0 = 0</span></td></tr>
+<tr><td><span class="math-inline">P<sub>2</sub></span></td><td>2</td><td>4</td><td>7</td><td><span class="math-inline">7 - 2 = 5</span></td><td><span class="math-inline">5 - 4 = 1</span></td><td><span class="math-inline">2 - 2 = 0</span></td></tr>
+<tr><td><span class="math-inline">P<sub>3</sub></span></td><td>4</td><td>1</td><td>5</td><td><span class="math-inline">5 - 4 = 1</span></td><td><span class="math-inline">1 - 1 = 0</span></td><td><span class="math-inline">4 - 4 = 0</span></td></tr>
+<tr><td><span class="math-inline">P<sub>4</sub></span></td><td>5</td><td>4</td><td>11</td><td><span class="math-inline">11 - 5 = 6</span></td><td><span class="math-inline">6 - 4 = 2</span></td><td><span class="math-inline">7 - 5 = 2</span></td></tr></tbody></table></div>
+<ul class="def-list">
+<li><strong>ATAT</strong> <span class="math-inline">= (16 + 5 + 1 + 6) / 4 = 28 / 4 = <strong>7.00</strong></span></li>
+<li><strong>AWT</strong> <span class="math-inline">= (9 + 1 + 0 + 2) / 4 = 12 / 4 = <strong>3.00</strong></span> <em>(Lowest possible!)</em></li>
+<li><strong>ART</strong> <span class="math-inline">= (0 + 0 + 0 + 2) / 4 = <strong>0.50</strong></span></li>
+</ul>
+<hr>
+<h4 id="4-non-preemptive-priority-scheduling">4. Non-Preemptive Priority Scheduling<a class="heading-anchor" href="#4-non-preemptive-priority-scheduling" aria-label="Link to section">#</a></h4>
+<p><strong>Step-by-Step Trace:</strong></p>
+<ul>
+<li><span class="math-inline">t = 0</span>: Only <span class="math-inline">P<sub>1</sub></span> (Prio 3) → runs <span class="math-inline">0 &rarr; 7</span>.</li>
+<li><span class="math-inline">t = 7</span>: Ready: <span class="math-inline">P<sub>2</sub></span> (Prio 1), <span class="math-inline">P<sub>4</sub></span> (Prio 2), <span class="math-inline">P<sub>3</sub></span> (Prio 4). Run <span class="math-inline">P<sub>2</sub></span> (<span class="math-inline">7 &rarr; 11</span>).</li>
+<li><span class="math-inline">t = 11</span>: Ready: <span class="math-inline">P<sub>4</sub></span> (Prio 2), <span class="math-inline">P<sub>3</sub></span> (Prio 4). Run <span class="math-inline">P<sub>4</sub></span> (<span class="math-inline">11 &rarr; 15</span>).</li>
+<li><span class="math-inline">t = 15</span>: Run <span class="math-inline">P<sub>3</sub></span> (<span class="math-inline">15 &rarr; 16</span>).</li>
+</ul>
+<figure class="visual-figure"><img src="../assets/diagrams/os/d14-gantt-npprio.svg" alt="Diagram 3.5 — Non-Preemptive Priority Scheduling Gantt Chart" loading="lazy"><figcaption>Diagram 3.5 — Non-Preemptive Priority Scheduling Gantt Chart</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th>Process</th><th><span class="math-inline">AT</span></th><th><span class="math-inline">BT</span></th><th><span class="math-inline">CT</span></th><th><span class="math-inline">TAT</span></th><th><span class="math-inline">WT</span></th><th><span class="math-inline">RT</span></th></tr></thead><tbody><tr><td><span class="math-inline">P<sub>1</sub></span></td><td>0</td><td>7</td><td>7</td><td>7</td><td>0</td><td>0</td></tr>
+<tr><td><span class="math-inline">P<sub>2</sub></span></td><td>2</td><td>4</td><td>11</td><td>9</td><td>5</td><td>5</td></tr>
+<tr><td><span class="math-inline">P<sub>3</sub></span></td><td>4</td><td>1</td><td>16</td><td>12</td><td>11</td><td>11</td></tr>
+<tr><td><span class="math-inline">P<sub>4</sub></span></td><td>5</td><td>4</td><td>15</td><td>10</td><td>6</td><td>6</td></tr></tbody></table></div>
+<ul class="def-list">
+<li><strong>ATAT</strong> <span class="math-inline">= (7 + 9 + 12 + 10) / 4 = 38 / 4 = <strong>9.50</strong></span></li>
+<li><strong>AWT</strong> <span class="math-inline">= (0 + 5 + 11 + 6) / 4 = 22 / 4 = <strong>5.50</strong></span></li>
+</ul>
+<hr>
+<h4 id="5-preemptive-priority-scheduling">5. Preemptive Priority Scheduling<a class="heading-anchor" href="#5-preemptive-priority-scheduling" aria-label="Link to section">#</a></h4>
+<p><strong>Step-by-Step Trace:</strong></p>
+<ul>
+<li><span class="math-inline">t = 0</span>: <span class="math-inline">P<sub>1</sub></span> (Prio 3, rem 7) runs.</li>
+<li><span class="math-inline">t = 2</span>: <span class="math-inline">P<sub>2</sub></span> (Prio 1) arrives → preempts <span class="math-inline">P<sub>1</sub></span> (rem 5). At <span class="math-inline">t=4</span>, <span class="math-inline">P<sub>3</sub></span> (Prio 4) arrives; at <span class="math-inline">t=5</span>, <span class="math-inline">P<sub>4</sub></span> (Prio 2) arrives; <span class="math-inline">P<sub>2</sub></span> has highest priority (1), so <span class="math-inline">P<sub>2</sub></span> finishes at <span class="math-inline">t=6</span> (<span class="math-inline">CT=6</span>).</li>
+<li><span class="math-inline">t = 6</span>: Ready: <span class="math-inline">P<sub>4</sub></span>(Prio 2), <span class="math-inline">P<sub>1</sub></span>(Prio 3), <span class="math-inline">P<sub>3</sub></span>(Prio 4) → run <span class="math-inline">P<sub>4</sub></span> (<span class="math-inline">6 &rarr; 10</span>, <span class="math-inline">CT=10</span>).</li>
+<li><span class="math-inline">t = 10</span>: Ready: <span class="math-inline">P<sub>1</sub></span>(Prio 3), <span class="math-inline">P<sub>3</sub></span>(Prio 4) → run <span class="math-inline">P<sub>1</sub></span> (<span class="math-inline">10 &rarr; 15</span>, <span class="math-inline">CT=15</span>).</li>
+<li><span class="math-inline">t = 15</span>: Run <span class="math-inline">P<sub>3</sub></span> (<span class="math-inline">15 &rarr; 16</span>, <span class="math-inline">CT=16</span>).</li>
+</ul>
+<figure class="visual-figure"><img src="../assets/diagrams/os/d15-gantt-pprio.svg" alt="Diagram 3.6 — Preemptive Priority Scheduling Gantt Chart" loading="lazy"><figcaption>Diagram 3.6 — Preemptive Priority Scheduling Gantt Chart</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th>Process</th><th><span class="math-inline">AT</span></th><th><span class="math-inline">BT</span></th><th><span class="math-inline">CT</span></th><th><span class="math-inline">TAT</span></th><th><span class="math-inline">WT</span></th><th><span class="math-inline">RT</span></th></tr></thead><tbody><tr><td><span class="math-inline">P<sub>1</sub></span></td><td>0</td><td>7</td><td>15</td><td>15</td><td>8</td><td>0</td></tr>
+<tr><td><span class="math-inline">P<sub>2</sub></span></td><td>2</td><td>4</td><td>6</td><td>4</td><td>0</td><td>0</td></tr>
+<tr><td><span class="math-inline">P<sub>3</sub></span></td><td>4</td><td>1</td><td>16</td><td>12</td><td>11</td><td>11</td></tr>
+<tr><td><span class="math-inline">P<sub>4</sub></span></td><td>5</td><td>4</td><td>10</td><td>5</td><td>1</td><td>1</td></tr></tbody></table></div>
+<ul class="def-list">
+<li><strong>ATAT</strong> <span class="math-inline">= (15 + 4 + 12 + 5) / 4 = 36 / 4 = <strong>9.00</strong></span></li>
+<li><strong>AWT</strong> <span class="math-inline">= (8 + 0 + 11 + 1) / 4 = 20 / 4 = <strong>5.00</strong></span></li>
+</ul>
+<hr>
+<h4 id="6-round-robin-quantum-q--2">6. Round Robin (Quantum <span class="math-inline">q = 2</span>)<a class="heading-anchor" href="#6-round-robin-quantum-q--2" aria-label="Link to section">#</a></h4>
+<p><em>Tie-breaking convention:</em> Processes arriving at exact boundary <span class="math-inline">t</span> enter the Ready Queue <strong>before</strong> a process preempted at <span class="math-inline">t</span> is re-appended.</p>
+<p><strong>Step-by-Step Ready Queue Trace:</strong></p>
+<ul>
+<li><span class="math-inline">t=0</span>: Queue <code>[P1(7)]</code> → Run <span class="math-inline">P<sub>1</sub></span> (<span class="math-inline">0 &rarr; 2</span>). <span class="math-inline">P<sub>2</sub>(4)</span> arrives at 2; <span class="math-inline">P<sub>1</sub>(5)</span> re-enqueues. Queue: <code>[P2(4), P1(5)]</code>.</li>
+<li><span class="math-inline">t=2</span>: Run <span class="math-inline">P<sub>2</sub></span> (<span class="math-inline">2 &rarr; 4</span>). <span class="math-inline">P<sub>3</sub>(1)</span> arrives at 4; <span class="math-inline">P<sub>2</sub>(2)</span> re-enqueues. Queue: <code>[P1(5), P3(1), P2(2)]</code>.</li>
+<li><span class="math-inline">t=4</span>: Run <span class="math-inline">P<sub>1</sub></span> (<span class="math-inline">4 &rarr; 6</span>). (<span class="math-inline">P<sub>4</sub>(4)</span> arrived at 5, then <span class="math-inline">P<sub>1</sub>(3)</span> re-enqueues at 6). Queue: <code>[P3(1), P2(2), P4(4), P1(3)]</code>.</li>
+<li><span class="math-inline">t=6</span>: Run <span class="math-inline">P<sub>3</sub></span> (<span class="math-inline">6 &rarr; 7</span>). <strong><span class="math-inline">P<sub>3</sub></span> completes (<span class="math-inline">CT=7</span>)</strong>. Queue: <code>[P2(2), P4(4), P1(3)]</code>.</li>
+<li><span class="math-inline">t=7</span>: Run <span class="math-inline">P<sub>2</sub></span> (<span class="math-inline">7 &rarr; 9</span>). <strong><span class="math-inline">P<sub>2</sub></span> completes (<span class="math-inline">CT=9</span>)</strong>. Queue: <code>[P4(4), P1(3)]</code>.</li>
+<li><span class="math-inline">t=9</span>: Run <span class="math-inline">P<sub>4</sub></span> (<span class="math-inline">9 &rarr; 11</span>). <span class="math-inline">P<sub>4</sub>(2)</span> re-enqueues. Queue: <code>[P1(3), P4(2)]</code>.</li>
+<li><span class="math-inline">t=11</span>: Run <span class="math-inline">P<sub>1</sub></span> (<span class="math-inline">11 &rarr; 13</span>). <span class="math-inline">P<sub>1</sub>(1)</span> re-enqueues. Queue: <code>[P4(2), P1(1)]</code>.</li>
+<li><span class="math-inline">t=13</span>: Run <span class="math-inline">P<sub>4</sub></span> (<span class="math-inline">13 &rarr; 15</span>). <strong><span class="math-inline">P<sub>4</sub></span> completes (<span class="math-inline">CT=15</span>)</strong>. Queue: <code>[P1(1)]</code>.</li>
+<li><span class="math-inline">t=15</span>: Run <span class="math-inline">P<sub>1</sub></span> (<span class="math-inline">15 &rarr; 16</span>). <strong><span class="math-inline">P<sub>1</sub></span> completes (<span class="math-inline">CT=16</span>)</strong>.</li>
+</ul>
+<figure class="visual-figure"><img src="../assets/diagrams/os/d16-gantt-rr.svg" alt="Diagram 3.7 — Round Robin (q = 2) Scheduling Gantt Chart" loading="lazy"><figcaption>Diagram 3.7 — Round Robin (q = 2) Scheduling Gantt Chart</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th>Process</th><th><span class="math-inline">AT</span></th><th><span class="math-inline">BT</span></th><th><span class="math-inline">CT</span></th><th><span class="math-inline">TAT</span></th><th><span class="math-inline">WT</span></th><th><span class="math-inline">RT</span></th></tr></thead><tbody><tr><td><span class="math-inline">P<sub>1</sub></span></td><td>0</td><td>7</td><td>16</td><td>16</td><td>9</td><td>0</td></tr>
+<tr><td><span class="math-inline">P<sub>2</sub></span></td><td>2</td><td>4</td><td>9</td><td>7</td><td>3</td><td>0</td></tr>
+<tr><td><span class="math-inline">P<sub>3</sub></span></td><td>4</td><td>1</td><td>7</td><td>3</td><td>2</td><td>2</td></tr>
+<tr><td><span class="math-inline">P<sub>4</sub></span></td><td>5</td><td>4</td><td>15</td><td>10</td><td>6</td><td>4</td></tr></tbody></table></div>
+<ul class="def-list">
+<li><strong>ATAT</strong> <span class="math-inline">= (16 + 7 + 3 + 10) / 4 = 36 / 4 = <strong>9.00</strong></span></li>
+<li><strong>AWT</strong> <span class="math-inline">= (9 + 3 + 2 + 6) / 4 = 20 / 4 = <strong>5.00</strong></span></li>
+<li><strong>ART</strong> <span class="math-inline">= (0 + 0 + 2 + 4) / 4 = 6 / 4 = <strong>1.50</strong></span></li>
+</ul>
+<hr>
+<h4 id="7-hrrn-non-preemptive">7. HRRN (Non-Preemptive)<a class="heading-anchor" href="#7-hrrn-non-preemptive" aria-label="Link to section">#</a></h4>
+<ul>
+<li><span class="math-inline">t=0</span>: Only <span class="math-inline">P<sub>1</sub></span> → runs <span class="math-inline">0 &rarr; 7</span> (<span class="math-inline">CT=7</span>).</li>
+<li><span class="math-inline">t=7</span>: Compute Response Ratios <span class="math-inline">R = 1 + <span class="frac"><span class="num">W</span><span class="den">BT</span></span></span>:<ul>
+<li><span class="math-inline">P<sub>2</sub></span>: <span class="math-inline">W = 7 - 2 = 5 &rArr; R = 1 + 5/4 = 2.25</span></li>
+<li><span class="math-inline">P<sub>3</sub></span>: <span class="math-inline">W = 7 - 4 = 3 &rArr; R = 1 + 3/1 = <strong>4.00</strong></span> <em>(highest → runs <span class="math-inline">7 &rarr; 8</span>)</em></li>
+<li><span class="math-inline">P<sub>4</sub></span>: <span class="math-inline">W = 7 - 5 = 2 &rArr; R = 1 + 2/4 = 1.50</span></li>
+</ul></li>
+<li><span class="math-inline">t=8</span>: Compute Response Ratios:<ul>
+<li><span class="math-inline">P<sub>2</sub></span>: <span class="math-inline">W = 8 - 2 = 6 &rArr; R = 1 + 6/4 = <strong>2.50</strong></span> <em>(highest → runs <span class="math-inline">8 &rarr; 12</span>)</em></li>
+<li><span class="math-inline">P<sub>4</sub></span>: <span class="math-inline">W = 8 - 5 = 3 &rArr; R = 1 + 3/4 = 1.75</span></li>
+</ul></li>
+<li><span class="math-inline">t=12</span>: <span class="math-inline">P<sub>4</sub></span> runs <span class="math-inline">12 &rarr; 16</span>. (<strong>ATAT = 8.00, AWT = 4.00</strong>).</li>
+</ul>
+<h4 id="side-by-side-summary-on-the-master-dataset">Side-by-Side Summary on the Master Dataset<a class="heading-anchor" href="#side-by-side-summary-on-the-master-dataset" aria-label="Link to section">#</a></h4>
+<div class="table-wrap"><table><thead><tr><th>Algorithm</th><th>AWT</th><th>ATAT</th><th>ART</th><th>Key Observation</th></tr></thead><tbody><tr><td><strong>FCFS</strong></td><td>4.75</td><td>8.75</td><td>4.75</td><td>Simple, but short <span class="math-inline">P<sub>3</sub></span> waits behind <span class="math-inline">P<sub>1</sub></span> &amp; <span class="math-inline">P<sub>2</sub></span></td></tr>
+<tr><td><strong>SJF</strong></td><td>4.00</td><td>8.00</td><td>4.00</td><td>Picks <span class="math-inline">P<sub>3</sub></span> immediately after <span class="math-inline">P<sub>1</sub></span> finishes</td></tr>
+<tr><td><strong>SRTF</strong></td><td><strong>3.00</strong></td><td><strong>7.00</strong></td><td><strong>0.50</strong></td><td>Minimum possible AWT and ATAT</td></tr>
+<tr><td><strong>Priority (NP)</strong></td><td>5.50</td><td>9.50</td><td>5.50</td><td><span class="math-inline">P<sub>3</sub></span> (short, low prio) delayed to the end</td></tr>
+<tr><td><strong>Priority (P)</strong></td><td>5.00</td><td>9.00</td><td>3.00</td><td><span class="math-inline">P<sub>2</sub></span> preempts <span class="math-inline">P<sub>1</sub></span> immediately at <span class="math-inline">t=2</span></td></tr>
+<tr><td><strong>Round Robin (<span class="math-inline">q=2</span>)</strong></td><td>5.00</td><td>9.00</td><td>1.50</td><td>Great fairness &amp; response time; 9 switches</td></tr>
+<tr><td><strong>HRRN</strong></td><td>4.00</td><td>8.00</td><td>4.00</td><td>Balances wait time and burst length cleanly</td></tr></tbody></table></div>
+<hr>
+<div class="worked-card"><h3 id="convoy-effect-numerical-demonstration">Convoy Effect Numerical Demonstration<a class="heading-anchor" href="#convoy-effect-numerical-demonstration" aria-label="Link to section">#</a></h3>
+<p>Suppose three processes all arrive at <span class="math-inline">t = 0</span>: <span class="math-inline">P<sub>1</sub></span> (CPU-bound, <span class="math-inline">BT = 100</span>), <span class="math-inline">P<sub>2</sub></span> (<span class="math-inline">BT = 1</span>), <span class="math-inline">P<sub>3</sub></span> (<span class="math-inline">BT = 1</span>).</p>
+<ul class="def-list">
+<li><strong>Case A — <span class="math-inline">P<sub>1</sub></span> arrives just before <span class="math-inline">P<sub>2</sub>, P<sub>3</sub></span> in FCFS:</strong><ul>
+<li>Order: <span class="math-inline">P<sub>1</sub> (0 &rarr; 100), &nbsp; P<sub>2</sub> (100 &rarr; 101), &nbsp; P<sub>3</sub> (101 &rarr; 102)</span>.</li>
+<li>Waiting times: <span class="math-inline">WT<sub>1</sub> = 0, WT<sub>2</sub> = 100, WT<sub>3</sub> = 101 &rArr; <strong>AWT = <span class="frac"><span class="num">201</span><span class="den">3</span></span> = 67.0</strong></span>.</li>
+</ul></li>
+<li><strong>Case B — Short jobs run first (SJF / <span class="math-inline">P<sub>2</sub>, P<sub>3</sub></span> before <span class="math-inline">P<sub>1</sub></span>):</strong><ul>
+<li>Order: <span class="math-inline">P<sub>2</sub> (0 &rarr; 1), &nbsp; P<sub>3</sub> (1 &rarr; 2), &nbsp; P<sub>1</sub> (2 &rarr; 102)</span>.</li>
+<li>Waiting times: <span class="math-inline">WT<sub>2</sub> = 0, WT<sub>3</sub> = 1, WT<sub>1</sub> = 2 &rArr; <strong>AWT = <span class="frac"><span class="num">3</span><span class="den">3</span></span> = 1.0</strong></span>!</li>
+</ul></li>
+</ul>
+<p>One long job arriving first made the average wait <strong><span class="math-inline">67&times;</span> worse</strong>—that is the <strong>Convoy Effect</strong>.</p>
+</div>
+<hr>
+<div class="worked-card"><h3 id="real-time-scheduling-numerical">Real-Time Scheduling Numerical<a class="heading-anchor" href="#real-time-scheduling-numerical" aria-label="Link to section">#</a></h3>
+<p>Suppose two periodic tasks:</p>
+<ul>
+<li><span class="math-inline">T<sub>1</sub></span>: Period <span class="math-inline">p<sub>1</sub> = 5<span style="font-family:var(--font-sans);font-style:normal"> ms</span></span>, Execution <span class="math-inline">e<sub>1</sub> = 2<span style="font-family:var(--font-sans);font-style:normal"> ms</span></span> (<span class="math-inline">U<sub>1</sub> = 2/5 = 0.40</span>)</li>
+<li><span class="math-inline">T<sub>2</sub></span>: Period <span class="math-inline">p<sub>2</sub> = 8<span style="font-family:var(--font-sans);font-style:normal"> ms</span></span>, Execution <span class="math-inline">e<sub>2</sub> = 4<span style="font-family:var(--font-sans);font-style:normal"> ms</span></span> (<span class="math-inline">U<sub>2</sub> = 4/8 = 0.50</span>)</li>
+<li>Total Utilization: <span class="math-inline">U = 0.40 + 0.50 = <strong>0.90 &nbsp; (90%)</strong></span>.</li>
+</ul>
+<ol class="step-list">
+<li><strong>Can RMS guarantee schedulability?</strong><ul>
+<li>Liu &amp; Layland bound for <span class="math-inline">n=2</span>: <span class="math-inline">2(2<sup>1/2</sup>-1) = <strong>0.828 &nbsp; (82.8%)</strong></span>.</li>
+<li>Since <span class="math-inline">0.90 &gt; 0.828</span>, RMS <strong>fails</strong> the sufficient test! Check <span class="math-inline">t=0..8</span>: <span class="math-inline">T<sub>1</sub></span> has higher priority (shorter period 5 &lt; 8).<ul>
+<li><span class="math-inline">0 &rarr; 2</span>: <span class="math-inline">T<sub>1</sub></span> runs (finishes job 1).</li>
+<li><span class="math-inline">2 &rarr; 5</span>: <span class="math-inline">T<sub>2</sub></span> runs for 3 ms (needs 1 ms more!).</li>
+<li><span class="math-inline">5 &rarr; 7</span>: <span class="math-inline">T<sub>1</sub></span> job 2 arrives at <span class="math-inline">t=5</span> and preempts <span class="math-inline">T<sub>2</sub></span>!</li>
+<li><span class="math-inline">7 &rarr; 8</span>: <span class="math-inline">T<sub>2</sub></span> finishes remaining 1 ms right at <span class="math-inline">t=8</span> (barely makes deadline here, though slight shift or smaller margin could break under tighter periods—e.g. if <span class="math-inline">e<sub>1</sub>=2, p<sub>1</sub>=4, e<sub>2</sub>=3, p<sub>2</sub>=6 &rArr; U=1.0</span>!). Wait: what if <span class="math-inline">e<sub>2</sub> = 4.5</span> (<span class="math-inline">U = 0.40 + 0.5625 = 0.9625 &le; 1</span>)? In RMS, <span class="math-inline">T<sub>2</sub></span> only gets 3 ms in <span class="math-inline">[2,5]</span> and 1 ms in <span class="math-inline">[7,8]</span>, totaling 4 ms by <span class="math-inline">t=8</span>—<strong><span class="math-inline">T<sub>2</sub></span> misses its deadline at <span class="math-inline">t=8</span> under RMS!</strong></li>
+</ul></li>
+</ul></li>
+<li><strong>What about EDF?</strong><ul>
+<li>Since <span class="math-inline">U = 0.9625 &le; 1.0</span>, <strong>EDF guarantees 100% schedulability</strong>:<ul>
+<li>At <span class="math-inline">t=5</span>, <span class="math-inline">T<sub>1</sub></span>&#x27;s second deadline is <span class="math-inline">5+5=10</span>, while <span class="math-inline">T<sub>2</sub></span>&#x27;s deadline is <span class="math-inline">8 &lt; 10</span>, so <strong>EDF gives priority to <span class="math-inline">T<sub>2</sub></span></strong> to finish at <span class="math-inline">t=6.5</span>, and then <span class="math-inline">T<sub>1</sub></span> runs <span class="math-inline">6.5 &rarr; 8.5</span> well before <span class="math-inline">t=10</span>! Both deadlines met!</li>
+</ul></li>
+</ul></li>
+</ol>
+</div>
+      </article>
+      <nav class="pager-nav">
+        <a class="pager-card prev" href="./02-processes-and-threads.html"><span class="pager-label">&larr; Previous</span><span class="pager-title">2. Processes &amp; Threads</span></a>
+        <a class="pager-card next" href="./04-process-synchronization.html"><span class="pager-label">Next &rarr;</span><span class="pager-title">4. Synchronization</span></a>
+      </nav>
+    </main>
+    <aside class="toc-rail">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-list">
+        <li class="toc-h2"><a href="#6-cpu-scheduling-fundamentals">6. CPU Scheduling Fundamentals</a></li>
+<li class="toc-h3"><a href="#what-is-cpu-scheduling-and-why-we-need-it">What is CPU Scheduling and Why We Need It</a></li>
+<li class="toc-h3"><a href="#cpu-burst-and-io-burst-cycle">CPU Burst and I/O Burst Cycle</a></li>
+<li class="toc-h3"><a href="#the-cpu-scheduler-and-decision-points">The CPU Scheduler and Decision Points</a></li>
+<li class="toc-h3"><a href="#preemptive-vs-non-preemptive-scheduling">Preemptive vs. Non-Preemptive Scheduling</a></li>
+<li class="toc-h3"><a href="#scheduling-criteria">Scheduling Criteria</a></li>
+<li class="toc-h3"><a href="#scheduling-overhead-starvation-and-aging">Scheduling Overhead, Starvation, and Aging</a></li>
+<li class="toc-h3"><a href="#essential-scheduling-formulas">Essential Scheduling Formulas</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-6">📝 Practice MCQs (6)</a></li>
+<li class="toc-h2"><a href="#7-cpu-scheduling-algorithms">7. CPU Scheduling Algorithms</a></li>
+<li class="toc-h3"><a href="#first-come-first-serve-fcfs">First Come First Serve (FCFS)</a></li>
+<li class="toc-h3"><a href="#shortest-job-first-sjf">Shortest Job First (SJF)</a></li>
+<li class="toc-h3"><a href="#shortest-remaining-time-first-srtf">Shortest Remaining Time First (SRTF)</a></li>
+<li class="toc-h3"><a href="#priority-scheduling-preemptive-and-non-preemptive">Priority Scheduling (Preemptive and Non-Preemptive)</a></li>
+<li class="toc-h3"><a href="#round-robin-rr">Round Robin (RR)</a></li>
+<li class="toc-h3"><a href="#multilevel-queue-scheduling-mlq">Multilevel Queue Scheduling (MLQ)</a></li>
+<li class="toc-h3"><a href="#multilevel-feedback-queue-scheduling-mlfq">Multilevel Feedback Queue Scheduling (MLFQ)</a></li>
+<li class="toc-h3"><a href="#highest-response-ratio-next-hrrn">Highest Response Ratio Next (HRRN)</a></li>
+<li class="toc-h3"><a href="#real-time-scheduling-basics-rms-and-edf">Real-Time Scheduling Basics (RMS and EDF)</a></li>
+<li class="toc-h3"><a href="#comparison-of-major-scheduling-algorithms">Comparison of Major Scheduling Algorithms</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-7">📝 Practice MCQs (7)</a></li>
+<li class="toc-h2"><a href="#worked-numerical-problems-and-gantt-charts">Worked Numerical Problems and Gantt Charts</a></li>
+<li class="toc-h3"><a href="#master-process-set-comparison">Master Process Set Comparison</a></li>
+<li class="toc-h3"><a href="#convoy-effect-numerical-demonstration">Convoy Effect Numerical Demonstration</a></li>
+<li class="toc-h3"><a href="#real-time-scheduling-numerical">Real-Time Scheduling Numerical</a></li>
+      </ul>
+    </aside>
+  </div>
+  <script src="../assets/search-index.js"></script>
+  <script src="../assets/data/mcqs-os.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

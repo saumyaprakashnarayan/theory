@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit 5: Application Layer — HTTP, Caching, HTTPS/TLS, DNS &amp; Core Protocols | Computer Networks | SDE Mastery Book</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-root-prefix="../" data-subject="cn">
+  <div id="read-progress"></div>
+<header class="topbar">
+  <div class="topbar-left">
+    <button id='menu-toggle' class='icon-btn menu-toggle' type='button'>☰ Menu</button>
+    <a class="brand" href="../index.html">
+      <span class="brand-badge">CS</span>
+      <span>SDE Mastery Book</span>
+    </a>
+    <nav class="topbar-nav">
+      <a class="nav-pill " href="../index.html">All 7 Subjects</a>
+      <a class="nav-pill " href="../cn/index.html">CN Index</a>
+      <a class="nav-pill " href="../practice.html?subject=cn">Practice Bank</a>
+      <a class="nav-pill hide-mobile " href="../diagrams.html?subject=cn">Visual Diagrams</a>
+      <a class="nav-pill hide-mobile " href="../revision.html">Revision Hub</a>
+    </nav>
+  </div>
+  <div class="topbar-controls">
+    <button id="search-open-btn" class="icon-btn" type="button" title="Quick Search Across All 7 Subjects (Ctrl+K or /)">Search (/)</button>
+    <button id="font-dec" class="icon-btn" type="button" title="Decrease font size">A-</button>
+    <button id="font-inc" class="icon-btn" type="button" title="Increase font size">A+</button>
+    <button id="theme-toggle" class="icon-btn" type="button" title="Switch color mode">☀ Light</button>
+    <button id="focus-toggle" class="icon-btn" type="button" title="Toggle focus reading mode (F)">Focus (F)</button>
+  </div>
+</header>
+<div id="search-modal-backdrop" class="search-modal-backdrop">
+  <div class="search-modal">
+    <div class="search-modal-head">
+      <span>🔎</span>
+      <input id="search-modal-input" class="search-modal-input" type="text" placeholder="Search any topic across OS, CN, DBMS, OOP, LLD, HLD, DSA... (Esc to close)">
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</div>
+  <div class="study-shell">
+    <aside id="sidebar" class="sidebar">
+  <div class="sidebar-section-title">Switch Subject</div>
+  <div class="subject-switcher-pills"><a class="subj-chip " href="../os/index.html" title="Operating Systems">OS</a><a class="subj-chip active" href="../cn/index.html" title="Computer Networks">CN</a><a class="subj-chip " href="../dbms/index.html" title="Database Management Systems">DBMS</a><a class="subj-chip " href="../oop/index.html" title="Object-Oriented Programming">OOP</a><a class="subj-chip " href="../lld/index.html" title="Low-Level Design">LLD</a><a class="subj-chip " href="../hld/index.html" title="High-Level System Design">HLD</a><a class="subj-chip " href="../dsa/index.html" title="Data Structures &amp; Algorithms">DSA</a></div>
+  <div class="sidebar-section-title">CN Navigation</div>
+  <a class="sidebar-link" href="../index.html"><span>📚 All 7 Subjects Home</span></a>
+  <a class="sidebar-link" href="./index.html"><span>📖 CN Subject &amp; Topic Index</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=cn#mcqs-section"><span>📝 CN MCQs</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=cn#interview-section"><span>💬 CN Interview Qs</span></a>
+  <a class="sidebar-link" href="../diagrams.html?subject=cn"><span>🎨 CN Visual Diagrams</span></a>
+  <div class="sidebar-section-title">Chapters (1–10)</div>
+  <a class="sidebar-link " href="./01-network-fundamentals.html"><span>1. Fundamentals &amp; OSI/TCP-IP</span><span class="done-dot" data-phase-dot="cn:1"></span></a><a class="sidebar-link " href="./02-physical-and-data-link.html"><span>2. Physical &amp; Data Link Layer</span><span class="done-dot" data-phase-dot="cn:2"></span></a><a class="sidebar-link " href="./03-network-layer-ip-subnetting.html"><span>3. IP Addressing &amp; Subnetting</span><span class="done-dot" data-phase-dot="cn:3"></span></a><a class="sidebar-link " href="./04-network-protocols-and-routing.html"><span>4. DHCP, NAT, ICMP &amp; Routing</span><span class="done-dot" data-phase-dot="cn:4"></span></a><a class="sidebar-link " href="./05-transport-layer-tcp-udp.html"><span>5. TCP, UDP &amp; Congestion Control</span><span class="done-dot" data-phase-dot="cn:5"></span></a><a class="sidebar-link active" href="./06-application-layer-http-dns.html"><span>6. HTTP, HTTPS/TLS &amp; DNS</span><span class="done-dot" data-phase-dot="cn:6"></span></a><a class="sidebar-link " href="./07-network-security.html"><span>7. Network Security &amp; Attacks</span><span class="done-dot" data-phase-dot="cn:7"></span></a><a class="sidebar-link " href="./08-practical-web-networking.html"><span>8. Web, Sockets &amp; Distributed Net</span><span class="done-dot" data-phase-dot="cn:8"></span></a><a class="sidebar-link " href="./09-cn-troubleshooting-and-qa.html"><span>9. Troubleshooting &amp; 45 Q&amp;As</span><span class="done-dot" data-phase-dot="cn:9"></span></a><a class="sidebar-link " href="./10-cn-comparisons-and-roadmap.html"><span>10. Revision &amp; 10-Day Plan</span><span class="done-dot" data-phase-dot="cn:10"></span></a>
+</aside>
+    <main class="doc-main">
+      <div class="doc-header-bar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <a class="nav-pill" href="./index.html">&larr; CN Index</a>
+          <span class="badge badge-vhigh">Priority: Very High</span>
+          <a class="nav-pill" href="../practice.html?subject=cn&amp;phase=cn:6#mcqs-section">Practice Ch.6 Qs &rarr;</a>
+        </div>
+        <button type="button" class="phase-complete-btn" data-toggle-phase="cn:6">○ Mark Completed</button>
+      </div>
+      <article class="doc-content">
+        <h1 id="unit-5-application-layer-http-caching-httpstls-dns-core-protocols">Unit 5: Application Layer — HTTP, Caching, HTTPS/TLS, DNS &amp; Core Protocols</h1>
+<p><strong>Priority:</strong> Very High &nbsp;&bull;&nbsp; <strong>Core Goal:</strong> Master every application-layer protocol powering web APIs, edge caching, TLS cryptography, hierarchical DNS, and email/RPC pipelines.</p>
+<hr>
+
+<h2 id="12-http-hypertext-transfer-protocol" class="topic-banner">12. HTTP: Wire Anatomy, Methods, Status Codes, Caching &amp; Evolution<a class="heading-anchor" href="#12-http-hypertext-transfer-protocol" aria-label="Link to section">#</a></h2>
+
+<div class="topic-prereq-bar"><p><strong>Why it exists:</strong> Applications need a standardized stateless request/response language over TCP/QUIC to transfer hypertext, JSON APIs, and media. <strong>How it works:</strong> Structured headers negotiate content types, auth, caching freshness, and connection reuse across HTTP/1.1, binary multiplexed HTTP/2, and UDP-based QUIC (HTTP/3). <strong>When it matters:</strong> Every backend REST API, CDN caching policy, and mobile web performance optimization relies on these exact headers and framing rules.</p><div class="topic-prereq-list"><span class="prereq-pill">Prereq: 9. TCP Handshakes &amp; Keep-Alive</span><span class="prereq-pill">Prereq: 10. QUIC over UDP</span></div></div>
+
+<figure class="visual-figure"><img src="../assets/diagrams/cn/11-http-evolution-quic.svg" alt="Diagram 6.1 — HTTP Evolution: HTTP/1.1 Keep-Alive vs. HTTP/2 Multiplexing vs. HTTP/3 (QUIC)" loading="lazy"><figcaption>Diagram 6.1 — HTTP Evolution: HTTP/1.1 Keep-Alive vs. HTTP/2 Multiplexing vs. HTTP/3 (QUIC)</figcaption></figure>
+
+<h3 id="http-request-response-and-methods">HTTP Wire Anatomy, Framing &amp; Methods<a class="heading-anchor" href="#http-request-response-and-methods" aria-label="Link to section">#</a></h3>
+<p><strong>HTTP (Hypertext Transfer Protocol)</strong> is a stateless request-response protocol running over TCP (port 80), TLS+TCP (HTTPS port 443), or QUIC+UDP (HTTP/3 port 443):</p>
+<ul class="def-list">
+<li><strong>HTTP Request Structure:</strong> Request Line (<code>POST /api/orders HTTP/1.1</code>) + Headers (<code>Host</code> required since HTTP/1.1 for virtual hosting, <code>Content-Type</code>, <code>Authorization</code>, <code>Cookie</code>) + blank CRLF line (<code>
+
+</code>) + optional Message Body.</li>
+<li><strong>HTTP Response Structure:</strong> Status Line (<code>HTTP/1.1 201 Created</code>) + Response Headers (<code>Cache-Control</code>, <code>ETag</code>, <code>Set-Cookie</code>) + blank CRLF line + optional Body.</li>
+<li><strong>Body Framing Over TCP Stream:</strong> Because TCP has no message boundaries, HTTP delimits body length using either <code>Content-Length: 1024</code> OR <code>Transfer-Encoding: chunked</code> (hex byte counts per chunk ending in <code>0
+
+</code> for streaming responses whose final size isn't known upfront!).</li>
+</ul>
+<div class="table-wrap"><table><thead><tr><th>Method</th><th>Safe?</th><th>Idempotent?</th><th>Cacheable?</th><th>Backend Semantics &amp; Common Traps</th></tr></thead><tbody><tr><td><code>GET</code></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Fetch resource representation; must have zero state mutation; body ignored by proxies.</td></tr><tr><td><code>HEAD</code></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Identical to GET, returns <strong>headers only</strong> (checks <code>Content-Length</code> / <code>ETag</code> cheaply).</td></tr><tr><td><code>OPTIONS</code></td><td>Yes</td><td>Yes</td><td>No</td><td>Queries allowed methods/headers—powers browser <strong>CORS preflight</strong> checks!</td></tr><tr><td><code>POST</code></td><td>No</td><td><strong>No</strong></td><td>Rarely</td><td>Create new child resource or trigger non-idempotent action (e.g., charge card—needs Idempotency-Key!).</td></tr><tr><td><code>PUT</code></td><td>No</td><td><strong>Yes</strong></td><td>No</td><td><strong>Full replacement</strong> of resource at known URI (repeating PUT yields identical final state).</td></tr><tr><td><code>PATCH</code></td><td>No</td><td>Usually No*</td><td>No</td><td><strong>Partial field update</strong> (e.g., JSON Merge Patch; setting <code>age=25</code> is idempotent, <code>inc=+1</code> is not!).</td></tr><tr><td><code>DELETE</code></td><td>No</td><td><strong>Yes</strong></td><td>No</td><td>Deletes target resource (first call deletes, repeat calls still leave it deleted!).</td></tr></tbody></table></div>
+
+<h3 id="http-status-codes">Essential HTTP Status Codes<a class="heading-anchor" href="#http-status-codes" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Code</th><th>Phrase</th><th>Exact Operational Meaning &amp; Interview Nuance</th></tr></thead><tbody><tr><td><code>200</code> / <code>201</code> / <code>204</code></td><td>OK / Created / No Content</td><td>200 standard success; 201 POST created record (+ <code>Location</code> header); 204 DELETE/PUT succeeded with empty body.</td></tr><tr><td><code>301</code> / <code>308</code></td><td>Permanent Redirect</td><td>Permanently moved (browsers &amp; Google SEO cache target!). 301 can downgrade POST&rarr;GET; <code>308</code> strictly preserves method.</td></tr><tr><td><code>302</code> / <code>307</code></td><td>Temporary Redirect</td><td>Temporary redirect (URL shortener click tracking, OAuth logins). <code>307</code> strictly preserves POST method.</td></tr><tr><td><code>304</code></td><td>Not Modified</td><td>Conditional GET hit! Client's cached copy matches server <code>ETag</code>/<code>Last-Modified</code> &rarr; <strong>0-byte body</strong>!</td></tr><tr><td><code>400</code></td><td>Bad Request</td><td>Malformed JSON, missing required field, invalid schema validation.</td></tr><tr><td><code>401</code> vs <code>403</code></td><td>Unauthorized vs Forbidden</td><td><strong>401:</strong> Unauthenticated—missing/expired credentials (<em>"Who are you?"</em>). <strong>403:</strong> Identity verified, lacks permission (<em>"Not allowed!"</em>).</td></tr><tr><td><code>404</code> / <code>405</code> / <code>409</code></td><td>Not Found / Method / Conflict</td><td>404 missing route/ID; 405 wrong HTTP verb; 409 version/optimistic-lock or duplicate unique key conflict.</td></tr><tr><td><code>429</code></td><td>Too Many Requests</td><td>Client exceeded Rate Limiter quota (include <code>Retry-After</code> header!).</td></tr><tr><td><code>500</code></td><td>Internal Server Error</td><td>Unhandled app exception, null pointer, or DB crash inside upstream code.</td></tr><tr><td><code>502</code> / <code>503</code> / <code>504</code></td><td>Bad GW / Unavailable / Timeout</td><td><strong>502:</strong> Reverse proxy got malformed/reset response from crashed upstream. <strong>503:</strong> Overloaded/maintenance. <strong>504:</strong> Upstream hung past proxy timeout!</td></tr></tbody></table></div>
+
+<h3 id="http-caching-internals">HTTP Caching Internals (<code>Cache-Control</code>, <code>ETag</code> &amp; <code>304</code>)<a class="heading-anchor" href="#http-caching-internals" aria-label="Link to section">#</a></h3>
+<p>HTTP caching slashes server CPU load and delivers sub-millisecond responses by letting browsers and CDNs reuse prior responses safely:</p>
+<ul class="def-list">
+<li><strong>Freshness Policy (<code>Cache-Control</code>):</strong>
+  <ul>
+  <li><code>public</code> vs <code>private</code>: <code>public</code> lets shared CDNs/proxies cache; <code>private</code> limits caching strictly to the user's own browser (mandatory for personalized dashboards!).</li>
+  <li><code>max-age=60</code> vs <code>s-maxage=3600</code>: Browser caches fresh for 60s; shared CDN caches fresh for 3600s.</li>
+  <li><code>no-cache</code> vs <code>no-store</code>: <strong>Critical trap!</strong> <code>no-cache</code> <em>DOES store</em> the asset in cache, but forces revalidation with origin via <code>ETag</code> before using it! <code>no-store</code> forbids storing ANY copy in memory/disk (bank statements, OTPs).</li>
+  <li><code>immutable</code> &amp; <code>stale-while-revalidate=300</code>: Immutable hashed assets (<code>app.9f2a.js</code>) use <code>max-age=31536000, immutable</code>; SWR serves instant slightly-stale cache while asynchronously refreshing in the background!</li>
+  </ul>
+</li>
+<li><strong>Conditional Validation (<code>ETag</code> + <code>If-None-Match</code> &rarr; <code>304</code>):</strong> Once <code>max-age</code> expires, the client sends <code>If-None-Match: "v4a9"</code> (content hash). If unchanged, server skips serialization and returns <strong><code>304 Not Modified</code></strong> with 0 body bytes! (Time-based fallback: <code>Last-Modified</code> / <code>If-Modified-Since</code>; <code>Vary: Accept-Encoding</code> prevents serving Gzip bytes to non-Gzip clients!).</li>
+</ul>
+
+<div class="code-wrap"><div class="code-toolbar"><span>HTTP</span><button type="button" class="copy-btn">Copy</button></div><pre><code># 1. Initial Request -&gt; Server returns asset + ETag fingerprint + Cache-Control policy:
+GET /static/app.js HTTP/1.1
+Host: cdn.example.com
+
+HTTP/1.1 200 OK
+Content-Type: application/javascript
+Content-Length: 48210
+Cache-Control: public, max-age=60, stale-while-revalidate=300
+ETag: &quot;v4a9-8c2f&quot;
+Vary: Accept-Encoding
+
+# 2. After 60s expires, browser revalidates cheaply via If-None-Match:
+GET /static/app.js HTTP/1.1
+Host: cdn.example.com
+If-None-Match: &quot;v4a9-8c2f&quot;
+
+HTTP/1.1 304 Not Modified
+Cache-Control: public, max-age=60
+ETag: &quot;v4a9-8c2f&quot;
+# Body = 0 bytes! Saved 48 KB of bandwidth!</code></pre></div>
+
+<h3 id="http-versions-and-hol-blocking">HTTP/1.0 vs. HTTP/1.1 vs. HTTP/2 vs. HTTP/3 (HOL Blocking Solved)<a class="heading-anchor" href="#http-versions-and-hol-blocking" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Version</th><th>Transport &amp; Wire Format</th><th>Multiplexing &amp; Head-of-Line (HOL) Blocking</th><th>Performance Features</th></tr></thead><tbody><tr><td><strong>HTTP/1.0</strong></td><td>Text over TCP (non-persistent)</td><td>1 TCP handshake + Slow Start per asset; brutal latency!</td><td>Basic headers, no required <code>Host</code></td></tr><tr><td><strong>HTTP/1.1</strong></td><td>Text over TCP (Keep-Alive)</td><td>Reuses 1 socket sequentially; <em>Pipelining</em> failed due to <strong>HTTP HOL Blocking</strong> (slow response #1 stalls #2). Browsers open ~6 TCP sockets/origin.</td><td>Chunked encoding, <code>Host</code> virtual hosting, byte-range requests</td></tr><tr><td><strong>HTTP/2</strong></td><td>Binary Frames over 1 TCP + TLS</td><td>Multiplexes 100+ concurrent Stream IDs over 1 TCP socket (fixes HTTP HOL!), <strong>BUT still suffers TCP HOL Blocking</strong> on 1 lost TCP segment!</td><td><strong>HPACK</strong> header compression, stream priorities, Server Push (largely deprecated)</td></tr><tr><td><strong>HTTP/3</strong></td><td><strong>QUIC over UDP</strong> (port 443)</td><td>Independent reliable streams inside QUIC—1 dropped UDP packet stalls ONLY that single stream, <strong>eliminating TCP HOL Blocking!</strong></td><td>Built-in TLS 1.3 (1-RTT / <strong>0-RTT</strong>), <strong>QPACK</strong>, Wi-Fi&harr;5G Connection ID migration</td></tr></tbody></table></div>
+
+<div class="worked-card"><h4 id="worked-latency-math-loading-30-assets-over-http11-vs-http2-vs-http3">Worked Latency Math: Loading 30 Assets Over HTTP/1.1 vs. HTTP/2 vs. HTTP/3<a class="heading-anchor" href="#worked-latency-math-loading-30-assets-over-http11-vs-http2-vs-http3" aria-label="Link to section">#</a></h4>
+<p>Suppose RTT = <code>100 ms</code>, 30 small assets (JS/CSS/icons) take <code>1 RTT</code> each on server, and packet loss = <code>2%</code> on mobile:</p>
+<ul class="def-list">
+<li><strong>HTTP/1.1 (6 parallel sockets):</strong> First TCP+TLS handshake = <code>2 RTT (200 ms)</code>. Then 30 assets run in 5 batches of 6 = <code>5 RTT (500 ms)</code> &rarr; <code><strong>700+ ms</strong></code> (plus 6 competing Slow Starts!).</li>
+<li><strong>HTTP/2 (1 multiplexed TCP socket):</strong> Handshake = <code>200 ms</code>, then all 30 streams fly concurrently in <code>1 RTT</code> = <code><strong>300 ms</strong></code> cleanly—<em>unless</em> 1 packet drops, stalling all 30 streams in the kernel buffer!</li>
+<li><strong>HTTP/3 (QUIC over UDP):</strong> Combined QUIC+TLS 1.3 handshake = <code>1 RTT (100 ms)</code> (or <code>0 ms</code> repeat!) + all 30 streams concurrently = <code><strong>200 ms</strong></code>, and a lost packet on icon #7 never delays main CSS/JS!</li>
+</ul>
+</div>
+
+<div class="pros-cons-grid"><div class="pros-box"><h4 id="why-http3-shines-on-mobile-edge">✓ Why HTTP/3 Shines on Mobile &amp; Edge<a class="heading-anchor" href="#why-http3-shines-on-mobile-edge" aria-label="Link to section">#</a></h4><ul><li><strong>HTTP/3 (QUIC):</strong> 1-RTT/0-RTT startup, eliminates TCP HOL blocking on lossy 4G/5G/Wi-Fi, seamless Connection ID roaming without reconnecting TLS.</li></ul></div><div class="cons-box"><h4 id="operational-realities-of-quic">✗ Operational Realities of QUIC<a class="heading-anchor" href="#operational-realities-of-quic" aria-label="Link to section">#</a></h4><ul><li><strong>HTTP/3 Trade-Offs:</strong> ~3–5% of strict enterprise/hotel firewalls still block or rate-limit UDP 443 (browsers fall back via <code>Alt-Svc</code> header to HTTP/2!), plus higher CPU per packet in user-space crypto vs kernel TCP hardware offload (TSO/GRO).</li></ul></div></div>
+
+<blockquote class="callout-warn"><span class="callout-label">⚠ Common Misconceptions — HTTP &amp; Caching</span><ul><li><strong>Misconception:</strong> "<code>Cache-Control: no-cache</code> tells browsers not to store the response." <strong>Truth:</strong> <code>no-cache</code> stores it and requires conditional revalidation (<code>ETag</code>); only <strong><code>no-store</code></strong> disables caching!</li><li><strong>Misconception:</strong> "<code>401 Unauthorized</code> means you lack admin permissions." <strong>Truth:</strong> Despite the poor historical RFC name, <code>401</code> means <em>unauthenticated</em> (bad/missing token), whereas <code>403 Forbidden</code> means authenticated but lacking authorization!</li></ul></blockquote>
+
+<details class="qa-card"><summary id="cn-qa-12-1"><span><span class="qa-tag">Conceptual</span>Contrast <code>Cache-Control: no-cache</code>, <code>no-store</code>, and how <code>ETag</code> + <code>304 Not Modified</code> saves bandwidth.</span></summary><div class="qa-card-body"><p><code>no-store</code> prohibits storing any copy anywhere. <code>no-cache</code> allows storing in browser/CDN caches, but forces revalidation before reuse: the client sends <code>If-None-Match: &quot;hash&quot;</code>, and if unchanged, the server replies <code>304 Not Modified</code> with 0 body bytes—refreshing freshness without re-downloading megabytes of assets.</p></div></details>
+<details class="qa-card"><summary id="cn-qa-12-2"><span><span class="qa-tag qa-tag-scenario">Scenario</span>You upgraded an API gateway from HTTP/1.1 to HTTP/2, yet mobile users on flaky trains report worse page freezes than before. Why?</span></summary><div class="qa-card-body"><p><strong>TCP Head-of-Line Blocking!</strong> HTTP/1.1 spread assets across 6 separate TCP sockets, so 1 lost packet stalled only 1/6th of fetches. HTTP/2 funnels everything over ONE TCP socket—so when mobile loss drops 1 segment, the kernel freezes ALL multiplexed streams waiting for retransmission! Switching to <strong>HTTP/3 (QUIC)</strong> solves this.</p></div></details>
+<details class="qa-card"><summary id="cn-qa-12-3"><span><span class="qa-tag qa-tag-trap">Tricky Follow-up</span>Explain the exact difference between <code>PUT</code>, <code>POST</code>, and <code>PATCH</code> in REST API design.</span></summary><div class="qa-card-body"><p><code>POST</code> is non-idempotent creation/action (retrying creates duplicates unless guarded by an Idempotency-Key). <code>PUT</code> is idempotent full replacement of an entire resource at a known URI. <code>PATCH</code> performs a partial modification of specified fields only.</p></div></details>
+<details class="qa-card"><summary id="cn-qa-12-4"><span><span class="qa-tag qa-tag-company">Product Company</span>Behind an Nginx Reverse Proxy, when do clients see <code>502 Bad Gateway</code> vs <code>503 Service Unavailable</code> vs <code>504 Gateway Timeout</code>?</span></summary><div class="qa-card-body"><p><strong>502:</strong> Upstream backend crashed, closed socket abruptly (RST), or returned corrupt HTTP bytes to Nginx. <strong>503:</strong> Nginx/backend itself is overloaded, out of healthy pool instances, or explicitly in maintenance mode. <strong>504:</strong> Upstream accepted the request but took longer than Nginx's <code>proxy_read_timeout</code> (e.g., stuck DB lock).</p></div></details>
+
+<div class="quick-revision-box"><h4 id="quick-revision-notes-key-takeaways">📝 Quick Revision Notes &amp; Key Takeaways<a class="heading-anchor" href="#quick-revision-notes-key-takeaways" aria-label="Link to section">#</a></h4><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem">Fast Memory Checklist:</p><ul style="margin:0 0 12px"><li>Methods: GET/HEAD/OPTIONS = Safe + Idempotent; PUT/DELETE = Idempotent; POST = Neither.</li><li>Caching: <code>no-store</code> = zero cache; <code>no-cache</code> = store + always revalidate via <code>ETag</code>/<code>304</code>.</li><li>HTTP/1.1 = 6 TCP sockets (App HOL); HTTP/2 = 1 TCP socket + binary streams (TCP HOL remains); HTTP/3 = QUIC/UDP (zero HOL).</li></ul><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem;color:var(--success)">Critical Interview Takeaways:</p><ul style="margin:0"><li>Always pair <code>302</code>/<code>307</code> vs <code>301</code>/<code>308</code> intentionally based on redirect caching &amp; POST preservation.</li><li>Use <code>Vary: Accept-Encoding</code> whenever serving Gzip/Brotli compressed cached content.</li></ul></div>
+
+<section class="topic-mcq-section" id="mcqs-topic-cn-12" data-mcq-topic="cn-12" data-mcq-title="12. HTTP Protocol, Status Codes &amp; Evolution"></section>
+
+<hr>
+<h2 id="13-https-and-ssl-tls" class="topic-banner">13. HTTPS, SSL/TLS, Certificates &amp; PKI<a class="heading-anchor" href="#13-https-and-ssl-tls" aria-label="Link to section">#</a></h2>
+
+<div class="topic-prereq-bar"><p><strong>Why it exists:</strong> Plaintext HTTP lets every coffee-shop Wi-Fi sniffer, compromised ISP router, or proxy read passwords and inject malware scripts (MITM). <strong>How it works:</strong> TLS layers asymmetric identity verification + ephemeral key agreement (ECDHE) atop TCP/QUIC, then switches to blazing-fast symmetric encryption (AES-GCM / ChaCha20). <strong>When it matters:</strong> Zero-downtime cert rotation, TLS termination performance, and mTLS microservice security are top backend interview topics.</p><div class="topic-prereq-list"><span class="prereq-pill">Prereq: 12. HTTP Protocol</span><span class="prereq-pill">Prereq: 16. Symmetric vs Asymmetric Crypto</span></div></div>
+
+<figure class="visual-figure"><img src="../assets/diagrams/cn/12-tls-handshake-https.svg" alt="Diagram 6.2 — HTTPS / TLS 1.3 Handshake, CA Chain Verification &amp; Session Encryption" loading="lazy"><figcaption>Diagram 6.2 — HTTPS / TLS 1.3 Handshake, CA Chain Verification &amp; Session Encryption</figcaption></figure>
+
+<h3 id="ssl-tls-and-cryptography">SSL vs. TLS, Hybrid Cryptography &amp; Perfect Forward Secrecy<a class="heading-anchor" href="#ssl-tls-and-cryptography" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>HTTP vs. HTTPS:</strong> HTTPS = HTTP inside TLS (port 443). Delivers <strong>Confidentiality</strong> (encrypted bytes), <strong>Integrity</strong> (AEAD authentication tag prevents tampering), and <strong>Authentication</strong> (X.509 certificate proves server owns domain).</li>
+<li><strong>SSL vs. TLS:</strong> SSL (v1–v3, 1990s) had fatal design flaws (POODLE, BEAST) and is banned everywhere. <strong>TLS 1.2 &amp; TLS 1.3</strong> are the modern IETF standards (<em>"SSL certificate"</em> is just legacy slang for a TLS X.509 cert!).</li>
+<li><strong>Why HTTPS Combines Asymmetric + Symmetric Encryption:</strong>
+  <ul>
+  <li><strong>Asymmetric (RSA, ECDSA, ECDHE):</strong> Public key verifies signatures; Private key signs. Solves authentication and initial secret establishment over an untrusted network—but costs ~100–1000&times; more CPU per byte!</li>
+  <li><strong>Symmetric (AES-256-GCM, ChaCha20-Poly1305):</strong> Single shared secret encrypts/authenticates gigabits per second via hardware CPU AES-NI instructions.</li>
+  <li><strong>Handshake Rule:</strong> Asymmetric crypto verifies identity and derives the ephemeral shared secret; Symmetric crypto encrypts 100% of actual HTTP data!</li>
+  </ul>
+</li>
+<li><strong>Perfect Forward Secrecy (PFS):</strong> In obsolete RSA key exchange, an attacker recording encrypted traffic today could decrypt ALL past sessions years later if they ever steal the server's private key. TLS 1.3 mandates ephemeral <strong>ECDHE</strong> (<code>X25519</code>) per connection—discarding ephemeral keys immediately after the session closes so past traffic stays mathematically unrecoverable forever!</li>
+</ul>
+
+<h3 id="tls-13-handshake-step-by-step">TLS 1.3 Handshake (1-RTT) &amp; Certificate Chain Verification<a class="heading-anchor" href="#tls-13-handshake-step-by-step" aria-label="Link to section">#</a></h3>
+<ol class="step-list">
+<li><strong>1. <code>ClientHello</code> (Client &rarr; Server):</strong> Client sends supported TLS 1.3 cipher suites, random nonce, <strong>SNI (Server Name Indication)</strong> telling shared load balancers which domain cert to serve (e.g. <code>api.stripe.com</code>), ALPN (<code>h2</code> vs <code>http/1.1</code>), AND its predicted ephemeral <strong>ECDHE <code>KeyShare</code></strong> right away (saving a whole RTT vs TLS 1.2!).</li>
+<li><strong>2. <code>ServerHello</code> + Auth + Finish (Server &rarr; Client):</strong> Server picks cipher, sends its own <code>KeyShare</code>—now BOTH sides already hold the shared symmetric secret! Server immediately encrypts the rest of the handshake: <code>EncryptedExtensions</code>, <strong>X.509 Certificate Chain</strong> (Leaf + Intermediate CAs), <strong><code>CertificateVerify</code></strong> (signature over full handshake transcript using Leaf Private Key, proving it actually holds the key!), and <code>Finished</code> HMAC.</li>
+<li><strong>3. Client Verification &amp; Application Data:</strong> Browser checks: (a) domain matches SAN (Subject Alternative Name), (b) timestamps valid, (c) not revoked (<strong>OCSP Stapling</strong>), (d) digital signature chain chains cleanly to an OS pre-installed <strong>Root CA</strong> (Let's Encrypt, DigiCert). Client sends its <code>Finished</code> + encrypted HTTP <code>GET</code> simultaneously! (<strong>1 RTT total</strong> vs 2 RTT in TLS 1.2!)</li>
+<li><strong>0-RTT Resumption &amp; HSTS:</strong> Returning clients can use a Pre-Shared Key (PSK) ticket to send encrypted HTTP <code>GET</code> on flight #1 (0-RTT—only safe for idempotent reads due to replay risk!). <strong>HSTS (<code>Strict-Transport-Security</code>)</strong> tells browsers to never downgrade to plain HTTP port 80 (stopping SSL stripping attacks!).</li>
+</ol>
+
+<div class="code-wrap"><div class="code-toolbar"><span>BASH</span><button type="button" class="copy-btn">Copy</button></div><pre><code>$ openssl s_client -connect google.com:<span class="tok-num">443</span> -tls1_3 -brief
+CONNECTION ESTABLISHED
+Protocol version: TLSv1.<span class="tok-num">3</span>
+Ciphersuite: TLS_AES_256_GCM_SHA384
+Peer certificate: CN=*.google.com
+Hash used: SHA256
+Signature type: ECDSA
+Verification: OK                     <span class="tok-cmt"># Validated up to OS Root CA trust store!</span>
+Server Temp Key: X25519, <span class="tok-num">253</span> bits     <span class="tok-cmt"># Ephemeral ECDHE guarantees Perfect Forward Secrecy!</span></code></pre></div>
+
+<div class="worked-card"><h4 id="worked-scenario-microservice-mutual-tls-mtls-vs-standard-browser-tls">Worked Scenario: Microservice Mutual TLS (mTLS) vs. Standard Browser TLS<a class="heading-anchor" href="#worked-scenario-microservice-mutual-tls-mtls-vs-standard-browser-tls" aria-label="Link to section">#</a></h4>
+<ul class="def-list">
+<li><strong>Standard HTTPS:</strong> Only the <em>server</em> presents an X.509 certificate; the client stays anonymous at the TLS layer (identifying via cookies/JWT later).</li>
+<li><strong>Mutual TLS (mTLS — Zero Trust Mesh):</strong> During Step 2, the server ALSO sends a <code>CertificateRequest</code>! The calling microservice presents its own SPIFFE/X.509 client certificate and signs the transcript—ensuring Service A and Service B cryptographically authenticate each other before even 1 byte of HTTP payload is parsed!</li>
+</ul>
+</div>
+
+<div class="pros-cons-grid"><div class="pros-box"><h4 id="edge-tls-termination">✓ Edge TLS Termination<a class="heading-anchor" href="#edge-tls-termination" aria-label="Link to section">#</a></h4><ul><li><strong>Terminate TLS at Reverse Proxy / LB (Edge):</strong> Offloads heavy ECDHE handshakes from app servers, centralizes cert rotation &amp; WAF inspection, enables L7 HTTP path routing.</li></ul></div><div class="cons-box"><h4 id="plaintext-internal-risk-why-mtls-exists">✗ Plaintext Internal Risk (Why mTLS Exists)<a class="heading-anchor" href="#plaintext-internal-risk-why-mtls-exists" aria-label="Link to section">#</a></h4><ul><li><strong>Edge-Only TLS Risk:</strong> Plaintext HTTP inside the VPC/data center can be sniffed if an internal node is compromised—product companies run <strong>TLS Termination + Re-Encryption (or mTLS)</strong> end-to-end inside Zero Trust clusters!</li></ul></div></div>
+
+<blockquote class="callout-warn"><span class="callout-label">⚠ Common Misconceptions — HTTPS &amp; TLS</span><ul><li><strong>Misconception:</strong> "HTTPS hides which website I am visiting from my ISP." <strong>Truth:</strong> Plain DNS queries, destination IP addresses, and the cleartext <strong>SNI</strong> hostname inside <code>ClientHello</code> expose the domain name (unless Encrypted ClientHello ECH + DoH are active); HTTPS hides the URL path, headers, cookies, and body!</li><li><strong>Misconception:</strong> "When an SSL/TLS certificate expires, TLS silently downgrades to HTTP." <strong>Truth:</strong> Never! Browsers immediately abort the handshake with a hard warning (<code>ERR_CERT_DATE_INVALID</code>) because expired certs fail trust checks.</li></ul></blockquote>
+
+<details class="qa-card"><summary id="cn-qa-13-1"><span><span class="qa-tag">Conceptual</span>How does a browser verify that <code>https://bank.com</code> isn't an attacker's fake server?</span></summary><div class="qa-card-body"><p>The server sends its Leaf + Intermediate Certificate Chain plus a <code>CertificateVerify</code> signature over the handshake hash. The browser checks domain SAN match, valid dates, revocation (OCSP stapling), verifies the CA signature chain back to a pre-installed Root CA public key in the OS trust store, and confirms the server holds the matching private key via the transcript signature.</p></div></details>
+<details class="qa-card"><summary id="cn-qa-13-2"><span><span class="qa-tag qa-tag-scenario">Scenario</span>How does a single Nginx IP (<code>203.0.113.10:443</code>) host 500 different HTTPS domains with 500 separate TLS certificates?</span></summary><div class="qa-card-body"><p><strong>SNI (Server Name Indication)!</strong> Because TLS runs <em>before</em> the HTTP <code>Host</code> header is encrypted/read, the client embeds the target domain name in plaintext inside the TLS <code>ClientHello</code> SNI extension—letting Nginx pick the exact matching certificate before sending <code>ServerHello</code>!</p></div></details>
+<details class="qa-card"><summary id="cn-qa-13-3"><span><span class="qa-tag qa-tag-trap">Tricky Follow-up</span>Why shouldn't TLS 1.3 <code>0-RTT Early Data</code> be enabled on <code>POST /transfer-money</code> endpoints?</span></summary><div class="qa-card-body"><p>TLS 1.3 <code>0-RTT</code> encrypts early payload using a cached session ticket before the server contributes fresh ephemeral randomness (no forward secrecy or anti-replay freshness in flight #1)! An on-path attacker sniffing the encrypted packet can replay it twice, duplicating non-idempotent writes unless blocked!</p></div></details>
+<details class="qa-card"><summary id="cn-qa-13-4"><span><span class="qa-tag qa-tag-company">Product Company</span>Your microservice uses TLS 1.2 RSA key exchange instead of ECDHE. An attacker records 6 months of traffic and compromises the server key today. What happens?</span></summary><div class="qa-card-body"><p>Every single byte of the past 6 months of traffic can be decrypted offline! Without <strong>Perfect Forward Secrecy (ECDHE)</strong>, the static RSA private key decrypts the premaster secret of every past handshake. Ephemeral Diffie-Hellman (mandated in TLS 1.3) prevents this completely.</p></div></details>
+
+<div class="quick-revision-box"><h4 id="quick-revision-notes-key-takeaways-2">📝 Quick Revision Notes &amp; Key Takeaways<a class="heading-anchor" href="#quick-revision-notes-key-takeaways-2" aria-label="Link to section">#</a></h4><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem">Fast Memory Checklist:</p><ul style="margin:0 0 12px"><li>HTTPS = Confidentiality + Integrity + AuthN. Hybrid crypto: Asymmetric auth/key exchange + Symmetric AES/ChaCha20 bulk speed.</li><li>TLS 1.3 = 1-RTT (KeyShare in ClientHello), enforces ECDHE Perfect Forward Secrecy, removes broken RSA/SHA1/SSLv3.</li><li>SNI lets one IP serve multiple domain certs; OCSP Stapling checks revocation without extra client round-trips.</li></ul><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem;color:var(--success)">Critical Interview Takeaways:</p><ul style="margin:0"><li>Expired certs fail hard in browsers and API clients (automate rotation with ACME / Cert-Manager!).</li><li>Zero Trust clusters pair edge TLS with internal mTLS between microservices.</li></ul></div>
+
+<section class="topic-mcq-section" id="mcqs-topic-cn-13" data-mcq-topic="cn-13" data-mcq-title="13. HTTPS, SSL/TLS &amp; Certificates"></section>
+
+<hr>
+<h2 id="14-dns-domain-name-system" class="topic-banner">14. DNS (Domain Name System)<a class="heading-anchor" href="#14-dns-domain-name-system" aria-label="Link to section">#</a></h2>
+
+<div class="topic-prereq-bar"><p><strong>Why it exists:</strong> Humans remember names (<code>api.github.com</code>) while IP routers require 32/128-bit numeric addresses, and cloud servers constantly swap IPs during failover or CDN scaling. <strong>How it works:</strong> A globally distributed tree of Root, TLD, and Authoritative nameservers resolves names hierarchically and caches results via TTLs. <strong>When it matters:</strong> DNS TTL propagation delays, Anycast routing, and CNAME flattening bite almost every production cutover!</p><div class="topic-prereq-list"><span class="prereq-pill">Prereq: 10. Why DNS Uses UDP Port 53 (with TCP Fallback)</span></div></div>
+
+<figure class="visual-figure"><img src="../assets/diagrams/cn/13-dns-resolution-hierarchy.svg" alt="Diagram 6.3 — End-to-End Hierarchical DNS Resolution (Browser -&gt; Resolver -&gt; Root -&gt; TLD -&gt; Authoritative)" loading="lazy"><figcaption>Diagram 6.3 — End-to-End Hierarchical DNS Resolution (Browser -&gt; Resolver -&gt; Root -&gt; TLD -&gt; Authoritative)</figcaption></figure>
+
+<h3 id="dns-resolution-and-queries">End-to-End DNS Lookup (Recursive vs. Iterative Queries)<a class="heading-anchor" href="#dns-resolution-and-queries" aria-label="Link to section">#</a></h3>
+<ol class="step-list">
+<li><strong>1. Local Cache &amp; Hosts Check:</strong> Browser cache &rarr; OS stub resolver cache &rarr; <code>/etc/hosts</code> file &rarr; Local home router DNS cache.</li>
+<li><strong>2. Recursive Query to Resolver (UDP Port 53):</strong> On cache miss, OS fires a <strong>Recursive Query</strong> (flag <code>RD=1</code>: <em>"Do the full search for me and return the final IP!"</em>) to the ISP DNS or public resolver (<code>8.8.8.8</code>, <code>1.1.1.1</code>).</li>
+<li><strong>3. Iterative Query to Root DNS (<code>.</code>):</strong> Resolver checks its cache; if cold, asks one of <strong>13 logical Root Server clusters</strong> (lettered <code>a</code> through <code>m.root-servers.net</code>, replicated across 1,500+ Anycast instances worldwide!). Root replies <em>iteratively</em>: <em>"I don't hold <code>google.com</code>, ask the <code>.com</code> TLD server at X."</em></li>
+<li><strong>4. Iterative Query to TLD Server (<code>.com</code>, <code>.org</code>, <code>.io</code>):</strong> Top-Level Domain server replies iteratively: <em>"Ask Google's Authoritative Nameserver <code>ns1.google.com</code> at Y (glue record!)."</em></li>
+<li><strong>5. Authoritative DNS Server:</strong> Holds the ground-truth DNS zone file! Returns the authoritative <code>A</code> / <code>AAAA</code> IP record + a <strong>TTL</strong> (Time-To-Live in seconds, e.g., <code>300</code>) instructing resolvers how long to cache the answer (and <code>SOA</code> negative TTL for caching missing <code>NXDOMAIN</code>!).</li>
+</ol>
+
+<h3 id="dns-records-and-privacy">DNS Record Types, Security (DNSSEC) &amp; Privacy (DoH / DoT)<a class="heading-anchor" href="#dns-records-and-privacy" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Record Type</th><th>Maps What &rarr; What</th><th>Real-World Example &amp; Engineering Nuance</th></tr></thead><tbody><tr><td><code>A</code></td><td>Hostname &rarr; 32-bit <strong>IPv4</strong></td><td><code>api.site.com &rarr; 203.0.113.10</code></td></tr><tr><td><code>AAAA</code></td><td>Hostname &rarr; 128-bit <strong>IPv6</strong></td><td><code>api.site.com &rarr; 2001:db8::1</code></td></tr><tr><td><code>CNAME</code></td><td>Hostname &rarr; Another <strong>Canonical Hostname</strong></td><td><code>www.app.com &rarr; elb-123.aws.com</code> (needs extra lookup; <strong>illegal at root apex</strong> <code>app.com</code>!)</td></tr><tr><td><code>ALIAS / ANAME</code></td><td>Apex Domain &rarr; Dynamic Hostname</td><td>Non-standard cloud DNS wrapper (Route53/Cloudflare) flattening CNAME into A/AAAA cleanly at root apex.</td></tr><tr><td><code>MX</code></td><td>Domain &rarr; Mail Server Hostname + Priority</td><td><code>10 mail1.google.com</code> (lower priority number tried first!)</td></tr><tr><td><code>NS</code></td><td>Zone &rarr; Authoritative Nameservers</td><td><code>ns1.cloudflare.com</code> (delegates zone authority)</td></tr><tr><td><code>TXT</code></td><td>Hostname &rarr; Arbitrary Text String</td><td>Email SPF/DKIM anti-spam rules, Google/SSL domain ownership verification</td></tr><tr><td><code>PTR</code></td><td>IP Address &rarr; Hostname (Reverse DNS)</td><td><code>34.216.184.93.in-addr.arpa &rarr; example.com</code> (anti-spam &amp; SSH checks)</td></tr><tr><td><code>CAA</code></td><td>Domain &rarr; Permitted Certificate Authorities</td><td><code>0 issue &quot;letsencrypt.org&quot;</code> (blocks rogue CAs from issuing certs for your domain!)</td></tr></tbody></table></div>
+
+<ul class="def-list">
+<li><strong>DNSSEC (DNS Security Extensions):</strong> Traditional DNS packets are unauthenticated—an attacker can poison resolver caches with forged IPs. DNSSEC cryptographically signs every DNS record set (<code>RRSIG</code>) chaining from Root DS records down to the domain's public DNSKEY—preventing silent DNS spoofing/poisoning!</li>
+<li><strong>DoH (DNS over HTTPS — Port 443) vs. DoT (DNS over TLS — Port 853):</strong> Encrypt plaintext UDP port 53 lookups inside TLS so public Wi-Fi snoops and ISPs cannot log every domain you resolve or tamper with answers. <em>DoT</em> uses dedicated port 853 (easy for corporate firewall visibility); <em>DoH</em> blends seamlessly into HTTPS port 443 web traffic!</li>
+</ul>
+
+<div class="code-wrap"><div class="code-toolbar"><span>BASH</span><button type="button" class="copy-btn">Copy</button></div><pre><code>$ dig +trace example.com A
+.                       <span class="tok-num">518400</span>  <span class="tok-kw">IN</span>  NS  a.root-servers.net.   <span class="tok-cmt"># 1. Root Hints</span>
+com.                    <span class="tok-num">172800</span>  <span class="tok-kw">IN</span>  NS  a.gtld-servers.net.   <span class="tok-cmt"># 2. Root refers to .com TLD</span>
+example.com.            <span class="tok-num">172800</span>  <span class="tok-kw">IN</span>  NS  a.iana-servers.net.   <span class="tok-cmt"># 3. TLD refers to Authoritative NS</span>
+example.com.            <span class="tok-num">86400</span>   <span class="tok-kw">IN</span>  A   <span class="tok-num">93.184</span>.<span class="tok-num">216.34</span>         <span class="tok-cmt"># 4. Authoritative NS returns IP + TTL!</span></code></pre></div>
+
+<div class="worked-card"><h4 id="worked-scenario-zero-downtime-bluegreen-migration-using-dns-ttl">Worked Scenario: Zero-Downtime Blue/Green Migration Using DNS TTL<a class="heading-anchor" href="#worked-scenario-zero-downtime-bluegreen-migration-using-dns-ttl" aria-label="Link to section">#</a></h4>
+<ol class="step-list">
+<li><strong>3 Days Before Cutover:</strong> Your production domain <code>api.myapp.com</code> currently has a high <code>TTL = 86400s</code> (24 hours). Lower the TTL down to <code><strong>60s</strong></code> at least 24 hours in advance so old cached entries expire everywhere!</li>
+<li><strong>Cutover Minute:</strong> Flip the <code>A</code> / <code>ALIAS</code> record from Old Load Balancer IP to New Load Balancer IP. Within ~60–120 seconds (accounting for OS/JVM DNS caches!), 99%+ of traffic shifts cleanly!</li>
+<li><strong>Post-Validation:</strong> Keep Old LB running for 1–2 hours to drain straggling clients/stubborn ISPs that ignore low TTLs, then raise TTL back to <code>300–3600s</code>!</li>
+</ol>
+</div>
+
+<div class="pros-cons-grid"><div class="pros-box"><h4 id="high-vs-low-ttl-strengths">✓ High vs. Low TTL Strengths<a class="heading-anchor" href="#high-vs-low-ttl-strengths" aria-label="Link to section">#</a></h4><ul><li><strong>High DNS TTL (e.g. 1–24h):</strong> Massive resolver cache hit rates (~99%+), fast sub-millisecond local hits, protects Authoritative DNS from load spikes.</li><li><strong>Low DNS TTL (e.g. 30–60s):</strong> Rapid failover &amp; blue/green traffic shifting during region outages.</li></ul></div><div class="cons-box"><h4 id="ttl-caching-trade-offs">✗ TTL Caching Trade-Offs<a class="heading-anchor" href="#ttl-caching-trade-offs" aria-label="Link to section">#</a></h4><ul><li><strong>High DNS TTL Risk:</strong> If an IP goes dead during an outage, users keep hitting the dead IP for hours until cached TTL expires!</li><li><strong>Low DNS TTL Cost:</strong> Higher resolver query QPS, extra 20–100 ms cold lookup latency, and buggy clients/Java JVMs sometimes ignore short TTLs anyway!</li></ul></div></div>
+
+<blockquote class="callout-warn"><span class="callout-label">⚠ Common Misconceptions — DNS</span><ul><li><strong>Misconception:</strong> "You can put a <code>CNAME</code> on your root domain <code>example.com</code>." <strong>Truth:</strong> DNS RFCs forbid a <code>CNAME</code> from coexisting with other records like <code>NS</code> and <code>SOA</code> (which every zone apex MUST have)! Use cloud-specific <code>ALIAS</code> / <code>ANAME</code> / Route53 Alias flattening instead.</li><li><strong>Misconception:</strong> "DNS strictly uses UDP port 53 and nothing else." <strong>Truth:</strong> DNS falls back to <strong>TCP port 53</strong> whenever a response exceeds UDP limits (512B / 1232B EDNS0, common with DNSSEC/TXT) or during primary&harr;secondary zone transfers (AXFR)!</li></ul></blockquote>
+
+<details class="qa-card"><summary id="cn-qa-14-1"><span><span class="qa-tag">Conceptual</span>Walk through Recursive vs. Iterative DNS resolution step-by-step when your browser visits an uncached domain.</span></summary><div class="qa-card-body"><p>Browser checks local browser/OS/<code>/etc/hosts</code> caches. On miss, OS sends a <strong>Recursive Query</strong> to its Resolver (<code>8.8.8.8</code>), asking for the final IP. The Resolver then runs <strong>Iterative Queries</strong>: Root server refers to <code>.com</code> TLD &rarr; TLD refers to Authoritative NS &rarr; Authoritative NS returns the final <code>A/AAAA</code> IP + TTL, which the Resolver caches and returns to your OS.</p></div></details>
+<details class="qa-card"><summary id="cn-qa-14-2"><span><span class="qa-tag qa-tag-scenario">Scenario</span>What happens if your corporate DNS servers crash completely? Will open SSH sessions, video calls, and <code>ping 8.8.8.8</code> break?</span></summary><div class="qa-card-body"><p>Active connections, already-established TCP sockets, direct raw IPs (<code>ping 8.8.8.8</code>), and locally cached domains (until TTL hits 0) continue working normally! Only <strong>new hostname-to-IP translations</strong> fail with <code>NXDOMAIN</code> / timeout—which is why monitoring checks should test both raw IPs and domain resolution independently.</p></div></details>
+<details class="qa-card"><summary id="cn-qa-14-3"><span><span class="qa-tag qa-tag-trap">Tricky Follow-up</span>What is the exact difference between an <code>A</code> record and a <code>CNAME</code> record, and why does <code>CNAME</code> cost extra latency?</span></summary><div class="qa-card-body"><p>An <code>A</code> record maps a hostname directly to a 32-bit IPv4 address (1 authoritative answer). A <code>CNAME</code> maps one hostname alias to another hostname (e.g., <code>www.site.com &rarr; edge.cloudfront.net</code>), forcing the resolver to chase a second resolution chain for the canonical target—and cannot sit at the root zone apex.</p></div></details>
+<details class="qa-card"><summary id="cn-qa-14-4"><span><span class="qa-tag qa-tag-company">Product Company</span>How does GeoDNS / Latency-based DNS routing direct European users to Frankfurt and Indian users to Mumbai while sharing one URL?</span></summary><div class="qa-card-body"><p>Authoritative GeoDNS servers (like AWS Route53 or Cloudflare) inspect the incoming Recursive Resolver's IP (or <strong>EDNS Client Subnet ECS</strong> prefix) and dynamically return a different <code>A</code> record pointing to the closest regional Load Balancer/PoP IP—with a short TTL (~60s) for rapid health-checked failover!</p></div></details>
+
+<div class="quick-revision-box"><h4 id="quick-revision-notes-key-takeaways-3">📝 Quick Revision Notes &amp; Key Takeaways<a class="heading-anchor" href="#quick-revision-notes-key-takeaways-3" aria-label="Link to section">#</a></h4><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem">Fast Memory Checklist:</p><ul style="margin:0 0 12px"><li>Hierarchy: Browser/OS Cache &rarr; Recursive Resolver &rarr; Root (<code>.</code>) &rarr; TLD (<code>.com</code>) &rarr; Authoritative NS.</li><li>Records: <code>A</code> (IPv4), <code>AAAA</code> (IPv6), <code>CNAME</code> (alias), <code>MX</code> (mail), <code>NS</code>, <code>TXT</code>, <code>PTR</code> (reverse).</li><li>Security &amp; Privacy: DNSSEC signs records against poisoning; DoH (443) &amp; DoT (853) encrypt DNS lookups.</li></ul><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem;color:var(--success)">Critical Interview Takeaways:</p><ul style="margin:0"><li>Always lower DNS TTL 24h BEFORE migrating server IPs.</li><li>Never put a raw <code>CNAME</code> on a root zone apex (use ALIAS/ANAME flattening).</li></ul></div>
+
+<section class="topic-mcq-section" id="mcqs-topic-cn-14" data-mcq-topic="cn-14" data-mcq-title="14. DNS Resolution &amp; Records"></section>
+
+<hr>
+<h2 id="15-other-application-layer-protocols" class="topic-banner">15. FTP, Email (SMTP/POP3/IMAP), SSH, Telnet, SNMP, NTP, WebSocket &amp; gRPC<a class="heading-anchor" href="#15-other-application-layer-protocols" aria-label="Link to section">#</a></h2>
+
+<div class="topic-prereq-bar"><p><strong>Why they exist:</strong> Beyond web browsers, networks must move bulk files, deliver email asynchronously, securely administer Linux hosts, keep distributed server clocks synchronized, monitor routers, and power real-time streams and microservice RPCs. <strong>How they work:</strong> Specialized L7 protocols optimize for file transfer, store-and-forward mail, encrypted terminal I/O, binary RPC, or persistent frames.</p><div class="topic-prereq-list"><span class="prereq-pill">Prereq: 9. TCP vs UDP</span><span class="prereq-pill">Prereq: 12. HTTP/1.1 &amp; HTTP/2</span></div></div>
+
+<h3 id="core-app-protocols-deep-dive">File Transfer, Email Pipeline, Remote Access, Telemetry &amp; Real-Time RPC<a class="heading-anchor" href="#core-app-protocols-deep-dive" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Protocol &amp; Port</th><th>Transport</th><th>Internal Working &amp; Critical Interview Distinctions</th></tr></thead><tbody><tr><td><strong>FTP</strong> (20, 21)<br>vs <strong>FTPS</strong> / <strong>SFTP</strong> (22)</td><td>TCP</td><td>Uses 2 connections: Control (21) + Data. <strong>Active FTP:</strong> Client opens port &amp; server initiates connection <em>inbound</em> from port 20 (fails behind client NAT/firewalls!). <strong>Passive FTP:</strong> Client initiates BOTH control &amp; data sockets outbound! <strong>SFTP</strong> runs safely over encrypted SSH (port 22)—never use plaintext FTP!</td></tr><tr><td><strong>SMTP</strong> (25 / 587 / 465)</td><td>TCP</td><td><strong>Push protocol</strong> used by mail clients (submission port 587 + TLS) and Mail Transfer Agents (MTAs on 25) to <em>send &amp; relay</em> email after resolving the recipient domain's DNS <code>MX</code> record (authenticated via SPF, DKIM &amp; DMARC).</td></tr><tr><td><strong>POP3</strong> (110/995)<br>vs <strong>IMAP</strong> (143/993)</td><td>TCP</td><td><strong>Pull protocols</strong> to <em>retrieve</em> inbox mail. <strong>POP3</strong> downloads messages locally and typically deletes them from server (bad for multi-device). <strong>IMAP</strong> maintains synced server-side folders, flags (read/starred), and partial header fetching across phone, web, and laptop!</td></tr><tr><td><strong>SSH</strong> (22)<br>vs <strong>Telnet</strong> (23)</td><td>TCP</td><td>Remote shell &amp; encrypted tunneling (<code>ssh -L</code> port forwarding). <strong>SSH</strong> uses asymmetric host verification + key/password auth + symmetric encryption; <strong>Telnet</strong> sends every keystroke &amp; root password in cleartext (only ever used historically for quick raw TCP port debug)!</td></tr><tr><td><strong>SNMP</strong> (161/162)</td><td>UDP</td><td>Simple Network Management Protocol polls router/switch hardware counters (OIDs inside MIB trees on 161) and receives async failure alerts (SNMP Traps on 162).</td></tr><tr><td><strong>NTP</strong> (123)</td><td>UDP</td><td>Network Time Protocol aligns distributed server clocks across hierarchical <strong>Stratum</strong> levels (atomic/GPS Stratum 0 &rarr; Stratum 1 &rarr; servers) within milliseconds. Vital: clock skew breaks TLS cert checks, JWT expiry, TOTP, and distributed DB ordering!</td></tr><tr><td><strong>WebSocket</strong> (80/443)</td><td>TCP</td><td>Upgrades an HTTP/1.1 connection via <code>101 Switching Protocols</code> into a persistent full-duplex frame tunnel (client-to-server frames are XOR-masked to prevent proxy cache poisoning!). Ideal for chat, collaborative docs, live tickers.</td></tr><tr><td><strong>gRPC</strong> (HTTP/2)</td><td>TCP</td><td>Google RPC framework pairing strict <code>.proto</code> IDL contracts + compact binary <strong>Protocol Buffers</strong> + <strong>HTTP/2 multiplexing</strong> (unary, server-streaming, client-streaming, bidirectional streaming!).</td></tr></tbody></table></div>
+
+<div class="code-wrap"><div class="code-toolbar"><span>HTTP</span><button type="button" class="copy-btn">Copy</button></div><pre><code>GET /ws/ticks HTTP/1.1
+Host: stream.exchange.com
+Upgrade: websocket
+Connection: Upgrade
+Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==
+Sec-WebSocket-Version: 13
+
+HTTP/1.1 101 Switching Protocols
+Upgrade: websocket
+Connection: Upgrade
+Sec-WebSocket-Accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=
+# TCP socket now transitions from HTTP request/response into full-duplex binary frames!</code></pre></div>
+
+<div class="pros-cons-grid"><div class="pros-box"><h4 id="modern-protocol-choices">✓ Modern Protocol Choices<a class="heading-anchor" href="#modern-protocol-choices" aria-label="Link to section">#</a></h4><ul><li><strong>IMAP:</strong> Seamless multi-device sync (laptop/mobile/web) with server-side search &amp; folder state.</li><li><strong>SFTP / SSH:</strong> Single firewall port (22), full cryptographic encryption, public-key auth.</li></ul></div><div class="cons-box"><h4 id="legacy-pitfalls">✗ Legacy Pitfalls<a class="heading-anchor" href="#legacy-pitfalls" aria-label="Link to section">#</a></h4><ul><li><strong>POP3:</strong> Ties emails to one downloaded device (though saves server mailbox quota).</li><li><strong>Plain FTP / Telnet:</strong> Cleartext credentials trivially sniffed; Active FTP breaks behind NATs.</li></ul></div></div>
+
+<blockquote class="callout-warn"><span class="callout-label">⚠ Common Misconceptions — App Protocols</span><ul><li><strong>Misconception:</strong> "FTPS and SFTP are the same thing." <strong>Truth:</strong> <strong>FTPS</strong> is legacy FTP wrapped in TLS (still uses clunky dual ports!), whereas <strong>SFTP</strong> is a completely different single-port subsystem running natively over <strong>SSH port 22</strong>—much cleaner behind firewalls!</li><li><strong>Misconception:</strong> "SMTP delivers emails directly into your phone inbox." <strong>Truth:</strong> SMTP only <em>pushes</em> mail to the recipient's mail server; your phone uses <strong>IMAP</strong> (or POP3 / proprietary HTTPS API) to pull and read it!</li></ul></blockquote>
+
+<details class="qa-card"><summary id="cn-qa-15-1"><span><span class="qa-tag">Conceptual</span>Why does Active FTP fail behind modern home NATs/firewalls while Passive FTP succeeds?</span></summary><div class="qa-card-body"><p>In <strong>Active FTP</strong>, the client connects outbound to server port 21, sends a <code>PORT</code> command, and the <em>server tries to initiate a brand-new inbound TCP connection</em> back to the client—which NAT routers and stateful firewalls drop! In <strong>Passive FTP</strong>, the server opens a listening high port (<code>PASV</code>) and the client initiates BOTH control and data sockets outbound cleanly.</p></div></details>
+<details class="qa-card"><summary id="cn-qa-15-2"><span><span class="qa-tag qa-tag-scenario">Scenario</span>A distributed microservice cluster suffers sudden TLS handshake failures and Kafka/Cassandra anomalies after a datacenter power event. Which UDP protocol should you inspect first?</span></summary><div class="qa-card-body"><p><strong>NTP (Network Time Protocol, UDP 123)!</strong> If server clocks drift forward or backward significantly, valid TLS certificates appear expired/not-yet-valid, JWTs fail validation, Kerberos tickets reject, and last-write-wins distributed DB timestamps corrupt order!</p></div></details>
+<details class="qa-card"><summary id="cn-qa-15-3"><span><span class="qa-tag qa-tag-trap">Tricky Follow-up</span>Why did WebSocket use an HTTP Upgrade handshake on port 80/443 instead of defining its own brand-new TCP protocol on port 9000?</span></summary><div class="qa-card-body"><p>Firewall &amp; Proxy Compatibility! Corporate firewalls and public Wi-Fi proxies routinely block arbitrary non-80/443 TCP ports—yet universally permit HTTP/HTTPS. Upgrading via HTTP <code>101 Switching Protocols</code> lets WebSockets traverse existing web infrastructure and TLS termination cleanly.</p></div></details>
+
+<div class="quick-revision-box"><h4 id="quick-revision-notes-key-takeaways-4">📝 Quick Revision Notes &amp; Key Takeaways<a class="heading-anchor" href="#quick-revision-notes-key-takeaways-4" aria-label="Link to section">#</a></h4><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem">Fast Memory Checklist:</p><ul style="margin:0 0 12px"><li>FTP: Active (server connects back) vs Passive (client opens both); SFTP runs over SSH port 22.</li><li>Email: SMTP (push/relay) + MX lookup &rarr; IMAP (server-synced multi-device pull) or POP3 (download &amp; delete).</li><li>NTP (UDP 123) syncs clocks; SNMP (UDP 161/162) monitors devices; WebSocket upgrades HTTP via 101; gRPC = Protobuf + HTTP/2.</li></ul><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem;color:var(--success)">Critical Interview Takeaways:</p><ul style="margin:0"><li>Never deploy plaintext FTP or Telnet in production—always enforce SFTP and SSH.</li><li>Client-to-server WebSocket frames are masked to prevent broken HTTP intermediaries from caching bogus streams.</li></ul></div>
+
+<section class="topic-mcq-section" id="mcqs-topic-cn-15" data-mcq-topic="cn-15" data-mcq-title="15. FTP, Email, SSH, NTP, WebSocket &amp; gRPC"></section>
+
+      </article>
+      <nav class="pager-nav">
+        <a class="pager-card prev" href="./05-transport-layer-tcp-udp.html"><span class="pager-label">&larr; Previous</span><span class="pager-title">5. TCP, UDP &amp; Congestion Control</span></a>
+        <a class="pager-card next" href="./07-network-security.html"><span class="pager-label">Next &rarr;</span><span class="pager-title">7. Network Security &amp; Attacks</span></a>
+      </nav>
+    </main>
+    <aside class="toc-rail">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-list">
+        <li class="toc-h2"><a href="#12-http-hypertext-transfer-protocol">12. HTTP: Wire Anatomy, Methods, Status Codes, Caching &amp; Evolution</a></li>
+<li class="toc-h3"><a href="#http-request-response-and-methods">HTTP Wire Anatomy, Framing &amp; Methods</a></li>
+<li class="toc-h3"><a href="#http-status-codes">Essential HTTP Status Codes</a></li>
+<li class="toc-h3"><a href="#http-caching-internals">HTTP Caching Internals (Cache-Control, ETag &amp; 304)</a></li>
+<li class="toc-h3"><a href="#http-versions-and-hol-blocking">HTTP/1.0 vs. HTTP/1.1 vs. HTTP/2 vs. HTTP/3 (HOL Blocking Solved)</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-cn-12">📝 Practice MCQs (12)</a></li>
+<li class="toc-h2"><a href="#13-https-and-ssl-tls">13. HTTPS, SSL/TLS, Certificates &amp; PKI</a></li>
+<li class="toc-h3"><a href="#ssl-tls-and-cryptography">SSL vs. TLS, Hybrid Cryptography &amp; Perfect Forward Secrecy</a></li>
+<li class="toc-h3"><a href="#tls-13-handshake-step-by-step">TLS 1.3 Handshake (1-RTT) &amp; Certificate Chain Verification</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-cn-13">📝 Practice MCQs (13)</a></li>
+<li class="toc-h2"><a href="#14-dns-domain-name-system">14. DNS (Domain Name System)</a></li>
+<li class="toc-h3"><a href="#dns-resolution-and-queries">End-to-End DNS Lookup (Recursive vs. Iterative Queries)</a></li>
+<li class="toc-h3"><a href="#dns-records-and-privacy">DNS Record Types, Security (DNSSEC) &amp; Privacy (DoH / DoT)</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-cn-14">📝 Practice MCQs (14)</a></li>
+<li class="toc-h2"><a href="#15-other-application-layer-protocols">15. FTP, Email (SMTP/POP3/IMAP), SSH, Telnet, SNMP, NTP, WebSocket &amp; gRPC</a></li>
+<li class="toc-h3"><a href="#core-app-protocols-deep-dive">File Transfer, Email Pipeline, Remote Access, Telemetry &amp; Real-Time RPC</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-cn-15">📝 Practice MCQs (15)</a></li>
+      </ul>
+    </aside>
+  </div>
+  <script src="../assets/search-index.js"></script>
+  <script src="../assets/data/mcqs-cn.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

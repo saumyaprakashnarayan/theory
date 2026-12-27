@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 1: OOP Foundations for LLD &amp; SOLID Principles | Low-Level Design | SDE Mastery Book</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-root-prefix="../" data-subject="lld">
+  <div id="read-progress"></div>
+<header class="topbar">
+  <div class="topbar-left">
+    <button id='menu-toggle' class='icon-btn menu-toggle' type='button'>☰ Menu</button>
+    <a class="brand" href="../index.html">
+      <span class="brand-badge">CS</span>
+      <span>SDE Mastery Book</span>
+    </a>
+    <nav class="topbar-nav">
+      <a class="nav-pill " href="../index.html">All 7 Subjects</a>
+      <a class="nav-pill " href="../lld/index.html">LLD Index</a>
+      <a class="nav-pill " href="../practice.html?subject=lld">Practice Bank</a>
+      <a class="nav-pill hide-mobile " href="../diagrams.html?subject=lld">Visual Diagrams</a>
+      <a class="nav-pill hide-mobile " href="../revision.html">Revision Hub</a>
+    </nav>
+  </div>
+  <div class="topbar-controls">
+    <button id="search-open-btn" class="icon-btn" type="button" title="Quick Search Across All 7 Subjects (Ctrl+K or /)">Search (/)</button>
+    <button id="font-dec" class="icon-btn" type="button" title="Decrease font size">A-</button>
+    <button id="font-inc" class="icon-btn" type="button" title="Increase font size">A+</button>
+    <button id="theme-toggle" class="icon-btn" type="button" title="Switch color mode">☀ Light</button>
+    <button id="focus-toggle" class="icon-btn" type="button" title="Toggle focus reading mode (F)">Focus (F)</button>
+  </div>
+</header>
+<div id="search-modal-backdrop" class="search-modal-backdrop">
+  <div class="search-modal">
+    <div class="search-modal-head">
+      <span>🔎</span>
+      <input id="search-modal-input" class="search-modal-input" type="text" placeholder="Search any topic across OS, CN, DBMS, OOP, LLD, HLD, DSA... (Esc to close)">
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</div>
+  <div class="study-shell">
+    <aside id="sidebar" class="sidebar">
+  <div class="sidebar-section-title">Switch Subject</div>
+  <div class="subject-switcher-pills"><a class="subj-chip " href="../os/index.html" title="Operating Systems">OS</a><a class="subj-chip " href="../cn/index.html" title="Computer Networks">CN</a><a class="subj-chip " href="../dbms/index.html" title="Database Management Systems">DBMS</a><a class="subj-chip " href="../oop/index.html" title="Object-Oriented Programming">OOP</a><a class="subj-chip active" href="../lld/index.html" title="Low-Level Design">LLD</a><a class="subj-chip " href="../hld/index.html" title="High-Level System Design">HLD</a><a class="subj-chip " href="../dsa/index.html" title="Data Structures &amp; Algorithms">DSA</a></div>
+  <div class="sidebar-section-title">LLD Navigation</div>
+  <a class="sidebar-link" href="../index.html"><span>📚 All 7 Subjects Home</span></a>
+  <a class="sidebar-link" href="./index.html"><span>📖 LLD Subject &amp; Topic Index</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=lld#mcqs-section"><span>📝 LLD MCQs</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=lld#interview-section"><span>💬 LLD Interview Qs</span></a>
+  <a class="sidebar-link" href="../diagrams.html?subject=lld"><span>🎨 LLD Visual Diagrams</span></a>
+  <div class="sidebar-section-title">Chapters (1–10)</div>
+  <a class="sidebar-link active" href="./01-oop-for-lld-and-solid.html"><span>1. OOP Foundations &amp; SOLID</span><span class="done-dot" data-phase-dot="lld:1"></span></a><a class="sidebar-link " href="./02-uml-diagrams-and-modeling.html"><span>2. UML Diagrams &amp; Modeling</span><span class="done-dot" data-phase-dot="lld:2"></span></a><a class="sidebar-link " href="./03-creational-design-patterns.html"><span>3. Creational Design Patterns</span><span class="done-dot" data-phase-dot="lld:3"></span></a><a class="sidebar-link " href="./04-structural-design-patterns.html"><span>4. Structural Design Patterns</span><span class="done-dot" data-phase-dot="lld:4"></span></a><a class="sidebar-link " href="./05-behavioral-design-patterns.html"><span>5. Behavioral Design Patterns</span><span class="done-dot" data-phase-dot="lld:5"></span></a><a class="sidebar-link " href="./06-java-collections-and-concurrency-for-lld.html"><span>6. Java Collections &amp; Concurrency</span><span class="done-dot" data-phase-dot="lld:6"></span></a><a class="sidebar-link " href="./07-beginner-lld-case-studies.html"><span>7. Beginner LLD Case Studies (8)</span><span class="done-dot" data-phase-dot="lld:7"></span></a><a class="sidebar-link " href="./08-intermediate-lld-case-studies.html"><span>8. Intermediate LLD Case Studies (10)</span><span class="done-dot" data-phase-dot="lld:8"></span></a><a class="sidebar-link " href="./09-advanced-lld-case-studies.html"><span>9. Advanced LLD Systems (12)</span><span class="done-dot" data-phase-dot="lld:9"></span></a><a class="sidebar-link " href="./10-architecture-testing-and-roadmap.html"><span>10. Architecture, Testing &amp; Roadmap</span><span class="done-dot" data-phase-dot="lld:10"></span></a>
+</aside>
+    <main class="doc-main">
+      <div class="doc-header-bar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <a class="nav-pill" href="./index.html">&larr; LLD Index</a>
+          <span class="badge badge-vhigh">Priority: P0 — Must Know</span>
+          <a class="nav-pill" href="../practice.html?subject=lld&amp;phase=lld:1#mcqs-section">Practice Ch.1 Qs &rarr;</a>
+        </div>
+        <button type="button" class="phase-complete-btn" data-toggle-phase="lld:1">○ Mark Completed</button>
+      </div>
+      <article class="doc-content">
+        <h1 id="chapter-1-oop-foundations-for-lld-solid-principles">Chapter 1: OOP Foundations for LLD &amp; SOLID Principles</h1>
+<p><strong>Priority:</strong> P0 — Must Know &nbsp;&bull;&nbsp; <strong>Core Goal:</strong> Transform textbook OOP syntax into modular, extensible Low-Level Design architectures governed by clean relationships and SOLID principles.</p>
+<hr>
+<figure class="visual-figure"><img src="../assets/illustrations/hero-lld-architecture.jpg" alt="Visual Concept — Clean Modular Low-Level Design Components &amp; Pattern Bricks" loading="lazy"><figcaption>Visual Concept — Clean Modular Low-Level Design Components &amp; Pattern Bricks</figcaption></figure><h2 id="lld-1-oop-design-foundations" class="topic-banner">1. OOP Foundations for LLD: Classes, Pillars, Relationships &amp; Architectural Hygiene<a class="heading-anchor" href="#lld-1-oop-design-foundations" aria-label="Link to section">#</a></h2><div class="topic-prereq-bar"><p><strong>Why this matters:</strong> High-Level Design (HLD) draws boxes for servers, caches, and databases; Low-Level Design (LLD) decides what lives <em>inside</em> a service—how classes, interfaces, constructors, and object collaborations evolve without turning into an unmaintainable ball of mud. <strong>How it works:</strong> By combining strict encapsulation, interface-based contracts, object composition, and Dependency Injection, components become independently testable and swappable. <strong>When to apply:</strong> In every single class you write during machine coding and production backend engineering.</p><div class="topic-prereq-list"><span class="prereq-pill">Prereq: Java Syntax Basics</span><span class="prereq-pill">Prereq: Methods & Access Control</span></div></div><blockquote class="callout-analogy"><span class="callout-label">Real-World Analogy — Lego Sockets vs. Welded Metal Frame</span><p>If you weld wheels, chassis, and engine blocks directly together (<strong>tight coupling / rigid inheritance</strong>), upgrading from petrol to electric requires cutting apart the entire vehicle. Building standardized snap-on sockets (<strong>programming to interfaces + composition + Dependency Injection</strong>) lets you unplug an engine module and snap in an electric motor in minutes without touching the chassis.</p></blockquote><h3 id="lld-1-classes-lifecycle-this-super">1.1 Classes, Objects, Lifecycle, <code>this</code> &amp; <code>super</code><a class="heading-anchor" href="#lld-1-classes-lifecycle-this-super" aria-label="Link to section">#</a></h3><p>A <strong>Class</strong> is a compile-time blueprint (loaded once into JVM Metaspace) specifying data fields and methods; an <strong>Object (Instance)</strong> is a live runtime entity allocated on the Heap with its own <em>State</em> (field values), <em>Behavior</em> (methods), and <em>Identity</em> (unique Heap reference). Understanding constructor chaining and keyword mechanics prevents subtle initialization bugs during LLD modeling:</p><ul class="def-list"><li><strong>Instance vs. <code>static</code> Members:</strong> Instance variables belong to each object on the Heap (100 <code>ParkingTicket</code> objects = 100 independent timestamps). <code>static</code> variables belong to the Class blueprint once (e.g., a shared sequence counter or constant rate table). Static methods cannot reference instance fields or <code>this</code> because no object receiver exists.</li><li><strong>Constructors &amp; Initialization Order:</strong> Default (no-arg), parameterized, and overloaded constructors enforce required invariants before an object becomes usable. When instantiating a subclass, Java executes in strict order: (1) Parent <code>static</code> init (once per classload) &rarr; (2) Child <code>static</code> init &rarr; (3) Parent instance fields/blocks &amp; <code>super(...)</code> constructor &rarr; (4) Child instance fields/blocks &amp; child constructor body.</li><li><strong><code>this</code> Keyword (4 Concrete Roles):</strong> (a) Disambiguates shadowed parameter names (<code>this.userId = userId;</code>); (b) Chains constructors cleanly (<code>this(id, "DEFAULT");</code>—must be line 1); (c) Passes the active instance to an external collaborator or Observer registry (<code>notifier.register(this);</code>); (d) Returns the current object in fluent Builder setters (<code>return this;</code>).</li><li><strong><code>super</code> Keyword (2 Concrete Roles):</strong> (a) Invokes a specific parent constructor (<code>super(vehicleId);</code>) so inherited invariants initialize safely; (b) Calls the parent's overridden method implementation when extending rather than replacing parent logic (<code>super.calculateFee(hours) + evCharge;</code>).</li><li><strong>Object Lifecycle:</strong> Class loading &rarr; Heap TLAB allocation &rarr; Zeroing fields &rarr; Constructor chain execution &rarr; Active message passing &rarr; Unreachability &rarr; Garbage Collection reclamation.</li></ul><h3 id="lld-1-four-pillars-and-casting">1.2 The Four OOP Pillars Applied to LLD + Upcasting &amp; Downcasting<a class="heading-anchor" href="#lld-1-four-pillars-and-casting" aria-label="Link to section">#</a></h3><ul class="def-list"><li><strong>Encapsulation (Invariant Guardian):</strong> Bundle state and the rules mutating that state together behind <code>private</code> fields and validated <code>public</code>/<code>protected</code> methods. <em>Encapsulation vs. Data Abstraction:</em> Encapsulation hides internal representation and enforces invariants (e.g., forbidding negative balance or returning <code>Collections.unmodifiableList(items)</code> instead of leaking a raw mutable list); Abstraction hides implementation complexity behind a simpler behavioral contract.</li><li><strong>Abstraction (Abstract Class vs. Interface):</strong> An <code>abstract class</code> models a partial template sharing common state/fields and helper code with tight relatives (e.g., <code>abstract class BaseNotification { protected final Instant createdAt; }</code>). An <code>interface</code> defines a pure behavioral capability role (<code>Payable</code>, <code>Retryable</code>) supporting multiple implementation and Java 8+ <code>default</code>/<code>static</code> helpers. Always prefer interfaces for capability contracts across unrelated classes!</li><li><strong>Inheritance (Single, Multilevel, Hierarchical &amp; Why No Multiple Class Inheritance):</strong> Subclasses reuse and specialize parent behavior (<code>Car extends Vehicle</code> = <strong>IS-A</strong>). Java forbids extending multiple concrete classes (<code>class Hybrid extends Car, Boat</code>) to avoid the <strong>Diamond Problem</strong> (ambiguous field copies and conflicting superclass method implementations). Java permits implementing multiple interfaces safely because interfaces carry no instance state!</li><li><strong>Polymorphism (Static vs. Dynamic Binding &amp; Covariant Returns):</strong> <em>Compile-time (Static Binding)</em> resolves overloaded methods (<code>pay(double)</code> vs <code>pay(double, Currency)</code>) from argument types at compile time. <em>Runtime (Dynamic Method Dispatch)</em> invokes the concrete subclass override based on the actual Heap object at runtime (<code>Payment p = new UpiPayment(); p.pay(500);</code>). Overriding subclasses may also narrow the return type (<strong>Covariant Return Type</strong>: parent returns <code>Transport</code>, child returns <code>Truck</code>).</li><li><strong>Upcasting vs. Safe Downcasting:</strong> <em>Upcasting</em> (<code>Vehicle v = new Car();</code>) widens a subtype reference to its parent contract—always safe and automatic, enabling polymorphic collections (<code>List&lt;Vehicle&gt;</code>). <em>Downcasting</em> (<code>(Car) v</code>) narrows back to access subclass-only APIs and throws <code>ClassCastException</code> if <code>v</code> actually holds a <code>Truck</code>! Always guard with Java 16+ Pattern Matching: <code>if (v instanceof Car c) { c.openTrunk(); }</code>—and treat frequent <code>instanceof</code> chains as an immediate code smell screaming for polymorphic methods!</li></ul><h3 id="lld-1-relationships-and-composition">1.3 The 5 Class Relationships (IS-A vs. HAS-A) &amp; Composition Over Inheritance<a class="heading-anchor" href="#lld-1-relationships-and-composition" aria-label="Link to section">#</a></h3><div class="table-wrap"><table><thead><tr><th>Relationship</th><th>Notation / Strength</th><th>Lifecycle Ownership</th><th>Real-World LLD Example &amp; Java Field</th></tr></thead><tbody><tr><td><strong>Inheritance (IS-A)</strong></td><td>Solid + hollow triangle</td><td>Static compile-time hierarchy</td><td><code>Car extends Vehicle</code> (Car IS-A Vehicle)</td></tr><tr><td><strong>Association</strong></td><td>Solid line (peer link)</td><td>Independent lifecycles; peers interact</td><td><code>Teacher</code> holds references to <code>Student</code>s</td></tr><tr><td><strong>Aggregation (Weak HAS-A)</strong></td><td>Hollow diamond</td><td>Contained part survives if container is deleted</td><td><code>Department</code> has <code>List&lt;Professor&gt;</code>; deleting Dept keeps Professors</td></tr><tr><td><strong>Composition (Strong HAS-A)</strong></td><td>Filled diamond</td><td>Parent owns and destroys children's lifecycle</td><td><code>House</code> creates/owns <code>List&lt;Room&gt;</code>; <code>Order</code> owns <code>OrderItem</code>s</td></tr><tr><td><strong>Dependency (Uses-A)</strong></td><td>Dashed open arrow</td><td>Transient method param / local variable only</td><td><code>OrderService.checkout(PaymentService ps)</code></td></tr></tbody></table></div><p><strong>Why Favor Composition Over Inheritance?</strong> Inheritance exposes parent internals to children (<strong>Fragile Base Class</strong>—editing a parent helper can break subclasses silently), locks behavior statically at compile time, and causes combinatorial subclass explosion (<code>CoffeeWithMilk</code>, <code>CoffeeWithMilkAndSoy</code>, <code>DecafWithMilkAndSoy</code>). <strong>Composition (HAS-A)</strong> injects interchangeable roles at runtime (<code>CoffeeDecorator</code> or <code>PricingStrategy</code>), honoring encapsulation and runtime flexibility.</p><h3 id="lld-1-hygiene-di-ioc-immutability-copy">1.4 Coupling, Cohesion, DI/IoC/DIP Triangle, Immutability, Copying &amp; Law of Demeter<a class="heading-anchor" href="#lld-1-hygiene-di-ioc-immutability-copy" aria-label="Link to section">#</a></h3><ul class="def-list"><li><strong>High Cohesion &amp; Loose Coupling:</strong> <em>Cohesion</em> measures how tightly focused the responsibilities inside one class are (aim High: <code>InvoiceCalculator</code> handles only pricing math). <em>Coupling</em> measures how much one module depends on another's concrete internals (aim Loose: depend only on slim interfaces).</li><li><strong>DIP vs. DI vs. IoC Clarified:</strong> <strong>DIP (Dependency Inversion Principle)</strong> is the architectural rule: high-level business policy depends on abstractions, not concrete tools. <strong>DI (Dependency Injection)</strong> is the wiring technique: passing collaborators into a class via Constructor (best—enables <code>private final</code> fields!), Setter (optional dependencies), or Field injection (avoid—hides dependencies from plain tests). <strong>IoC (Inversion of Control)</strong> is the broader architectural shift where an external assembler or framework container (Spring IoC) constructs and wires objects rather than business classes calling <code>new</code> internally.</li><li><strong>Object Immutability:</strong> Make Value Objects (<code>Money</code>, <code>Coordinate</code>, <code>DateRange</code>) immutable: mark class <code>final</code>, make all fields <code>private final</code>, omit setters, validate inside constructor, and make <strong>defensive copies</strong> of any mutable collections passed in or returned (<code>List.copyOf(items)</code>). Immutable objects are automatically thread-safe and safe <code>HashMap</code> keys!</li><li><strong>Shallow Copy vs. Deep Copy &amp; Cloning:</strong> <em>Shallow copy</em> duplicates primitive fields and copies object references verbatim—so mutating a nested list inside the clone mutates the original! Java's legacy <code>Object.clone()</code> defaults to shallow copying, skips constructors, and requires awkward checked <code>CloneNotSupportedException</code> boilerplate. Prefer explicit <strong>Copy Constructors</strong> or static <code>copyOf()</code> factories that recursively copy nested mutable collections (<strong>Deep Copy</strong>).</li><li><strong>Law of Demeter ("Talk Only to Immediate Friends"):</strong> Avoid train-wreck navigation chains like <code>order.getCustomer().getWallet().getPrimaryCard().deduct(amt)</code>, which couples callers to 4 internal classes! Instead, expose semantic domain methods: <code>order.charge(amt)</code> or <code>customer.pay(amt)</code>.</li></ul><div class="worked-card"><h4 id="worked-oop-hygiene">Worked Java Example: Immutable Value Object, Deep Copy Constructor, Safe Pattern-Match &amp; Constructor DI<a class="heading-anchor" href="#worked-oop-hygiene" aria-label="Link to section">#</a></h4><p>Notice how every hygienic rule works together below: <code>Money</code> is an immutable Value Object, <code>Playlist</code> copies its song list deeply, <code>PaymentProcessor</code> uses Constructor DI + runtime polymorphism, and <code>applyPerk</code> demonstrates safe Java pattern-matching downcasting:</p><div class="code-wrap"><div class="code-toolbar"><span>JAVA</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-kw">import</span> java.math.BigDecimal;
+<span class="tok-kw">import</span> java.util.<span class="tok-type">ArrayList</span>;
+<span class="tok-kw">import</span> java.util.Collections;
+<span class="tok-kw">import</span> java.util.<span class="tok-type">List</span>;
+<span class="tok-kw">import</span> java.util.Objects;
+
+<span class="tok-cmt">// 1. Immutable Value Object</span>
+<span class="tok-kw">final</span> <span class="tok-kw">class</span> Money {
+    <span class="tok-kw">private</span> <span class="tok-kw">final</span> BigDecimal amount;
+    <span class="tok-kw">private</span> <span class="tok-kw">final</span> <span class="tok-type">String</span> currency;
+
+    <span class="tok-kw">public</span> Money(BigDecimal amount, <span class="tok-type">String</span> currency) {
+        <span class="tok-kw">if</span> (amount == null || amount.signum() &lt; <span class="tok-num">0</span>) {
+            <span class="tok-kw">throw</span> <span class="tok-kw">new</span> IllegalArgumentException(<span class="tok-str">&quot;Amount must be non-negative&quot;</span>);
+        }
+        <span class="tok-kw">this</span>.amount = amount;
+        <span class="tok-kw">this</span>.currency = Objects.requireNonNull(currency);
+    }
+    <span class="tok-kw">public</span> BigDecimal getAmount() { <span class="tok-kw">return</span> amount; }
+    <span class="tok-kw">public</span> <span class="tok-type">String</span> getCurrency() { <span class="tok-kw">return</span> currency; }
+    <span class="tok-kw">public</span> Money add(Money other) {
+        <span class="tok-kw">if</span> (!currency.equals(other.currency)) <span class="tok-kw">throw</span> <span class="tok-kw">new</span> IllegalArgumentException(<span class="tok-str">&quot;Currency mismatch&quot;</span>);
+        <span class="tok-kw">return</span> <span class="tok-kw">new</span> Money(<span class="tok-kw">this</span>.amount.add(other.amount), currency);
+    }
+}
+
+<span class="tok-cmt">// 2. Deep Copy via Copy Constructor (vs Shallow Clone bug)</span>
+<span class="tok-kw">class</span> Song {
+    <span class="tok-type">String</span> title;
+    Song(<span class="tok-type">String</span> title) { <span class="tok-kw">this</span>.title = title; }
+    Song(Song other) { <span class="tok-kw">this</span>.title = other.title; } <span class="tok-cmt">// Copy constructor</span>
+}
+
+<span class="tok-kw">class</span> Playlist {
+    <span class="tok-kw">private</span> <span class="tok-kw">final</span> <span class="tok-type">String</span> name;
+    <span class="tok-kw">private</span> <span class="tok-kw">final</span> <span class="tok-type">List</span>&lt;Song&gt; songs; <span class="tok-cmt">// Aggregation / owned list copy</span>
+
+    <span class="tok-kw">public</span> Playlist(<span class="tok-type">String</span> name, <span class="tok-type">List</span>&lt;Song&gt; songs) {
+        <span class="tok-kw">this</span>.name = name;
+        <span class="tok-kw">this</span>.songs = <span class="tok-kw">new</span> <span class="tok-type">ArrayList</span>&lt;&gt;(songs);
+    }
+    <span class="tok-cmt">// Deep Copy Constructor: clones Song elements so edits don&#x27;t leak back!</span>
+    <span class="tok-kw">public</span> Playlist(Playlist other) {
+        <span class="tok-kw">this</span>.name = other.name + <span class="tok-str">&quot; (Copy)&quot;</span>;
+        <span class="tok-kw">this</span>.songs = <span class="tok-kw">new</span> <span class="tok-type">ArrayList</span>&lt;&gt;();
+        <span class="tok-kw">for</span> (Song s : other.songs) {
+            <span class="tok-kw">this</span>.songs.add(<span class="tok-kw">new</span> Song(s));
+        }
+    }
+    <span class="tok-kw">public</span> <span class="tok-type">List</span>&lt;Song&gt; getSongs() { <span class="tok-kw">return</span> Collections.unmodifiableList(songs); }
+    <span class="tok-kw">public</span> <span class="tok-kw">void</span> renameFirst(<span class="tok-type">String</span> title) { songs.get(<span class="tok-num">0</span>).title = title; }
+}
+
+<span class="tok-cmt">// 3. Programming to Interface + Constructor DI + Upcasting/Safe Downcasting</span>
+<span class="tok-kw">interface</span> PaymentGateway {
+    <span class="tok-kw">void</span> charge(Money money);
+}
+
+<span class="tok-kw">class</span> UpiGateway <span class="tok-kw">implements</span> PaymentGateway {
+    <span class="tok-kw">public</span> <span class="tok-kw">void</span> charge(Money money) {
+        System.out.println(<span class="tok-str">&quot;UPI charged &quot;</span> + money.getAmount() + <span class="tok-str">&quot; &quot;</span> + money.getCurrency());
+    }
+    <span class="tok-kw">public</span> <span class="tok-type">String</span> getVpaHandle() { <span class="tok-kw">return</span> <span class="tok-str">&quot;shop@upi&quot;</span>; }
+}
+
+<span class="tok-kw">class</span> CheckoutService {
+    <span class="tok-kw">private</span> <span class="tok-kw">final</span> PaymentGateway gateway; <span class="tok-cmt">// Interface dependency (DIP)</span>
+
+    <span class="tok-kw">public</span> CheckoutService(PaymentGateway gateway) { <span class="tok-cmt">// Constructor DI</span>
+        <span class="tok-kw">this</span>.gateway = Objects.requireNonNull(gateway);
+    }
+
+    <span class="tok-kw">public</span> <span class="tok-kw">void</span> checkout(Money total) {
+        gateway.charge(total); <span class="tok-cmt">// Dynamic Method Dispatch</span>
+        <span class="tok-cmt">// Safe Downcasting ONLY when subclass capability is strictly needed</span>
+        <span class="tok-kw">if</span> (gateway instanceof UpiGateway upi) {
+            System.out.println(<span class="tok-str">&quot;Cashback sent to VPA: &quot;</span> + upi.getVpaHandle());
+        }
+    }
+}</code></pre></div><ol class="step-list"><li><strong>Immutability Check:</strong> Calling <code>m1.add(m2)</code> never mutates <code>m1</code>—it returns a brand-new <code>Money</code> instance, making shared totals across threads safe.</li><li><strong>Deep Copy Proof:</strong> Creating <code>Playlist copy = new Playlist(original); copy.renameFirst("New");</code> mutates only <code>copy</code>'s inner <code>Song</code> object because each <code>Song</code> was cloned via its copy constructor.</li><li><strong>Upcasting &amp; Pattern Match:</strong> Passing <code>new UpiGateway()</code> into <code>CheckoutService(PaymentGateway)</code> upcasts seamlessly; <code>gateway instanceof UpiGateway upi</code> prevents <code>ClassCastException</code> if a <code>CardGateway</code> is injected later.</li></ol></div><div class="pros-cons-grid"><div class="pros-box"><h4 id="advantages-strengths">✓ Advantages &amp; Strengths<a class="heading-anchor" href="#advantages-strengths" aria-label="Link to section">#</a></h4><ul><li><strong>Runtime Flexibility:</strong> Composition + interfaces let you swap algorithms or mock external APIs in unit tests without modifying callers.</li><li><strong>Safer Evolution:</strong> Encapsulating invariants and returning unmodifiable views eliminates spooky action-at-a-distance mutations.</li><li><strong>Zero Subclass Explosion:</strong> Independent capabilities compose cleanly rather than multiplying rigid inheritance trees.</li></ul></div><div class="cons-box"><h4 id="disadvantages-trade-offs">✗ Disadvantages &amp; Trade-offs<a class="heading-anchor" href="#disadvantages-trade-offs" aria-label="Link to section">#</a></h4><ul><li><strong>Boilerplate Forwarding:</strong> Composed objects sometimes need short delegation methods instead of automatically inheriting 20 parent methods.</li><li><strong>Indirection Jump:</strong> Over-abstracting tiny single-implementation helpers can make jumping to concrete code slightly slower in IDEs.</li></ul></div></div><blockquote class="callout-warn"><span class="callout-label">Common Misconceptions in OOP &amp; LLD Interviews</span><ul><li><strong>Myth 1:</strong> <em>"Getters and setters equal encapsulation."</em> False! Blindly exposing <code>getItems()</code> returning a mutable <code>ArrayList</code> lets callers do <code>order.getItems().clear()</code>, completely bypassing Order validation!</li><li><strong>Myth 2:</strong> <em>"Aggregation and Composition are interchangeable."</em> False! Deleting a <code>House</code> destroys its <code>Room</code>s (Composition); deleting a <code>Playlist</code> does NOT delete the underlying <code>Song</code> library (Aggregation).</li><li><strong>Myth 3:</strong> <em>"Java Object.clone() produces a safe independent object."</em> False! <code>super.clone()</code> performs a bit-for-bit <strong>shallow copy</strong>—nested mutable lists/maps remain shared between original and clone!</li></ul></blockquote><h3 id="lld-1-interview-qa">Topic 1 Interview Questions<a class="heading-anchor" href="#lld-1-interview-qa" aria-label="Link to section">#</a></h3><details class="qa-card"><summary id="lld1-iq-1"><span><span class="qa-tag">Conceptual</span>What is the exact difference between Aggregation and Composition in Low-Level Design, and how do you model them in Java?</span></summary><div class="qa-card-body"><p>Both are <strong>HAS-A</strong> relationships, differing in lifecycle ownership. In <strong>Aggregation</strong> (weak HAS-A), the container receives references to parts created externally (e.g., <code>Department</code> receives existing <code>Professor</code>s via constructor/setter)—if the container is garbage-collected, the parts still survive elsewhere. In <strong>Composition</strong> (strong HAS-A), the owner creates and exclusively controls the lifetime of its parts (e.g., <code>Order</code> instantiates and holds private <code>OrderItem</code>s never shared outside)—destroying the owner destroys its parts.</p></div></details><details class="qa-card"><summary id="lld1-iq-2"><span><span class="qa-tag qa-tag-scenario">Scenario</span>Why do senior engineers strongly prefer Constructor Injection over Field Injection (<code>@Autowired</code>) or <code>new ConcreteService()</code> inside classes?</span></summary><div class="qa-card-body"><p>Calling <code>new ConcreteService()</code> hardwires a dependency, making unit testing without a live database/API impossible. Field injection hides dependencies behind reflection, forbids <code>private final</code> immutability, and fails silently with <code>NullPointerException</code> if constructed manually via <code>new</code> in tests. <strong>Constructor Injection</strong> guarantees every required dependency is supplied before the object exists, allows <code>final</code> thread-safe fields, and flags missing or circular dependencies immediately at startup.</p></div></details><details class="qa-card"><summary id="lld1-iq-3"><span><span class="qa-tag qa-tag-trap">Follow-up Trap</span>If you override a method and call <code>super.method()</code>, can you also chain <code>this(...)</code> and <code>super(...)</code> inside the same constructor?</span></summary><div class="qa-card-body"><p><strong>No!</strong> Both <code>this(...)</code> and <code>super(...)</code> must be the <strong>very first statement</strong> inside a constructor, so a constructor can never invoke both directly. Instead, constructor A calls <code>this(...)</code> to delegate to canonical constructor B in the same class, and constructor B calls <code>super(...)</code> as its first line to initialize the parent class cleanly.</p></div></details><details class="qa-card"><summary id="lld1-iq-4"><span><span class="qa-tag qa-tag-company">Company / Advanced</span>Why is calling <code>instanceof</code> and downcasting inside business logic considered a design smell in LLD, and how do you eliminate it?</span></summary><div class="qa-card-body"><p>Scattering <code>if (shape instanceof Circle c) ... else if (shape instanceof Square s)</code> duplicates type dispatch logic across callers, violates the <strong>Open/Closed Principle</strong> (adding <code>Triangle</code> forces editing every <code>instanceof</code> chain), and couples callers to concrete subclasses. Eliminate it by moving the behavior into a polymorphic method on the abstraction (<code>shape.calculateArea()</code> or <code>shape.accept(visitor)</code>) so Dynamic Method Dispatch picks the right behavior automatically.</p></div></details><div class="quick-revision-box"><h4 id="rev-lld-1">📝 Quick Revision Notes &amp; Key Takeaways<a class="heading-anchor" href="#rev-lld-1" aria-label="Link to section">#</a></h4><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem">Fast Memory Checklist:</p><ul style="margin:0 0 12px"><li><strong>this vs super:</strong> <code>this</code> targets current instance/sibling ctor; <code>super</code> targets parent ctor/overridden method.</li><li><strong>Upcasting vs Downcasting:</strong> Subclass &rarr; Superclass is always safe; Superclass &rarr; Subclass requires <code>instanceof</code> guard or better polymorphic design.</li><li><strong>Relationships:</strong> Inheritance (IS-A), Dependency (uses param), Association (peer), Aggregation (weak HAS-A), Composition (owned lifecycle HAS-A).</li><li><strong>DIP vs DI vs IoC:</strong> DIP = rule (depend on interfaces); DI = passing dependencies in; IoC = external container wires everything.</li></ul><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem;color:var(--success)">Critical Interview Takeaways:</p><ul style="margin:0"><li>Always explain <strong>why</strong> Composition over Inheritance prevents combinatorial subclass explosion.</li><li>Enforce <strong>Law of Demeter</strong> and return unmodifiable views / defensive copies from domain getters.</li><li>Use explicit <strong>Copy Constructors</strong> for Deep Copy instead of Java's broken shallow <code>Cloneable</code>.</li></ul></div><section class="topic-mcq-section" id="mcqs-topic-lld-1" data-mcq-topic="lld-1" data-mcq-title="1. OOP Design Principles &amp; Composition"></section><hr><h2 id="lld-2-solid-principles" class="topic-banner">2. The 5 SOLID Principles &amp; Clean Code Axioms (Before/After Java Refactors)<a class="heading-anchor" href="#lld-2-solid-principles" aria-label="Link to section">#</a></h2><div class="topic-prereq-bar"><p><strong>Why this matters:</strong> Every LLD interview tests whether your code bends gracefully or shatters when a new requirement drops in at minute 40 ("Now support EV charging discounts and SMS receipts!"). <strong>How it works:</strong> Robert C. Martin's 5 SOLID principles give concrete surgical rules to split bloated classes, isolate change axes behind interfaces, and keep inheritance hierarchies behaviorally sound. <strong>When to apply:</strong> Continuously when reviewing class responsibilities, branching logic, and module dependencies.</p><div class="topic-prereq-list"><span class="prereq-pill">Prereq: 1. OOP Foundations & Relationships</span></div></div><figure class="visual-figure"><img src="../assets/diagrams/lld/01-solid-refactoring-flow.svg" alt="Diagram 1.1 — SOLID Refactoring Flow: Splitting God Classes &amp; Swapping Brittle Conditionals for Clean Abstractions" loading="lazy"><figcaption>Diagram 1.1 — SOLID Refactoring Flow: Splitting God Classes &amp; Swapping Brittle Conditionals for Clean Abstractions</figcaption></figure><div class="complexity-row"><span class="metric-pill">S: Single Responsibility</span><span class="metric-pill">O: Open/Closed</span><span class="metric-pill">L: Liskov Substitution</span><span class="metric-pill">I: Interface Segregation</span><span class="metric-pill">D: Dependency Inversion</span></div><h3 id="lld-2-srp-before-after">2.1 Single Responsibility Principle (SRP) — One Actor / Reason to Change<a class="heading-anchor" href="#lld-2-srp-before-after" aria-label="Link to section">#</a></h3><p><strong>Definition:</strong> <em>A class should have only one reason to change</em>—meaning it serves one cohesive domain responsibility or stakeholder group (accounting, persistence team, UI formatting). Mixing tax rules, SQL saving, and PDF formatting inside one <code>Invoice</code> class guarantees that editing SQL columns risks breaking billing math!</p><div class="code-wrap"><div class="code-toolbar"><span>JAVA</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-cmt">// BEFORE (SRP Violation): Invoice mixes domain data + tax policy + DB persistence + PDF formatting</span>
+<span class="tok-kw">class</span> BadInvoice {
+    <span class="tok-kw">private</span> <span class="tok-kw">final</span> <span class="tok-type">double</span> subtotal;
+    BadInvoice(<span class="tok-type">double</span> subtotal) { <span class="tok-kw">this</span>.subtotal = subtotal; }
+
+    <span class="tok-type">double</span> calculateTotalWithTax() { <span class="tok-kw">return</span> subtotal * <span class="tok-num">1.18</span>; }          <span class="tok-cmt">// Actor 1: Finance rules</span>
+    <span class="tok-kw">void</span> saveToDatabase() { System.out.println(<span class="tok-str">&quot;INSERT INTO invoices&quot;</span>); } <span class="tok-cmt">// Actor 2: DBA / SQL</span>
+    <span class="tok-type">String</span> formatAsPdf() { <span class="tok-kw">return</span> <span class="tok-str">&quot;&lt;pdf&gt;&quot;</span> + calculateTotalWithTax() + <span class="tok-str">&quot;&lt;/pdf&gt;&quot;</span>; } <span class="tok-cmt">// Actor 3: UI/Export</span>
+}
+
+<span class="tok-cmt">// AFTER (SRP Compliant): Focused cohesive classes; Invoice has 1 data/calculation focus</span>
+<span class="tok-kw">class</span> Invoice {
+    <span class="tok-kw">private</span> <span class="tok-kw">final</span> <span class="tok-type">String</span> id;
+    <span class="tok-kw">private</span> <span class="tok-kw">final</span> <span class="tok-type">double</span> subtotal;
+    Invoice(<span class="tok-type">String</span> id, <span class="tok-type">double</span> subtotal) { <span class="tok-kw">this</span>.id = id; <span class="tok-kw">this</span>.subtotal = subtotal; }
+    <span class="tok-kw">public</span> <span class="tok-type">String</span> getId() { <span class="tok-kw">return</span> id; }
+    <span class="tok-kw">public</span> <span class="tok-type">double</span> getSubtotal() { <span class="tok-kw">return</span> subtotal; }
+}
+
+<span class="tok-kw">class</span> InvoiceCalculator {
+    <span class="tok-kw">public</span> <span class="tok-type">double</span> totalWithTax(Invoice inv, <span class="tok-type">double</span> taxRate) {
+        <span class="tok-kw">return</span> inv.getSubtotal() * (<span class="tok-num">1.0</span> + taxRate);
+    }
+}
+
+<span class="tok-kw">class</span> InvoiceRepository {
+    <span class="tok-kw">public</span> <span class="tok-kw">void</span> save(Invoice inv) { System.out.println(<span class="tok-str">&quot;Saved invoice &quot;</span> + inv.getId()); }
+}
+
+<span class="tok-kw">class</span> InvoicePrinter {
+    <span class="tok-kw">public</span> <span class="tok-type">String</span> toPdf(Invoice inv, <span class="tok-type">double</span> total) { <span class="tok-kw">return</span> <span class="tok-str">&quot;&lt;pdf&gt;&quot;</span> + inv.getId() + <span class="tok-str">&quot;:&quot;</span> + total + <span class="tok-str">&quot;&lt;/pdf&gt;&quot;</span>; }
+}</code></pre></div><h3 id="lld-2-ocp-before-after">2.2 Open/Closed Principle (OCP) — Open for Extension, Closed for Modification<a class="heading-anchor" href="#lld-2-ocp-before-after" aria-label="Link to section">#</a></h3><p><strong>Definition:</strong> Software entities should allow adding new behavior (<em>Open for extension</em>) without editing already-tested existing source code (<em>Closed for modification</em>). Whenever you see an expanding <code>if/else</code> or <code>switch</code> checking type strings, extract a polymorphic interface!</p><div class="code-wrap"><div class="code-toolbar"><span>JAVA</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-cmt">// BEFORE (OCP Violation): Every new discount requires editing &amp; re-testing DiscountCalculator!</span>
+<span class="tok-kw">class</span> BadDiscountCalculator {
+    <span class="tok-type">double</span> apply(<span class="tok-type">String</span> tier, <span class="tok-type">double</span> amount) {
+        <span class="tok-kw">if</span> (<span class="tok-str">&quot;GOLD&quot;</span>.equals(tier)) <span class="tok-kw">return</span> amount * <span class="tok-num">0.85</span>;
+        <span class="tok-kw">if</span> (<span class="tok-str">&quot;FESTIVAL&quot;</span>.equals(tier)) <span class="tok-kw">return</span> amount * <span class="tok-num">0.80</span>;
+        <span class="tok-cmt">// Adding &quot;STUDENT&quot; forces modifying this tested class!</span>
+        <span class="tok-kw">return</span> amount;
+    }
+}
+
+<span class="tok-cmt">// AFTER (OCP Compliant): Add StudentDiscount without touching CheckoutPricer</span>
+<span class="tok-kw">interface</span> DiscountPolicy {
+    <span class="tok-type">double</span> apply(<span class="tok-type">double</span> amount);
+}
+<span class="tok-kw">class</span> GoldDiscount <span class="tok-kw">implements</span> DiscountPolicy {
+    <span class="tok-kw">public</span> <span class="tok-type">double</span> apply(<span class="tok-type">double</span> amount) { <span class="tok-kw">return</span> amount * <span class="tok-num">0.85</span>; }
+}
+<span class="tok-kw">class</span> FestivalDiscount <span class="tok-kw">implements</span> DiscountPolicy {
+    <span class="tok-kw">public</span> <span class="tok-type">double</span> apply(<span class="tok-type">double</span> amount) { <span class="tok-kw">return</span> amount * <span class="tok-num">0.80</span>; }
+}
+<span class="tok-kw">class</span> StudentDiscount <span class="tok-kw">implements</span> DiscountPolicy { <span class="tok-cmt">// Brand new file — zero edits to existing code!</span>
+    <span class="tok-kw">public</span> <span class="tok-type">double</span> apply(<span class="tok-type">double</span> amount) { <span class="tok-kw">return</span> amount * <span class="tok-num">0.90</span>; }
+}
+<span class="tok-kw">class</span> CheckoutPricer {
+    <span class="tok-kw">public</span> <span class="tok-type">double</span> finalPrice(<span class="tok-type">double</span> rawAmount, DiscountPolicy policy) {
+        <span class="tok-kw">return</span> policy.apply(rawAmount);
+    }
+}</code></pre></div><h3 id="lld-2-lsp-before-after">2.3 Liskov Substitution Principle (LSP) — Behavioral Subtyping Contracts<a class="heading-anchor" href="#lld-2-lsp-before-after" aria-label="Link to section">#</a></h3><p><strong>Definition:</strong> Objects of a superclass must be replaceable with objects of any subclass <strong>without breaking correctness or caller invariants</strong>. Mathematical IS-A does NOT imply OOP behavioral IS-A! Two classic interview violations prove this immediately: the <strong>Rectangle–Square mutation trap</strong> and the <strong>Ostrich/Flightless Bird stub exception trap</strong>.</p><div class="code-wrap"><div class="code-toolbar"><span>JAVA</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-cmt">// BEFORE (LSP Violation #1: Classic Rectangle-Square Problem)</span>
+<span class="tok-kw">class</span> BadRectangle {
+    <span class="tok-kw">protected</span> <span class="tok-type">int</span> width, height;
+    <span class="tok-kw">public</span> <span class="tok-kw">void</span> setWidth(<span class="tok-type">int</span> w) { <span class="tok-kw">this</span>.width = w; }
+    <span class="tok-kw">public</span> <span class="tok-kw">void</span> setHeight(<span class="tok-type">int</span> h) { <span class="tok-kw">this</span>.height = h; }
+    <span class="tok-kw">public</span> <span class="tok-type">int</span> area() { <span class="tok-kw">return</span> width * height; }
+}
+<span class="tok-kw">class</span> BadSquare <span class="tok-kw">extends</span> BadRectangle {
+    @Override <span class="tok-kw">public</span> <span class="tok-kw">void</span> setWidth(<span class="tok-type">int</span> w) { <span class="tok-kw">this</span>.width = w; <span class="tok-kw">this</span>.height = w; }
+    @Override <span class="tok-kw">public</span> <span class="tok-kw">void</span> setHeight(<span class="tok-type">int</span> h) { <span class="tok-kw">this</span>.width = h; <span class="tok-kw">this</span>.height = h; }
+}
+<span class="tok-cmt">// Client test: void resize(BadRectangle r) { r.setWidth(5); r.setHeight(4); assert r.area() == 20; }</span>
+<span class="tok-cmt">// Fails when passed new BadSquare() because setHeight(4) overwrote width to 4 -&gt; area == 16!</span>
+
+<span class="tok-cmt">// BEFORE (LSP Violation #2: Surprise UnsupportedOperationException on Bird)</span>
+<span class="tok-kw">class</span> BadBird { <span class="tok-kw">void</span> fly() { System.out.println(<span class="tok-str">&quot;Flying&quot;</span>); } }
+<span class="tok-kw">class</span> BadOstrich <span class="tok-kw">extends</span> BadBird {
+    @Override <span class="tok-kw">void</span> fly() { <span class="tok-kw">throw</span> <span class="tok-kw">new</span> UnsupportedOperationException(<span class="tok-str">&quot;Ostriches cannot fly!&quot;</span>); }
+}
+
+<span class="tok-cmt">// AFTER (LSP Compliant): Separate contracts &amp; immutable value shapes!</span>
+<span class="tok-kw">interface</span> Shape { <span class="tok-type">int</span> area(); }
+<span class="tok-kw">final</span> <span class="tok-kw">class</span> Rectangle <span class="tok-kw">implements</span> Shape {
+    <span class="tok-kw">private</span> <span class="tok-kw">final</span> <span class="tok-type">int</span> width, height;
+    Rectangle(<span class="tok-type">int</span> w, <span class="tok-type">int</span> h) { <span class="tok-kw">this</span>.width = w; <span class="tok-kw">this</span>.height = h; }
+    <span class="tok-kw">public</span> <span class="tok-type">int</span> area() { <span class="tok-kw">return</span> width * height; }
+}
+<span class="tok-kw">final</span> <span class="tok-kw">class</span> Square <span class="tok-kw">implements</span> Shape {
+    <span class="tok-kw">private</span> <span class="tok-kw">final</span> <span class="tok-type">int</span> side;
+    Square(<span class="tok-type">int</span> side) { <span class="tok-kw">this</span>.side = side; }
+    <span class="tok-kw">public</span> <span class="tok-type">int</span> area() { <span class="tok-kw">return</span> side * side; }
+}
+
+<span class="tok-kw">interface</span> Bird { <span class="tok-kw">void</span> eat(); }
+<span class="tok-kw">interface</span> FlyingBird <span class="tok-kw">extends</span> Bird { <span class="tok-kw">void</span> fly(); }
+<span class="tok-kw">class</span> Eagle <span class="tok-kw">implements</span> FlyingBird {
+    <span class="tok-kw">public</span> <span class="tok-kw">void</span> eat() {}
+    <span class="tok-kw">public</span> <span class="tok-kw">void</span> fly() { System.out.println(<span class="tok-str">&quot;Soaring high&quot;</span>); }
+}
+<span class="tok-kw">class</span> Ostrich <span class="tok-kw">implements</span> Bird {
+    <span class="tok-kw">public</span> <span class="tok-kw">void</span> eat() {} <span class="tok-cmt">// Never forced to inherit or break fly()!</span>
+}</code></pre></div><h3 id="lld-2-isp-before-after">2.4 Interface Segregation Principle (ISP) — Slim Client-Specific Interfaces<a class="heading-anchor" href="#lld-2-isp-before-after" aria-label="Link to section">#</a></h3><p><strong>Definition:</strong> <em>Clients should not be forced to depend upon interfaces they do not use.</em> Fat "kitchen-sink" interfaces force simple implementations to write dummy no-ops or throw exceptions (linking ISP failure directly to LSP failure!).</p><div class="code-wrap"><div class="code-toolbar"><span>JAVA</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-cmt">// BEFORE (ISP Violation): Fat SmartDevice forces a basic printer to fake scan() and fax()</span>
+<span class="tok-kw">interface</span> BadSmartDevice {
+    <span class="tok-kw">void</span> print(<span class="tok-type">String</span> doc);
+    <span class="tok-kw">void</span> scan(<span class="tok-type">String</span> doc);
+    <span class="tok-kw">void</span> fax(<span class="tok-type">String</span> doc);
+}
+<span class="tok-kw">class</span> BadBasicPrinter <span class="tok-kw">implements</span> BadSmartDevice {
+    <span class="tok-kw">public</span> <span class="tok-kw">void</span> print(<span class="tok-type">String</span> doc) { System.out.println(<span class="tok-str">&quot;Printing &quot;</span> + doc); }
+    <span class="tok-kw">public</span> <span class="tok-kw">void</span> scan(<span class="tok-type">String</span> doc) { <span class="tok-kw">throw</span> <span class="tok-kw">new</span> UnsupportedOperationException(); } <span class="tok-cmt">// ISP + LSP violation!</span>
+    <span class="tok-kw">public</span> <span class="tok-kw">void</span> fax(<span class="tok-type">String</span> doc)  { <span class="tok-kw">throw</span> <span class="tok-kw">new</span> UnsupportedOperationException(); }
+}
+
+<span class="tok-cmt">// AFTER (ISP Compliant): Focused cohesive role interfaces; compose only needed capabilities</span>
+<span class="tok-kw">interface</span> Printer { <span class="tok-kw">void</span> print(<span class="tok-type">String</span> doc); }
+<span class="tok-kw">interface</span> Scanner { <span class="tok-kw">void</span> scan(<span class="tok-type">String</span> doc); }
+<span class="tok-kw">interface</span> Faxer   { <span class="tok-kw">void</span> fax(<span class="tok-type">String</span> doc); }
+
+<span class="tok-kw">class</span> BasicPrinter <span class="tok-kw">implements</span> Printer {
+    <span class="tok-kw">public</span> <span class="tok-kw">void</span> print(<span class="tok-type">String</span> doc) { System.out.println(<span class="tok-str">&quot;Printing &quot;</span> + doc); }
+}
+<span class="tok-kw">class</span> OfficeAllInOne <span class="tok-kw">implements</span> Printer, Scanner, Faxer {
+    <span class="tok-kw">public</span> <span class="tok-kw">void</span> print(<span class="tok-type">String</span> doc) { System.out.println(<span class="tok-str">&quot;Print &quot;</span> + doc); }
+    <span class="tok-kw">public</span> <span class="tok-kw">void</span> scan(<span class="tok-type">String</span> doc)  { System.out.println(<span class="tok-str">&quot;Scan &quot;</span> + doc); }
+    <span class="tok-kw">public</span> <span class="tok-kw">void</span> fax(<span class="tok-type">String</span> doc)   { System.out.println(<span class="tok-str">&quot;Fax &quot;</span> + doc); }
+}</code></pre></div><h3 id="lld-2-dip-before-after">2.5 Dependency Inversion Principle (DIP) — Abstractions Own the Boundary<a class="heading-anchor" href="#lld-2-dip-before-after" aria-label="Link to section">#</a></h3><p><strong>Definition:</strong> (1) High-level modules should not depend on low-level modules; both should depend on abstractions. (2) Abstractions should not depend on details; details should depend on abstractions. High-level policy (<code>NotificationManager</code>) defines the interface it needs (<code>MessageChannel</code>), and low-level details (<code>TwilioSmsClient</code>, <code>SendGridClient</code>) implement it!</p><div class="code-wrap"><div class="code-toolbar"><span>JAVA</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-cmt">// BEFORE (DIP Violation): High-level service directly instantiates concrete low-level clients</span>
+<span class="tok-kw">class</span> SendGridEmailClient { <span class="tok-kw">void</span> sendEmail(<span class="tok-type">String</span> to, <span class="tok-type">String</span> msg) {} }
+<span class="tok-kw">class</span> BadNotificationManager {
+    <span class="tok-kw">private</span> <span class="tok-kw">final</span> SendGridEmailClient emailClient = <span class="tok-kw">new</span> SendGridEmailClient(); <span class="tok-cmt">// Concrete lock-in!</span>
+    <span class="tok-kw">void</span> alertUser(<span class="tok-type">String</span> email, <span class="tok-type">String</span> msg) { emailClient.sendEmail(email, msg); }
+}
+
+<span class="tok-cmt">// AFTER (DIP Compliant): High-level policy &amp; low-level clients both depend on MessageChannel</span>
+<span class="tok-kw">interface</span> MessageChannel {
+    <span class="tok-kw">void</span> send(<span class="tok-type">String</span> recipient, <span class="tok-type">String</span> message);
+}
+<span class="tok-kw">class</span> SendGridChannel <span class="tok-kw">implements</span> MessageChannel {
+    <span class="tok-kw">public</span> <span class="tok-kw">void</span> send(<span class="tok-type">String</span> recipient, <span class="tok-type">String</span> msg) { System.out.println(<span class="tok-str">&quot;Email -&gt; &quot;</span> + recipient); }
+}
+<span class="tok-kw">class</span> TwilioSmsChannel <span class="tok-kw">implements</span> MessageChannel {
+    <span class="tok-kw">public</span> <span class="tok-kw">void</span> send(<span class="tok-type">String</span> recipient, <span class="tok-type">String</span> msg) { System.out.println(<span class="tok-str">&quot;SMS -&gt; &quot;</span> + recipient); }
+}
+<span class="tok-kw">class</span> NotificationManager {
+    <span class="tok-kw">private</span> <span class="tok-kw">final</span> MessageChannel channel;
+    <span class="tok-cmt">// Constructor Injection satisfies DIP cleanly</span>
+    <span class="tok-kw">public</span> NotificationManager(MessageChannel channel) { <span class="tok-kw">this</span>.channel = channel; }
+    <span class="tok-kw">public</span> <span class="tok-kw">void</span> alertUser(<span class="tok-type">String</span> recipient, <span class="tok-type">String</span> msg) { channel.send(recipient, msg); }
+}</code></pre></div><h3 id="lld-2-clean-axioms">2.6 Supporting Clean-Code Axioms: DRY, KISS, YAGNI &amp; Pragmatic Balance<a class="heading-anchor" href="#lld-2-clean-axioms" aria-label="Link to section">#</a></h3><ul class="def-list"><li><strong>DRY (Don't Repeat Yourself):</strong> Every authoritative business rule (e.g., GST tax formula or seat lock expiry check) should have <em>one</em> single source of truth. Note: Two coincidental blocks that look similar today but serve unrelated business actors should NOT be prematurely merged!</li><li><strong>KISS (Keep It Simple, Stupid):</strong> Prefer crystal-clear straightforward logic over clever one-liners or 6 layers of abstract factories for a 2-variant problem. Readable code has fewer bugs.</li><li><strong>YAGNI (You Aren't Gonna Need It):</strong> In a 60–90 minute machine coding round, never write speculative multi-cloud plugin frameworks nobody asked for. Build clean extension seams (interfaces for requested features like Pricing or Matching) and ship a rock-solid working system first!</li></ul><div class="pros-cons-grid"><div class="pros-box"><h4 id="advantages-strengths-2">✓ Advantages &amp; Strengths<a class="heading-anchor" href="#advantages-strengths-2" aria-label="Link to section">#</a></h4><ul><li><strong>Isolated Blast Radius:</strong> SRP + OCP mean adding a new tax tier or notifier touches one new file with zero regression risk in tested flows.</li><li><strong>Instant Mockability:</strong> DIP + ISP let JUnit tests inject lightweight fakes without databases or network latency.</li></ul></div><div class="cons-box"><h4 id="disadvantages-trade-offs-2">✗ Disadvantages &amp; Trade-offs<a class="heading-anchor" href="#disadvantages-trade-offs-2" aria-label="Link to section">#</a></h4><ul><li><strong>Speculative Over-Engineering:</strong> Creating 1-implementation interfaces for every trivial DTO violates KISS &amp; YAGNI.</li><li><strong>Interface Sprawl:</strong> Splitting a cohesive 4-method repository into 4 separate single-method interfaces needlessly complicates wiring.</li></ul></div></div><blockquote class="callout-warn"><span class="callout-label">Common SOLID Misconceptions in Interviews</span><ul><li><strong>SRP Myth:</strong> <em>"SRP means a class can only have 1 method."</em> False! SRP means <strong>1 reason to change</strong>. A <code>Stack</code> has <code>push</code>, <code>pop</code>, and <code>peek</code>—all cohesive under one responsibility.</li><li><strong>LSP Checklist:</strong> Subtypes must never strengthen preconditions (accept fewer inputs), weaken postconditions (guarantee less), throw unexpected checked/runtime unsupported errors, or mutate hidden parent invariants like <code>Square.setWidth()</code>.</li><li><strong>OCP Myth:</strong> <em>"Never touch any existing file ever."</em> False! Refactoring existing code cleanly to introduce an extension interface when a 2nd variant genuinely arrives is practical engineering (follow YAGNI first!).</li></ul></blockquote><h3 id="lld-2-interview-qa">Topic 2 Interview Questions<a class="heading-anchor" href="#lld-2-interview-qa" aria-label="Link to section">#</a></h3><details class="qa-card"><summary id="lld2-iq-1"><span><span class="qa-tag">Conceptual</span>Why does <code>Square extends Rectangle</code> violate LSP even though every square is mathematically a rectangle?</span></summary><div class="qa-card-body"><p>Because OOP inheritance models <strong>behavioral compatibility under all operations promised by the base type</strong>, not static mathematical set inclusion. A mutable <code>Rectangle</code> establishes a behavioral contract: setting width to <code>5</code> and height to <code>4</code> leaves width independent and yields area <code>20</code>. Overriding <code>setHeight</code> in <code>Square</code> to silently overwrite <code>width</code> breaks that invariant for any polymorphic caller holding a <code>Rectangle</code> reference. Making shapes immutable or sharing a sibling <code>Shape</code> interface resolves the violation.</p></div></details><details class="qa-card"><summary id="lld2-iq-2"><span><span class="qa-tag qa-tag-scenario">Scenario</span>You inherit a 600-line <code>OrderProcessor</code> handling validation, discounts (5 nested <code>if-else</code> branches), Stripe HTTP calls, and email alerts. In what order do you refactor it?</span></summary><div class="qa-card-body"><p>(1) Apply <strong>SRP</strong> to extract <code>OrderValidator</code>, <code>PricingEngine</code>, <code>PaymentGateway</code>, and <code>Notifier</code>. (2) Apply <strong>OCP</strong> inside pricing by converting the 5 branches into a <code>DiscountStrategy</code> interface. (3) Apply <strong>DIP</strong> by making <code>OrderProcessor</code> depend only on interfaces injected via its constructor rather than concrete Stripe/SMTP clients. (4) Check <strong>ISP</strong> so <code>Notifier</code> doesn't force SMS-only channels to implement email attachments.</p></div></details><details class="qa-card"><summary id="lld2-iq-3"><span><span class="qa-tag qa-tag-trap">Follow-up Trap</span>If a parent class method promises to return a non-null <code>List</code>, can a subclass return <code>null</code> or throw a brand-new unchecked <code>UnsupportedOperationException</code>?</span></summary><div class="qa-card-body"><p><strong>No—both violate LSP!</strong> Weakening a postcondition (returning <code>null</code> when callers safely iterate expecting a non-null list) crashes callers with <code>NullPointerException</code>. Similarly, throwing <code>UnsupportedOperationException</code> in a subtype stub violates the behavioral contract inherited from the base type (the classic <code>Ostrich.fly()</code> / <code>ReadOnlyList.add()</code> anti-pattern).</p></div></details><details class="qa-card"><summary id="lld2-iq-4"><span><span class="qa-tag qa-tag-company">Company / Advanced</span>How do you balance OCP and YAGNI during a 90-minute SDE-1/SDE-2 machine coding round?</span></summary><div class="qa-card-body"><p>Use the <strong>Rule of Two / Explicit Variation Axis</strong>: immediately apply OCP interfaces (Strategy/Factory) along axes the prompt explicitly hints will grow (e.g., Pricing Rules, Spot Allocation, Payment Methods, Split Types). Do NOT invent speculative abstractions for stable core objects like <code>User</code> or <code>Ticket</code>—keep them simple (KISS/YAGNI) until a second concrete variant is actually needed.</p></div></details><div class="quick-revision-box"><h4 id="rev-lld-2">📝 Quick Revision Notes &amp; Key Takeaways<a class="heading-anchor" href="#rev-lld-2" aria-label="Link to section">#</a></h4><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem">Fast Memory Checklist:</p><ul style="margin:0 0 12px"><li><strong>S (SRP):</strong> Split by actor/reason to change (Entity vs Calculator vs Repo vs Printer).</li><li><strong>O (OCP):</strong> Swap growing <code>if/else</code> type switches for Strategy interfaces.</li><li><strong>L (LSP):</strong> Watch out for Rectangle-Square mutation &amp; Ostrich <code>UnsupportedOperationException</code> traps.</li><li><strong>I (ISP):</strong> Split fat interfaces into focused cohesive client roles.</li><li><strong>D (DIP):</strong> High-level policy &amp; low-level drivers both depend on interfaces wired via Constructor DI.</li></ul><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem;color:var(--success)">Critical Interview Takeaways:</p><ul style="margin:0"><li>Be ready to write both the <strong>violating snippet</strong> and <strong>refactored Java code</strong> for every single SOLID letter.</li><li>Connect ISP violations directly to LSP failures (dummy stubs break substitutability).</li><li>Balance DRY &amp; OCP with KISS &amp; YAGNI in machine coding.</li></ul></div><section class="topic-mcq-section" id="mcqs-topic-lld-2" data-mcq-topic="lld-2" data-mcq-title="2. SOLID Principles &amp; Refactoring"></section>
+      </article>
+      <nav class="pager-nav">
+        <div></div>
+        <a class="pager-card next" href="./02-uml-diagrams-and-modeling.html"><span class="pager-label">Next &rarr;</span><span class="pager-title">2. UML Diagrams &amp; Modeling</span></a>
+      </nav>
+    </main>
+    <aside class="toc-rail">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-list">
+        <li class="toc-h2"><a href="#lld-1-oop-design-foundations">1. OOP Foundations for LLD: Classes, Pillars, Relationships &amp; Architectural Hygiene</a></li>
+<li class="toc-h3"><a href="#lld-1-classes-lifecycle-this-super">1.1 Classes, Objects, Lifecycle, this &amp; super</a></li>
+<li class="toc-h3"><a href="#lld-1-four-pillars-and-casting">1.2 The Four OOP Pillars Applied to LLD + Upcasting &amp; Downcasting</a></li>
+<li class="toc-h3"><a href="#lld-1-relationships-and-composition">1.3 The 5 Class Relationships (IS-A vs. HAS-A) &amp; Composition Over Inheritance</a></li>
+<li class="toc-h3"><a href="#lld-1-hygiene-di-ioc-immutability-copy">1.4 Coupling, Cohesion, DI/IoC/DIP Triangle, Immutability, Copying &amp; Law of Demeter</a></li>
+<li class="toc-h3"><a href="#lld-1-interview-qa">Topic 1 Interview Questions</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-lld-1">📝 Practice MCQs (1)</a></li>
+<li class="toc-h2"><a href="#lld-2-solid-principles">2. The 5 SOLID Principles &amp; Clean Code Axioms (Before/After Java Refactors)</a></li>
+<li class="toc-h3"><a href="#lld-2-srp-before-after">2.1 Single Responsibility Principle (SRP) — One Actor / Reason to Change</a></li>
+<li class="toc-h3"><a href="#lld-2-ocp-before-after">2.2 Open/Closed Principle (OCP) — Open for Extension, Closed for Modification</a></li>
+<li class="toc-h3"><a href="#lld-2-lsp-before-after">2.3 Liskov Substitution Principle (LSP) — Behavioral Subtyping Contracts</a></li>
+<li class="toc-h3"><a href="#lld-2-isp-before-after">2.4 Interface Segregation Principle (ISP) — Slim Client-Specific Interfaces</a></li>
+<li class="toc-h3"><a href="#lld-2-dip-before-after">2.5 Dependency Inversion Principle (DIP) — Abstractions Own the Boundary</a></li>
+<li class="toc-h3"><a href="#lld-2-clean-axioms">2.6 Supporting Clean-Code Axioms: DRY, KISS, YAGNI &amp; Pragmatic Balance</a></li>
+<li class="toc-h3"><a href="#lld-2-interview-qa">Topic 2 Interview Questions</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-lld-2">📝 Practice MCQs (2)</a></li>
+      </ul>
+    </aside>
+  </div>
+  <script src="../assets/search-index.js"></script>
+  <script src="../assets/data/mcqs-lld.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

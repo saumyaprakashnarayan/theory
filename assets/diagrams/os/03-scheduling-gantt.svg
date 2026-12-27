@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 320" width="100%" style="max-width:860px;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="860" height="320" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="430" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Visual Gantt Chart Comparison: P1(0,7) P2(2,4) P3(4,1) P4(5,4)</text>
+  <!-- Legend -->
+  <g font-size="11" font-weight="700">
+    <rect x="210" y="42" width="18" height="14" rx="3" fill="#4f46e5"/><text x="234" y="53" fill="#0f172a">P1 (BT=7)</text>
+    <rect x="320" y="42" width="18" height="14" rx="3" fill="#0d9488"/><text x="344" y="53" fill="#0f172a">P2 (BT=4)</text>
+    <rect x="430" y="42" width="18" height="14" rx="3" fill="#d97706"/><text x="454" y="53" fill="#0f172a">P3 (BT=1)</text>
+    <rect x="540" y="42" width="18" height="14" rx="3" fill="#dc2626"/><text x="564" y="53" fill="#0f172a">P4 (BT=4)</text>
+  </g>
+  <!-- Scale: x=140 at t=0, 40px per unit => t=16 at x=780 -->
+  <!-- FCFS -->
+  <text x="25" y="102" font-size="12.5" font-weight="700" fill="#0f172a">FCFS</text>
+  <text x="25" y="117" font-size="10" fill="#64748b">AWT = 4.75</text>
+  <rect x="140" y="84" width="280" height="32" fill="#4f46e5"/><text x="280" y="105" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">P1 (0-7)</text>
+  <rect x="420" y="84" width="160" height="32" fill="#0d9488"/><text x="500" y="105" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">P2 (7-11)</text>
+  <rect x="580" y="84" width="40" height="32" fill="#d97706"/><text x="600" y="105" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">P3</text>
+  <rect x="620" y="84" width="160" height="32" fill="#dc2626"/><text x="700" y="105" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">P4 (12-16)</text>
+
+  <!-- SJF -->
+  <text x="25" y="162" font-size="12.5" font-weight="700" fill="#0f172a">SJF (NP)</text>
+  <text x="25" y="177" font-size="10" fill="#64748b">AWT = 4.00</text>
+  <rect x="140" y="144" width="280" height="32" fill="#4f46e5"/><text x="280" y="165" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">P1 (0-7)</text>
+  <rect x="420" y="144" width="40" height="32" fill="#d97706"/><text x="440" y="165" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">P3</text>
+  <rect x="460" y="144" width="160" height="32" fill="#0d9488"/><text x="540" y="165" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">P2 (8-12)</text>
+  <rect x="620" y="144" width="160" height="32" fill="#dc2626"/><text x="700" y="165" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">P4 (12-16)</text>
+
+  <!-- SRTF -->
+  <text x="25" y="222" font-size="12.5" font-weight="700" fill="#0f172a">SRTF (Best)</text>
+  <text x="25" y="237" font-size="10" font-weight="700" fill="#16a34a">AWT = 3.00</text>
+  <rect x="140" y="204" width="80" height="32" fill="#4f46e5"/><text x="180" y="225" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">P1</text>
+  <rect x="220" y="204" width="80" height="32" fill="#0d9488"/><text x="260" y="225" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">P2</text>
+  <rect x="300" y="204" width="40" height="32" fill="#d97706"/><text x="320" y="225" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">P3</text>
+  <rect x="340" y="204" width="80" height="32" fill="#0d9488"/><text x="380" y="225" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">P2</text>
+  <rect x="420" y="204" width="160" height="32" fill="#dc2626"/><text x="500" y="225" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">P4 (7-11)</text>
+  <rect x="580" y="204" width="200" height="32" fill="#4f46e5"/><text x="680" y="225" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">P1 (11-16)</text>
+
+  <!-- Round Robin q=2 -->
+  <text x="25" y="282" font-size="12.5" font-weight="700" fill="#0f172a">RR (q = 2)</text>
+  <text x="25" y="297" font-size="10" fill="#64748b">AWT = 5.00</text>
+  <rect x="140" y="264" width="80" height="32" fill="#4f46e5"/><text x="180" y="285" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">P1</text>
+  <rect x="220" y="264" width="80" height="32" fill="#0d9488"/><text x="260" y="285" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">P2</text>
+  <rect x="300" y="264" width="80" height="32" fill="#4f46e5"/><text x="340" y="285" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">P1</text>
+  <rect x="380" y="264" width="40" height="32" fill="#d97706"/><text x="400" y="285" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">P3</text>
+  <rect x="420" y="264" width="80" height="32" fill="#0d9488"/><text x="460" y="285" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">P2</text>
+  <rect x="500" y="264" width="80" height="32" fill="#dc2626"/><text x="540" y="285" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">P4</text>
+  <rect x="580" y="264" width="80" height="32" fill="#4f46e5"/><text x="620" y="285" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">P1</text>
+  <rect x="660" y="264" width="80" height="32" fill="#dc2626"/><text x="700" y="285" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">P4</text>
+  <rect x="740" y="264" width="40" height="32" fill="#4f46e5"/><text x="760" y="285" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">P1</text>
+
+</svg>

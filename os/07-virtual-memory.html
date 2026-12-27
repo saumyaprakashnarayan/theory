@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phase 7: Virtual Memory | Operating Systems | SDE Mastery Book</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-root-prefix="../" data-subject="os">
+  <div id="read-progress"></div>
+<header class="topbar">
+  <div class="topbar-left">
+    <button id='menu-toggle' class='icon-btn menu-toggle' type='button'>☰ Menu</button>
+    <a class="brand" href="../index.html">
+      <span class="brand-badge">CS</span>
+      <span>SDE Mastery Book</span>
+    </a>
+    <nav class="topbar-nav">
+      <a class="nav-pill " href="../index.html">All 7 Subjects</a>
+      <a class="nav-pill " href="../os/index.html">OS Index</a>
+      <a class="nav-pill " href="../practice.html?subject=os">Practice Bank</a>
+      <a class="nav-pill hide-mobile " href="../diagrams.html?subject=os">Visual Diagrams</a>
+      <a class="nav-pill hide-mobile " href="../revision.html">Revision Hub</a>
+    </nav>
+  </div>
+  <div class="topbar-controls">
+    <button id="search-open-btn" class="icon-btn" type="button" title="Quick Search Across All 7 Subjects (Ctrl+K or /)">Search (/)</button>
+    <button id="font-dec" class="icon-btn" type="button" title="Decrease font size">A-</button>
+    <button id="font-inc" class="icon-btn" type="button" title="Increase font size">A+</button>
+    <button id="theme-toggle" class="icon-btn" type="button" title="Switch color mode">☀ Light</button>
+    <button id="focus-toggle" class="icon-btn" type="button" title="Toggle focus reading mode (F)">Focus (F)</button>
+  </div>
+</header>
+<div id="search-modal-backdrop" class="search-modal-backdrop">
+  <div class="search-modal">
+    <div class="search-modal-head">
+      <span>🔎</span>
+      <input id="search-modal-input" class="search-modal-input" type="text" placeholder="Search any topic across OS, CN, DBMS, OOP, LLD, HLD, DSA... (Esc to close)">
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</div>
+  <div class="study-shell">
+    <aside id="sidebar" class="sidebar">
+  <div class="sidebar-section-title">Switch Subject</div>
+  <div class="subject-switcher-pills"><a class="subj-chip active" href="../os/index.html" title="Operating Systems">OS</a><a class="subj-chip " href="../cn/index.html" title="Computer Networks">CN</a><a class="subj-chip " href="../dbms/index.html" title="Database Management Systems">DBMS</a><a class="subj-chip " href="../oop/index.html" title="Object-Oriented Programming">OOP</a><a class="subj-chip " href="../lld/index.html" title="Low-Level Design">LLD</a><a class="subj-chip " href="../hld/index.html" title="High-Level System Design">HLD</a><a class="subj-chip " href="../dsa/index.html" title="Data Structures &amp; Algorithms">DSA</a></div>
+  <div class="sidebar-section-title">OS Navigation</div>
+  <a class="sidebar-link" href="../index.html"><span>📚 All 7 Subjects Home</span></a>
+  <a class="sidebar-link" href="./index.html"><span>📖 OS Subject &amp; Topic Index</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=os#mcqs-section"><span>📝 OS MCQs</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=os#interview-section"><span>💬 OS Interview Qs</span></a>
+  <a class="sidebar-link" href="../diagrams.html?subject=os"><span>🎨 OS Visual Diagrams</span></a>
+  <div class="sidebar-section-title">Chapters (1–19)</div>
+  <a class="sidebar-link " href="./01-os-fundamentals.html"><span>1. OS Fundamentals</span><span class="done-dot" data-phase-dot="os:1"></span></a><a class="sidebar-link " href="./02-processes-and-threads.html"><span>2. Processes &amp; Threads</span><span class="done-dot" data-phase-dot="os:2"></span></a><a class="sidebar-link " href="./03-cpu-scheduling.html"><span>3. CPU Scheduling</span><span class="done-dot" data-phase-dot="os:3"></span></a><a class="sidebar-link " href="./04-process-synchronization.html"><span>4. Synchronization</span><span class="done-dot" data-phase-dot="os:4"></span></a><a class="sidebar-link " href="./05-deadlocks.html"><span>5. Deadlocks</span><span class="done-dot" data-phase-dot="os:5"></span></a><a class="sidebar-link " href="./06-memory-management.html"><span>6. Memory Management</span><span class="done-dot" data-phase-dot="os:6"></span></a><a class="sidebar-link active" href="./07-virtual-memory.html"><span>7. Virtual Memory</span><span class="done-dot" data-phase-dot="os:7"></span></a><a class="sidebar-link " href="./08-file-systems.html"><span>8. File Systems</span><span class="done-dot" data-phase-dot="os:8"></span></a><a class="sidebar-link " href="./09-disk-scheduling.html"><span>9. Disk &amp; RAID</span><span class="done-dot" data-phase-dot="os:9"></span></a><a class="sidebar-link " href="./10-ipc.html"><span>10. IPC</span><span class="done-dot" data-phase-dot="os:10"></span></a><a class="sidebar-link " href="./11-system-calls-and-interrupts.html"><span>11. Syscalls &amp; Interrupts</span><span class="done-dot" data-phase-dot="os:11"></span></a><a class="sidebar-link " href="./12-io-management.html"><span>12. I/O Management</span><span class="done-dot" data-phase-dot="os:12"></span></a><a class="sidebar-link " href="./13-protection-and-security.html"><span>13. Protection &amp; Security</span><span class="done-dot" data-phase-dot="os:13"></span></a><a class="sidebar-link " href="./14-linux-fundamentals.html"><span>14. Linux Fundamentals</span><span class="done-dot" data-phase-dot="os:14"></span></a><a class="sidebar-link " href="./15-advanced-os-concepts.html"><span>15. Advanced OS</span><span class="done-dot" data-phase-dot="os:15"></span></a><a class="sidebar-link " href="./16-os-comparisons.html"><span>16. All 40 Comparisons</span><span class="done-dot" data-phase-dot="os:16"></span></a><a class="sidebar-link " href="./17-interview-practice-and-scenarios.html"><span>17. Practice &amp; Scenarios</span><span class="done-dot" data-phase-dot="os:17"></span></a><a class="sidebar-link " href="./18-study-plan-and-roadmap.html"><span>18. 21-Day Study Plan</span><span class="done-dot" data-phase-dot="os:18"></span></a><a class="sidebar-link " href="./19-extra-topics-and-formulas.html"><span>19. Extra Topics &amp; Formulas</span><span class="done-dot" data-phase-dot="os:19"></span></a>
+</aside>
+    <main class="doc-main">
+      <div class="doc-header-bar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <a class="nav-pill" href="./index.html">&larr; OS Index</a>
+          <span class="badge badge-vhigh">Priority: Very High</span>
+          <a class="nav-pill" href="../practice.html?subject=os&amp;phase=os:7#mcqs-section">Practice Ch.7 Qs &rarr;</a>
+        </div>
+        <button type="button" class="phase-complete-btn" data-toggle-phase="os:7">○ Mark Completed</button>
+      </div>
+      <article class="doc-content">
+        <h1 id="phase-7-virtual-memory">Phase 7: Virtual Memory</h1>
+<p><strong>Priority:</strong> Very High   <strong>Core Goal:</strong> Master demand paging, exact 8-step page fault handling, memory-mapped files, Copy-on-Write, locality, every page replacement algorithm (FIFO, Optimal, LRU, LFU, Clock/Second Chance, NRU), Belady&#x27;s Anomaly, and Thrashing.</p>
+<hr>
+<h2 id="19-virtual-memory-fundamentals" class="topic-banner">19. Virtual Memory Fundamentals<a class="heading-anchor" href="#19-virtual-memory-fundamentals" aria-label="Link to section">#</a></h2>
+<h3 id="what-is-virtual-memory-and-why-it-is-needed">What is Virtual Memory and Why It Is Needed<a class="heading-anchor" href="#what-is-virtual-memory-and-why-it-is-needed" aria-label="Link to section">#</a></h3>
+<p><strong>Virtual Memory</strong> is a memory abstraction that separates a process&#x27;s <strong>logical address space</strong> from <strong>physical RAM</strong> by storing inactive pages on secondary storage (disk/swap) and keeping only currently active pages in RAM.</p>
+<p><strong>Why Virtual Memory Is Essential:</strong></p>
+<ol class="step-list">
+<li><strong>Run Programs Larger Than Physical RAM:</strong> A 16 GB video editor or ML model can execute on an 8 GB RAM machine because only active hot pages need to sit in DRAM at once.</li>
+<li><strong>Higher Multiprogramming &amp; Efficiency:</strong> Programs rarely touch error handlers, cold features, or full pre-allocated arrays—loading everything upfront wastes precious RAM.</li>
+<li><strong>Strict Process Isolation &amp; Security:</strong> Process A cannot read or corrupt Process B&#x27;s RAM because their page tables map to disjoint physical frames.</li>
+<li><strong>Simplified Programming &amp; Linking:</strong> Every executable expects the exact same virtual start layout (e.g., <code>0x400000</code>) regardless of where physical RAM happens to be free.</li>
+<li><strong>Effortless Sharing &amp; Fast <code>fork()</code>:</strong> Libraries and COW pages share physical frames cleanly.</li>
+</ol>
+<hr>
+<h3 id="virtual-address-space-vs-physical-memory">Virtual Address Space vs. Physical Memory<a class="heading-anchor" href="#virtual-address-space-vs-physical-memory" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Aspect</th><th>Virtual Memory</th><th>Physical Memory (RAM)</th></tr></thead><tbody><tr><td><strong>Nature</strong></td><td>Logical illusion created by OS + MMU</td><td>Actual DRAM hardware chips on the motherboard</td></tr>
+<tr><td><strong>Size</strong></td><td>Determined by CPU architecture (<span class="math-inline">2<sup>32</sup> = 4<span style="font-family:var(--font-sans);font-style:normal"> GB</span></span> or <span class="math-inline">2<sup>48</sup> = 256<span style="font-family:var(--font-sans);font-style:normal"> TB</span></span> usable)</td><td>Determined by installed RAM sticks (e.g., 8 GB, 16 GB, 64 GB)</td></tr>
+<tr><td><strong>Contiguity</strong></td><td>Appears completely contiguous to the process (with sparse unmapped holes between Heap ↑ and Stack ↓)</td><td>Scattered arbitrary physical frames</td></tr>
+<tr><td><strong>Speed</strong></td><td>Effectively RAM speed on hits; disk speed (<span class="math-inline">~1000&times;</span>–<span class="math-inline">100,000&times;</span> slower) on major page faults</td><td>Direct DRAM speed (<code>~50–100 ns</code>)</td></tr></tbody></table></div>
+<hr>
+<h3 id="demand-paging-and-lazy-loading">Demand Paging and Lazy Loading<a class="heading-anchor" href="#demand-paging-and-lazy-loading" aria-label="Link to section">#</a></h3>
+<p><strong>Demand Paging</strong> combines paging with swapping so that pages are <strong>loaded from disk into physical RAM ONLY when actually accessed (demanded)</strong> during execution—never before!</p>
+<ul class="def-list">
+<li><strong>Lazy Loading (Pure Demand Paging):</strong> When a process starts via <code>exec()</code>, zero code/data pages need to be eagerly loaded into RAM. The kernel sets up the virtual memory maps (<code>vm_area_struct</code>) with PTEs marked <strong>Invalid (<code>V = 0</code>)</strong>. On the very first instruction fetch, a page fault loads page 0, and execution continues smoothly, loading only the pages actually touched!</li>
+<li><strong>Valid vs. Invalid Bit:</strong><ul>
+<li><code>V = 1</code> (Valid): Page is both legally mapped in the process&#x27;s address space <strong>and</strong> currently resident in physical RAM.</li>
+<li><code>V = 0</code> (Invalid): Either (a) the page is legally mapped <strong>but currently swapped/unloaded on disk</strong> (or COW/demand-zero), <strong>OR</strong> (b) the address is completely unallocated/illegal (<code>NULL</code> pointer <code>0x0</code>, out-of-bounds access)!</li>
+</ul></li>
+</ul>
+<hr>
+<h3 id="page-faults-and-exact-page-fault-handling-flow">Page Faults and Exact Page Fault Handling Flow<a class="heading-anchor" href="#page-faults-and-exact-page-fault-handling-flow" aria-label="Link to section">#</a></h3>
+<p>When a program accesses a virtual address whose PTE has <strong><code>Valid = 0</code></strong>, the MMU cannot complete translation and triggers a synchronous hardware exception called a <strong>Page Fault</strong>.</p>
+<p><strong>Two Kinds of Page Faults:</strong></p>
+<ul class="def-list">
+<li><strong>Minor (Soft) Page Fault:</strong> Page is <em>already in physical RAM</em> (e.g., shared library loaded by another process, page waiting in page cache, or demand-zero/COW page needing PTE update)—<strong>no disk I/O required!</strong> Very fast (<code>~microseconds</code>).</li>
+<li><strong>Major (Hard) Page Fault:</strong> Page must be fetched from <strong>disk/SSD</strong> (executable file, memory-mapped file, or swap space)—<strong>slow</strong> (<code>~100 µs</code> on NVMe SSD to <code>~10 ms</code> on HDD).</li>
+</ul>
+<h4 id="exact-8-step-page-fault-handling-flow">Exact 8-Step Page Fault Handling Flow<a class="heading-anchor" href="#exact-8-step-page-fault-handling-flow" aria-label="Link to section">#</a></h4>
+<figure class="visual-figure"><img src="../assets/diagrams/os/d29-page-fault-steps.svg" alt="Diagram 7.1 — 8-Step Demand-Paging Page Fault Handling Flow" loading="lazy"><figcaption>Diagram 7.1 — 8-Step Demand-Paging Page Fault Handling Flow</figcaption></figure>
+<hr>
+<h3 id="memory-mapped-files-shared-memory-and-copy-on-write">Memory-Mapped Files, Shared Memory, and Copy-on-Write<a class="heading-anchor" href="#memory-mapped-files-shared-memory-and-copy-on-write" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Memory-Mapped Files (<code>mmap()</code>):</strong> Maps a file on disk directly into a contiguous range of the process&#x27;s virtual address space.<ul>
+<li>Reads/writes look like ordinary pointer dereferences in memory (<code>ptr[i]</code>), handled lazily via demand paging through the unified kernel <strong>Page Cache</strong>!</li>
+<li>Avoids repeated <code>read()</code>/<code>write()</code> system calls and extra user-kernel buffer copying.</li>
+<li>Used under the hood to load executables and <code>.so</code> shared libraries!</li>
+</ul></li>
+<li><strong>Shared Memory via Virtual Memory:</strong> Two processes call <code>shm_open</code> + <code>mmap(MAP_SHARED)</code> (or <code>shmget</code> + <code>shmat</code>), causing distinct virtual pages in Process A and Process B to point to the <strong>exact same physical RAM frames</strong>—enabling zero-copy IPC!</li>
+<li><strong>Copy-on-Write (COW):</strong> After <code>fork()</code>, parent and child PTEs point to the same physical frames marked read-only; writing triggers a minor page fault that allocates and copies just that single modified 4 KB page.</li>
+</ul>
+<hr>
+<h3 id="locality-of-reference-and-the-working-set">Locality of Reference and the Working Set<a class="heading-anchor" href="#locality-of-reference-and-the-working-set" aria-label="Link to section">#</a></h3>
+<p>Why doesn&#x27;t demand paging cause constant disk thrashing? Because programs exhibit strong <strong>Locality of Reference</strong>:</p>
+<ol class="step-list">
+<li><strong>Temporal Locality (Time):</strong> A memory location accessed recently is very likely to be accessed again soon (e.g., loop counters, hot functions, stack top, frequently queried variables).</li>
+<li><strong>Spatial Locality (Space):</strong> Memory locations physically near a recently accessed address are likely to be accessed soon (e.g., iterating sequentially through an array, sequential instruction execution inside a function, struct fields).</li>
+</ol>
+<ul>
+<li><strong>Working Set (<span class="math-inline">WS(t, &Delta;)</span>):</strong> Defined by Peter Denning as the set of distinct virtual pages actively referenced by a process during the most recent <span class="math-inline">&Delta;</span> memory references (the working-set window).<ul>
+<li>If a process holds at least <span class="math-inline">WSS = |WS|</span> physical frames, it suffers very few page faults.</li>
+<li>If allocated fewer than <span class="math-inline">WSS</span> frames, it <strong>thrashes</strong>!</li>
+</ul></li>
+</ul>
+<section class="topic-mcq-section" id="mcqs-topic-19" data-mcq-topic="os-19" data-mcq-title="19. Virtual Memory Fundamentals"></section>
+
+<hr>
+<h2 id="20-page-replacement-algorithms" class="topic-banner">20. Page Replacement Algorithms<a class="heading-anchor" href="#20-page-replacement-algorithms" aria-label="Link to section">#</a></h2>
+<h3 id="why-page-replacement-happens-and-dirty-bit-optimization">Why Page Replacement Happens and Dirty-Bit Optimization<a class="heading-anchor" href="#why-page-replacement-happens-and-dirty-bit-optimization" aria-label="Link to section">#</a></h3>
+<p>When a page fault occurs and <strong>zero free physical frames remain</strong>, the OS must choose an occupied <strong>victim frame</strong> to evict and reuse.</p>
+<p><strong>Modify (Dirty) Bit Optimization:</strong></p>
+<ul>
+<li>Every PTE has a hardware <strong>Dirty (<code>D</code>) bit</strong> set whenever a page is written to.</li>
+<li>When a victim page is selected for eviction:<ul>
+<li>If <strong><code>D == 0</code> (Clean):</strong> The copy on disk/swap (or immutable executable) is <em>already identical</em>—simply <strong>overwrite the frame immediately with zero disk write!</strong> (Cuts page fault I/O time in half!)</li>
+<li>If <strong><code>D == 1</code> (Dirty):</strong> Must write the modified frame out to disk/swap <em>before</em> loading the new page into that frame.</li>
+</ul></li>
+</ul>
+<p><strong>Effective Access Time with Page Fault Rate <span class="math-inline">p</span> (<span class="math-inline">0 &le; p &le; 1</span>):</strong></p>
+<div class="math-block"><span style="font-family:var(--font-sans);font-style:normal">EAT</span> = (1 - p) &times; t<sub><span style="font-family:var(--font-sans);font-style:normal">mem</span></sub> + p &times; t<sub><span style="font-family:var(--font-sans);font-style:normal">page_fault</span></sub></div>
+<p><em>(Because <span class="math-inline">t<sub><span style="font-family:var(--font-sans);font-style:normal">page_fault</span></sub> &approx; 8<span style="font-family:var(--font-sans);font-style:normal"> ms</span></span> vs <span class="math-inline">t<sub><span style="font-family:var(--font-sans);font-style:normal">mem</span></sub> &approx; 100<span style="font-family:var(--font-sans);font-style:normal"> ns</span></span> — an <span class="math-inline">80,000&times;</span> gap! — even a <span class="math-inline">0.1%</span> page fault rate slows execution down by <span class="math-inline">80&times;</span>! Keeping <span class="math-inline">p &lt; 10<sup>-5</sup></span> is essential.)</em></p>
+<hr>
+<h3 id="fifo-first-in-first-out">FIFO (First In First Out)<a class="heading-anchor" href="#fifo-first-in-first-out" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Mechanism:</strong> Evicts the page that has been in RAM the <strong>longest</strong> (uses a simple FIFO queue of loaded frames).</li>
+<li><strong>Pros:</strong> Trivial <span class="math-inline">O(1)</span> implementation, zero hardware reference-bit requirements.</li>
+<li><strong>Cons:</strong><ul>
+<li>Ignores frequency and recency—can evict a heavily used initialization/global page simply because it was loaded earliest!</li>
+<li>Suffers from <strong>Belady&#x27;s Anomaly</strong> (more frames can actually cause <em>more</em> page faults!).</li>
+</ul></li>
+</ul>
+<hr>
+<h3 id="optimal-page-replacement-opt">Optimal Page Replacement (OPT)<a class="heading-anchor" href="#optimal-page-replacement-opt" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Mechanism:</strong> Evicts the page that <strong>will NOT be used for the longest period in the future</strong>.</li>
+<li><strong>Pros:</strong> Provably achieves the <strong>lowest possible page fault rate</strong> for any fixed number of frames; free from Belady&#x27;s Anomaly.</li>
+<li><strong>Cons:</strong> <strong>Impossible to implement in general-purpose OSes</strong> because the OS cannot predict future memory accesses!</li>
+<li><strong>Why Study It?</strong> Serves as the <strong>gold-standard theoretical benchmark</strong> to measure how close LRU or Clock comes to optimal.</li>
+</ul>
+<hr>
+<h3 id="lru-least-recently-used">LRU (Least Recently Used)<a class="heading-anchor" href="#lru-least-recently-used" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Mechanism:</strong> Uses the recent past as an approximation of the near future: evicts the page that has <strong>not been used for the longest period of time</strong> (exploits temporal locality).</li>
+<li><strong>Pros:</strong> Dramatically outperforms FIFO on real workloads; <strong>never suffers from Belady&#x27;s Anomaly</strong> (it is a Stack Algorithm!).</li>
+<li><strong>Cons (Hardware Implementation Cost):</strong> Exact LRU requires updating metadata on <em>every single memory reference</em>:<ul>
+<li><em>Counter method:</em> Store a 64-bit timestamp in every PTE on every access and scan all PTEs on eviction.</li>
+<li><em>Stack (Doubly-Linked List + Hash Map) method:</em> Move accessed page node to list head on <em>every single instruction memory load</em>—way too slow for hardware MMUs!</li>
+<li>Therefore, real OSes implement <strong>approximate LRU</strong> (Clock / Second Chance / Aging)!</li>
+</ul></li>
+</ul>
+<hr>
+<h3 id="lfu-least-frequently-used">LFU (Least Frequently Used)<a class="heading-anchor" href="#lfu-least-frequently-used" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Mechanism:</strong> Counts accesses per page and evicts the page with the <strong>smallest access count</strong> (ties broken by FIFO or LRU).</li>
+<li><strong>Drawback (The Sticky Old Page Problem):</strong> A page heavily used during initialization accumulates a count of <code>1,000,000</code> and stays pinned in RAM forever even if never touched again, while a newly loaded hot page starts with count <code>1</code> and gets evicted immediately!</li>
+<li><strong>Fix:</strong> <strong>Aging</strong> (periodically right-shifting counts by 1 bit <code>count &gt;&gt;= 1</code>, decaying old frequencies exponentially).</li>
+</ul>
+<hr>
+<h3 id="second-chance-and-clock-algorithms">Second Chance and Clock Algorithms<a class="heading-anchor" href="#second-chance-and-clock-algorithms" aria-label="Link to section">#</a></h3>
+<p>Practical approximations of LRU using <strong>1 hardware Reference (<code>R</code>) bit per PTE</strong>:</p>
+<ul class="def-list">
+<li><strong>Second Chance Algorithm:</strong><ul>
+<li>Maintains a FIFO queue of frames. Whenever the OS inspects the oldest frame at the front:<ul>
+<li>If <strong><code>R == 0</code></strong>: Evict it immediately!</li>
+<li>If <strong><code>R == 1</code></strong>: Give it a &quot;second chance&quot;—clear <strong><code>R = 0</code></strong>, move it to the <strong>back</strong> of the FIFO queue (resetting its timestamp), and check the next page!</li>
+</ul></li>
+<li><em>(If all pages have <code>R == 1</code>, it degrades to one full sweep clearing bits and behaves like FIFO.)</em></li>
+</ul></li>
+<li><strong>Clock Algorithm (Circular Buffer Optimization):</strong><ul>
+<li>Identical logic to Second Chance, <em>except</em> pages sit in a <strong>circular array</strong> with a single <strong>clock hand pointer</strong>—avoiding linked-list pointer shuffling! When a fault occurs, inspect the page under the hand: if <code>R == 1</code>, clear <code>R = 0</code> and advance hand; if <code>R == 0</code>, replace that frame and advance hand.</li>
+</ul></li>
+<li><strong>Enhanced Second Chance (2-bit <code>(R, M)</code> Pair):</strong> Checks <code>(Reference, Modified)</code> bits, giving 4 priority classes (lowest evicted first):<ol>
+<li><code>(0, 0)</code> — Neither recently used nor dirty (<strong>best victim</strong>: zero disk write!).</li>
+<li><code>(0, 1)</code> — Not recently used, but dirty (needs write-out).</li>
+<li><code>(1, 0)</code> — Recently used, clean.</li>
+<li><code>(1, 1)</code> — Recently used and dirty.</li>
+</ol></li>
+</ul>
+<hr>
+<h3 id="nru-not-recently-used">NRU (Not Recently Used)<a class="heading-anchor" href="#nru-not-recently-used" aria-label="Link to section">#</a></h3>
+<p>Uses two hardware bits (<code>R</code> = Referenced, <code>M</code> = Modified). On every periodic timer tick (e.g., 20 ms), the OS <strong>clears all <code>R</code> bits to <code>0</code></strong> (preserving <code>M</code>). On a page fault, pages fall into four buckets:</p>
+<ul class="def-list">
+<li><strong>Class 0:</strong> <code>R = 0, M = 0</code> <em>(evict randomly from lowest non-empty class!)</em></li>
+<li><strong>Class 1:</strong> <code>R = 0, M = 1</code></li>
+<li><strong>Class 2:</strong> <code>R = 1, M = 0</code></li>
+<li><strong>Class 3:</strong> <code>R = 1, M = 1</code></li>
+</ul>
+<p>Simple to implement in software and performs surprisingly well.</p>
+<hr>
+<h3 id="beladys-anomaly">Belady&#x27;s Anomaly<a class="heading-anchor" href="#beladys-anomaly" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Intuition Says:</strong> Giving a process <em>more</em> physical RAM frames should always result in <em>fewer or equal</em> page faults.</li>
+<li><strong>Belady&#x27;s Anomaly:</strong> Under <strong>FIFO</strong> (and Random replacement), increasing the number of allocated frames can counterintuitively <strong>increase</strong> the number of page faults for certain reference strings!</li>
+<li><strong>Why Does LRU/OPT Never Have Belady&#x27;s Anomaly?</strong><ul>
+<li><strong>Stack Property:</strong> Both LRU and Optimal satisfy the <em>inclusion property</em>: the set of pages present in memory with <span class="math-inline">k</span> frames is always a strict subset of the pages present with <span class="math-inline">k+1</span> frames (<span class="math-inline">S<sub>k</sub>(t) &sube; S<sub>k+1</sub>(t)</span>). FIFO violates this subset property!</li>
+</ul></li>
+</ul>
+<p><em>(See <a href="#problem-2-proof-of-beladys-anomaly">Problem 2</a> below for the complete worked proof!)</em></p>
+<hr>
+<h3 id="thrashing-working-set-model-and-page-fault-frequency-pff">Thrashing, Working-Set Model, and Page Fault Frequency (PFF)<a class="heading-anchor" href="#thrashing-working-set-model-and-page-fault-frequency-pff" aria-label="Link to section">#</a></h3>
+<p><strong>Thrashing</strong> is a severe performance collapse where a system spends <strong>far more time swapping pages between RAM and disk than executing useful instructions</strong>.</p>
+<figure class="visual-figure"><img src="../assets/diagrams/os/d30-thrashing-curve.svg" alt="Diagram 7.2 — Thrashing Collapse Curve (CPU Utilization vs. Multiprogramming)" loading="lazy"><figcaption>Diagram 7.2 — Thrashing Collapse Curve (CPU Utilization vs. Multiprogramming)</figcaption></figure>
+<p><strong>Why Thrashing Happens (Feedback Loop):</strong></p>
+<ol class="step-list">
+<li>Too many processes run concurrently, so each process receives fewer frames than its active <strong>Working Set</strong>.</li>
+<li>Processes immediately suffer high page-fault rates and block waiting for disk I/O.</li>
+<li>CPU utilization drops sharply because processes are blocked on disk.</li>
+<li>A naive scheduler sees low CPU utilization and <strong>admits MORE processes</strong>, stealing even more frames from existing processes—worsening page faults exponentially until the machine grinds to a halt!</li>
+</ol>
+<p><strong>Two Proven Solutions to Thrashing:</strong></p>
+<ol class="step-list">
+<li><strong>Working-Set Model (Denning):</strong><ul>
+<li>Measure each process&#x27;s active working set size <span class="math-inline">WSS<sub>i</sub></span> over window <span class="math-inline">&Delta;</span>.</li>
+<li>Total demand across all runnable processes: <span class="math-inline">D = &Sigma; WSS<sub>i</sub></span>.</li>
+<li>Let <span class="math-inline">m =</span> total available physical frames.</li>
+<li>If <strong><span class="math-inline">D &gt; m</span></strong>, thrashing is occurring! <strong>Solution:</strong> The medium-term scheduler <strong>suspends/swaps out</strong> one or more processes until <span class="math-inline">D &le; m</span> for the remaining processes.</li>
+</ul></li>
+<li><strong>Page Fault Frequency (PFF):</strong><ul>
+<li>Monitor each process&#x27;s actual page faults per second against an <strong>Upper Threshold (<span class="math-inline">U</span>)</strong> and <strong>Lower Threshold (<span class="math-inline">L</span>)</strong>:<ul>
+<li>If <code>PFF &gt; U</code>: Allocate <strong>more frames</strong> to this process (if none free, suspend a process!).</li>
+<li>If <code>PFF &lt; L</code>: Reclaim <strong>excess frames</strong> from this process and give them to starved processes.</li>
+</ul></li>
+</ul></li>
+</ol>
+<p><em>(Also: <strong>Local Replacement</strong>—a process only replaces its own frames—limits thrashing to itself, whereas <strong>Global Replacement</strong> can let one thrashing process steal frames from healthy ones!)</em></p>
+<section class="topic-mcq-section" id="mcqs-topic-20" data-mcq-topic="os-20" data-mcq-title="20. Page Replacement Algorithms"></section>
+
+<hr>
+<h2 id="worked-page-replacement-numerical-problems" class="practice-banner-h2">Worked Page Replacement Numerical Problems<a class="heading-anchor" href="#worked-page-replacement-numerical-problems" aria-label="Link to section">#</a></h2>
+<h3 id="problem-1-fifo-vs-lru-vs-optimal-comparison">Problem 1: FIFO vs. LRU vs. Optimal Comparison<a class="heading-anchor" href="#problem-1-fifo-vs-lru-vs-optimal-comparison" aria-label="Link to section">#</a></h3>
+<p><strong>Reference String (20 accesses):</strong> <code>7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 1, 2, 0, 1, 7, 0, 1</code> with <strong>3 Physical Frames</strong> (<code>F</code> = Fault, <code>Hit</code> = Hit).</p>
+<h4 id="1-fifo-3-frames">1. FIFO (3 Frames)<a class="heading-anchor" href="#1-fifo-3-frames" aria-label="Link to section">#</a></h4>
+<div class="table-wrap"><table><thead><tr><th>Ref</th><th><code>7</code></th><th><code>0</code></th><th><code>1</code></th><th><code>2</code></th><th><code>0</code></th><th><code>3</code></th><th><code>0</code></th><th><code>4</code></th><th><code>2</code></th><th><code>3</code></th><th><code>0</code></th><th><code>3</code></th><th><code>2</code></th><th><code>1</code></th><th><code>2</code></th><th><code>0</code></th><th><code>1</code></th><th><code>7</code></th><th><code>0</code></th><th><code>1</code></th></tr></thead><tbody><tr><td><strong>Frame 1</strong></td><td><strong>7</strong></td><td>7</td><td>7</td><td><strong>2</strong></td><td>2</td><td>2</td><td>2</td><td><strong>4</strong></td><td>4</td><td>4</td><td><strong>0</strong></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><strong>7</strong></td><td>7</td><td>7</td></tr>
+<tr><td><strong>Frame 2</strong></td><td></td><td><strong>0</strong></td><td>0</td><td>0</td><td>0</td><td><strong>3</strong></td><td>3</td><td>3</td><td><strong>2</strong></td><td>2</td><td>2</td><td>2</td><td>2</td><td><strong>1</strong></td><td>1</td><td>1</td><td>1</td><td>1</td><td><strong>0</strong></td><td>0</td></tr>
+<tr><td><strong>Frame 3</strong></td><td></td><td></td><td><strong>1</strong></td><td>1</td><td>1</td><td>1</td><td><strong>0</strong></td><td>0</td><td>0</td><td><strong>3</strong></td><td>3</td><td>3</td><td>3</td><td>3</td><td><strong>2</strong></td><td>2</td><td>2</td><td>2</td><td>2</td><td><strong>1</strong></td></tr>
+<tr><td><strong>Status</strong></td><td>F</td><td>F</td><td>F</td><td>F</td><td>Hit</td><td>F</td><td>F</td><td>F</td><td>F</td><td>F</td><td>F</td><td>Hit</td><td>Hit</td><td>F</td><td>F</td><td>Hit</td><td>Hit</td><td>F</td><td>F</td><td>F</td></tr></tbody></table></div>
+<ul>
+<li><strong>Total FIFO Page Faults:</strong> <strong>15</strong> (5 Hits)</li>
+</ul>
+<h4 id="2-lru-3-frames">2. LRU (3 Frames)<a class="heading-anchor" href="#2-lru-3-frames" aria-label="Link to section">#</a></h4>
+<div class="table-wrap"><table><thead><tr><th>Ref</th><th><code>7</code></th><th><code>0</code></th><th><code>1</code></th><th><code>2</code></th><th><code>0</code></th><th><code>3</code></th><th><code>0</code></th><th><code>4</code></th><th><code>2</code></th><th><code>3</code></th><th><code>0</code></th><th><code>3</code></th><th><code>2</code></th><th><code>1</code></th><th><code>2</code></th><th><code>0</code></th><th><code>1</code></th><th><code>7</code></th><th><code>0</code></th><th><code>1</code></th></tr></thead><tbody><tr><td><strong>Frame 1</strong></td><td><strong>7</strong></td><td>7</td><td>7</td><td><strong>2</strong></td><td>2</td><td>2</td><td>2</td><td><strong>4</strong></td><td>4</td><td>4</td><td><strong>0</strong></td><td>0</td><td>0</td><td><strong>1</strong></td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td><strong>Frame 2</strong></td><td></td><td><strong>0</strong></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><strong>3</strong></td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td><strong>0</strong></td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td><strong>Frame 3</strong></td><td></td><td></td><td><strong>1</strong></td><td>1</td><td>1</td><td><strong>3</strong></td><td>3</td><td>3</td><td><strong>2</strong></td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td><strong>7</strong></td><td>7</td><td>7</td></tr>
+<tr><td><strong>Status</strong></td><td>F</td><td>F</td><td>F</td><td>F</td><td>Hit</td><td>F</td><td>Hit</td><td>F</td><td>F</td><td>F</td><td>F</td><td>Hit</td><td>Hit</td><td>F</td><td>Hit</td><td>F</td><td>Hit</td><td>F</td><td>Hit</td><td>Hit</td></tr></tbody></table></div>
+<ul>
+<li><strong>Total LRU Page Faults:</strong> <strong>12</strong> (8 Hits)</li>
+</ul>
+<h4 id="3-optimal-3-frames">3. Optimal (3 Frames)<a class="heading-anchor" href="#3-optimal-3-frames" aria-label="Link to section">#</a></h4>
+<div class="table-wrap"><table><thead><tr><th>Ref</th><th><code>7</code></th><th><code>0</code></th><th><code>1</code></th><th><code>2</code></th><th><code>0</code></th><th><code>3</code></th><th><code>0</code></th><th><code>4</code></th><th><code>2</code></th><th><code>3</code></th><th><code>0</code></th><th><code>3</code></th><th><code>2</code></th><th><code>1</code></th><th><code>2</code></th><th><code>0</code></th><th><code>1</code></th><th><code>7</code></th><th><code>0</code></th><th><code>1</code></th></tr></thead><tbody><tr><td><strong>Frame 1</strong></td><td><strong>7</strong></td><td>7</td><td>7</td><td><strong>2</strong></td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td><strong>7</strong></td><td>7</td><td>7</td></tr>
+<tr><td><strong>Frame 2</strong></td><td></td><td><strong>0</strong></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><strong>4</strong></td><td>4</td><td>4</td><td><strong>0</strong></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td><strong>Frame 3</strong></td><td></td><td></td><td><strong>1</strong></td><td>1</td><td>1</td><td><strong>3</strong></td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td><strong>1</strong></td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td><strong>Status</strong></td><td>F</td><td>F</td><td>F</td><td>F</td><td>Hit</td><td>F</td><td>Hit</td><td>F</td><td>Hit</td><td>Hit</td><td>F</td><td>Hit</td><td>Hit</td><td>F</td><td>Hit</td><td>Hit</td><td>Hit</td><td>F</td><td>Hit</td><td>Hit</td></tr></tbody></table></div>
+<ul>
+<li><strong>Total Optimal Page Faults:</strong> <strong>9</strong> (11 Hits)</li>
+</ul>
+<p><strong>Comparison on Same String:</strong> Optimal (<strong>9</strong>) <span class="math-inline">&lt;</span> LRU (<strong>12</strong>) <span class="math-inline">&lt;</span> FIFO (<strong>15</strong>).</p>
+<hr>
+<div class="worked-card"><h3 id="problem-2-proof-of-beladys-anomaly">Problem 2: Proof of Belady&#x27;s Anomaly<a class="heading-anchor" href="#problem-2-proof-of-beladys-anomaly" aria-label="Link to section">#</a></h3>
+<p><strong>Classic Reference String:</strong> <code>1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5</code> using <strong>FIFO</strong>:</p>
+<h4 id="case-a-3-frames">Case A: 3 Frames<a class="heading-anchor" href="#case-a-3-frames" aria-label="Link to section">#</a></h4>
+<div class="table-wrap"><table><thead><tr><th>Ref</th><th><code>1</code></th><th><code>2</code></th><th><code>3</code></th><th><code>4</code></th><th><code>1</code></th><th><code>2</code></th><th><code>5</code></th><th><code>1</code></th><th><code>2</code></th><th><code>3</code></th><th><code>4</code></th><th><code>5</code></th></tr></thead><tbody><tr><td>Frames</td><td><code>1</code></td><td><code>1,2</code></td><td><code>1,2,3</code></td><td><code>4,2,3</code></td><td><code>4,1,3</code></td><td><code>4,1,2</code></td><td><code>5,1,2</code></td><td><code>5,1,2</code></td><td><code>5,1,2</code></td><td><code>5,3,2</code></td><td><code>5,3,4</code></td><td><code>5,3,4</code></td></tr>
+<tr><td>Status</td><td><strong>F</strong></td><td><strong>F</strong></td><td><strong>F</strong></td><td><strong>F</strong></td><td><strong>F</strong></td><td><strong>F</strong></td><td><strong>F</strong></td><td>Hit</td><td>Hit</td><td><strong>F</strong></td><td><strong>F</strong></td><td>Hit</td></tr></tbody></table></div>
+<ul>
+<li><strong>3 Frames = 9 Page Faults</strong></li>
+</ul>
+<h4 id="case-b-4-frames">Case B: 4 Frames<a class="heading-anchor" href="#case-b-4-frames" aria-label="Link to section">#</a></h4>
+<div class="table-wrap"><table><thead><tr><th>Ref</th><th><code>1</code></th><th><code>2</code></th><th><code>3</code></th><th><code>4</code></th><th><code>1</code></th><th><code>2</code></th><th><code>5</code></th><th><code>1</code></th><th><code>2</code></th><th><code>3</code></th><th><code>4</code></th><th><code>5</code></th></tr></thead><tbody><tr><td>Frames</td><td><code>1</code></td><td><code>1,2</code></td><td><code>1,2,3</code></td><td><code>1,2,3,4</code></td><td><code>1,2,3,4</code></td><td><code>1,2,3,4</code></td><td><code>5,2,3,4</code></td><td><code>5,1,3,4</code></td><td><code>5,1,2,4</code></td><td><code>5,1,2,3</code></td><td><code>4,1,2,3</code></td><td><code>4,5,2,3</code></td></tr>
+<tr><td>Status</td><td><strong>F</strong></td><td><strong>F</strong></td><td><strong>F</strong></td><td><strong>F</strong></td><td>Hit</td><td>Hit</td><td><strong>F</strong></td><td><strong>F</strong></td><td><strong>F</strong></td><td><strong>F</strong></td><td><strong>F</strong></td><td><strong>F</strong></td></tr></tbody></table></div>
+<ul>
+<li><strong>4 Frames = 10 Page Faults!</strong>  </li>
+</ul>
+<p><em>(Notice how giving MORE RAM frames jumped faults from <strong>9 <span class="math-inline">&rarr;</span> 10</strong> because in 4-frame FIFO, <code>1</code> and <code>2</code> became hits early and then got evicted right before their next reuse!)</em></p>
+</div>
+<hr>
+<div class="worked-card"><h3 id="problem-3-second-chance-clock-algorithm-trace">Problem 3: Second Chance (Clock) Algorithm Trace<a class="heading-anchor" href="#problem-3-second-chance-clock-algorithm-trace" aria-label="Link to section">#</a></h3>
+<p><strong>Reference String:</strong> <code>2, 3, 2, 1, 5, 2, 4, 5, 3, 2, 5, 2</code> with <strong>3 Frames</strong> (Hand starts at slot 0, notation <code>page(R)</code>):</p>
+<ol class="step-list">
+<li><code>2</code>: <code>[2(1), -, -]</code> (hand <span class="math-inline">&rarr;</span> 1) <strong>F</strong></li>
+<li><code>3</code>: <code>[2(1), 3(1), -]</code> (hand <span class="math-inline">&rarr;</span> 2) <strong>F</strong></li>
+<li><code>2</code>: Hit! <code>[2(1), 3(1), -]</code> (hand stays 2)</li>
+<li><code>1</code>: <code>[2(1), 3(1), 1(1)]</code> (hand <span class="math-inline">&rarr;</span> 0) <strong>F</strong></li>
+<li><code>5</code>: Hand at <code>2(1)</code> <span class="math-inline">&rarr;</span> set <code>2(0)</code>, hand <code>3(1)</code> <span class="math-inline">&rarr;</span> <code>3(0)</code>, hand <code>1(1)</code> <span class="math-inline">&rarr;</span> <code>1(0)</code>, back at <code>2(0)</code> <span class="math-inline">&rarr;</span> <strong>evict <code>2</code>!</strong> <code>[5(1), 3(0), 1(0)]</code> (hand <span class="math-inline">&rarr;</span> 1) <strong>F</strong></li>
+<li><code>2</code>: Hand at <code>3(0)</code> <span class="math-inline">&rarr;</span> <strong>evict <code>3</code>!</strong> <code>[5(1), 2(1), 1(0)]</code> (hand <span class="math-inline">&rarr;</span> 2) <strong>F</strong></li>
+<li><code>4</code>: Hand at <code>1(0)</code> <span class="math-inline">&rarr;</span> <strong>evict <code>1</code>!</strong> <code>[5(1), 2(1), 4(1)]</code> (hand <span class="math-inline">&rarr;</span> 0) <strong>F</strong></li>
+<li><code>5</code>: Hit! <code>[5(1), 2(1), 4(1)]</code></li>
+<li><code>3</code>: Sweeps <code>5(0), 2(0), 4(0)</code> <span class="math-inline">&rarr;</span> <strong>evict <code>5</code>!</strong> <code>[3(1), 2(0), 4(0)]</code> (hand <span class="math-inline">&rarr;</span> 1) <strong>F</strong></li>
+<li><code>2</code>: Hit! Sets <code>2(1)</code> <span class="math-inline">&rarr;</span> <code>[3(1), 2(1), 4(0)]</code> (hand still at 1)</li>
+<li><code>5</code>: Hand at <code>2(1)</code> <span class="math-inline">&rarr;</span> sets <code>2(0)</code>, advances to <code>4(0)</code> <span class="math-inline">&rarr;</span> <strong>evict <code>4</code>!</strong> <code>[3(1), 2(0), 5(1)]</code> (hand <span class="math-inline">&rarr;</span> 0) <strong>F</strong></li>
+<li><code>2</code>: Hit! Sets <code>2(1)</code> <span class="math-inline">&rarr;</span> <code>[3(1), 2(1), 5(1)]</code></li>
+</ol>
+<ul>
+<li><strong>Total Faults = 9</strong> (4 Hits).</li>
+</ul>
+</div>
+<hr>
+<h2 id="phase-7-interview-questions-and-model-answers" class="qa-banner-h2">Phase 7 Interview Questions and Model Answers<a class="heading-anchor" href="#phase-7-interview-questions-and-model-answers" aria-label="Link to section">#</a></h2>
+<details class="qa-card" open><summary id="1-what-is-virtual-memory">1. What is virtual memory?</summary><div class="qa-card-body">
+<p>Virtual memory is an OS + MMU abstraction that gives each process its own large, isolated, contiguous logical address space independent of actual physical RAM layout, while keeping only currently active pages in RAM and storing inactive pages on disk (loaded lazily via demand paging).</p>
+</div></details>
+<details class="qa-card" open><summary id="2-what-happens-when-a-page-fault-occurs">2. What happens when a page fault occurs?</summary><div class="qa-card-body">
+<p>(1) The MMU checks the PTE, sees <code>Valid = 0</code>, and traps to the OS kernel. (2) The kernel validates the address against the process&#x27;s memory regions (if illegal or permission denied, it sends <code>SIGSEGV</code>). (3) If valid, the kernel finds a free frame (or runs page replacement to evict a victim, flushing it to disk first if Dirty). (4) The kernel schedules DMA disk I/O to load the page, blocks the faulting process while switching CPU to another ready process, updates the PTE (<code>Valid = 1</code>, Frame #) on I/O completion interrupt, and restarts the faulting instruction.</p>
+</div></details>
+<details class="qa-card" open><summary id="3-what-is-thrashing">3. What is thrashing?</summary><div class="qa-card-body">
+<p>Thrashing occurs when a system runs too many active processes for available RAM, so each process has fewer frames than its active <strong>working set</strong>. Processes continuously fault, swap pages to/from disk, and block—causing disk I/O to saturate while CPU utilization collapses. It is fixed using the <strong>Working-Set Model</strong> or <strong>Page Fault Frequency (PFF)</strong> to suspend excess processes until remaining processes fit comfortably in RAM.</p>
+</div></details>
+<details class="qa-card" open><summary id="4-what-is-beladys-anomaly">4. What is Belady&#x27;s Anomaly?</summary><div class="qa-card-body">
+<p>Belady&#x27;s Anomaly is the counterintuitive phenomenon where giving a process <strong>more physical frames</strong> actually <strong>increases</strong> the number of page faults. It occurs in <strong>FIFO</strong> (and Random) page replacement because FIFO lacks the <em>inclusion (stack) property</em>, whereas <strong>LRU</strong> and <strong>Optimal</strong> never exhibit it.</p>
+</div></details>
+<details class="qa-card" open><summary id="5-why-can-lru-outperform-fifo">5. Why can LRU outperform FIFO?</summary><div class="qa-card-body">
+<p>FIFO ignores usage patterns—it blindly evicts the oldest loaded page even if that page is accessed thousands of times every millisecond. <strong>LRU</strong> exploits <strong>temporal locality</strong>, evicting pages that haven&#x27;t been touched recently while keeping hot, frequently used pages resident in RAM.</p>
+</div></details>
+<details class="qa-card" open><summary id="6-why-is-the-optimal-algorithm-generally-impractical-to-implement-exactly">6. Why is the Optimal algorithm generally impractical to implement exactly?</summary><div class="qa-card-body">
+<p>Optimal replacement requires knowing the exact sequence of <strong>future memory references</strong> ahead of time so it can evict whichever page sits unused longest in the future. General-purpose OSes cannot foretell future program branches, user input, or inputs—so Optimal serves only as an offline theoretical benchmark.</p>
+</div></details>
+<details class="qa-card" open><summary id="7-what-is-the-difference-between-a-page-fault-and-a-tlb-miss">7. What is the difference between a page fault and a TLB miss?</summary><div class="qa-card-body">
+<ul class="def-list">
+<li><strong>TLB Miss:</strong> The virtual-to-physical translation (<code>Virtual Page → Frame</code>) wasn&#x27;t found in the fast <strong>TLB hardware cache</strong>, <em>even though the page itself may already sit in physical RAM!</em> Handled rapidly in hardware (or fast kernel walk) by reading the page table in RAM (<code>~tens of nanoseconds</code>, zero disk I/O).</li>
+<li><strong>Page Fault:</strong> Even after looking up the page table, the PTE says <code>Valid = 0</code>—meaning the page is <strong>not mapped or not currently loaded in physical RAM</strong>. Requires an OS kernel trap and potentially milliseconds of disk/SSD I/O!</li>
+</ul>
+<p><em>(Note: You can also compare with a <strong>CPU Cache Miss</strong>, where the physical address IS known, data IS in RAM, just not in L1/L2/L3 cache!)</em></p>
+</div></details>
+<details class="qa-card" open><summary id="8-what-happens-if-physical-memory-becomes-full">8. What happens if physical memory becomes full?</summary><div class="qa-card-body">
+<ol class="step-list">
+<li>First, the kernel reclaims <strong>clean pages</strong> from the OS <strong>Page Cache</strong> (cached disk files that can easily be re-read) and shrinks kernel slab caches.</li>
+<li>Next, page replacement (approximated LRU/Clock) evicts inactive anonymous pages out to <strong>swap space</strong> (writing dirty pages to disk first).</li>
+<li>If RAM and swap are both completely exhausted and no frames can be reclaimed, Linux invokes the <strong>OOM (Out-Of-Memory) Killer</strong>, which terminates the highest <code>oom_score</code> memory-hogging process to save the kernel and remaining services!</li>
+</ol>
+</div></details>
+<details class="qa-card" open><summary id="9-how-does-copy-on-write-work-after-fork">9. How does Copy-on-Write work after <code>fork()</code>?</summary><div class="qa-card-body">
+<p>When a process calls <code>fork()</code>, the OS does not duplicate physical data frames; instead, it creates a page table for the child pointing to the exact same physical frames as the parent and marks writable PTEs <strong>read-only</strong> in both page tables. When either process attempts to <strong>write</strong>, the MMU triggers a protection page fault; the kernel allocates one new physical frame, copies that single 4 KB page, updates the writer&#x27;s PTE to <strong>read-write</strong>, and restarts the write instruction.</p>
+</div></details>
+      </article>
+      <nav class="pager-nav">
+        <a class="pager-card prev" href="./06-memory-management.html"><span class="pager-label">&larr; Previous</span><span class="pager-title">6. Memory Management</span></a>
+        <a class="pager-card next" href="./08-file-systems.html"><span class="pager-label">Next &rarr;</span><span class="pager-title">8. File Systems</span></a>
+      </nav>
+    </main>
+    <aside class="toc-rail">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-list">
+        <li class="toc-h2"><a href="#19-virtual-memory-fundamentals">19. Virtual Memory Fundamentals</a></li>
+<li class="toc-h3"><a href="#what-is-virtual-memory-and-why-it-is-needed">What is Virtual Memory and Why It Is Needed</a></li>
+<li class="toc-h3"><a href="#virtual-address-space-vs-physical-memory">Virtual Address Space vs. Physical Memory</a></li>
+<li class="toc-h3"><a href="#demand-paging-and-lazy-loading">Demand Paging and Lazy Loading</a></li>
+<li class="toc-h3"><a href="#page-faults-and-exact-page-fault-handling-flow">Page Faults and Exact Page Fault Handling Flow</a></li>
+<li class="toc-h3"><a href="#memory-mapped-files-shared-memory-and-copy-on-write">Memory-Mapped Files, Shared Memory, and Copy-on-Write</a></li>
+<li class="toc-h3"><a href="#locality-of-reference-and-the-working-set">Locality of Reference and the Working Set</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-19">📝 Practice MCQs (19)</a></li>
+<li class="toc-h2"><a href="#20-page-replacement-algorithms">20. Page Replacement Algorithms</a></li>
+<li class="toc-h3"><a href="#why-page-replacement-happens-and-dirty-bit-optimization">Why Page Replacement Happens and Dirty-Bit Optimization</a></li>
+<li class="toc-h3"><a href="#fifo-first-in-first-out">FIFO (First In First Out)</a></li>
+<li class="toc-h3"><a href="#optimal-page-replacement-opt">Optimal Page Replacement (OPT)</a></li>
+<li class="toc-h3"><a href="#lru-least-recently-used">LRU (Least Recently Used)</a></li>
+<li class="toc-h3"><a href="#lfu-least-frequently-used">LFU (Least Frequently Used)</a></li>
+<li class="toc-h3"><a href="#second-chance-and-clock-algorithms">Second Chance and Clock Algorithms</a></li>
+<li class="toc-h3"><a href="#nru-not-recently-used">NRU (Not Recently Used)</a></li>
+<li class="toc-h3"><a href="#beladys-anomaly">Belady&#x27;s Anomaly</a></li>
+<li class="toc-h3"><a href="#thrashing-working-set-model-and-page-fault-frequency-pff">Thrashing, Working-Set Model, and Page Fault Frequency (PFF)</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-20">📝 Practice MCQs (20)</a></li>
+<li class="toc-h2"><a href="#worked-page-replacement-numerical-problems">Worked Page Replacement Numerical Problems</a></li>
+<li class="toc-h3"><a href="#problem-1-fifo-vs-lru-vs-optimal-comparison">Problem 1: FIFO vs. LRU vs. Optimal Comparison</a></li>
+<li class="toc-h3"><a href="#problem-2-proof-of-beladys-anomaly">Problem 2: Proof of Belady&#x27;s Anomaly</a></li>
+<li class="toc-h3"><a href="#problem-3-second-chance-clock-algorithm-trace">Problem 3: Second Chance (Clock) Algorithm Trace</a></li>
+<li class="toc-h2"><a href="#phase-7-interview-questions-and-model-answers">Phase 7 Interview Questions and Model Answers</a></li>
+      </ul>
+    </aside>
+  </div>
+  <script src="../assets/search-index.js"></script>
+  <script src="../assets/data/mcqs-os.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

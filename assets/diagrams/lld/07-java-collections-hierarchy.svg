@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 345" width="100%" style="max-width:860px;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="860" height="345" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="430" y="28" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0f172a">Java Collections Framework for Machine Coding &amp; Complexity Guide</text>
+  <rect x="30" y="52" width="190" height="275" rx="9" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+  <text x="125.0" y="169.3" text-anchor="middle" font-size="11.5" font-weight="700" fill="#075985">List (Ordered, Dups)</text>
+  <text x="125.0" y="186.8" text-anchor="middle" font-size="9.5" fill="#334155">ArrayList: O(1) get, O(N) ins</text>
+  <text x="125.0" y="200.3" text-anchor="middle" font-size="9.5" fill="#334155">LinkedList: O(1) ends, O(N) get</text>
+  <text x="125.0" y="213.8" text-anchor="middle" font-size="9.5" fill="#334155">Stack / ArrayDeque (preferred)</text>
+<rect x="235" y="52" width="190" height="275" rx="9" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="330.0" y="169.3" text-anchor="middle" font-size="11.5" font-weight="700" fill="#115e59">Set (Unique Elements)</text>
+  <text x="330.0" y="186.8" text-anchor="middle" font-size="9.5" fill="#334155">HashSet: O(1) avg (HashMap)</text>
+  <text x="330.0" y="200.3" text-anchor="middle" font-size="9.5" fill="#334155">LinkedHashSet: Insertion order</text>
+  <text x="330.0" y="213.8" text-anchor="middle" font-size="9.5" fill="#334155">TreeSet: O(log N) Red-Black Tree</text>
+<rect x="440" y="52" width="190" height="275" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="535.0" y="162.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">Queue / Deque</text>
+  <text x="535.0" y="180.0" text-anchor="middle" font-size="9.5" fill="#334155">PriorityQueue: Min/Max Heap</text>
+  <text x="535.0" y="193.5" text-anchor="middle" font-size="9.5" fill="#334155">  O(log N) offer/poll</text>
+  <text x="535.0" y="207.0" text-anchor="middle" font-size="9.5" fill="#334155">ArrayDeque: Fast FIFO/LIFO</text>
+  <text x="535.0" y="220.5" text-anchor="middle" font-size="9.5" fill="#334155">BlockingQueue: Thread-safe!</text>
+<rect x="645" y="52" width="190" height="275" rx="9" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+  <text x="740.0" y="162.9" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3730a3">Map (Key -&gt; Value)</text>
+  <text x="740.0" y="180.4" text-anchor="middle" font-size="9.3" fill="#334155">HashMap: O(1) avg, 1 null key</text>
+  <text x="740.0" y="193.7" text-anchor="middle" font-size="9.3" fill="#334155">LinkedHashMap: LRU accessOrder!</text>
+  <text x="740.0" y="207.0" text-anchor="middle" font-size="9.3" fill="#334155">TreeMap: Sorted keys O(log N)</text>
+  <text x="740.0" y="220.3" text-anchor="middle" font-size="9.3" fill="#334155">ConcurrentHashMap: CAS+Node lock</text>
+</svg>

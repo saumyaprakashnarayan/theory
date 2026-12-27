@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phase 6: Memory Management | Operating Systems | SDE Mastery Book</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-root-prefix="../" data-subject="os">
+  <div id="read-progress"></div>
+<header class="topbar">
+  <div class="topbar-left">
+    <button id='menu-toggle' class='icon-btn menu-toggle' type='button'>☰ Menu</button>
+    <a class="brand" href="../index.html">
+      <span class="brand-badge">CS</span>
+      <span>SDE Mastery Book</span>
+    </a>
+    <nav class="topbar-nav">
+      <a class="nav-pill " href="../index.html">All 7 Subjects</a>
+      <a class="nav-pill " href="../os/index.html">OS Index</a>
+      <a class="nav-pill " href="../practice.html?subject=os">Practice Bank</a>
+      <a class="nav-pill hide-mobile " href="../diagrams.html?subject=os">Visual Diagrams</a>
+      <a class="nav-pill hide-mobile " href="../revision.html">Revision Hub</a>
+    </nav>
+  </div>
+  <div class="topbar-controls">
+    <button id="search-open-btn" class="icon-btn" type="button" title="Quick Search Across All 7 Subjects (Ctrl+K or /)">Search (/)</button>
+    <button id="font-dec" class="icon-btn" type="button" title="Decrease font size">A-</button>
+    <button id="font-inc" class="icon-btn" type="button" title="Increase font size">A+</button>
+    <button id="theme-toggle" class="icon-btn" type="button" title="Switch color mode">☀ Light</button>
+    <button id="focus-toggle" class="icon-btn" type="button" title="Toggle focus reading mode (F)">Focus (F)</button>
+  </div>
+</header>
+<div id="search-modal-backdrop" class="search-modal-backdrop">
+  <div class="search-modal">
+    <div class="search-modal-head">
+      <span>🔎</span>
+      <input id="search-modal-input" class="search-modal-input" type="text" placeholder="Search any topic across OS, CN, DBMS, OOP, LLD, HLD, DSA... (Esc to close)">
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</div>
+  <div class="study-shell">
+    <aside id="sidebar" class="sidebar">
+  <div class="sidebar-section-title">Switch Subject</div>
+  <div class="subject-switcher-pills"><a class="subj-chip active" href="../os/index.html" title="Operating Systems">OS</a><a class="subj-chip " href="../cn/index.html" title="Computer Networks">CN</a><a class="subj-chip " href="../dbms/index.html" title="Database Management Systems">DBMS</a><a class="subj-chip " href="../oop/index.html" title="Object-Oriented Programming">OOP</a><a class="subj-chip " href="../lld/index.html" title="Low-Level Design">LLD</a><a class="subj-chip " href="../hld/index.html" title="High-Level System Design">HLD</a><a class="subj-chip " href="../dsa/index.html" title="Data Structures &amp; Algorithms">DSA</a></div>
+  <div class="sidebar-section-title">OS Navigation</div>
+  <a class="sidebar-link" href="../index.html"><span>📚 All 7 Subjects Home</span></a>
+  <a class="sidebar-link" href="./index.html"><span>📖 OS Subject &amp; Topic Index</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=os#mcqs-section"><span>📝 OS MCQs</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=os#interview-section"><span>💬 OS Interview Qs</span></a>
+  <a class="sidebar-link" href="../diagrams.html?subject=os"><span>🎨 OS Visual Diagrams</span></a>
+  <div class="sidebar-section-title">Chapters (1–19)</div>
+  <a class="sidebar-link " href="./01-os-fundamentals.html"><span>1. OS Fundamentals</span><span class="done-dot" data-phase-dot="os:1"></span></a><a class="sidebar-link " href="./02-processes-and-threads.html"><span>2. Processes &amp; Threads</span><span class="done-dot" data-phase-dot="os:2"></span></a><a class="sidebar-link " href="./03-cpu-scheduling.html"><span>3. CPU Scheduling</span><span class="done-dot" data-phase-dot="os:3"></span></a><a class="sidebar-link " href="./04-process-synchronization.html"><span>4. Synchronization</span><span class="done-dot" data-phase-dot="os:4"></span></a><a class="sidebar-link " href="./05-deadlocks.html"><span>5. Deadlocks</span><span class="done-dot" data-phase-dot="os:5"></span></a><a class="sidebar-link active" href="./06-memory-management.html"><span>6. Memory Management</span><span class="done-dot" data-phase-dot="os:6"></span></a><a class="sidebar-link " href="./07-virtual-memory.html"><span>7. Virtual Memory</span><span class="done-dot" data-phase-dot="os:7"></span></a><a class="sidebar-link " href="./08-file-systems.html"><span>8. File Systems</span><span class="done-dot" data-phase-dot="os:8"></span></a><a class="sidebar-link " href="./09-disk-scheduling.html"><span>9. Disk &amp; RAID</span><span class="done-dot" data-phase-dot="os:9"></span></a><a class="sidebar-link " href="./10-ipc.html"><span>10. IPC</span><span class="done-dot" data-phase-dot="os:10"></span></a><a class="sidebar-link " href="./11-system-calls-and-interrupts.html"><span>11. Syscalls &amp; Interrupts</span><span class="done-dot" data-phase-dot="os:11"></span></a><a class="sidebar-link " href="./12-io-management.html"><span>12. I/O Management</span><span class="done-dot" data-phase-dot="os:12"></span></a><a class="sidebar-link " href="./13-protection-and-security.html"><span>13. Protection &amp; Security</span><span class="done-dot" data-phase-dot="os:13"></span></a><a class="sidebar-link " href="./14-linux-fundamentals.html"><span>14. Linux Fundamentals</span><span class="done-dot" data-phase-dot="os:14"></span></a><a class="sidebar-link " href="./15-advanced-os-concepts.html"><span>15. Advanced OS</span><span class="done-dot" data-phase-dot="os:15"></span></a><a class="sidebar-link " href="./16-os-comparisons.html"><span>16. All 40 Comparisons</span><span class="done-dot" data-phase-dot="os:16"></span></a><a class="sidebar-link " href="./17-interview-practice-and-scenarios.html"><span>17. Practice &amp; Scenarios</span><span class="done-dot" data-phase-dot="os:17"></span></a><a class="sidebar-link " href="./18-study-plan-and-roadmap.html"><span>18. 21-Day Study Plan</span><span class="done-dot" data-phase-dot="os:18"></span></a><a class="sidebar-link " href="./19-extra-topics-and-formulas.html"><span>19. Extra Topics &amp; Formulas</span><span class="done-dot" data-phase-dot="os:19"></span></a>
+</aside>
+    <main class="doc-main">
+      <div class="doc-header-bar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <a class="nav-pill" href="./index.html">&larr; OS Index</a>
+          <span class="badge badge-vhigh">Priority: Very High</span>
+          <a class="nav-pill" href="../practice.html?subject=os&amp;phase=os:6#mcqs-section">Practice Ch.6 Qs &rarr;</a>
+        </div>
+        <button type="button" class="phase-complete-btn" data-toggle-phase="os:6">○ Mark Completed</button>
+      </div>
+      <article class="doc-content">
+        <h1 id="phase-6-memory-management">Phase 6: Memory Management</h1>
+<p><strong>Priority:</strong> Very High   <strong>Core Goal:</strong> Master address translation, binding, contiguous allocation strategies, internal vs. external fragmentation, single/multi-level/inverted/hashed paging, TLB &amp; EAT calculations, and segmentation.</p>
+<hr>
+<h2 id="15-memory-management-fundamentals" class="topic-banner">15. Memory Management Fundamentals<a class="heading-anchor" href="#15-memory-management-fundamentals" aria-label="Link to section">#</a></h2>
+<h3 id="what-is-memory-management-and-the-memory-hierarchy">What is Memory Management and the Memory Hierarchy<a class="heading-anchor" href="#what-is-memory-management-and-the-memory-hierarchy" aria-label="Link to section">#</a></h3>
+<p><strong>Memory Management</strong> is the OS subsystem responsible for allocating primary RAM among competing processes, translating program addresses to hardware addresses, protecting memory boundaries between processes, and maximizing both CPU utilization and memory efficiency.</p>
+<p><strong>Memory Hierarchy (Fastest/Smallest <span class="math-inline">&rarr;</span> Slowest/Largest):</strong></p>
+<ul class="def-list">
+<li><strong>CPU Registers:</strong> <code>&lt; 1 ns</code> (kilobytes)</li>
+<li><strong>L1 / L2 / L3 CPU Caches:</strong> <code>~1–15 ns</code> (kilobytes to tens of megabytes)</li>
+<li><strong>Main Memory (DRAM / RAM):</strong> <code>~50–100 ns</code> (gigabytes; volatile, byte-addressable by CPU)</li>
+<li><strong>Secondary Storage (NVMe SSD / HDD):</strong> <code>~10–100 µs</code> (SSD) or <code>~5–10 ms</code> (HDD) (terabytes; non-volatile, block-addressable)</li>
+</ul>
+<p>The CPU can <strong>only</strong> execute instructions and access data located directly in registers, caches, and <strong>main memory (RAM)</strong>. Programs residing in secondary storage must be loaded into RAM before running.</p>
+<hr>
+<h3 id="logical-address-vs-physical-address">Logical Address vs. Physical Address<a class="heading-anchor" href="#logical-address-vs-physical-address" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Logical Address (Virtual Address):</strong> Generated by the CPU while executing a user process. Every process operates in its own private logical address range (e.g., <code>0x0</code> to <code>0x7FFFFFFFFFFF</code> on 64-bit Linux).</li>
+<li><strong>Physical Address:</strong> The actual hardware address placed onto the memory bus to read/write a physical DRAM cell.</li>
+</ul>
+<div class="table-wrap"><table><thead><tr><th>Aspect</th><th>Logical (Virtual) Address</th><th>Physical Address</th></tr></thead><tbody><tr><td><strong>Generated By</strong></td><td>CPU / Running program</td><td><strong>Memory Management Unit (MMU)</strong></td></tr>
+<tr><td><strong>Visibility</strong></td><td>Visible to user processes</td><td>Visible to RAM controller; hidden from user code</td></tr>
+<tr><td><strong>Uniqueness</strong></td><td>Two different processes can use the exact same logical address <code>0x400500</code> independently!</td><td>Must map to distinct physical frames (unless intentionally shared)</td></tr></tbody></table></div>
+<p><em>(Note: Under <strong>compile-time</strong> and <strong>load-time</strong> binding, logical and physical addresses are identical. Under <strong>execution-time</strong> binding via paging/MMU, they differ!)</em></p>
+<hr>
+<h3 id="address-binding-compile-time-load-time-execution-time">Address Binding (Compile-Time, Load-Time, Execution-Time)<a class="heading-anchor" href="#address-binding-compile-time-load-time-execution-time" aria-label="Link to section">#</a></h3>
+<p>Addresses inside a program go through binding (mapping symbolic variable names <span class="math-inline">&rarr;</span> relocatable offsets <span class="math-inline">&rarr;</span> absolute physical addresses) at one of three stages:</p>
+<ol class="step-list">
+<li><strong>Compile-Time Binding:</strong><ul>
+<li>Used when you know <em>at compile time</em> the exact physical RAM address where the program will reside (e.g., tiny bare-metal microcontrollers, old MS-DOS <code>.COM</code> programs).</li>
+<li>Generates <strong>absolute code</strong>. Moving the program requires recompiling!</li>
+</ul></li>
+<li><strong>Load-Time Binding:</strong><ul>
+<li>Used when the compile-time location isn&#x27;t fixed, so the compiler generates <strong>relocatable code</strong> (addresses relative to start <code>0</code>). The OS <strong>loader</strong> computes final physical addresses when loading the binary into RAM.</li>
+<li>Moving the process later in RAM requires reloading from scratch.</li>
+</ul></li>
+<li><strong>Execution-Time (Runtime) Binding:</strong><ul>
+<li>Used by <strong>all modern general-purpose OSes</strong> (Linux, Windows, macOS). Processes can be swapped out or moved in physical RAM <em>during execution</em>, and instructions still reference unchanging logical addresses.</li>
+<li><strong>Requires hardware support:</strong> The <strong>MMU</strong> translates every logical address into a physical address on the fly!</li>
+</ul></li>
+</ol>
+<hr>
+<h3 id="memory-management-unit-mmu">Memory Management Unit (MMU)<a class="heading-anchor" href="#memory-management-unit-mmu" aria-label="Link to section">#</a></h3>
+<p>The <strong>MMU</strong> is a hardware circuit inside (or tightly coupled with) the CPU that performs <strong>runtime virtual-to-physical address translation</strong> and <strong>permission checking</strong> on every memory access (<code>load</code>, <code>store</code>, <code>instruction fetch</code>).</p>
+<figure class="visual-figure"><img src="../assets/diagrams/os/d24-mmu-basic.svg" alt="Diagram 6.1 — Hardware MMU Base + Limit Translation &amp; Fault Path" loading="lazy"><figcaption>Diagram 6.1 — Hardware MMU Base + Limit Translation &amp; Fault Path</figcaption></figure>
+<p><em>(Simplest conceptual MMU: a <strong>Relocation Register</strong> added to every logical address, paired with a <strong>Limit Register</strong> checking bounds. Modern MMUs use multi-level page tables + TLB!)</em></p>
+<hr>
+<h3 id="dynamic-loading-dynamic-linking-and-static-vs-dynamic-linking">Dynamic Loading, Dynamic Linking, and Static vs. Dynamic Linking<a class="heading-anchor" href="#dynamic-loading-dynamic-linking-and-static-vs-dynamic-linking" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Dynamic Loading:</strong> A routine (function/module) is <strong>not loaded into RAM until it is actually called</strong> during runtime (e.g., error-handling routines or plugins via <code>dlopen()</code>). Saves memory without requiring OS kernel changes.</li>
+<li><strong>Static Linking:</strong> The linker copies all library code (<code>libc.a</code>, math functions) directly into the final executable binary at build time.</li>
+<li><strong>Dynamic Linking:</strong> Only tiny <strong>stubs</strong> (e.g., PLT/GOT entries) and library references are placed in the executable. At load time or first call (<strong>lazy binding</strong>), the dynamic linker (<code>ld-linux.so</code>) maps shared library binaries (<code>.so</code> on Linux, <code>.dll</code> on Windows, <code>.dylib</code> on macOS) into the process&#x27;s virtual address space. <strong>Crucially, dozens of processes share the EXACT SAME physical RAM pages of <code>libc.so</code>!</strong></li>
+</ul>
+<div class="table-wrap"><table><thead><tr><th>Dimension</th><th>Static Linking</th><th>Dynamic Linking</th></tr></thead><tbody><tr><td><strong>Executable Disk Size</strong></td><td>Large (includes full copy of libraries)</td><td>Small (only references to <code>.so</code>/<code>.dll</code>)</td></tr>
+<tr><td><strong>Physical RAM Usage</strong></td><td>High (every running process keeps a duplicate copy in RAM)</td><td><strong>Low</strong> (1 physical copy of code pages shared across all processes!)</td></tr>
+<tr><td><strong>Security &amp; Library Updates</strong></td><td>Must recompile/relink every app to patch a library bug</td><td>Update one <code>.so</code> file and restart apps—everyone gets the patch!</td></tr>
+<tr><td><strong>Portability / Dependencies</strong></td><td>Self-contained (<code>zero runtime deps</code>, Go static binaries)</td><td>Vulnerable to missing libraries or version mismatch (&quot;DLL Hell&quot;)</td></tr>
+<tr><td><strong>Startup / Call Speed</strong></td><td>Slightly faster startup (no runtime symbol resolution)</td><td>Slight load/first-call overhead for dynamic relocation</td></tr></tbody></table></div>
+<hr>
+<h3 id="swapping">Swapping<a class="heading-anchor" href="#swapping" aria-label="Link to section">#</a></h3>
+<p><strong>Swapping</strong> temporarily moves an entire process (or inactive pages in modern OSes) from <strong>Main Memory (RAM)</strong> out to a fast <strong>Backing Store (Swap partition / swap file on disk)</strong> so other processes can use that RAM, and swaps it back in later to resume.</p>
+<ul class="def-list">
+<li><strong>Requirement:</strong> Requires <strong>execution-time binding</strong> if swapped back into a <em>different</em> physical memory location.</li>
+<li><strong>Performance Impact:</strong> Context-switch + swap time is huge because disk/SSD I/O is orders of magnitude slower than DRAM! Modern Linux/Windows rarely swap <em>whole</em> processes—instead they perform <strong>page-level swapping (paging out cold pages)</strong> via virtual memory.</li>
+</ul>
+<hr>
+<h3 id="contiguous-memory-allocation-fixed-vs-variable-partitioning">Contiguous Memory Allocation (Fixed vs. Variable Partitioning)<a class="heading-anchor" href="#contiguous-memory-allocation-fixed-vs-variable-partitioning" aria-label="Link to section">#</a></h3>
+<p>Every process must occupy <strong>one single contiguous block</strong> of physical memory:</p>
+<ol class="step-list">
+<li><strong>Fixed (Static) Partitioning:</strong><ul>
+<li>RAM is divided at boot into <span class="math-inline">K</span> fixed-size partitions (equal or unequal sizes). Each partition holds at most one process.</li>
+<li><em>Pros:</em> Simple, fast allocation.</li>
+<li><em>Cons:</em><ul>
+<li>Degree of multiprogramming is capped at <span class="math-inline">K</span>!</li>
+<li>Program larger than largest partition cannot run.</li>
+<li>Causes heavy <strong>Internal Fragmentation</strong> (e.g., a 10 MB process inside a 64 MB partition wastes 54 MB that nobody else can use!).</li>
+</ul></li>
+</ul></li>
+<li><strong>Variable (Dynamic) Partitioning:</strong><ul>
+<li>Partitions are carved dynamically to match the <strong>exact size</strong> of each arriving process.</li>
+<li><em>Pros:</em> Zero internal fragmentation!</li>
+<li><em>Cons:</em> As processes come and go, free memory fragments into dozens of small scattered <strong>holes</strong>, causing severe <strong>External Fragmentation</strong>.</li>
+</ul></li>
+</ol>
+<hr>
+<h3 id="internal-vs-external-fragmentation-and-compaction">Internal vs. External Fragmentation and Compaction<a class="heading-anchor" href="#internal-vs-external-fragmentation-and-compaction" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Feature</th><th>Internal Fragmentation</th><th>External Fragmentation</th></tr></thead><tbody><tr><td><strong>Definition</strong></td><td>Unused memory wasted <strong>inside</strong> an allocated block/partition/page</td><td>Total free memory exists in RAM, but it is split into <strong>non-contiguous small holes</strong> unusable for a larger contiguous request</td></tr>
+<tr><td><strong>Where It Occurs</strong></td><td>Fixed partitioning, <strong>Paging</strong> (unused bytes in the last page of a process), Slab allocators</td><td>Variable contiguous partitioning, <strong>Segmentation</strong></td></tr>
+<tr><td><strong>Fix</strong></td><td>Use smaller block/page sizes (at higher metadata cost)</td><td><strong>Compaction</strong> or switching to non-contiguous allocation (<strong>Paging</strong>!)</td></tr></tbody></table></div>
+<figure class="visual-figure"><img src="../assets/diagrams/os/d25-fragmentation.svg" alt="Diagram 6.2 — Internal Fragmentation vs. External Fragmentation" loading="lazy"><figcaption>Diagram 6.2 — Internal Fragmentation vs. External Fragmentation</figcaption></figure>
+<ul>
+<li><strong>Compaction:</strong> Periodically shuffling all running processes to one end of RAM so scattered free holes merge into <strong>one large contiguous free block</strong>.<ul>
+<li><em>Requires:</em> Execution-time address binding!</li>
+<li><em>Drawback:</em> <strong>Extremely expensive</strong> (copies gigabytes of RAM and pauses execution), which is why modern OSes eliminate external fragmentation cleanly via <strong>Paging</strong> instead of compaction!</li>
+</ul></li>
+</ul>
+<hr>
+<h3 id="allocation-strategies-first-fit-best-fit-worst-fit-next-fit">Allocation Strategies (First Fit, Best Fit, Worst Fit, Next Fit)<a class="heading-anchor" href="#allocation-strategies-first-fit-best-fit-worst-fit-next-fit" aria-label="Link to section">#</a></h3>
+<p>Used in variable partitioning (and heap <code>malloc</code> free-lists) to pick which free hole fits a request of size <span class="math-inline">S</span>:</p>
+<ol class="step-list">
+<li><strong>First Fit:</strong> Scan free list from the beginning and allocate the <strong>first hole <span class="math-inline">&ge; S</span></strong>.<ul>
+<li><em>Pros:</em> Very fast! Often leaves good overall fragmentation characteristics.</li>
+</ul></li>
+<li><strong>Best Fit:</strong> Scan the <strong>entire</strong> list and allocate the <strong>smallest hole <span class="math-inline">&ge; S</span></strong> (minimizes leftover hole size).<ul>
+<li><em>Cons:</em> Slow (<span class="math-inline">O(N)</span> search); paradoxically creates lots of <strong>tiny unusable sliver holes</strong> across RAM!</li>
+</ul></li>
+<li><strong>Worst Fit:</strong> Scan the <strong>entire</strong> list and allocate the <strong>largest hole</strong> available.<ul>
+<li><em>Idea:</em> Leaves behind a medium/large leftover hole that might still be useful!</li>
+<li><em>Cons:</em> Slow; quickly destroys large holes needed for huge processes later.</li>
+</ul></li>
+<li><strong>Next Fit:</strong> Like First Fit, but starts scanning from <strong>where the last allocation stopped</strong> (circular cursor).<ul>
+<li><em>Pros:</em> Avoids clustering tiny holes at the front of memory; spreads allocations evenly.</li>
+<li><em>Cons:</em> Slightly worse space utilization than First Fit because large holes at the end get broken sooner.</li>
+</ul></li>
+</ol>
+<section class="topic-mcq-section" id="mcqs-topic-15" data-mcq-topic="os-15" data-mcq-title="15. Memory Management Fundamentals"></section>
+
+<hr>
+<h2 id="16-paging" class="topic-banner">16. Paging<a class="heading-anchor" href="#16-paging" aria-label="Link to section">#</a></h2>
+<figure class="visual-figure"><img src="../assets/illustrations/illust-memory-virtual.jpg" alt="Visual Concept — Virtual Memory Pages Translating Through the MMU to Physical RAM &amp; Swap" loading="lazy"><figcaption>Visual Concept — Virtual Memory Pages Translating Through the MMU to Physical RAM &amp; Swap</figcaption></figure>
+<h3 id="what-is-paging-pages-frames-and-page-size">What is Paging (Pages, Frames, and Page Size)<a class="heading-anchor" href="#what-is-paging-pages-frames-and-page-size" aria-label="Link to section">#</a></h3>
+<p><strong>Paging</strong> eliminates external fragmentation and the need for contiguous physical allocation by breaking memory into small fixed-size chunks:</p>
+<ul class="def-list">
+<li><strong>Frames:</strong> Physical memory (RAM) is divided into fixed-size blocks called <strong>frames</strong>.</li>
+<li><strong>Pages:</strong> Each process&#x27;s logical (virtual) memory is divided into blocks of the <strong>exact same size</strong> called <strong>pages</strong>.</li>
+<li>Any logical page can be placed into <strong>any free physical frame</strong> anywhere in RAM!</li>
+</ul>
+<p><strong>Page Size Choice (Always a power of 2, typically <code>4 KB</code> on x86/ARM, plus <code>2 MB</code> / <code>1 GB</code> Huge Pages):</strong></p>
+<ul>
+<li><em>Too small (e.g., 512 bytes):</em> Less internal fragmentation, <em>but</em> page tables become huge and disk I/O transfers are inefficient.</li>
+<li><em>Too large (e.g., 64 KB):</em> Tiny page tables and great TLB reach, <em>but</em> higher <strong>internal fragmentation</strong> in the last page of each segment/process (average internal fragmentation = <span class="math-inline"><span class="frac"><span class="num">1</span><span class="den">2</span></span> <span style="font-family:var(--font-sans);font-style:normal">Page Size</span></span> per segment).</li>
+</ul>
+<hr>
+<h3 id="page-table-and-address-translation">Page Table and Address Translation<a class="heading-anchor" href="#page-table-and-address-translation" aria-label="Link to section">#</a></h3>
+<p>Because page size <span class="math-inline">= 2<sup>n</sup></span> bytes, the MMU splits every <span class="math-inline">m</span>-bit logical address purely using <strong>bit-slicing</strong> (no division hardware needed!):</p>
+<figure class="visual-figure"><img src="../assets/diagrams/os/d26-paging-translation.svg" alt="Diagram 6.3 — Logical-to-Physical Address Bit-Slicing Translation" loading="lazy"><figcaption>Diagram 6.3 — Logical-to-Physical Address Bit-Slicing Translation</figcaption></figure>
+<ul>
+<li><strong>Key Formulas:</strong><ul>
+<li><span class="math-inline"><span style="font-family:var(--font-sans);font-style:normal">Page Size</span> = 2<sup>n</sup> &rArr; n = log<sub>2</sub>(<span style="font-family:var(--font-sans);font-style:normal">Page Size</span>)</span> offset bits.</li>
+<li><span class="math-inline"><span style="font-family:var(--font-sans);font-style:normal">Page Number </span> (p) = &lfloor; <span class="frac"><span class="num"><span style="font-family:var(--font-sans);font-style:normal">Logical Address</span></span><span class="den"><span style="font-family:var(--font-sans);font-style:normal">Page Size</span></span></span> &rfloor;</span> (upper <span class="math-inline">m-n</span> bits).</li>
+<li><span class="math-inline"><span style="font-family:var(--font-sans);font-style:normal">Offset </span> (d) = <span style="font-family:var(--font-sans);font-style:normal">Logical Address</span>  mod  <span style="font-family:var(--font-sans);font-style:normal">Page Size</span></span> (lower <span class="math-inline">n</span> bits—<strong>never changes during translation!</strong>).</li>
+<li><span class="math-inline"><span style="font-family:var(--font-sans);font-style:normal">Physical Address</span> = (<span style="font-family:var(--font-sans);font-style:normal">Frame Number </span> f &times; <span style="font-family:var(--font-sans);font-style:normal">Page Size</span>) + d</span> (concatenate bits <code>f || d</code>).</li>
+</ul></li>
+</ul>
+<h4 id="quick-textbook-example">Quick Textbook Example<a class="heading-anchor" href="#quick-textbook-example" aria-label="Link to section">#</a></h4>
+<ul>
+<li>Logical address space: 16 pages, Page size: <code>1 KB = 1024 bytes</code> (<span class="math-inline">2<sup>10</sup></span>), Logical address = <code>2500</code>.</li>
+<li><span class="math-inline">p = &lfloor; 2500 / 1024 &rfloor; = <strong>2</strong></span>, <span class="math-inline">d = 2500  mod  1024 = <strong>452</strong></span>.</li>
+<li>If Page Table maps Page <code>2</code> <span class="math-inline">&rarr;</span> Frame <code>5</code>: <span class="math-inline"><span style="font-family:var(--font-sans);font-style:normal">Physical Address</span> = 5 &times; 1024 + 452 = 5120 + 452 = <strong>5572</strong></span>.</li>
+</ul>
+<hr>
+<h3 id="page-table-entries-valid-dirty-protection-bits">Page Table Entries (Valid, Dirty, Protection Bits)<a class="heading-anchor" href="#page-table-entries-valid-dirty-protection-bits" aria-label="Link to section">#</a></h3>
+<p>Each entry (PTE) in a page table stores more than just the Frame Number (<span class="math-inline">f</span>)—typically 32 or 64 bits packed with critical control flags:</p>
+<div class="table-wrap"><table><thead><tr><th>PTE Bit / Field</th><th>Meaning &amp; Purpose</th></tr></thead><tbody><tr><td><strong>Frame Number (PFN)</strong></td><td>Physical frame index in RAM</td></tr>
+<tr><td><strong>Present / Valid (<code>V</code>)</strong></td><td><code>1</code> = Page is currently in RAM (valid); <code>0</code> = Not in RAM (on disk or unmapped <span class="math-inline">&rArr;</span> triggers <strong>Page Fault</strong>!)</td></tr>
+<tr><td><strong>Protection Bits (<code>R/W</code>, <code>X/NX</code>, <code>U/S</code>)</strong></td><td>Read/Write permission, Execute/No-Execute bit (prevents code injection on stack/heap!), User/Supervisor bit (blocks user access to kernel pages!)</td></tr>
+<tr><td><strong>Dirty / Modified (<code>D</code>)</strong></td><td>Set to <code>1</code> by MMU hardware on any write. If <code>0</code> during eviction, OS skips writing page back to disk!</td></tr>
+<tr><td><strong>Accessed / Referenced (<code>A</code>/<code>R</code>)</strong></td><td>Set to <code>1</code> by MMU whenever page is read or written; used by <strong>LRU/Clock replacement algorithms</strong>!</td></tr>
+<tr><td><strong>Cache Disable (<code>PCD</code>)</strong></td><td>Disables CPU caching for Memory-Mapped I/O device registers</td></tr></tbody></table></div>
+<hr>
+<h3 id="multi-level-hierarchical-hashed-and-inverted-page-tables">Multi-Level, Hierarchical, Hashed, and Inverted Page Tables<a class="heading-anchor" href="#multi-level-hierarchical-hashed-and-inverted-page-tables" aria-label="Link to section">#</a></h3>
+<h4 id="why-a-single-flat-page-table-fails-on-32-bit-and-64-bit-systems">Why a Single Flat Page Table Fails on 32-bit and 64-bit Systems!<a class="heading-anchor" href="#why-a-single-flat-page-table-fails-on-32-bit-and-64-bit-systems" aria-label="Link to section">#</a></h4>
+<ul>
+<li>On a <strong>32-bit</strong> machine (<span class="math-inline">2<sup>32</sup> = 4<span style="font-family:var(--font-sans);font-style:normal"> GB</span></span> virtual space) with <code>4 KB</code> pages (<span class="math-inline">2<sup>12</sup></span>):<ul>
+<li>Number of pages <span class="math-inline">= 2<sup>32</sup> / 2<sup>12</sup> = 2<sup>20</sup> &approx; <strong>1<span style="font-family:var(--font-sans);font-style:normal"> million entries</span></strong></span>.</li>
+<li>At 4 bytes/PTE, each <strong>single process</strong> needs <strong><span class="math-inline">4<span style="font-family:var(--font-sans);font-style:normal"> MB</span></span> of contiguous RAM</strong> just for its page table—even if it only uses 100 KB of actual memory!</li>
+</ul></li>
+<li>On a <strong>64-bit</strong> machine (<span class="math-inline">2<sup>48</sup></span> active virtual bits with 4 KB pages): <span class="math-inline">2<sup>36</sup> &times; 8<span style="font-family:var(--font-sans);font-style:normal"> B</span> = <strong>512<span style="font-family:var(--font-sans);font-style:normal"> GB</span></strong></span> per process! Completely impossible!</li>
+</ul>
+<h4 id="solution-1-multi-level-hierarchical-page-tables">Solution 1: Multi-Level (Hierarchical) Page Tables<a class="heading-anchor" href="#solution-1-multi-level-hierarchical-page-tables" aria-label="Link to section">#</a></h4>
+<p>Page the page table itself into a tree! Outer levels point to inner page tables—<strong>and unallocated virtual gaps don&#x27;t allocate inner page tables at all!</strong></p>
+<ul class="def-list">
+<li><strong>x86-64 4-Level Paging (48-bit Virtual Address, 4 KB Pages = 12-bit Offset):</strong> <code>9 bits (PML4) | 9 bits (PDPT) | 9 bits (PD) | 9 bits (PT) | 12 bits (Offset)</code> <em>(Each table holds <span class="math-inline">2<sup>9</sup> = 512</span> 8-byte entries <span class="math-inline">= 4096<span style="font-family:var(--font-sans);font-style:normal"> B</span> = 1<span style="font-family:var(--font-sans);font-style:normal"> exact page</span></span>! Linux also supports 5-level paging for 57-bit virtual addresses.)</em></li>
+<li><strong>Trade-off:</strong> Saves enormous RAM for sparse address spaces, <em>but</em> a TLB miss now requires <strong><span class="math-inline">k</span> memory lookups</strong> (<span class="math-inline">k = 4</span> on x86-64!) to walk the hierarchy.</li>
+</ul>
+<h4 id="solution-2-hashed-page-tables">Solution 2: Hashed Page Tables<a class="heading-anchor" href="#solution-2-hashed-page-tables" aria-label="Link to section">#</a></h4>
+<p>Common for &gt;32-bit addresses (e.g., PowerPC, Itanium):</p>
+<ul>
+<li>Hash the virtual page number <span class="math-inline">p</span> into a hash bucket containing a linked list of <code>(virtual_page, frame_number, next)</code> entries (or clustered buckets storing 8–16 consecutive pages per node). Lookups follow the short hash chain until matching <span class="math-inline">p</span>.</li>
+</ul>
+<h4 id="solution-3-inverted-page-table">Solution 3: Inverted Page Table<a class="heading-anchor" href="#solution-3-inverted-page-table" aria-label="Link to section">#</a></h4>
+<p>Instead of <strong>one page table per process</strong> (indexed by virtual page), keep <strong>ONE global page table for the entire system</strong> with <strong>one entry per physical RAM frame</strong>!</p>
+<ul class="def-list">
+<li>Entry <span class="math-inline">i</span> stores <strong><code>&lt;PID, Virtual Page Number&gt;</code></strong> currently occupying physical frame <span class="math-inline">i</span>.</li>
+<li><strong>Pros:</strong> Memory overhead depends <em>only on physical RAM size</em>, NOT virtual space size or number of processes! (e.g., 16 GB RAM / 4 KB = 4M entries <span class="math-inline">&times;</span> 8 B = 32 MB total across 1,000 processes!)</li>
+<li><strong>Cons:</strong> Looking up <code>&lt;PID, p&gt;</code> means searching by value rather than indexing by <span class="math-inline">p</span> (requires an in-memory <strong>hash anchor table</strong> + TLB), and <strong>shared memory is harder</strong> because two <code>&lt;PID, virtual_page&gt;</code> pairs cannot occupy the same single slot for frame <span class="math-inline">i</span> simultaneously!</li>
+</ul>
+<hr>
+<h3 id="translation-lookaside-buffer-tlb-and-effective-access-time-eat">Translation Lookaside Buffer (TLB) and Effective Access Time (EAT)<a class="heading-anchor" href="#translation-lookaside-buffer-tlb-and-effective-access-time-eat" aria-label="Link to section">#</a></h3>
+<p>Walking a 1-level or 4-level page table in RAM on every memory instruction would slow programs down by <span class="math-inline">2&times;</span> to <span class="math-inline">5&times;</span>! The <strong>TLB</strong> is a tiny, ultra-fast, hardware <strong>associative cache</strong> inside the MMU caching recent <strong><code>Virtual Page # → Physical Frame #</code></strong> translations (typically 64–2048 entries, <code>&lt; 1 ns</code> lookup in parallel!).</p>
+<figure class="visual-figure"><img src="../assets/diagrams/os/06-paging-tlb-mmu.svg" alt="Diagram 6.4 — TLB Hit Fast Path vs. Page Table Walk" loading="lazy"><figcaption>Diagram 6.4 — TLB Hit Fast Path vs. Page Table Walk</figcaption></figure>
+<ul>
+<li><strong>Context Switches &amp; ASIDs/PCIDs:</strong> Historically, switching processes flushed the entire TLB so Process B wouldn&#x27;t read Process A&#x27;s translations. Modern CPUs tag each TLB entry with an <strong>ASID (Address Space ID) / PCID (Process-Context ID)</strong> so entries for multiple processes coexist safely in the TLB across switches!</li>
+</ul>
+<h4 id="effective-access-time-eat-formula">Effective Access Time (EAT) Formula<a class="heading-anchor" href="#effective-access-time-eat-formula" aria-label="Link to section">#</a></h4>
+<p>Let:</p>
+<ul>
+<li><span class="math-inline">&alpha;</span> = TLB Hit Ratio (<span class="math-inline">0 &le; &alpha; &le; 1</span>)</li>
+<li><span class="math-inline">t<sub><span style="font-family:var(--font-sans);font-style:normal">TLB</span></sub></span> = TLB lookup time</li>
+<li><span class="math-inline">t<sub><span style="font-family:var(--font-sans);font-style:normal">mem</span></sub></span> = Main memory (RAM) access time</li>
+<li><span class="math-inline">k</span> = Number of page-table levels (<span class="math-inline">k=1</span> for single-level, <span class="math-inline">k=4</span> for 4-level paging)</li>
+</ul>
+<div class="math-block"><span style="font-family:var(--font-sans);font-style:normal">EAT</span> = &alpha; (t<sub><span style="font-family:var(--font-sans);font-style:normal">TLB</span></sub> + t<sub><span style="font-family:var(--font-sans);font-style:normal">mem</span></sub>) + (1 - &alpha;) (t<sub><span style="font-family:var(--font-sans);font-style:normal">TLB</span></sub> + (k + 1)&nbsp; t<sub><span style="font-family:var(--font-sans);font-style:normal">mem</span></sub>)</div>
+<p><em>(Note: When <span class="math-inline">t<sub><span style="font-family:var(--font-sans);font-style:normal">TLB</span></sub></span> is omitted or assumed <span class="math-inline">0</span> in simplified exams with <span class="math-inline">k=1</span>: <span class="math-inline"><span style="font-family:var(--font-sans);font-style:normal">EAT</span> = &alpha; t<sub><span style="font-family:var(--font-sans);font-style:normal">mem</span></sub> + (1 - &alpha;)(2 t<sub><span style="font-family:var(--font-sans);font-style:normal">mem</span></sub>)</span>.)</em></p>
+<hr>
+<h3 id="page-sharing-and-copy-on-write">Page Sharing and Copy-on-Write<a class="heading-anchor" href="#page-sharing-and-copy-on-write" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Page Sharing:</strong> Multiple processes running the same program (<code>bash</code>, <code>python3</code>) or dynamic library (<code>libc.so</code>) map their read-only <strong>Text (code) pages</strong> to the <strong>exact same physical frames</strong> in RAM—saving gigabytes across dozens of processes! (Code must be <strong>reentrant / pure</strong>—never self-modifying.)</li>
+<li><strong>Copy-on-Write (COW):</strong> Writable data pages shared initially after <code>fork()</code> are marked read-only in both processes&#x27; PTEs; the kernel duplicates a frame only lazily on write.</li>
+</ul>
+<section class="topic-mcq-section" id="mcqs-topic-16" data-mcq-topic="os-16" data-mcq-title="16. Paging"></section>
+
+<hr>
+<h2 id="17-segmentation" class="topic-banner">17. Segmentation<a class="heading-anchor" href="#17-segmentation" aria-label="Link to section">#</a></h2>
+<h3 id="what-is-segmentation-and-segment-tables">What is Segmentation and Segment Tables<a class="heading-anchor" href="#what-is-segmentation-and-segment-tables" aria-label="Link to section">#</a></h3>
+<p><strong>Segmentation</strong> divides a program&#x27;s memory along its <strong>natural logical boundaries</strong> as viewed by the programmer/compiler—unlike fixed arbitrary 4 KB pages:</p>
+<ul class="def-list">
+<li><strong>Segment 0:</strong> Code (<code>main</code>, functions)</li>
+<li><strong>Segment 1:</strong> Global Data</li>
+<li><strong>Segment 2:</strong> Heap</li>
+<li><strong>Segment 3:</strong> Stack</li>
+<li><strong>Segment 4:</strong> Shared Math Library</li>
+</ul>
+<p>Each logical address is a 2-tuple: <strong><code>&lt;Segment Number (s), Offset (d)&gt;</code></strong>.</p>
+<p>The <strong>Segment Table</strong> maps each segment number <span class="math-inline">s</span> to a tuple:</p>
+<ul class="def-list">
+<li><strong>Base:</strong> Starting physical address of that segment in RAM.</li>
+<li><strong>Limit:</strong> Exact length (size) of that segment.</li>
+<li><strong>Protection Bits:</strong> Read / Write / Execute permissions per logical unit!</li>
+</ul>
+<hr>
+<h3 id="address-translation-base-and-limit-registers-protection-and-fragmentation">Address Translation, Base and Limit Registers, Protection, and Fragmentation<a class="heading-anchor" href="#address-translation-base-and-limit-registers-protection-and-fragmentation" aria-label="Link to section">#</a></h3>
+<figure class="visual-figure"><img src="../assets/diagrams/os/d28-segmentation-mmu.svg" alt="Diagram 6.5 — Segmentation Bounds Check &amp; Base + Offset Translation" loading="lazy"><figcaption>Diagram 6.5 — Segmentation Bounds Check &amp; Base + Offset Translation</figcaption></figure>
+<ul class="def-list">
+<li><strong>Protection &amp; Sharing:</strong> Because segments align with logical modules, setting permissions (<code>Code = Read+Exec</code>, <code>Stack = Read+Write</code>, <code>Read-Only Const = Read</code>) is super clean, and sharing an entire library segment only requires one Segment Table entry!</li>
+<li><strong>Fragmentation in Segmentation:</strong> Because segments have <strong>variable sizes</strong> and require contiguous physical memory in pure segmentation, <strong>External Fragmentation</strong> occurs! (Though internal fragmentation within a segment is zero.)</li>
+<li><strong>Segmented Paging (Used in Classical x86 / Multics):</strong> Translates <code>&lt;s, d&gt;</code> through segmentation into a <em>linear virtual address</em>, and then <strong>pages</strong> that linear space into fixed 4 KB physical frames—getting logical protection <em>without</em> external fragmentation! (Modern 64-bit x86-64 largely flattens segmentation to base <code>0</code> except <code>%fs</code>/<code>%gs</code> for TLS, relying primarily on 4/5-level paging.)</li>
+</ul>
+<section class="topic-mcq-section" id="mcqs-topic-17" data-mcq-topic="os-17" data-mcq-title="17. Segmentation"></section>
+
+<hr>
+<h2 id="18-paging-vs-segmentation" class="topic-banner">18. Paging vs. Segmentation<a class="heading-anchor" href="#18-paging-vs-segmentation" aria-label="Link to section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Feature</th><th>Paging</th><th>Segmentation</th></tr></thead><tbody><tr><td><strong>Division Basis</strong></td><td><strong>Fixed-size</strong> physical/logical blocks (pages &amp; frames)</td><td><strong>Variable-size</strong> logical program units (code, stack, heap)</td></tr>
+<tr><td><strong>Programmer&#x27;s View</strong></td><td>Invisible / transparent to programmer</td><td>Visible; matches logical program structure</td></tr>
+<tr><td><strong>Address Tuple</strong></td><td><code>&lt;Page #, Offset&gt;</code> (extracted automatically by bit slicing)</td><td><code>&lt;Segment #, Offset&gt;</code> (explicit two-part address)</td></tr>
+<tr><td><strong>Hardware Table</strong></td><td>Page Table (stores Frame # + flags)</td><td>Segment Table (stores <strong>Base + Limit</strong> + flags)</td></tr>
+<tr><td><strong>Bounds Check</strong></td><td>Offset always fits inside <code>0 .. PageSize - 1</code> (only Valid bit check)</td><td>Must explicitly compare <code>Offset &lt; Limit</code> (else Segfault!)</td></tr>
+<tr><td><strong>Fragmentation</strong></td><td><strong>Internal fragmentation</strong> (only in last page; zero external!)</td><td><strong>External fragmentation</strong> (variable-sized holes; zero internal!)</td></tr>
+<tr><td><strong>Physical Contiguity</strong></td><td>Non-contiguous frames anywhere in RAM</td><td>Each segment needs contiguous physical memory (in pure segmentation)</td></tr>
+<tr><td><strong>Protection &amp; Sharing</strong></td><td>Per-page granularity (one page can hold end of code + start of data if misaligned!)</td><td>Clean per-module granularity (entire function/array unit)</td></tr></tbody></table></div>
+<section class="topic-mcq-section" id="mcqs-topic-18" data-mcq-topic="os-18" data-mcq-title="18. Paging vs. Segmentation"></section>
+
+<hr>
+<h2 id="worked-numerical-problems" class="practice-banner-h2">Worked Numerical Problems<a class="heading-anchor" href="#worked-numerical-problems" aria-label="Link to section">#</a></h2>
+<div class="worked-card"><h3 id="problem-1-first-fit-best-fit-worst-fit-next-fit">Problem 1: First Fit, Best Fit, Worst Fit, Next Fit<a class="heading-anchor" href="#problem-1-first-fit-best-fit-worst-fit-next-fit" aria-label="Link to section">#</a></h3>
+<p>Suppose five fixed memory partitions exist in order: <strong><code>100 KB, 500 KB, 200 KB, 300 KB, 600 KB</code></strong>.   Processes arrive in order: <strong><code>P1 = 212 KB</code>, <code>P2 = 417 KB</code>, <code>P3 = 112 KB</code>, <code>P4 = 426 KB</code></strong>.</p>
+<ol class="step-list">
+<li><strong>First Fit:</strong><ul>
+<li><span class="math-inline">P<sub>1</sub> (212)</span> → <strong><code>500 KB</code></strong> (internal frag: <code>288 KB</code>)</li>
+<li><span class="math-inline">P<sub>2</sub> (417)</span> → <strong><code>600 KB</code></strong> (internal frag: <code>183 KB</code>)</li>
+<li><span class="math-inline">P<sub>3</sub> (112)</span> → <strong><code>200 KB</code></strong> (<code>100</code> too small, <code>500</code> taken → <strong><code>200 KB</code></strong>, frag: <code>88 KB</code>)</li>
+<li><span class="math-inline">P<sub>4</sub> (426)</span> → <strong>Must WAIT!</strong> (<code>100</code> and <code>300</code> remaining are both <code>&lt; 426</code>).</li>
+</ul></li>
+<li><strong>Best Fit:</strong><ul>
+<li><span class="math-inline">P<sub>1</sub> (212)</span> → <strong><code>300 KB</code></strong> (smallest fit; frag: <code>88 KB</code>)</li>
+<li><span class="math-inline">P<sub>2</sub> (417)</span> → <strong><code>500 KB</code></strong> (frag: <code>83 KB</code>)</li>
+<li><span class="math-inline">P<sub>3</sub> (112)</span> → <strong><code>200 KB</code></strong> (frag: <code>88 KB</code>)</li>
+<li><span class="math-inline">P<sub>4</sub> (426)</span> → <strong><code>600 KB</code></strong> (frag: <code>174 KB</code>)</li>
+<li><strong>Result:</strong> <strong>ALL 4 processes fit!</strong> (Best Fit wins on this workload.)</li>
+</ul></li>
+<li><strong>Worst Fit:</strong><ul>
+<li><span class="math-inline">P<sub>1</sub> (212)</span> → <strong><code>600 KB</code></strong> (largest; frag: <code>388 KB</code>)</li>
+<li><span class="math-inline">P<sub>2</sub> (417)</span> → <strong><code>500 KB</code></strong> (largest remaining; frag: <code>83 KB</code>)</li>
+<li><span class="math-inline">P<sub>3</sub> (112)</span> → <strong><code>300 KB</code></strong> (frag: <code>188 KB</code>)</li>
+<li><span class="math-inline">P<sub>4</sub> (426)</span> → <strong>Must WAIT!</strong> (<code>100</code> and <code>200</code> left).</li>
+</ul></li>
+<li><strong>Next Fit (cursor advances circularly):</strong><ul>
+<li><span class="math-inline">P<sub>1</sub> (212)</span> → <strong><code>500 KB</code></strong> (cursor at index 1)</li>
+<li><span class="math-inline">P<sub>2</sub> (417)</span> → scans forward from index 2 (<code>200</code>, <code>300</code>, <strong><code>600 KB</code></strong>) → <strong><code>600 KB</code></strong> (cursor at index 4)</li>
+<li><span class="math-inline">P<sub>3</sub> (112)</span> → wraps around from index 0 (<code>100</code> too small, <code>500</code> taken, <strong><code>200 KB</code></strong> fits!)</li>
+<li><span class="math-inline">P<sub>4</sub> (426)</span> → <strong>Must WAIT!</strong></li>
+</ul></li>
+</ol>
+</div>
+<hr>
+<div class="worked-card"><h3 id="problem-2-paging-bit-level-address-translation">Problem 2: Paging Bit-Level Address Translation<a class="heading-anchor" href="#problem-2-paging-bit-level-address-translation" aria-label="Link to section">#</a></h3>
+<p>A system has a <strong>32-bit virtual address space</strong>, <strong>16 GB of physical RAM</strong>, and <strong>4 KB page size</strong>.</p>
+<ol class="step-list">
+<li><strong>Offset bits (<span class="math-inline">n</span>):</strong> <span class="math-inline">4<span style="font-family:var(--font-sans);font-style:normal"> KB</span> = 2<sup>12</sup><span style="font-family:var(--font-sans);font-style:normal"> bytes</span> &rArr; <strong>12<span style="font-family:var(--font-sans);font-style:normal"> bits</span></strong></span>.</li>
+<li><strong>Virtual Page Number bits:</strong> <span class="math-inline">32 - 12 = <strong>20<span style="font-family:var(--font-sans);font-style:normal"> bits</span></strong></span> (<span class="math-inline">2<sup>20</sup> = 1,048,576</span> virtual pages).</li>
+<li><strong>Physical Frame Number bits:</strong> <span class="math-inline">16<span style="font-family:var(--font-sans);font-style:normal"> GB</span> = 2<sup>34</sup><span style="font-family:var(--font-sans);font-style:normal"> bytes</span></span>. Total physical frames <span class="math-inline">= 2<sup>34</sup> / 2<sup>12</sup> = 2<sup>22</sup></span> frames <span class="math-inline">&rArr; <strong>22<span style="font-family:var(--font-sans);font-style:normal"> frame bits</span></strong></span>.</li>
+<li><strong>Translate virtual address <code>0x00003A24</code></strong> assuming Page <code>3</code> maps to Frame <code>0x00019</code>:<ul>
+<li>Lower 12 bits (last 3 hex digits): Offset <span class="math-inline">d = <span style="font-family:var(--font-sans);font-style:normal">0xA24</span></span> (<code>2596</code> decimal).</li>
+<li>Upper 20 bits: Page <span class="math-inline">p = <span style="font-family:var(--font-sans);font-style:normal">0x00003</span></span> (<code>3</code>).</li>
+<li>Physical Address <span class="math-inline">= (<span style="font-family:var(--font-sans);font-style:normal">0x00019</span> &ll; 12) | <span style="font-family:var(--font-sans);font-style:normal">0xA24</span> = <strong>0x00019A24</strong></span>.</li>
+</ul></li>
+</ol>
+</div>
+<hr>
+<div class="worked-card"><h3 id="problem-3-tlb-effective-access-time-eat">Problem 3: TLB Effective Access Time (EAT)<a class="heading-anchor" href="#problem-3-tlb-effective-access-time-eat" aria-label="Link to section">#</a></h3>
+<p><strong>Part A (Single-Level Page Table):</strong> TLB lookup <span class="math-inline">= 20<span style="font-family:var(--font-sans);font-style:normal"> ns</span></span>, RAM access <span class="math-inline">= 100<span style="font-family:var(--font-sans);font-style:normal"> ns</span></span>, TLB Hit Ratio <span class="math-inline">&alpha; = 80%</span>.</p>
+<ul>
+<li>Hit time <span class="math-inline">= 20 + 100 = 120<span style="font-family:var(--font-sans);font-style:normal"> ns</span></span></li>
+<li>Miss time <span class="math-inline">= 20 + 100<span style="font-family:var(--font-sans);font-style:normal"> (page table)</span> + 100<span style="font-family:var(--font-sans);font-style:normal"> (data)</span> = 220<span style="font-family:var(--font-sans);font-style:normal"> ns</span></span></li>
+<li><span class="math-inline"><span style="font-family:var(--font-sans);font-style:normal">EAT</span> = 0.80(120) + 0.20(220) = 96 + 44 = <strong>140<span style="font-family:var(--font-sans);font-style:normal"> ns</span></strong></span> <em>(40% slowdown vs raw RAM).</em></li>
+</ul>
+<p><strong>Part B (4-Level Page Table with High Hit Ratio):</strong> TLB lookup <span class="math-inline">= 10<span style="font-family:var(--font-sans);font-style:normal"> ns</span></span>, RAM <span class="math-inline">= 100<span style="font-family:var(--font-sans);font-style:normal"> ns</span></span>, Hit Ratio <span class="math-inline">&alpha; = 99%</span>, <span class="math-inline">k = 4</span> levels.</p>
+<ul>
+<li>Hit time <span class="math-inline">= 10 + 100 = 110<span style="font-family:var(--font-sans);font-style:normal"> ns</span></span></li>
+<li>Miss time <span class="math-inline">= 10 + 4(100) + 100 = 510<span style="font-family:var(--font-sans);font-style:normal"> ns</span></span></li>
+<li><span class="math-inline"><span style="font-family:var(--font-sans);font-style:normal">EAT</span> = 0.99(110) + 0.01(510) = 108.9 + 5.1 = <strong>114.0<span style="font-family:var(--font-sans);font-style:normal"> ns</span></strong></span> <em>(Remarkably fast thanks to 99% TLB hit rate!)</em></li>
+</ul>
+</div>
+<hr>
+<div class="worked-card"><h3 id="problem-4-segmentation-translation">Problem 4: Segmentation Translation<a class="heading-anchor" href="#problem-4-segmentation-translation" aria-label="Link to section">#</a></h3>
+<p>Given Segment Table:</p>
+<div class="table-wrap"><table><thead><tr><th>Segment</th><th>Base</th><th>Limit</th><th>Permissions</th></tr></thead><tbody><tr><td><code>0</code></td><td><code>219</code></td><td><code>600</code></td><td>Read-Only</td></tr>
+<tr><td><code>1</code></td><td><code>2300</code></td><td><code>14</code></td><td>Read-Write</td></tr>
+<tr><td><code>2</code></td><td><code>90</code></td><td><code>100</code></td><td>Read-Exec</td></tr>
+<tr><td><code>3</code></td><td><code>1327</code></td><td><code>580</code></td><td>Read-Write</td></tr></tbody></table></div>
+<p>Translate the following logical addresses <code>&lt;Segment, Offset&gt;</code>:</p>
+<ol class="step-list">
+<li><code>&lt;0, 430&gt;</code>: Is <code>430 &lt; 600</code>? Yes <span class="math-inline">&rArr; 219 + 430 = <strong>649</strong></span>.</li>
+<li><code>&lt;1, 10&gt;</code>: Is <code>10 &lt; 14</code>? Yes <span class="math-inline">&rArr; 2300 + 10 = <strong>2310</strong></span>.</li>
+<li><code>&lt;2, 500&gt;</code>: Is <code>500 &lt; 100</code>? <strong>NO!</strong> <span class="math-inline">&rArr;</span> <strong>Trap: Segmentation Fault (<code>SIGSEGV</code>)!</strong></li>
+<li><code>&lt;3, 580&gt;</code>: Is <code>580 &lt; 580</code>? <strong>NO</strong> (valid offsets are <code>0..579</code>) <span class="math-inline">&rArr;</span> <strong>Segmentation Fault!</strong></li>
+</ol>
+</div>
+      </article>
+      <nav class="pager-nav">
+        <a class="pager-card prev" href="./05-deadlocks.html"><span class="pager-label">&larr; Previous</span><span class="pager-title">5. Deadlocks</span></a>
+        <a class="pager-card next" href="./07-virtual-memory.html"><span class="pager-label">Next &rarr;</span><span class="pager-title">7. Virtual Memory</span></a>
+      </nav>
+    </main>
+    <aside class="toc-rail">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-list">
+        <li class="toc-h2"><a href="#15-memory-management-fundamentals">15. Memory Management Fundamentals</a></li>
+<li class="toc-h3"><a href="#what-is-memory-management-and-the-memory-hierarchy">What is Memory Management and the Memory Hierarchy</a></li>
+<li class="toc-h3"><a href="#logical-address-vs-physical-address">Logical Address vs. Physical Address</a></li>
+<li class="toc-h3"><a href="#address-binding-compile-time-load-time-execution-time">Address Binding (Compile-Time, Load-Time, Execution-Time)</a></li>
+<li class="toc-h3"><a href="#memory-management-unit-mmu">Memory Management Unit (MMU)</a></li>
+<li class="toc-h3"><a href="#dynamic-loading-dynamic-linking-and-static-vs-dynamic-linking">Dynamic Loading, Dynamic Linking, and Static vs. Dynamic Linking</a></li>
+<li class="toc-h3"><a href="#swapping">Swapping</a></li>
+<li class="toc-h3"><a href="#contiguous-memory-allocation-fixed-vs-variable-partitioning">Contiguous Memory Allocation (Fixed vs. Variable Partitioning)</a></li>
+<li class="toc-h3"><a href="#internal-vs-external-fragmentation-and-compaction">Internal vs. External Fragmentation and Compaction</a></li>
+<li class="toc-h3"><a href="#allocation-strategies-first-fit-best-fit-worst-fit-next-fit">Allocation Strategies (First Fit, Best Fit, Worst Fit, Next Fit)</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-15">📝 Practice MCQs (15)</a></li>
+<li class="toc-h2"><a href="#16-paging">16. Paging</a></li>
+<li class="toc-h3"><a href="#what-is-paging-pages-frames-and-page-size">What is Paging (Pages, Frames, and Page Size)</a></li>
+<li class="toc-h3"><a href="#page-table-and-address-translation">Page Table and Address Translation</a></li>
+<li class="toc-h3"><a href="#page-table-entries-valid-dirty-protection-bits">Page Table Entries (Valid, Dirty, Protection Bits)</a></li>
+<li class="toc-h3"><a href="#multi-level-hierarchical-hashed-and-inverted-page-tables">Multi-Level, Hierarchical, Hashed, and Inverted Page Tables</a></li>
+<li class="toc-h3"><a href="#translation-lookaside-buffer-tlb-and-effective-access-time-eat">Translation Lookaside Buffer (TLB) and Effective Access Time (EAT)</a></li>
+<li class="toc-h3"><a href="#page-sharing-and-copy-on-write">Page Sharing and Copy-on-Write</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-16">📝 Practice MCQs (16)</a></li>
+<li class="toc-h2"><a href="#17-segmentation">17. Segmentation</a></li>
+<li class="toc-h3"><a href="#what-is-segmentation-and-segment-tables">What is Segmentation and Segment Tables</a></li>
+<li class="toc-h3"><a href="#address-translation-base-and-limit-registers-protection-and-fragmentation">Address Translation, Base and Limit Registers, Protection, and Fragmentation</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-17">📝 Practice MCQs (17)</a></li>
+<li class="toc-h2"><a href="#18-paging-vs-segmentation">18. Paging vs. Segmentation</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-18">📝 Practice MCQs (18)</a></li>
+<li class="toc-h2"><a href="#worked-numerical-problems">Worked Numerical Problems</a></li>
+<li class="toc-h3"><a href="#problem-1-first-fit-best-fit-worst-fit-next-fit">Problem 1: First Fit, Best Fit, Worst Fit, Next Fit</a></li>
+<li class="toc-h3"><a href="#problem-2-paging-bit-level-address-translation">Problem 2: Paging Bit-Level Address Translation</a></li>
+<li class="toc-h3"><a href="#problem-3-tlb-effective-access-time-eat">Problem 3: TLB Effective Access Time (EAT)</a></li>
+<li class="toc-h3"><a href="#problem-4-segmentation-translation">Problem 4: Segmentation Translation</a></li>
+      </ul>
+    </aside>
+  </div>
+  <script src="../assets/search-index.js"></script>
+  <script src="../assets/data/mcqs-os.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

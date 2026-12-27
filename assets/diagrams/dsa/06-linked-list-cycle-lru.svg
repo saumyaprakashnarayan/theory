@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 355" width="100%" style="max-width:860px;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="860" height="355" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="430" y="28" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0f172a">Linked List Patterns: Floyd Cycle Detection, Reversal &amp; Dummy Head</text>
+  <rect x="25" y="52" width="810" height="140" rx="12" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+<text x="430" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="#3730a3">Floyd&#x27;s Tortoise &amp; Hare Cycle Detection + Cycle Start Proof</text>
+<rect x="55" y="94" width="88" height="38" rx="9" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+  <text x="99.0" y="114.8" text-anchor="middle" font-size="11" font-weight="700" fill="#075985">Head</text>
+<line x1="143" y1="113" x2="181" y2="113" stroke="#4f46e5" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="185" y="94" width="88" height="38" rx="9" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+  <text x="229.0" y="114.8" text-anchor="middle" font-size="11" font-weight="700" fill="#075985">N1</text>
+<line x1="273" y1="113" x2="311" y2="113" stroke="#4f46e5" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="315" y="94" width="88" height="38" rx="9" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="359.0" y="114.8" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">Entry</text>
+<line x1="403" y1="113" x2="441" y2="113" stroke="#4f46e5" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="445" y="94" width="88" height="38" rx="9" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+  <text x="489.0" y="114.8" text-anchor="middle" font-size="11" font-weight="700" fill="#075985">N3</text>
+<line x1="533" y1="113" x2="571" y2="113" stroke="#4f46e5" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="575" y="94" width="88" height="38" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="619.0" y="114.8" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">Meet</text>
+<line x1="663" y1="113" x2="701" y2="113" stroke="#4f46e5" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="705" y="94" width="88" height="38" rx="9" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+  <text x="749.0" y="114.8" text-anchor="middle" font-size="11" font-weight="700" fill="#075985">N5</text>
+<path d="M 749 132 L 749 160 L 359 160 L 359 136" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-red)"/>
+<text x="555" y="178" text-anchor="middle" font-size="10.5" font-weight="700" fill="#3730a3">Once slow==fast at Meet, reset slow=Head; advance both +1 step -&gt; meet at Entry!</text>
+<rect x="25" y="208" width="810" height="130" rx="9" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="430.0" y="252.3" text-anchor="middle" font-size="11.5" font-weight="700" fill="#115e59">Core Linked List Techniques</text>
+  <text x="430.0" y="269.8" text-anchor="middle" font-size="9.8" fill="#334155">1. Dummy Head Node: Eliminates edge-case null checks when deleting or merging heads.</text>
+  <text x="430.0" y="283.6" text-anchor="middle" font-size="9.8" fill="#334155">2. In-Place Reversal: prev=null, curr=head -&gt; next=curr.next; curr.next=prev; prev=curr; curr=next.</text>
+  <text x="430.0" y="297.4" text-anchor="middle" font-size="9.8" fill="#334155">3. Fast &amp; Slow Pointers: Middle node (O(N), 1 pass), Nth from end (gap of N), Palindrome check!</text>
+</svg>

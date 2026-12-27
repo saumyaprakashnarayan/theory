@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 360" width="100%" style="max-width:860px;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="860" height="360" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="430" y="28" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0f172a">Database Replication, Sharding &amp; Distributed Transactions</text>
+  <rect x="25" y="52" width="395" height="170" rx="12" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.8"/>
+<text x="222" y="74" text-anchor="middle" font-size="11.8" font-weight="700" fill="#115e59">Replication (High Availability &amp; Read Scaling)</text>
+<rect x="45" y="108" width="120" height="48" rx="9" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+  <text x="105.0" y="125.2" text-anchor="middle" font-size="10.5" font-weight="700" fill="#3730a3">Primary (Leader)</text>
+  <text x="105.0" y="141.7" text-anchor="middle" font-size="9" fill="#334155">Handles Writes</text>
+<rect x="265" y="88" width="135" height="38" rx="9" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="332.5" y="108.7" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">Read Replica 1</text>
+<rect x="265" y="138" width="135" height="38" rx="9" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="332.5" y="158.7" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">Read Replica 2</text>
+<line x1="165" y1="125" x2="261" y2="107" stroke="#0d9488" stroke-width="2" marker-end="url(#arr-teal)"/>
+<line x1="165" y1="140" x2="261" y2="157" stroke="#0d9488" stroke-width="2" marker-end="url(#arr-teal)"/>
+<text x="222" y="204" text-anchor="middle" font-size="9.5" font-weight="500" fill="#334155">Sync (0 lag, higher latency) vs Async (fast, replication lag)</text>
+<rect x="440" y="52" width="395" height="170" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+<text x="637" y="74" text-anchor="middle" font-size="11.8" font-weight="700" fill="#92400e">Horizontal Sharding (Write &amp; Storage Scaling)</text>
+<rect x="460" y="104" width="100" height="48" rx="9" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+  <text x="510.0" y="121.2" text-anchor="middle" font-size="10.5" font-weight="700" fill="#3730a3">Shard Router</text>
+  <text x="510.0" y="137.7" text-anchor="middle" font-size="9" fill="#334155">hash(user_id)</text>
+<rect x="615" y="88" width="200" height="34" rx="9" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+  <text x="715.0" y="106.5" text-anchor="middle" font-size="10" font-weight="700" fill="#075985">Shard 0 (Users A–H)</text>
+<rect x="615" y="132" width="200" height="34" rx="9" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.8"/>
+  <text x="715.0" y="150.5" text-anchor="middle" font-size="10" font-weight="700" fill="#6b21a8">Shard 1 (Users I–Z)</text>
+<line x1="560" y1="120" x2="611" y2="105" stroke="#4f46e5" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="560" y1="135" x2="611" y2="149" stroke="#4f46e5" stroke-width="2" marker-end="url(#arr)"/>
+<text x="637" y="204" text-anchor="middle" font-size="9.5" font-weight="500" fill="#334155">Strategies: Range vs Hash (Consistent Hashing) vs Directory</text>
+<rect x="25" y="238" width="810" height="104" rx="9" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+  <text x="430.0" y="276.2" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3730a3">Distributed Transactions: Two-Phase Commit (2PC) vs. Saga Pattern</text>
+  <text x="430.0" y="293.7" text-anchor="middle" font-size="9.8" fill="#334155">2PC: Coordinator runs Phase 1 (PREPARE/Vote) -&gt; Phase 2 (COMMIT/Abort). Strong consistency, but BLOCKING if coordinator crashes!</text>
+  <text x="430.0" y="307.5" text-anchor="middle" font-size="9.8" fill="#334155">Saga Pattern: Sequence of local transactions T1 -&gt; T2 -&gt; T3 with Compensating Transactions (C2 -&gt; C1) on failure. High availability for microservices!</text>
+</svg>

@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phase 5: Deadlocks | Operating Systems | SDE Mastery Book</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-root-prefix="../" data-subject="os">
+  <div id="read-progress"></div>
+<header class="topbar">
+  <div class="topbar-left">
+    <button id='menu-toggle' class='icon-btn menu-toggle' type='button'>☰ Menu</button>
+    <a class="brand" href="../index.html">
+      <span class="brand-badge">CS</span>
+      <span>SDE Mastery Book</span>
+    </a>
+    <nav class="topbar-nav">
+      <a class="nav-pill " href="../index.html">All 7 Subjects</a>
+      <a class="nav-pill " href="../os/index.html">OS Index</a>
+      <a class="nav-pill " href="../practice.html?subject=os">Practice Bank</a>
+      <a class="nav-pill hide-mobile " href="../diagrams.html?subject=os">Visual Diagrams</a>
+      <a class="nav-pill hide-mobile " href="../revision.html">Revision Hub</a>
+    </nav>
+  </div>
+  <div class="topbar-controls">
+    <button id="search-open-btn" class="icon-btn" type="button" title="Quick Search Across All 7 Subjects (Ctrl+K or /)">Search (/)</button>
+    <button id="font-dec" class="icon-btn" type="button" title="Decrease font size">A-</button>
+    <button id="font-inc" class="icon-btn" type="button" title="Increase font size">A+</button>
+    <button id="theme-toggle" class="icon-btn" type="button" title="Switch color mode">☀ Light</button>
+    <button id="focus-toggle" class="icon-btn" type="button" title="Toggle focus reading mode (F)">Focus (F)</button>
+  </div>
+</header>
+<div id="search-modal-backdrop" class="search-modal-backdrop">
+  <div class="search-modal">
+    <div class="search-modal-head">
+      <span>🔎</span>
+      <input id="search-modal-input" class="search-modal-input" type="text" placeholder="Search any topic across OS, CN, DBMS, OOP, LLD, HLD, DSA... (Esc to close)">
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</div>
+  <div class="study-shell">
+    <aside id="sidebar" class="sidebar">
+  <div class="sidebar-section-title">Switch Subject</div>
+  <div class="subject-switcher-pills"><a class="subj-chip active" href="../os/index.html" title="Operating Systems">OS</a><a class="subj-chip " href="../cn/index.html" title="Computer Networks">CN</a><a class="subj-chip " href="../dbms/index.html" title="Database Management Systems">DBMS</a><a class="subj-chip " href="../oop/index.html" title="Object-Oriented Programming">OOP</a><a class="subj-chip " href="../lld/index.html" title="Low-Level Design">LLD</a><a class="subj-chip " href="../hld/index.html" title="High-Level System Design">HLD</a><a class="subj-chip " href="../dsa/index.html" title="Data Structures &amp; Algorithms">DSA</a></div>
+  <div class="sidebar-section-title">OS Navigation</div>
+  <a class="sidebar-link" href="../index.html"><span>📚 All 7 Subjects Home</span></a>
+  <a class="sidebar-link" href="./index.html"><span>📖 OS Subject &amp; Topic Index</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=os#mcqs-section"><span>📝 OS MCQs</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=os#interview-section"><span>💬 OS Interview Qs</span></a>
+  <a class="sidebar-link" href="../diagrams.html?subject=os"><span>🎨 OS Visual Diagrams</span></a>
+  <div class="sidebar-section-title">Chapters (1–19)</div>
+  <a class="sidebar-link " href="./01-os-fundamentals.html"><span>1. OS Fundamentals</span><span class="done-dot" data-phase-dot="os:1"></span></a><a class="sidebar-link " href="./02-processes-and-threads.html"><span>2. Processes &amp; Threads</span><span class="done-dot" data-phase-dot="os:2"></span></a><a class="sidebar-link " href="./03-cpu-scheduling.html"><span>3. CPU Scheduling</span><span class="done-dot" data-phase-dot="os:3"></span></a><a class="sidebar-link " href="./04-process-synchronization.html"><span>4. Synchronization</span><span class="done-dot" data-phase-dot="os:4"></span></a><a class="sidebar-link active" href="./05-deadlocks.html"><span>5. Deadlocks</span><span class="done-dot" data-phase-dot="os:5"></span></a><a class="sidebar-link " href="./06-memory-management.html"><span>6. Memory Management</span><span class="done-dot" data-phase-dot="os:6"></span></a><a class="sidebar-link " href="./07-virtual-memory.html"><span>7. Virtual Memory</span><span class="done-dot" data-phase-dot="os:7"></span></a><a class="sidebar-link " href="./08-file-systems.html"><span>8. File Systems</span><span class="done-dot" data-phase-dot="os:8"></span></a><a class="sidebar-link " href="./09-disk-scheduling.html"><span>9. Disk &amp; RAID</span><span class="done-dot" data-phase-dot="os:9"></span></a><a class="sidebar-link " href="./10-ipc.html"><span>10. IPC</span><span class="done-dot" data-phase-dot="os:10"></span></a><a class="sidebar-link " href="./11-system-calls-and-interrupts.html"><span>11. Syscalls &amp; Interrupts</span><span class="done-dot" data-phase-dot="os:11"></span></a><a class="sidebar-link " href="./12-io-management.html"><span>12. I/O Management</span><span class="done-dot" data-phase-dot="os:12"></span></a><a class="sidebar-link " href="./13-protection-and-security.html"><span>13. Protection &amp; Security</span><span class="done-dot" data-phase-dot="os:13"></span></a><a class="sidebar-link " href="./14-linux-fundamentals.html"><span>14. Linux Fundamentals</span><span class="done-dot" data-phase-dot="os:14"></span></a><a class="sidebar-link " href="./15-advanced-os-concepts.html"><span>15. Advanced OS</span><span class="done-dot" data-phase-dot="os:15"></span></a><a class="sidebar-link " href="./16-os-comparisons.html"><span>16. All 40 Comparisons</span><span class="done-dot" data-phase-dot="os:16"></span></a><a class="sidebar-link " href="./17-interview-practice-and-scenarios.html"><span>17. Practice &amp; Scenarios</span><span class="done-dot" data-phase-dot="os:17"></span></a><a class="sidebar-link " href="./18-study-plan-and-roadmap.html"><span>18. 21-Day Study Plan</span><span class="done-dot" data-phase-dot="os:18"></span></a><a class="sidebar-link " href="./19-extra-topics-and-formulas.html"><span>19. Extra Topics &amp; Formulas</span><span class="done-dot" data-phase-dot="os:19"></span></a>
+</aside>
+    <main class="doc-main">
+      <div class="doc-header-bar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <a class="nav-pill" href="./index.html">&larr; OS Index</a>
+          <span class="badge badge-vhigh">Priority: Very High</span>
+          <a class="nav-pill" href="../practice.html?subject=os&amp;phase=os:5#mcqs-section">Practice Ch.5 Qs &rarr;</a>
+        </div>
+        <button type="button" class="phase-complete-btn" data-toggle-phase="os:5">○ Mark Completed</button>
+      </div>
+      <article class="doc-content">
+        <h1 id="phase-5-deadlocks">Phase 5: Deadlocks</h1>
+<p><strong>Priority:</strong> Very High   <strong>Core Goal:</strong> Understand deadlock conditions, Resource Allocation Graphs, the fundamental distinction between deadlock prevention and avoidance, Banker&#x27;s Algorithm numericals, and deadlock detection/recovery.</p>
+<hr>
+<h2 id="13-deadlock-fundamentals" class="topic-banner">13. Deadlock Fundamentals<a class="heading-anchor" href="#13-deadlock-fundamentals" aria-label="Link to section">#</a></h2>
+<h3 id="what-is-a-deadlock">What is a Deadlock?<a class="heading-anchor" href="#what-is-a-deadlock" aria-label="Link to section">#</a></h3>
+<p>A <strong>deadlock</strong> is a permanent standstill where a set of two or more processes/threads are <strong>blocked indefinitely</strong>, each holding at least one resource and waiting to acquire a resource currently held by another process in the same set. Without external intervention, none of them can ever proceed.</p>
+<p><em>Classic Minimal Example:</em></p>
+<ul>
+<li>Thread 1 locks <code>Mutex A</code>, then tries to lock <code>Mutex B</code>.</li>
+<li>Thread 2 locks <code>Mutex B</code>, then tries to lock <code>Mutex A</code>.</li>
+<li>Both sleep permanently waiting for the other to unlock.</li>
+</ul>
+<hr>
+<h3 id="deadlock-vs-starvation-vs-livelock">Deadlock vs. Starvation vs. Livelock<a class="heading-anchor" href="#deadlock-vs-starvation-vs-livelock" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Dimension</th><th>Deadlock</th><th>Starvation (Indefinite Blocking)</th><th>Livelock</th></tr></thead><tbody><tr><td><strong>State of Processes</strong></td><td><strong>Blocked / Sleeping</strong> (zero CPU consumption)</td><td><strong>Ready / Runnable</strong> (waiting in ready/resource queue)</td><td><strong>Running</strong> (actively executing &amp; changing state)</td></tr>
+<tr><td><strong>Forward Progress</strong></td><td>Zero, permanently</td><td>Delayed indefinitely (might eventually run if load drops)</td><td>Zero useful work despite active execution</td></tr>
+<tr><td><strong>Root Cause</strong></td><td>Circular wait over mutually exclusive held resources</td><td>Unfair scheduling / priority policy</td><td>Over-polite retries without randomized backoff</td></tr>
+<tr><td><strong>Self-Recovery?</strong></td><td><strong>Never</strong> without external kill/preemption</td><td><strong>Possible</strong> via Aging or reduced arrival rate</td><td><strong>Possible</strong> if backoff breaks synchronization symmetry</td></tr></tbody></table></div>
+<hr>
+<h3 id="resource-allocation-and-system-model">Resource Allocation and System Model<a class="heading-anchor" href="#resource-allocation-and-system-model" aria-label="Link to section">#</a></h3>
+<ul>
+<li>A system contains resource types <span class="math-inline">R<sub>1</sub>, R<sub>2</sub>, &hellip;, R<sub>m</sub></span> (CPU cycles, memory blocks, mutexes, tape drives, printers, files).</li>
+<li>Each resource type <span class="math-inline">R<sub>i</sub></span> has <span class="math-inline">W<sub>i</sub> &ge; 1</span> <strong>identical instances</strong> (e.g., 4 identical CPU cores or 1 printer).</li>
+<li>Every process uses a resource via a strict 3-step sequence:<ol>
+<li><strong>Request</strong> (if unavailable immediately, process waits).</li>
+<li><strong>Use</strong> (operate on the resource).</li>
+<li><strong>Release</strong> (free the resource back to the pool).</li>
+</ol></li>
+</ul>
+<hr>
+<h3 id="resource-allocation-graph-rag">Resource Allocation Graph (RAG)<a class="heading-anchor" href="#resource-allocation-graph-rag" aria-label="Link to section">#</a></h3>
+<p>A <strong>RAG</strong> is a directed graph <span class="math-inline">G = (V, E)</span> visualizing process-resource relationships:</p>
+<ul class="def-list">
+<li><strong>Vertices (<span class="math-inline">V</span>):</strong><ul>
+<li><strong>Processes (<span class="math-inline">P<sub>i</sub></span>):</strong> Drawn as circles <code>(P1)</code>.</li>
+<li><strong>Resource Types (<span class="math-inline">R<sub>j</sub></span>):</strong> Drawn as rectangles <code>[R1]</code>, containing dots inside representing the number of <strong>instances</strong>.</li>
+</ul></li>
+<li><strong>Directed Edges (<span class="math-inline">E</span>):</strong><ul>
+<li><strong>Request Edge (<span class="math-inline">P<sub>i</sub> &rarr; R<sub>j</sub></span>):</strong> Process <span class="math-inline">P<sub>i</sub></span> has requested an instance of <span class="math-inline">R<sub>j</sub></span> and is waiting for it.</li>
+<li><strong>Assignment Edge (<span class="math-inline">R<sub>j</sub> &rarr; P<sub>i</sub></span>):</strong> An instance of <span class="math-inline">R<sub>j</sub></span> has been allocated to <span class="math-inline">P<sub>i</sub></span>.</li>
+</ul></li>
+</ul>
+<figure class="visual-figure"><img src="../assets/diagrams/os/d20-rag-single.svg" alt="Diagram 5.1 — Single-Instance Deadlock RAG Cycle" loading="lazy"><figcaption>Diagram 5.1 — Single-Instance Deadlock RAG Cycle</figcaption></figure>
+<hr>
+<h3 id="cycles-in-a-resource-allocation-graph">Cycles in a Resource Allocation Graph<a class="heading-anchor" href="#cycles-in-a-resource-allocation-graph" aria-label="Link to section">#</a></h3>
+<p>This is a <strong>top interview favorite</strong>:</p>
+<ol class="step-list">
+<li><strong>No cycle in RAG <span class="math-inline">&rArr;</span> NO deadlock</strong> (always true, regardless of instance count!).</li>
+<li><strong>Cycle exists + ALL resources in the cycle have a SINGLE instance <span class="math-inline">&rArr;</span> DEADLOCK DEFINITELY EXISTS</strong> (cycle is both <strong>necessary and sufficient</strong>).</li>
+<li><strong>Cycle exists + resources have MULTIPLE instances <span class="math-inline">&rArr;</span> DEADLOCK <em>MAY</em> OR <em>MAY NOT</em> EXIST</strong> (cycle is <strong>necessary, NOT sufficient</strong>—a process outside the cycle might hold another instance and release it shortly, breaking the wait!).</li>
+</ol>
+<p><em>(See <a href="#problem-1-cycle-in-rag-with-vs-without-multi-instance-deadlock">Problem 1</a> below for a concrete multi-instance non-deadlock cycle!)</em></p>
+<hr>
+<h3 id="four-necessary-conditions-for-deadlock">Four Necessary Conditions for Deadlock<a class="heading-anchor" href="#four-necessary-conditions-for-deadlock" aria-label="Link to section">#</a></h3>
+<p>Deadlock can occur <strong>if and only if ALL FOUR Coffman Conditions hold simultaneously</strong> in a system:</p>
+<ol class="step-list">
+<li><strong>Mutual Exclusion:</strong> At least one resource must be held in a non-sharable mode (only one process can use an instance at a time).</li>
+<li><strong>Hold and Wait:</strong> A process currently holding at least one resource is waiting to acquire additional resources held by other processes.</li>
+<li><strong>No Preemption:</strong> Resources cannot be forcibly taken away from a process; they can only be released voluntarily by the holder after completing its task.</li>
+<li><strong>Circular Wait:</strong> A closed chain of waiting processes <span class="math-inline">{P<sub>0</sub>, P<sub>1</sub>, &hellip;, P<sub>n</sub>}</span> exists such that <span class="math-inline">P<sub>0</sub></span> waits for a resource held by <span class="math-inline">P<sub>1</sub></span>, <span class="math-inline">P<sub>1</sub></span> waits for <span class="math-inline">P<sub>2</sub></span>, <span class="math-inline">&hellip;</span>, and <span class="math-inline">P<sub>n</sub></span> waits for <span class="math-inline">P<sub>0</sub></span>.</li>
+</ol>
+<blockquote class="callout-warn"><span class="callout-label">⚠ Watch Out / Trap</span><p><strong>Critical Insight:</strong> Preventing just <strong>one</strong> of these four conditions makes deadlock structurally impossible!</p></blockquote>
+<section class="topic-mcq-section" id="mcqs-topic-13" data-mcq-topic="os-13" data-mcq-title="13. Deadlock Fundamentals"></section>
+
+<hr>
+<h2 id="14-deadlock-handling" class="topic-banner">14. Deadlock Handling<a class="heading-anchor" href="#14-deadlock-handling" aria-label="Link to section">#</a></h2>
+<h3 id="overview-of-deadlock-strategies-and-deadlock-ignorance">Overview of Deadlock Strategies and Deadlock Ignorance<a class="heading-anchor" href="#overview-of-deadlock-strategies-and-deadlock-ignorance" aria-label="Link to section">#</a></h3>
+<p>There are <strong>four</strong> classic ways an OS handles deadlocks:</p>
+<ol class="step-list">
+<li><strong>Deadlock Prevention:</strong> Design the system rules so at least one of the 4 Coffman conditions can <strong>never</strong> hold.</li>
+<li><strong>Deadlock Avoidance:</strong> Allow dynamic requests, <em>but</em> inspect advance knowledge of maximum resource needs (<code>Max</code>) before every allocation and <strong>refuse any request that could enter an Unsafe State</strong>.</li>
+<li><strong>Deadlock Detection &amp; Recovery:</strong> Let deadlocks happen freely, periodically run a detection algorithm, and break deadlocks by killing processes or preempting resources.</li>
+<li><strong>Deadlock Ignorance (The Ostrich Algorithm):</strong> Stick your head in the sand and pretend deadlocks never happen!<ul>
+<li><strong>Why Linux, Windows, and macOS actually use Ignorance for many OS locks/user apps:</strong> Prevention/Avoidance incur massive runtime overhead or restrict application flexibility, while true kernel deadlocks are rare enough that rebooting or letting developers fix lock bugs beats slowing down every syscall by <span class="math-inline">10&times;</span>.</li>
+</ul></li>
+</ol>
+<hr>
+<h3 id="deadlock-prevention">Deadlock Prevention<a class="heading-anchor" href="#deadlock-prevention" aria-label="Link to section">#</a></h3>
+<p>Breaks at least one of the four necessary conditions statically by construction:</p>
+<ol class="step-list">
+<li><strong>Break Mutual Exclusion:</strong><ul>
+<li>Make resources sharable (e.g., read-only files need no exclusive lock; <strong>spooling</strong> lets processes write print jobs to separate disk files concurrently while a single printer daemon drains them later).</li>
+<li><em>Limitation:</em> Impossible for inherently non-sharable state like mutexes or write locks!</li>
+</ul></li>
+<li><strong>Break Hold and Wait:</strong><ul>
+<li><strong>Protocol A:</strong> Require a process to request and acquire <strong>all</strong> its required resources up front before starting execution (<code>std::scoped_lock(m1, m2)</code>!).</li>
+<li><strong>Protocol B:</strong> Require a process holding resources to <strong>release all held resources</strong> before requesting any new ones.</li>
+<li><em>Disadvantage:</em> Low resource utilization (holding a printer for 2 hours when needed only at the end) and potential <strong>starvation</strong> for processes needing many popular resources.</li>
+</ul></li>
+<li><strong>Break No Preemption:</strong><ul>
+<li>If a process holding resources requests another resource that isn&#x27;t immediately available, <strong>all currently held resources are implicitly preempted/released</strong> (or <code>try_lock</code> fails and rolls back held locks).</li>
+<li><em>Limitation:</em> Only practical for resources whose state can be easily saved and restored (CPU registers, memory pages)—hard for printers or partially modified database tables without transactions.</li>
+</ul></li>
+<li><strong>Break Circular Wait (Most Practical in Real Software!):</strong><ul>
+<li>Impose a <strong>strict total ordering</strong> <span class="math-inline">F(R)</span> on all resource types/locks (e.g., <code>lock_id(A) = 1 &lt; lock_id(B) = 2 &lt; lock_id(C) = 3</code>).</li>
+<li><strong>Rule:</strong> Every thread must acquire locks strictly in <strong>increasing order</strong> (<code>lock(1)</code> then <code>lock(2)</code>, never <code>lock(2)</code> then <code>lock(1)</code>).</li>
+<li><em>Proof:</em> If a circular wait existed (<span class="math-inline">P<sub>0</sub> &rarr; P<sub>1</sub> &rarr; &hellip; &rarr; P<sub>n</sub> &rarr; P<sub>0</sub></span>), then <span class="math-inline">F(R<sub>0</sub>) &lt; F(R<sub>1</sub>) &lt; &hellip; &lt; F(R<sub>n</sub>) &lt; F(R<sub>0</sub>)</span>, a mathematical contradiction!</li>
+</ul></li>
+</ol>
+<hr>
+<h3 id="deadlock-avoidance-safe-state-unsafe-state-safe-sequence">Deadlock Avoidance (Safe State, Unsafe State, Safe Sequence)<a class="heading-anchor" href="#deadlock-avoidance-safe-state-unsafe-state-safe-sequence" aria-label="Link to section">#</a></h3>
+<p>Unlike prevention (which restricts <em>how</em> requests are made), <strong>Deadlock Avoidance</strong> requires each process to declare its <strong>maximum future demand (<code>Max</code>)</strong> a priori, and dynamically checks every allocation to ensure the system remains in a <strong>Safe State</strong>.</p>
+<ul class="def-list">
+<li><strong>Safe State:</strong> A state is <strong>safe</strong> if there exists at least one <strong>Safe Sequence</strong> <span class="math-inline">langle P<sub>1</sub>, P<sub>2</sub>, &hellip;, P<sub>n</sub> rangle</span> such that for every <span class="math-inline">P<sub>i</sub></span>, the resources <span class="math-inline">P<sub>i</sub></span> can still request (<code>Need[i]</code>) can be satisfied by <code>Currently Available Resources + All Resources Held by Earlier Processes (P_1..P_{i-1})</code>. If such an order exists, every process can finish cleanly without deadlock!</li>
+<li><strong>Unsafe State:</strong> No guaranteed safe sequence exists.</li>
+</ul>
+<figure class="visual-figure"><img src="../assets/diagrams/os/d21-safe-unsafe-states.svg" alt="Diagram 5.2 — Safe, Unsafe, and Deadlocked State Space" loading="lazy"><figcaption>Diagram 5.2 — Safe, Unsafe, and Deadlocked State Space</figcaption></figure>
+<blockquote class="callout-warn"><span class="callout-label">⚠ Watch Out / Trap</span><p><strong>Crucial Distinction:</strong> An <strong>Unsafe State is NOT necessarily Deadlocked!</strong> It simply means the OS can no longer <em>guarantee</em> against deadlock if processes suddenly ask for their declared maximum remaining resources. Deadlock avoidance never crosses from Safe into Unsafe.</p></blockquote>
+<hr>
+<h3 id="resource-allocation-graph-algorithm-single-instance">Resource Allocation Graph Algorithm (Single Instance)<a class="heading-anchor" href="#resource-allocation-graph-algorithm-single-instance" aria-label="Link to section">#</a></h3>
+<p>Used for deadlock avoidance when every resource type has <strong>only one instance</strong>:</p>
+<ul>
+<li>Adds a third dashed edge type: <strong>Claim Edge (<span class="math-inline">P<sub>i</sub> dashrightarrow R<sub>j</sub></span>)</strong> indicating <span class="math-inline">P<sub>i</sub></span> <em>may</em> request <span class="math-inline">R<sub>j</sub></span> in the future.</li>
+<li>When <span class="math-inline">P<sub>i</sub></span> actually requests <span class="math-inline">R<sub>j</sub></span>, convert <span class="math-inline">P<sub>i</sub> dashrightarrow R<sub>j</sub></span> to a Request Edge (<span class="math-inline">P<sub>i</sub> &rarr; R<sub>j</sub></span>).</li>
+<li>Grant the request (<span class="math-inline">R<sub>j</sub> &rarr; P<sub>i</sub></span>) <strong>only if converting the edge into an Assignment Edge creates NO cycle</strong> in the graph (checked via DFS in <span class="math-inline">O(V<sup>2</sup>)</span>). If a cycle (including claim edges!) forms, the system would enter an unsafe state, so <span class="math-inline">P<sub>i</sub></span> must wait!</li>
+</ul>
+<hr>
+<h3 id="bankers-algorithm">Banker&#x27;s Algorithm<a class="heading-anchor" href="#bankers-algorithm" aria-label="Link to section">#</a></h3>
+<p>Used for deadlock avoidance with <strong>multiple instances</strong> of each resource type (named after how a small-town banker never allocates cash so loosely that no customer can finish their project).</p>
+<p><strong>Data Structures</strong> (for <span class="math-inline">n</span> processes and <span class="math-inline">m</span> resource types):</p>
+<ul>
+<li><code>Available[m]</code>: Number of free instances of each resource.</li>
+<li><code>Max[n][m]</code>: Maximum total demand declared by each process.</li>
+<li><code>Allocation[n][m]</code>: Instances currently held by each process.</li>
+<li><code>Need[n][m] = Max[n][m] - Allocation[n][m]</code>: Remaining resources each process may still ask for.</li>
+</ul>
+<h4 id="part-a-safety-algorithm-is-the-current-state-safe">Part A: Safety Algorithm (Is the current state Safe?)<a class="heading-anchor" href="#part-a-safety-algorithm-is-the-current-state-safe" aria-label="Link to section">#</a></h4>
+<ol class="step-list">
+<li>Initialize <code>Work = Available</code> (array of length <span class="math-inline">m</span>) and <code>Finish[i] = false</code> for all <span class="math-inline">i = 0 &hellip; n-1</span>.</li>
+<li>Find an index <span class="math-inline">i</span> such that:<ul>
+<li><code>Finish[i] == false</code>, <strong>AND</strong></li>
+<li><code>Need[i] &lt;= Work</code> (element-wise across all <span class="math-inline">m</span> resource types).</li>
+</ul></li>
+<li>If found:<ul>
+<li>Pretend <span class="math-inline">P<sub>i</sub></span> runs to completion and releases all held resources: <code>Work = Work + Allocation[i]</code></li>
+<li><code>Finish[i] = true</code></li>
+<li>Append <span class="math-inline">P<sub>i</sub></span> to the safe sequence and repeat Step 2.</li>
+</ul></li>
+<li>If no such <span class="math-inline">i</span> exists:<ul>
+<li>If <code>Finish[i] == true</code> for <strong>all</strong> <span class="math-inline">i</span>, the system is in a <strong>Safe State</strong>!</li>
+<li>Otherwise, the system is in an <strong>Unsafe State</strong>.</li>
+</ul></li>
+</ol>
+<p><em>(Time Complexity: <span class="math-inline">O(m cdot n<sup>2</sup>)</span>.)</em></p>
+<h4 id="part-b-resource-request-algorithm-should-p_is-request-request_i-be-granted">Part B: Resource-Request Algorithm (Should <span class="math-inline">P<sub>i</sub></span>&#x27;s request <code>Request_i</code> be granted?)<a class="heading-anchor" href="#part-b-resource-request-algorithm-should-p_is-request-request_i-be-granted" aria-label="Link to section">#</a></h4>
+<ol class="step-list">
+<li>Check <code>Request_i &lt;= Need[i]</code>. If false, raise error (process exceeded its declared max!).</li>
+<li>Check <code>Request_i &lt;= Available</code>. If false, <span class="math-inline">P<sub>i</sub></span> must wait (resources aren&#x27;t free right now).</li>
+<li><strong>Pretend</strong> to allocate provisionally:<ul>
+<li><code>Available = Available - Request_i</code></li>
+<li><code>Allocation[i] = Allocation[i] + Request_i</code></li>
+<li><code>Need[i] = Need[i] - Request_i</code></li>
+</ul></li>
+<li>Run the <strong>Safety Algorithm</strong> on the provisional state:<ul>
+<li>If <strong>Safe</strong> <span class="math-inline">&rArr;</span> commit allocation and grant <code>Request_i</code>!</li>
+<li>If <strong>Unsafe</strong> <span class="math-inline">&rArr;</span> roll back the provisional state and force <span class="math-inline">P<sub>i</sub></span> to wait!</li>
+</ul></li>
+</ol>
+<p><em>(See <a href="#problem-2-bankers-algorithm-safe-sequence-and-resource-requests">Problem 2</a> below for a complete worked example!)</em></p>
+<hr>
+<h3 id="deadlock-detection-and-wait-for-graph">Deadlock Detection and Wait-For Graph<a class="heading-anchor" href="#deadlock-detection-and-wait-for-graph" aria-label="Link to section">#</a></h3>
+<p>If a system allows deadlocks without prevention or avoidance, it needs a detection algorithm:</p>
+<h4 id="1-single-instance-resources--wait-for-graph">1. Single-Instance Resources → Wait-For Graph<a class="heading-anchor" href="#1-single-instance-resources--wait-for-graph" aria-label="Link to section">#</a></h4>
+<ul>
+<li>Collapse resource nodes out of the RAG: create a directed edge <span class="math-inline">P<sub>i</sub> &rarr; P<sub>j</sub></span> whenever <span class="math-inline">P<sub>i</sub></span> is waiting for a resource currently held by <span class="math-inline">P<sub>j</sub></span>.</li>
+<li><strong>Deadlock exists if and only if the Wait-For Graph contains a cycle!</strong> (Detectable via DFS in <span class="math-inline">O(V + E)</span>.)</li>
+</ul>
+<figure class="visual-figure"><img src="../assets/diagrams/os/d22-wait-for-graph.svg" alt="Diagram 5.3 — Resource Allocation Graph vs. Wait-For Graph" loading="lazy"><figcaption>Diagram 5.3 — Resource Allocation Graph vs. Wait-For Graph</figcaption></figure>
+<h4 id="2-multiple-instance-resources--detection-algorithm">2. Multiple-Instance Resources → Detection Algorithm<a class="heading-anchor" href="#2-multiple-instance-resources--detection-algorithm" aria-label="Link to section">#</a></h4>
+<p>Very similar to Banker&#x27;s Safety Algorithm, except instead of <code>Max</code> and <code>Need</code>, it uses <strong>currently outstanding <code>Request[n][m]</code></strong>:</p>
+<ol class="step-list">
+<li>Initialize <code>Work = Available</code>. For processes with <code>Allocation[i] == 0</code> (holding nothing), set <code>Finish[i] = true</code>; otherwise <code>Finish[i] = false</code>.</li>
+<li>Find an index <span class="math-inline">i</span> with <code>Finish[i] == false</code> and <code>Request[i] &lt;= Work</code>.</li>
+<li>If found: <code>Work = Work + Allocation[i]</code>, <code>Finish[i] = true</code>, repeat Step 2.</li>
+<li>When no more such <span class="math-inline">i</span> exist: <strong>any process <span class="math-inline">i</span> with <code>Finish[i] == false</code> is DEADLOCKED!</strong></li>
+</ol>
+<p><em>When to run detection?</em> Too often wastes CPU; too rarely leaves processes deadlocked longer. Often triggered periodically (e.g., every few seconds) or when CPU utilization drops sharply alongside blocked queues.</p>
+<hr>
+<h3 id="deadlock-recovery">Deadlock Recovery<a class="heading-anchor" href="#deadlock-recovery" aria-label="Link to section">#</a></h3>
+<p>Once deadlocked processes are detected, the OS breaks the cycle using two main mechanisms:</p>
+<h4 id="1-process-termination">1. Process Termination<a class="heading-anchor" href="#1-process-termination" aria-label="Link to section">#</a></h4>
+<ul class="def-list">
+<li><strong>Abort ALL deadlocked processes:</strong> Simple and guaranteed to break deadlock, but discards huge amounts of partial computation.</li>
+<li><strong>Abort ONE process at a time until deadlock cycle disappears:</strong> Minimal lost work, but requires re-running detection after each termination.</li>
+<li><strong>Victim Selection Criteria:</strong> Process priority, how long it has run vs. time left to finish, how many resources it holds, how many more resources it needs, whether it&#x27;s interactive or batch.</li>
+</ul>
+<h4 id="2-resource-preemption">2. Resource Preemption<a class="heading-anchor" href="#2-resource-preemption" aria-label="Link to section">#</a></h4>
+<p>Forcibly take resources away from a chosen victim and give them to others:</p>
+<ol class="step-list">
+<li><strong>Victim Selection:</strong> Pick the process minimizing preemption cost (fewest held resources/lost progress).</li>
+<li><strong>Rollback:</strong> If a resource is taken mid-way, the victim cannot safely resume from its PC; roll it back to a previously saved <strong>checkpoint</strong> (or total restart if no checkpoint exists).</li>
+<li><strong>Starvation During Recovery:</strong> If the exact same low-cost process gets selected as victim repeatedly, it will starve!<ul>
+<li><em>Fix:</em> Include the <strong>number of rollbacks</strong> in the victim cost metric so heavily rolled-back processes eventually become protected from selection.</li>
+</ul></li>
+</ol>
+<hr>
+<h3 id="prevention-vs-avoidance-vs-detection-comparison">Prevention vs. Avoidance vs. Detection Comparison<a class="heading-anchor" href="#prevention-vs-avoidance-vs-detection-comparison" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Dimension</th><th>Deadlock Prevention</th><th>Deadlock Avoidance</th><th>Deadlock Detection &amp; Recovery</th></tr></thead><tbody><tr><td><strong>Core Mechanism</strong></td><td>Break 1 of 4 Coffman conditions structurally</td><td>Check safety before every allocation</td><td>Allow deadlock, detect periodically, then recover</td></tr>
+<tr><td><strong>Advance Knowledge Needed?</strong></td><td>Lock ordering / rules at design time</td><td>Must know <code>Max</code> resource needs a priori</td><td>None</td></tr>
+<tr><td><strong>Can Deadlock Occur?</strong></td><td><strong>Never</strong></td><td><strong>Never</strong></td><td><strong>Yes</strong> (temporarily until detected)</td></tr>
+<tr><td><strong>Runtime Overhead</strong></td><td>Low to moderate (restricts concurrency)</td><td>High (<span class="math-inline">O(m n<sup>2</sup>)</span> check on every request!)</td><td>Moderate (periodic detection + recovery cost)</td></tr>
+<tr><td><strong>Resource Utilization</strong></td><td>Lower (conservative restrictions)</td><td>Moderate to high</td><td>Highest (optimistic allocation)</td></tr>
+<tr><td><strong>Real-World Adoption</strong></td><td><strong>Very High</strong> (lock ordering in Linux kernel, DBs)</td><td>Low (hard to know <code>Max</code> dynamically)</td><td><strong>High in Databases</strong> (Wait-for graphs kill victim txn + rollback!)</td></tr></tbody></table></div>
+<section class="topic-mcq-section" id="mcqs-topic-14" data-mcq-topic="os-14" data-mcq-title="14. Deadlock Handling"></section>
+
+<hr>
+<h2 id="solved-deadlock-practice-problems" class="practice-banner-h2">Solved Deadlock Practice Problems<a class="heading-anchor" href="#solved-deadlock-practice-problems" aria-label="Link to section">#</a></h2>
+<div class="worked-card"><h3 id="problem-1-cycle-in-rag-with-vs-without-multi-instance-deadlock">Problem 1: Cycle in RAG With vs. Without Multi-Instance Deadlock<a class="heading-anchor" href="#problem-1-cycle-in-rag-with-vs-without-multi-instance-deadlock" aria-label="Link to section">#</a></h3>
+<p>Suppose <code>R1</code> has <strong>2 instances</strong> and <code>R2</code> has <strong>2 instances</strong>.</p>
+<ul>
+<li>Allocations: <code>R1 → P1</code>, <code>R1 → P2</code>, <code>R2 → P3</code>, <code>R2 → P4</code>.</li>
+<li>Requests: <code>P1 → R2</code>, <code>P3 → R1</code>.</li>
+</ul>
+<figure class="visual-figure"><img src="../assets/diagrams/os/d23-rag-multi.svg" alt="Diagram 5.4 — Multi-Instance RAG Cycle Without Deadlock" loading="lazy"><figcaption>Diagram 5.4 — Multi-Instance RAG Cycle Without Deadlock</figcaption></figure>
+<p><strong>Trace:</strong> Look at the cycle <code>P1 → R2 → P3 → R1 → P1</code>! Is it deadlocked?</p>
+<ul class="def-list">
+<li><strong>No!</strong> Look at <code>P2</code> and <code>P4</code>: neither is requesting anything! <code>P2</code> finishes cleanly and releases an instance of <code>R1</code> (unblocking <code>P3</code>); <code>P4</code> finishes and releases an instance of <code>R2</code> (unblocking <code>P1</code>).</li>
+<li><strong>Takeaway:</strong> A cycle in a <strong>multi-instance</strong> RAG does <strong>not</strong> automatically mean deadlock!</li>
+</ul>
+</div>
+<hr>
+<div class="worked-card"><h3 id="problem-2-bankers-algorithm-safe-sequence-and-resource-requests">Problem 2: Banker&#x27;s Algorithm Safe Sequence and Resource Requests<a class="heading-anchor" href="#problem-2-bankers-algorithm-safe-sequence-and-resource-requests" aria-label="Link to section">#</a></h3>
+<p><strong>System State:</strong> 5 processes (<span class="math-inline">P<sub>0</sub> &hellip; P<sub>4</sub></span>), 3 resource types: <code>A</code> (10 total), <code>B</code> (5 total), <code>C</code> (7 total).</p>
+<div class="table-wrap"><table><thead><tr><th>Process</th><th>Allocation <code>(A, B, C)</code></th><th>Max <code>(A, B, C)</code></th><th>Need = Max - Alloc <code>(A, B, C)</code></th></tr></thead><tbody><tr><td><span class="math-inline">P<sub>0</sub></span></td><td><code>(0, 1, 0)</code></td><td><code>(7, 5, 3)</code></td><td><strong><code>(7, 4, 3)</code></strong></td></tr>
+<tr><td><span class="math-inline">P<sub>1</sub></span></td><td><code>(2, 0, 0)</code></td><td><code>(3, 2, 2)</code></td><td><strong><code>(1, 2, 2)</code></strong></td></tr>
+<tr><td><span class="math-inline">P<sub>2</sub></span></td><td><code>(3, 0, 2)</code></td><td><code>(9, 0, 2)</code></td><td><strong><code>(6, 0, 0)</code></strong></td></tr>
+<tr><td><span class="math-inline">P<sub>3</sub></span></td><td><code>(2, 1, 1)</code></td><td><code>(2, 2, 2)</code></td><td><strong><code>(0, 1, 1)</code></strong></td></tr>
+<tr><td><span class="math-inline">P<sub>4</sub></span></td><td><code>(0, 0, 2)</code></td><td><code>(4, 3, 3)</code></td><td><strong><code>(4, 3, 1)</code></strong></td></tr></tbody></table></div>
+<ul>
+<li>Total Allocated = <code>(0+2+3+2+0, 1+0+0+1+0, 0+0+2+1+2) = (7, 2, 5)</code>.</li>
+<li><strong><code>Available</code></strong> = <code>(10, 5, 7) - (7, 2, 5)</code> = <strong><code>(3, 3, 2)</code></strong>.</li>
+</ul>
+<h4 id="question-a-is-the-system-currently-in-a-safe-state-find-a-safe-sequence">Question A: Is the system currently in a Safe State? Find a Safe Sequence.<a class="heading-anchor" href="#question-a-is-the-system-currently-in-a-safe-state-find-a-safe-sequence" aria-label="Link to section">#</a></h4>
+<p>Start with <code>Work = (3, 3, 2)</code>:</p>
+<ol class="step-list">
+<li>Check <span class="math-inline">P<sub>0</sub></span>: Need <code>(7,4,3) &gt; (3,3,2)</code> → skip.</li>
+<li>Check <strong><span class="math-inline">P<sub>1</sub></span></strong>: Need <code>(1,2,2) &lt;= (3,3,2)</code> ✓ → Run <span class="math-inline">P<sub>1</sub></span>. <code>Work = (3,3,2) + (2,0,0) = (5, 3, 2)</code>.</li>
+<li>Check <span class="math-inline">P<sub>2</sub></span>: Need <code>(6,0,0) &gt; (5,3,2)</code> → skip.</li>
+<li>Check <strong><span class="math-inline">P<sub>3</sub></span></strong>: Need <code>(0,1,1) &lt;= (5,3,2)</code> ✓ → Run <span class="math-inline">P<sub>3</sub></span>. <code>Work = (5,3,2) + (2,1,1) = (7, 4, 3)</code>.</li>
+<li>Check <strong><span class="math-inline">P<sub>4</sub></span></strong>: Need <code>(4,3,1) &lt;= (7,4,3)</code> ✓ → Run <span class="math-inline">P<sub>4</sub></span>. <code>Work = (7,4,3) + (0,0,2) = (7, 4, 5)</code>.</li>
+<li>Check <strong><span class="math-inline">P<sub>0</sub></span></strong>: Need <code>(7,4,3) &lt;= (7,4,5)</code> ✓ → Run <span class="math-inline">P<sub>0</sub></span>. <code>Work = (7,4,5) + (0,1,0) = (7, 5, 5)</code>.</li>
+<li>Check <strong><span class="math-inline">P<sub>2</sub></span></strong>: Need <code>(6,0,0) &lt;= (7,5,5)</code> ✓ → Run <span class="math-inline">P<sub>2</sub></span>. <code>Work = (7,5,5) + (3,0,2) = (10, 5, 7)</code>.</li>
+</ol>
+<p><strong>Answer:</strong> <strong>YES, Safe State!</strong> Safe sequence: <strong><code>&lt;P1, P3, P4, P0, P2&gt;</code></strong> (other valid sequences like <code>&lt;P3, P1, P4, P0, P2&gt;</code> also exist).</p>
+<h4 id="question-b-process-p_1-requests-1-0-2-can-it-be-granted-immediately">Question B: Process <span class="math-inline">P<sub>1</sub></span> requests <code>(1, 0, 2)</code>. Can it be granted immediately?<a class="heading-anchor" href="#question-b-process-p_1-requests-1-0-2-can-it-be-granted-immediately" aria-label="Link to section">#</a></h4>
+<ol class="step-list">
+<li><code>Request_1 (1,0,2) &lt;= Need_1 (1,2,2)</code> ✓</li>
+<li><code>Request_1 (1,0,2) &lt;= Available (3,3,2)</code> ✓</li>
+<li>Pretend state:<ul>
+<li><code>Available = (3,3,2) - (1,0,2) = (2, 3, 0)</code></li>
+<li><code>Alloc[P1] = (2,0,0) + (1,0,2) = (3, 0, 2)</code></li>
+<li><code>Need[P1] = (1,2,2) - (1,0,2) = (0, 2, 0)</code></li>
+</ul></li>
+<li>Safety Check with <code>Work = (2, 3, 0)</code>:<ul>
+<li><strong><span class="math-inline">P<sub>1</sub></span></strong>: <code>(0,2,0) &lt;= (2,3,0)</code> ✓ → <code>Work = (5,3,2)</code></li>
+<li><strong><span class="math-inline">P<sub>3</sub></span></strong>: <code>(0,1,1) &lt;= (5,3,2)</code> ✓ → <code>Work = (7,4,3)</code></li>
+<li><strong><span class="math-inline">P<sub>4</sub></span></strong>: <code>(4,3,1) &lt;= (7,4,3)</code> ✓ → <code>Work = (7,4,5)</code></li>
+<li><strong><span class="math-inline">P<sub>0</sub></span></strong>: <code>(7,4,3) &lt;= (7,4,5)</code> ✓ → <code>Work = (7,5,5)</code></li>
+<li><strong><span class="math-inline">P<sub>2</sub></span></strong>: <code>(6,0,0) &lt;= (7,5,5)</code> ✓ → <code>Work = (10,5,7)</code></li>
+</ul></li>
+</ol>
+<p><strong>Answer:</strong> <strong>YES, Request GRANTED immediately!</strong> Safe sequence <code>&lt;P1, P3, P4, P0, P2&gt;</code>.</p>
+<h4 id="question-c-from-the-updated-state-above-available--2-3-0-p_0-requests-0-2-0-grant-or-deny">Question C: From the updated state above (<code>Available = (2, 3, 0)</code>), <span class="math-inline">P<sub>0</sub></span> requests <code>(0, 2, 0)</code>. Grant or deny?<a class="heading-anchor" href="#question-c-from-the-updated-state-above-available--2-3-0-p_0-requests-0-2-0-grant-or-deny" aria-label="Link to section">#</a></h4>
+<ol class="step-list">
+<li><code>Request_0 (0,2,0) &lt;= Need_0 (7,4,3)</code> ✓</li>
+<li><code>Request_0 (0,2,0) &lt;= Available (2,3,0)</code> ✓ <em>(resources ARE physically free!)</em></li>
+<li>Pretend state:<ul>
+<li><code>Available = (2,3,0) - (0,2,0) = (2, 1, 0)</code></li>
+<li><code>Alloc[P0] = (0, 3, 0)</code>, <code>Need[P0] = (7, 2, 3)</code></li>
+</ul></li>
+<li>Safety Check with <code>Work = (2, 1, 0)</code>:<ul>
+<li><span class="math-inline">P<sub>0</sub></span>: <code>(7,2,3) &lt;= (2,1,0)</code>? ✗</li>
+<li><span class="math-inline">P<sub>1</sub></span>: <code>(0,2,0) &lt;= (2,1,0)</code>? ✗ <em>(B needs 2, only 1 available!)</em></li>
+<li><span class="math-inline">P<sub>2</sub></span>: <code>(6,0,0) &lt;= (2,1,0)</code>? ✗</li>
+<li><span class="math-inline">P<sub>3</sub></span>: <code>(0,1,1) &lt;= (2,1,0)</code>? ✗ <em>(C needs 1, 0 available!)</em></li>
+<li><span class="math-inline">P<sub>4</sub></span>: <code>(4,3,1) &lt;= (2,1,0)</code>? ✗</li>
+</ul></li>
+</ol>
+<p><strong>Answer:</strong> <strong>DENIED (<span class="math-inline">P<sub>0</sub></span> must wait)!</strong> Even though <code>(0, 2, 0)</code> was available, granting it leaves <code>(2, 1, 0)</code>, which is an <strong>Unsafe State</strong> where no process is guaranteed to finish!</p>
+</div>
+<hr>
+<div class="worked-card"><h3 id="problem-3-multi-instance-deadlock-detection">Problem 3: Multi-Instance Deadlock Detection<a class="heading-anchor" href="#problem-3-multi-instance-deadlock-detection" aria-label="Link to section">#</a></h3>
+<p>Given <code>Available = (0, 0, 0)</code> with 5 processes:</p>
+<div class="table-wrap"><table><thead><tr><th>Process</th><th>Allocation <code>(A, B, C)</code></th><th>Current Request <code>(A, B, C)</code></th></tr></thead><tbody><tr><td><span class="math-inline">P<sub>0</sub></span></td><td><code>(0, 1, 0)</code></td><td><code>(0, 0, 0)</code></td></tr>
+<tr><td><span class="math-inline">P<sub>1</sub></span></td><td><code>(2, 0, 0)</code></td><td><code>(2, 0, 2)</code></td></tr>
+<tr><td><span class="math-inline">P<sub>2</sub></span></td><td><code>(3, 0, 3)</code></td><td><code>(0, 0, 0)</code></td></tr>
+<tr><td><span class="math-inline">P<sub>3</sub></span></td><td><code>(2, 1, 1)</code></td><td><code>(1, 0, 0)</code></td></tr>
+<tr><td><span class="math-inline">P<sub>4</sub></span></td><td><code>(0, 0, 2)</code></td><td><code>(0, 0, 2)</code></td></tr></tbody></table></div>
+<p><strong>Detection Trace:</strong></p>
+<ul class="def-list">
+<li><code>Work = (0, 0, 0)</code></li>
+<li><strong><span class="math-inline">P<sub>0</sub></span></strong>: Request <code>(0,0,0) &lt;= (0,0,0)</code> ✓ → <code>Work = (0,1,0)</code></li>
+<li><strong><span class="math-inline">P<sub>2</sub></span></strong>: Request <code>(0,0,0) &lt;= (0,1,0)</code> ✓ → <code>Work = (3,1,3)</code></li>
+<li><strong><span class="math-inline">P<sub>1</sub></span></strong>: Request <code>(2,0,2) &lt;= (3,1,3)</code> ✓ → <code>Work = (5,1,3)</code></li>
+<li><strong><span class="math-inline">P<sub>3</sub></span></strong>: Request <code>(1,0,0) &lt;= (5,1,3)</code> ✓ → <code>Work = (7,2,4)</code></li>
+<li><strong><span class="math-inline">P<sub>4</sub></span></strong>: Request <code>(0,0,2) &lt;= (7,2,4)</code> ✓ → <code>Work = (7,2,6)</code></li>
+<li><strong>Result:</strong> All processes finish → <strong>No Deadlock!</strong></li>
+<li><strong>Now suppose <span class="math-inline">P<sub>2</sub></span> instead adds a request for 1 instance of <code>C</code> (<code>Request[P2] = (0, 0, 1)</code>):</strong><ul>
+<li>Only <span class="math-inline">P<sub>0</sub></span> can run (<code>Work = (0, 1, 0)</code>).</li>
+<li>Now <span class="math-inline">P<sub>1</sub></span> needs <code>(2,0,2)</code>, <span class="math-inline">P<sub>2</sub></span> needs <code>(0,0,1)</code>, <span class="math-inline">P<sub>3</sub></span> needs <code>(1,0,0)</code>, <span class="math-inline">P<sub>4</sub></span> needs <code>(0,0,2)</code> — <strong>none</strong> are <span class="math-inline">&le; (0,1,0)</span>!</li>
+<li><strong>Result:</strong> Processes <strong><span class="math-inline">P<sub>1</sub>, P<sub>2</sub>, P<sub>3</sub>, P<sub>4</sub></span> are DEADLOCKED!</strong></li>
+</ul></li>
+</ul>
+</div>
+      </article>
+      <nav class="pager-nav">
+        <a class="pager-card prev" href="./04-process-synchronization.html"><span class="pager-label">&larr; Previous</span><span class="pager-title">4. Synchronization</span></a>
+        <a class="pager-card next" href="./06-memory-management.html"><span class="pager-label">Next &rarr;</span><span class="pager-title">6. Memory Management</span></a>
+      </nav>
+    </main>
+    <aside class="toc-rail">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-list">
+        <li class="toc-h2"><a href="#13-deadlock-fundamentals">13. Deadlock Fundamentals</a></li>
+<li class="toc-h3"><a href="#what-is-a-deadlock">What is a Deadlock?</a></li>
+<li class="toc-h3"><a href="#deadlock-vs-starvation-vs-livelock">Deadlock vs. Starvation vs. Livelock</a></li>
+<li class="toc-h3"><a href="#resource-allocation-and-system-model">Resource Allocation and System Model</a></li>
+<li class="toc-h3"><a href="#resource-allocation-graph-rag">Resource Allocation Graph (RAG)</a></li>
+<li class="toc-h3"><a href="#cycles-in-a-resource-allocation-graph">Cycles in a Resource Allocation Graph</a></li>
+<li class="toc-h3"><a href="#four-necessary-conditions-for-deadlock">Four Necessary Conditions for Deadlock</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-13">📝 Practice MCQs (13)</a></li>
+<li class="toc-h2"><a href="#14-deadlock-handling">14. Deadlock Handling</a></li>
+<li class="toc-h3"><a href="#overview-of-deadlock-strategies-and-deadlock-ignorance">Overview of Deadlock Strategies and Deadlock Ignorance</a></li>
+<li class="toc-h3"><a href="#deadlock-prevention">Deadlock Prevention</a></li>
+<li class="toc-h3"><a href="#deadlock-avoidance-safe-state-unsafe-state-safe-sequence">Deadlock Avoidance (Safe State, Unsafe State, Safe Sequence)</a></li>
+<li class="toc-h3"><a href="#resource-allocation-graph-algorithm-single-instance">Resource Allocation Graph Algorithm (Single Instance)</a></li>
+<li class="toc-h3"><a href="#bankers-algorithm">Banker&#x27;s Algorithm</a></li>
+<li class="toc-h3"><a href="#deadlock-detection-and-wait-for-graph">Deadlock Detection and Wait-For Graph</a></li>
+<li class="toc-h3"><a href="#deadlock-recovery">Deadlock Recovery</a></li>
+<li class="toc-h3"><a href="#prevention-vs-avoidance-vs-detection-comparison">Prevention vs. Avoidance vs. Detection Comparison</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-14">📝 Practice MCQs (14)</a></li>
+<li class="toc-h2"><a href="#solved-deadlock-practice-problems">Solved Deadlock Practice Problems</a></li>
+<li class="toc-h3"><a href="#problem-1-cycle-in-rag-with-vs-without-multi-instance-deadlock">Problem 1: Cycle in RAG With vs. Without Multi-Instance Deadlock</a></li>
+<li class="toc-h3"><a href="#problem-2-bankers-algorithm-safe-sequence-and-resource-requests">Problem 2: Banker&#x27;s Algorithm Safe Sequence and Resource Requests</a></li>
+<li class="toc-h3"><a href="#problem-3-multi-instance-deadlock-detection">Problem 3: Multi-Instance Deadlock Detection</a></li>
+      </ul>
+    </aside>
+  </div>
+  <script src="../assets/search-index.js"></script>
+  <script src="../assets/data/mcqs-os.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 175" width="100%" style="max-width:740px;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="740" height="175" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  
+    <text x="370" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Role of the Hardware Memory Management Unit (MMU)</text>
+    <rect x="40" y="54" width="140" height="52" rx="8" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+    <text x="110" y="84" text-anchor="middle" font-size="13" font-weight="700" fill="#3730a3">CPU</text>
+    <rect x="295" y="54" width="150" height="52" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+    <text x="370" y="78" text-anchor="middle" font-size="13" font-weight="700" fill="#115e59">MMU</text>
+    <text x="370" y="96" text-anchor="middle" font-size="10" fill="#0f766e">Relocation + Protection</text>
+    <rect x="560" y="54" width="140" height="52" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="630" y="84" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">Main RAM</text>
+
+    <line x1="180" y1="80" x2="291" y2="80" stroke="#4f46e5" stroke-width="2" marker-end="url(#arr)"/>
+    <text x="235" y="70" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4f46e5">Logical Addr</text>
+    <line x1="445" y1="80" x2="556" y2="80" stroke="#0d9488" stroke-width="2" marker-end="url(#arr-teal)"/>
+    <text x="500" y="70" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">Physical Addr</text>
+    <line x1="370" y1="106" x2="370" y2="132" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-red)"/>
+    <text x="370" y="152" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626">Invalid / Violation → Page Fault or Segfault Trap to Kernel</text>
+    
+</svg>

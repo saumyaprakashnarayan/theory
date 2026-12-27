@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Structures &amp; Algorithms — Subject &amp; Topic Index | SDE Mastery Book</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-root-prefix="../" data-subject="dsa">
+  <div id="read-progress"></div>
+<header class="topbar">
+  <div class="topbar-left">
+    
+    <a class="brand" href="../index.html">
+      <span class="brand-badge">CS</span>
+      <span>SDE Mastery Book</span>
+    </a>
+    <nav class="topbar-nav">
+      <a class="nav-pill " href="../index.html">All 7 Subjects</a>
+      <a class="nav-pill active" href="../dsa/index.html">DSA Index</a>
+      <a class="nav-pill " href="../practice.html?subject=dsa">Practice Bank</a>
+      <a class="nav-pill hide-mobile " href="../diagrams.html?subject=dsa">Visual Diagrams</a>
+      <a class="nav-pill hide-mobile " href="../revision.html">Revision Hub</a>
+    </nav>
+  </div>
+  <div class="topbar-controls">
+    <button id="search-open-btn" class="icon-btn" type="button" title="Quick Search Across All 7 Subjects (Ctrl+K or /)">Search (/)</button>
+    <button id="font-dec" class="icon-btn" type="button" title="Decrease font size">A-</button>
+    <button id="font-inc" class="icon-btn" type="button" title="Increase font size">A+</button>
+    <button id="theme-toggle" class="icon-btn" type="button" title="Switch color mode">☀ Light</button>
+    <button id="focus-toggle" class="icon-btn" type="button" title="Toggle focus reading mode (F)">Focus (F)</button>
+  </div>
+</header>
+<div id="search-modal-backdrop" class="search-modal-backdrop">
+  <div class="search-modal">
+    <div class="search-modal-head">
+      <span>🔎</span>
+      <input id="search-modal-input" class="search-modal-input" type="text" placeholder="Search any topic across OS, CN, DBMS, OOP, LLD, HLD, DSA... (Esc to close)">
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</div>
+  <main class="index-container">
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px">
+      <a class="nav-pill " href="../os/index.html">OS: Operating Systems</a><a class="nav-pill " href="../cn/index.html">CN: Computer Networks</a><a class="nav-pill " href="../dbms/index.html">DBMS: DBMS &amp; SQL</a><a class="nav-pill " href="../oop/index.html">OOP: OOP &amp; Java Core</a><a class="nav-pill " href="../lld/index.html">LLD: Low-Level Design</a><a class="nav-pill " href="../hld/index.html">HLD: System Design (HLD)</a><a class="nav-pill primary" href="../dsa/index.html">DSA: DSA &amp; Patterns</a>
+    </div>
+    <section class="hero-card">
+      <div class="hero-flex">
+        <div>
+          <span class="badge badge-vhigh" style="margin-bottom:10px;display:inline-block">DSA Subject Book &bull; Priority: Very High</span>
+          <h1 class="hero-title">Data Structures &amp; Algorithms</h1>
+          <p class="hero-sub">Big-O &amp; Master Theorem, arrays (Two Pointers, Sliding Window, Prefix Sum, Kadane), KMP/Z/Rabin-Karp, Binary Search on Answer, sorting, linked lists, monotonic stacks/queues, hashing, backtracking, Trees/BST/Heaps, Greedy/Intervals, Graphs (Dijkstra/Topo/MST/DSU/SCC), DP patterns, Trie, Bit Math &amp; Segment Trees.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px">
+            <a class="btn btn-primary" href="./01-complexity-arrays-and-strings.html">Start Studying (Ch. 1) &rarr;</a>
+            <a class="btn" href="#topic-directory">Browse All 20 Topics &darr;</a>
+            <a class="btn" href="../practice.html?subject=dsa#mcqs-section">DSA Practice (140 Qs)</a>
+            <a class="btn" href="../diagrams.html?subject=dsa">Visual Diagrams (15)</a>
+            <a class="btn" href="./10-dsa-patterns-java-cheatsheet-and-roadmap.html#dsa-20-patterns-java-and-roadmap">20-Pattern Matcher &amp; Java Sheet</a><a class="btn" href="./10-dsa-patterns-java-cheatsheet-and-roadmap.html#dsa-9step-and-roadmap">12-Week Roadmap &amp; Top Q&amp;As</a>
+          </div>
+        </div>
+        <div>
+          <img class="hero-art" src="../assets/illustrations/hero-dsa-algorithms.jpg" alt="Data Structures &amp; Algorithms Illustration">
+        </div>
+      </div>
+      <div class="stats-strip" style="margin-top:22px;margin-bottom:0">
+        <div class="stat-box">
+          <div class="stat-val" id="subj-stat-chapters">0 / 10</div>
+          <div class="stat-lbl">Chapters Completed</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="subj-stat-mcqs">0 / 120</div>
+          <div class="stat-lbl">Topic MCQs Answered</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="subj-stat-iqs">0 / 20</div>
+          <div class="stat-lbl">Interview Qs Mastered</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">20 Topics &bull; 15 Visuals</div>
+          <div class="stat-lbl">Complete Syllabus Coverage</div>
+        </div>
+      </div>
+    </section>
+
+    <h2 style="margin:0 0 14px">All 10 Chapters in Data Structures &amp; Algorithms</h2>
+    <section class="phase-grid">
+      <article class="phase-card">
+  <div>
+    <div class="phase-card-top">
+      <span class="phase-num">Chapter 1</span>
+      <span class="badge badge-vhigh">P0 — Must Know</span>
+    </div>
+    <h3><a href="./01-complexity-arrays-and-strings.html">Chapter 1: Complexity Analysis, Arrays &amp; Strings Mastery</a></h3>
+    <p class="phase-desc">Value vs Reference, Static vs Dynamic Arrays, Stack vs Heap, Big-O/Omega/Theta, Amortized O(1), Master Theorem, Two Pointers, Sliding Window, Prefix Sums, Kadane&#x27;s, Dutch Flag, Trapping Rain Water, KMP, Rabin-Karp &amp; Z-Algorithm.</p>
+    <div class="topic-pills"><a class="topic-pill" href="./01-complexity-arrays-and-strings.html#dsa-1-complexity-and-memory">1. Asymptotic Complexity, Memory Model &amp; Master Theorem</a><a class="topic-pill topic-pill-mcq" href="./01-complexity-arrays-and-strings.html#mcqs-topic-dsa-1">📝 6 MCQs</a><a class="topic-pill" href="./01-complexity-arrays-and-strings.html#dsa-2-arrays-mastery">2. Arrays Mastery: Two Pointers, Sliding Window, Prefix Sum &amp; Kadane&#x27;s</a><a class="topic-pill topic-pill-mcq" href="./01-complexity-arrays-and-strings.html#mcqs-topic-dsa-2">📝 6 MCQs</a><a class="topic-pill" href="./01-complexity-arrays-and-strings.html#dsa-3-strings-and-kmp">3. Strings, Expand-Around-Center &amp; Exact Linear Pattern Matching (KMP, Rabin-Karp, Z)</a><a class="topic-pill topic-pill-mcq" href="./01-complexity-arrays-and-strings.html#mcqs-topic-dsa-3">📝 6 MCQs</a><a class="topic-pill" href="../practice.html?subject=dsa&phase=dsa:1">Practice Qs &rarr;</a></div>
+  </div>
+  <div class="phase-card-foot">
+    <button type="button" class="check-toggle" data-toggle-phase="dsa:1">○ Mark Completed</button>
+    <a href="./01-complexity-arrays-and-strings.html"><strong>Study Notes &rarr;</strong></a>
+  </div>
+</article>
+<article class="phase-card">
+  <div>
+    <div class="phase-card-top">
+      <span class="phase-num">Chapter 2</span>
+      <span class="badge badge-vhigh">P0 — Must Know</span>
+    </div>
+    <h3><a href="./02-binary-search-and-sorting.html">Chapter 2: Binary Search Patterns &amp; Sorting Algorithms</a></h3>
+    <p class="phase-desc">Lower/Upper bounds, Rotated Sorted Arrays, Peak Element, Search 2D Matrix, Median of Two Sorted Arrays, Binary Search on Answer (Koko, Allocate Pages, Aggressive Cows), All 9 Sorting Algorithms, Stability, QuickSelect, Count Inversions &amp; Intervals.</p>
+    <div class="topic-pills"><a class="topic-pill" href="./02-binary-search-and-sorting.html#dsa-4-binary-search-patterns">4. Binary Search Variants &amp; Binary Search on Answer</a><a class="topic-pill topic-pill-mcq" href="./02-binary-search-and-sorting.html#mcqs-topic-dsa-4">📝 6 MCQs</a><a class="topic-pill" href="./02-binary-search-and-sorting.html#dsa-5-sorting-and-divide-conquer">5. Sorting Algorithms, Stability, QuickSelect &amp; Inversion Counting</a><a class="topic-pill topic-pill-mcq" href="./02-binary-search-and-sorting.html#mcqs-topic-dsa-5">📝 6 MCQs</a><a class="topic-pill" href="../practice.html?subject=dsa&phase=dsa:2">Practice Qs &rarr;</a></div>
+  </div>
+  <div class="phase-card-foot">
+    <button type="button" class="check-toggle" data-toggle-phase="dsa:2">○ Mark Completed</button>
+    <a href="./02-binary-search-and-sorting.html"><strong>Study Notes &rarr;</strong></a>
+  </div>
+</article>
+<article class="phase-card">
+  <div>
+    <div class="phase-card-top">
+      <span class="phase-num">Chapter 3</span>
+      <span class="badge badge-vhigh">P0 — Must Know</span>
+    </div>
+    <h3><a href="./03-linked-lists-stacks-and-queues.html">Chapter 3: Linked Lists, Stacks, Monotonic Stacks &amp; Queues</a></h3>
+    <p class="phase-desc">Sentinel dummy nodes, Floyd&#x27;s Cycle Entry proof, In-Place Reversal &amp; K-Group, Random Pointer Copy, Min Stack, RPN, Monotonic Stack (NGE, Histogram, Rain Water), Monotonic Deque Sliding Window Max &amp; Multi-source BFS.</p>
+    <div class="topic-pills"><a class="topic-pill" href="./03-linked-lists-stacks-and-queues.html#dsa-6-linked-lists-mastery">6. Linked Lists: Dummy Nodes, Floyd Cycle Proof &amp; Pointer Patterns</a><a class="topic-pill topic-pill-mcq" href="./03-linked-lists-stacks-and-queues.html#mcqs-topic-dsa-6">📝 6 MCQs</a><a class="topic-pill" href="./03-linked-lists-stacks-and-queues.html#dsa-7-stacks-monotonic-queues">7. Stacks, Monotonic Stack (Histogram/NGE), Queues &amp; Sliding Window Max</a><a class="topic-pill topic-pill-mcq" href="./03-linked-lists-stacks-and-queues.html#mcqs-topic-dsa-7">📝 6 MCQs</a><a class="topic-pill" href="../practice.html?subject=dsa&phase=dsa:3">Practice Qs &rarr;</a></div>
+  </div>
+  <div class="phase-card-foot">
+    <button type="button" class="check-toggle" data-toggle-phase="dsa:3">○ Mark Completed</button>
+    <a href="./03-linked-lists-stacks-and-queues.html"><strong>Study Notes &rarr;</strong></a>
+  </div>
+</article>
+<article class="phase-card">
+  <div>
+    <div class="phase-card-top">
+      <span class="phase-num">Chapter 4</span>
+      <span class="badge badge-vhigh">P0 — Must Know</span>
+    </div>
+    <h3><a href="./04-hashing-recursion-and-backtracking.html">Chapter 4: Hashing Internals, Recursion &amp; Backtracking Mastery</a></h3>
+    <p class="phase-desc">Hash functions, Chaining vs Open Addressing, Prefix+HashMap Subarray Sum K, Longest Consecutive Sequence O(N), Top K Frequent Bucket Sort, Call Stack recursion costs, and the 14 classic Backtracking problems (Subsets, Permutations, N-Queens, Sudoku).</p>
+    <div class="topic-pills"><a class="topic-pill" href="./04-hashing-recursion-and-backtracking.html#dsa-8-hashing-patterns">8. Hash Table Mechanics &amp; High-Yield Hashing Patterns</a><a class="topic-pill topic-pill-mcq" href="./04-hashing-recursion-and-backtracking.html#mcqs-topic-dsa-8">📝 6 MCQs</a><a class="topic-pill" href="./04-hashing-recursion-and-backtracking.html#dsa-9-recursion-and-backtracking">9. Recursion Call Stack &amp; Complete Backtracking Pattern Guide</a><a class="topic-pill topic-pill-mcq" href="./04-hashing-recursion-and-backtracking.html#mcqs-topic-dsa-9">📝 6 MCQs</a><a class="topic-pill" href="../practice.html?subject=dsa&phase=dsa:4">Practice Qs &rarr;</a></div>
+  </div>
+  <div class="phase-card-foot">
+    <button type="button" class="check-toggle" data-toggle-phase="dsa:4">○ Mark Completed</button>
+    <a href="./04-hashing-recursion-and-backtracking.html"><strong>Study Notes &rarr;</strong></a>
+  </div>
+</article>
+<article class="phase-card">
+  <div>
+    <div class="phase-card-top">
+      <span class="phase-num">Chapter 5</span>
+      <span class="badge badge-vhigh">P0 — Must Know</span>
+    </div>
+    <h3><a href="./05-trees-bst-and-heaps.html">Chapter 5: Binary Trees, Binary Search Trees &amp; Heaps</a></h3>
+    <p class="phase-desc">Full/Complete/Perfect trees, DFS/BFS/Iterative/Morris Traversals, Diameter, Balanced Check, LCA, Max Path Sum, All Views (Top/Bottom/Vertical/Boundary), Construct &amp; Serialize, BST Validate/Delete/Kth/Recover/Iterator, and Binary Heap Heapify O(N) + Median Stream / Merge K Lists.</p>
+    <div class="topic-pills"><a class="topic-pill" href="./05-trees-bst-and-heaps.html#dsa-10-binary-trees-mastery">10. Binary Trees: Traversals, LCA, Views, Diameter &amp; Serialization</a><a class="topic-pill topic-pill-mcq" href="./05-trees-bst-and-heaps.html#mcqs-topic-dsa-10">📝 6 MCQs</a><a class="topic-pill" href="./05-trees-bst-and-heaps.html#dsa-11-bst-and-heaps">11. Binary Search Trees (BST) &amp; Binary Heaps (Priority Queues)</a><a class="topic-pill topic-pill-mcq" href="./05-trees-bst-and-heaps.html#mcqs-topic-dsa-11">📝 6 MCQs</a><a class="topic-pill" href="../practice.html?subject=dsa&phase=dsa:5">Practice Qs &rarr;</a></div>
+  </div>
+  <div class="phase-card-foot">
+    <button type="button" class="check-toggle" data-toggle-phase="dsa:5">○ Mark Completed</button>
+    <a href="./05-trees-bst-and-heaps.html"><strong>Study Notes &rarr;</strong></a>
+  </div>
+</article>
+<article class="phase-card">
+  <div>
+    <div class="phase-card-top">
+      <span class="phase-num">Chapter 6</span>
+      <span class="badge badge-vhigh">P0 — Must Know</span>
+    </div>
+    <h3><a href="./06-greedy-and-intervals.html">Chapter 6: Greedy Algorithms &amp; Interval / Sweep-Line Patterns</a></h3>
+    <p class="phase-desc">Greedy Choice Property vs DP failure cases, Activity Selection &amp; Fractional Knapsack, Job Sequencing, Jump Game I/II, Gas Station, Candy, Huffman Coding, Merge/Insert Intervals, Meeting Rooms I &amp; II (Min-Heap), Sweep Line &amp; My Calendar.</p>
+    <div class="topic-pills"><a class="topic-pill" href="./06-greedy-and-intervals.html#dsa-12-greedy-algorithms">12. Greedy Choice Strategy &amp; Classic Optimization Problems</a><a class="topic-pill topic-pill-mcq" href="./06-greedy-and-intervals.html#mcqs-topic-dsa-12">📝 6 MCQs</a><a class="topic-pill" href="./06-greedy-and-intervals.html#dsa-13-intervals-and-sweep-line">13. Interval Merging, Meeting Rooms &amp; Sweep Line Events</a><a class="topic-pill topic-pill-mcq" href="./06-greedy-and-intervals.html#mcqs-topic-dsa-13">📝 6 MCQs</a><a class="topic-pill" href="../practice.html?subject=dsa&phase=dsa:6">Practice Qs &rarr;</a></div>
+  </div>
+  <div class="phase-card-foot">
+    <button type="button" class="check-toggle" data-toggle-phase="dsa:6">○ Mark Completed</button>
+    <a href="./06-greedy-and-intervals.html"><strong>Study Notes &rarr;</strong></a>
+  </div>
+</article>
+<article class="phase-card">
+  <div>
+    <div class="phase-card-top">
+      <span class="phase-num">Chapter 7</span>
+      <span class="badge badge-vhigh">P0 — Must Know</span>
+    </div>
+    <h3><a href="./07-graphs-and-shortest-paths.html">Chapter 7: Graphs, Topological Sort, Shortest Paths, DSU &amp; MST</a></h3>
+    <p class="phase-desc">Adj Matrix vs List, BFS &amp; Multi-Source Grid BFS, DFS, Connected Components, Bipartite 2-Coloring, Undirected &amp; Directed Cycle Detection, Kahn&#x27;s &amp; DFS Topological Sort, Alien Dictionary, Dijkstra, Bellman-Ford, Floyd-Warshall, 0-1 BFS, DSU Path Compression, Kruskal vs Prim &amp; Tarjan Bridges/SCC.</p>
+    <div class="topic-pills"><a class="topic-pill" href="./07-graphs-and-shortest-paths.html#dsa-14-graph-traversals-cycles-topo">14. Graph Traversal, Cycle Detection, Bipartite &amp; Topological Sort</a><a class="topic-pill topic-pill-mcq" href="./07-graphs-and-shortest-paths.html#mcqs-topic-dsa-14">📝 6 MCQs</a><a class="topic-pill" href="./07-graphs-and-shortest-paths.html#dsa-15-shortest-paths-dsu-mst-tarjan">15. Shortest Paths, Disjoint Set Union (DSU), MST &amp; Tarjan Bridges</a><a class="topic-pill topic-pill-mcq" href="./07-graphs-and-shortest-paths.html#mcqs-topic-dsa-15">📝 6 MCQs</a><a class="topic-pill" href="../practice.html?subject=dsa&phase=dsa:7">Practice Qs &rarr;</a></div>
+  </div>
+  <div class="phase-card-foot">
+    <button type="button" class="check-toggle" data-toggle-phase="dsa:7">○ Mark Completed</button>
+    <a href="./07-graphs-and-shortest-paths.html"><strong>Study Notes &rarr;</strong></a>
+  </div>
+</article>
+<article class="phase-card">
+  <div>
+    <div class="phase-card-top">
+      <span class="phase-num">Chapter 8</span>
+      <span class="badge badge-vhigh">P0 — Must Know</span>
+    </div>
+    <h3><a href="./08-dynamic-programming.html">Chapter 8: Dynamic Programming Complete Pattern Playbook</a></h3>
+    <p class="phase-desc">Recursive -&gt; Memoization -&gt; Tabulation -&gt; Space Optimization workflow, 1D/Grid DP, 0/1 &amp; Unbounded Knapsack / Coin Change loop order, LCS/LIS (O(N log N) Patience!), Edit Distance, Stocks State Machine, Tree DP &amp; Advanced Interval MCM / Bitmask / Digit DP.</p>
+    <div class="topic-pills"><a class="topic-pill" href="./08-dynamic-programming.html#dsa-16-dp-1d-grid-knapsack">16. DP Workflow, 1D/2D Grids &amp; 0/1 vs. Unbounded Knapsack</a><a class="topic-pill topic-pill-mcq" href="./08-dynamic-programming.html#mcqs-topic-dsa-16">📝 6 MCQs</a><a class="topic-pill" href="./08-dynamic-programming.html#dsa-17-strings-stocks-trees-advanced-dp">17. String DP, LIS O(N log N), Stocks, Tree DP &amp; Interval / Bitmask DP</a><a class="topic-pill topic-pill-mcq" href="./08-dynamic-programming.html#mcqs-topic-dsa-17">📝 6 MCQs</a><a class="topic-pill" href="../practice.html?subject=dsa&phase=dsa:8">Practice Qs &rarr;</a></div>
+  </div>
+  <div class="phase-card-foot">
+    <button type="button" class="check-toggle" data-toggle-phase="dsa:8">○ Mark Completed</button>
+    <a href="./08-dynamic-programming.html"><strong>Study Notes &rarr;</strong></a>
+  </div>
+</article>
+<article class="phase-card">
+  <div>
+    <div class="phase-card-top">
+      <span class="phase-num">Chapter 9</span>
+      <span class="badge badge-high">P1 — Differentiator</span>
+    </div>
+    <h3><a href="./09-tries-bits-advanced-ds-and-math.html">Chapter 9: Tries, Segment/Fenwick Trees, Bit Manipulation &amp; Number Theory</a></h3>
+    <p class="phase-desc">Trie Prefix &amp; Binary Bitwise Trie (Word Search II, Max XOR), Segment Tree with Lazy Propagation, Fenwick Tree (BIT), Sparse Table RMQ, LFU Cache O(1), Full Bitwise Tricks (Brian Kernighan, XOR Single I/II/III), Euclidean GCD, Sieve of Eratosthenes, Modular Exp, Catalan Numbers &amp; Classic Math.</p>
+    <div class="topic-pills"><a class="topic-pill" href="./09-tries-bits-advanced-ds-and-math.html#dsa-18-tries-advanced-ds-bits">18. Tries, Segment &amp; Fenwick Trees, Sparse Table &amp; Bit Manipulation</a><a class="topic-pill topic-pill-mcq" href="./09-tries-bits-advanced-ds-and-math.html#mcqs-topic-dsa-18">📝 6 MCQs</a><a class="topic-pill" href="./09-tries-bits-advanced-ds-and-math.html#dsa-19-number-theory-and-combinatorics">19. Competitive Math, Primes, Modular Arithmetic &amp; Combinatorics</a><a class="topic-pill topic-pill-mcq" href="./09-tries-bits-advanced-ds-and-math.html#mcqs-topic-dsa-19">📝 6 MCQs</a><a class="topic-pill" href="../practice.html?subject=dsa&phase=dsa:9">Practice Qs &rarr;</a></div>
+  </div>
+  <div class="phase-card-foot">
+    <button type="button" class="check-toggle" data-toggle-phase="dsa:9">○ Mark Completed</button>
+    <a href="./09-tries-bits-advanced-ds-and-math.html"><strong>Study Notes &rarr;</strong></a>
+  </div>
+</article>
+<article class="phase-card">
+  <div>
+    <div class="phase-card-top">
+      <span class="phase-num">Chapter 10</span>
+      <span class="badge badge-vhigh">P0 — Must Know</span>
+    </div>
+    <h3><a href="./10-dsa-patterns-java-cheatsheet-and-roadmap.html">Chapter 10: 20 Coding Patterns, Java Collections Cheat Sheet &amp; 12-Week Plan</a></h3>
+    <p class="phase-desc">Master recognition matrix across ALL 20 DSA patterns, Java Collections syntax &amp; gotchas for interviews, the 9-Step Coding Interview Framework, 400-Problem Topic Distribution, SDE-1 Priorities, and Top 20 DSA Revision Q&amp;As.</p>
+    <div class="topic-pills"><a class="topic-pill" href="./10-dsa-patterns-java-cheatsheet-and-roadmap.html#dsa-20-patterns-java-and-roadmap">20. Complete 20-Pattern Matcher, Java DSA Cheat Sheet &amp; 12-Week Mastery Plan</a><a class="topic-pill topic-pill-mcq" href="./10-dsa-patterns-java-cheatsheet-and-roadmap.html#mcqs-topic-dsa-20">📝 6 MCQs</a><a class="topic-pill" href="../practice.html?subject=dsa&phase=dsa:10">Practice Qs &rarr;</a></div>
+  </div>
+  <div class="phase-card-foot">
+    <button type="button" class="check-toggle" data-toggle-phase="dsa:10">○ Mark Completed</button>
+    <a href="./10-dsa-patterns-java-cheatsheet-and-roadmap.html"><strong>Study Notes &rarr;</strong></a>
+  </div>
+</article>
+    </section>
+
+    <section class="directory-box" id="topic-directory">
+      <h2>Complete Topic-by-Topic Index — Data Structures &amp; Algorithms</h2>
+      <p style="color:var(--text-muted);margin-top:0">Click any chapter, topic, subtopic, comparison, worked problem, or inline quiz below to jump directly to that exact spot—or press <code>/</code> or <code>Ctrl+K</code> anywhere to search across all 7 subjects.</p>
+      <div class="dir-phase">
+  <div class="dir-phase-title"><a href="./01-complexity-arrays-and-strings.html">Chapter 1: Complexity Analysis, Arrays &amp; Strings Mastery</a></div>
+  <div class="dir-links"><a href="./01-complexity-arrays-and-strings.html#dsa-1-complexity-and-memory">1. Asymptotic Complexity, Memory Model &amp; Master Theorem</a> &middot; <a class="dir-mcq-link" href="./01-complexity-arrays-and-strings.html#mcqs-topic-dsa-1">📝 1: 6 MCQs</a> &middot; <a href="./01-complexity-arrays-and-strings.html#dsa-2-arrays-mastery">2. Arrays Mastery: Two Pointers, Sliding Window, Prefix Sum &amp; Kadane&#x27;s</a> &middot; <a class="dir-mcq-link" href="./01-complexity-arrays-and-strings.html#mcqs-topic-dsa-2">📝 2: 6 MCQs</a> &middot; <a href="./01-complexity-arrays-and-strings.html#dsa-3-strings-and-kmp">3. Strings, Expand-Around-Center &amp; Exact Linear Pattern Matching (KMP, Rabin-Karp, Z)</a> &middot; <a class="dir-mcq-link" href="./01-complexity-arrays-and-strings.html#mcqs-topic-dsa-3">📝 3: 6 MCQs</a></div>
+</div>
+<div class="dir-phase">
+  <div class="dir-phase-title"><a href="./02-binary-search-and-sorting.html">Chapter 2: Binary Search Patterns &amp; Sorting Algorithms</a></div>
+  <div class="dir-links"><a href="./02-binary-search-and-sorting.html#dsa-4-binary-search-patterns">4. Binary Search Variants &amp; Binary Search on Answer</a> &middot; <a class="dir-mcq-link" href="./02-binary-search-and-sorting.html#mcqs-topic-dsa-4">📝 4: 6 MCQs</a> &middot; <a href="./02-binary-search-and-sorting.html#dsa-5-sorting-and-divide-conquer">5. Sorting Algorithms, Stability, QuickSelect &amp; Inversion Counting</a> &middot; <a class="dir-mcq-link" href="./02-binary-search-and-sorting.html#mcqs-topic-dsa-5">📝 5: 6 MCQs</a></div>
+</div>
+<div class="dir-phase">
+  <div class="dir-phase-title"><a href="./03-linked-lists-stacks-and-queues.html">Chapter 3: Linked Lists, Stacks, Monotonic Stacks &amp; Queues</a></div>
+  <div class="dir-links"><a href="./03-linked-lists-stacks-and-queues.html#dsa-6-linked-lists-mastery">6. Linked Lists: Dummy Nodes, Floyd Cycle Proof &amp; Pointer Patterns</a> &middot; <a class="dir-mcq-link" href="./03-linked-lists-stacks-and-queues.html#mcqs-topic-dsa-6">📝 6: 6 MCQs</a> &middot; <a href="./03-linked-lists-stacks-and-queues.html#dsa-7-stacks-monotonic-queues">7. Stacks, Monotonic Stack (Histogram/NGE), Queues &amp; Sliding Window Max</a> &middot; <a class="dir-mcq-link" href="./03-linked-lists-stacks-and-queues.html#mcqs-topic-dsa-7">📝 7: 6 MCQs</a></div>
+</div>
+<div class="dir-phase">
+  <div class="dir-phase-title"><a href="./04-hashing-recursion-and-backtracking.html">Chapter 4: Hashing Internals, Recursion &amp; Backtracking Mastery</a></div>
+  <div class="dir-links"><a href="./04-hashing-recursion-and-backtracking.html#dsa-8-hashing-patterns">8. Hash Table Mechanics &amp; High-Yield Hashing Patterns</a> &middot; <a class="dir-mcq-link" href="./04-hashing-recursion-and-backtracking.html#mcqs-topic-dsa-8">📝 8: 6 MCQs</a> &middot; <a href="./04-hashing-recursion-and-backtracking.html#dsa-9-recursion-and-backtracking">9. Recursion Call Stack &amp; Complete Backtracking Pattern Guide</a> &middot; <a class="dir-mcq-link" href="./04-hashing-recursion-and-backtracking.html#mcqs-topic-dsa-9">📝 9: 6 MCQs</a></div>
+</div>
+<div class="dir-phase">
+  <div class="dir-phase-title"><a href="./05-trees-bst-and-heaps.html">Chapter 5: Binary Trees, Binary Search Trees &amp; Heaps</a></div>
+  <div class="dir-links"><a href="./05-trees-bst-and-heaps.html#dsa-10-binary-trees-mastery">10. Binary Trees: Traversals, LCA, Views, Diameter &amp; Serialization</a> &middot; <a class="dir-mcq-link" href="./05-trees-bst-and-heaps.html#mcqs-topic-dsa-10">📝 10: 6 MCQs</a> &middot; <a href="./05-trees-bst-and-heaps.html#dsa-11-bst-and-heaps">11. Binary Search Trees (BST) &amp; Binary Heaps (Priority Queues)</a> &middot; <a class="dir-mcq-link" href="./05-trees-bst-and-heaps.html#mcqs-topic-dsa-11">📝 11: 6 MCQs</a></div>
+</div>
+<div class="dir-phase">
+  <div class="dir-phase-title"><a href="./06-greedy-and-intervals.html">Chapter 6: Greedy Algorithms &amp; Interval / Sweep-Line Patterns</a></div>
+  <div class="dir-links"><a href="./06-greedy-and-intervals.html#dsa-12-greedy-algorithms">12. Greedy Choice Strategy &amp; Classic Optimization Problems</a> &middot; <a class="dir-mcq-link" href="./06-greedy-and-intervals.html#mcqs-topic-dsa-12">📝 12: 6 MCQs</a> &middot; <a href="./06-greedy-and-intervals.html#dsa-13-intervals-and-sweep-line">13. Interval Merging, Meeting Rooms &amp; Sweep Line Events</a> &middot; <a class="dir-mcq-link" href="./06-greedy-and-intervals.html#mcqs-topic-dsa-13">📝 13: 6 MCQs</a></div>
+</div>
+<div class="dir-phase">
+  <div class="dir-phase-title"><a href="./07-graphs-and-shortest-paths.html">Chapter 7: Graphs, Topological Sort, Shortest Paths, DSU &amp; MST</a></div>
+  <div class="dir-links"><a href="./07-graphs-and-shortest-paths.html#dsa-14-graph-traversals-cycles-topo">14. Graph Traversal, Cycle Detection, Bipartite &amp; Topological Sort</a> &middot; <a class="dir-mcq-link" href="./07-graphs-and-shortest-paths.html#mcqs-topic-dsa-14">📝 14: 6 MCQs</a> &middot; <a href="./07-graphs-and-shortest-paths.html#dsa-15-shortest-paths-dsu-mst-tarjan">15. Shortest Paths, Disjoint Set Union (DSU), MST &amp; Tarjan Bridges</a> &middot; <a class="dir-mcq-link" href="./07-graphs-and-shortest-paths.html#mcqs-topic-dsa-15">📝 15: 6 MCQs</a></div>
+</div>
+<div class="dir-phase">
+  <div class="dir-phase-title"><a href="./08-dynamic-programming.html">Chapter 8: Dynamic Programming Complete Pattern Playbook</a></div>
+  <div class="dir-links"><a href="./08-dynamic-programming.html#dsa-16-dp-1d-grid-knapsack">16. DP Workflow, 1D/2D Grids &amp; 0/1 vs. Unbounded Knapsack</a> &middot; <a class="dir-mcq-link" href="./08-dynamic-programming.html#mcqs-topic-dsa-16">📝 16: 6 MCQs</a> &middot; <a href="./08-dynamic-programming.html#dsa-17-strings-stocks-trees-advanced-dp">17. String DP, LIS O(N log N), Stocks, Tree DP &amp; Interval / Bitmask DP</a> &middot; <a class="dir-mcq-link" href="./08-dynamic-programming.html#mcqs-topic-dsa-17">📝 17: 6 MCQs</a></div>
+</div>
+<div class="dir-phase">
+  <div class="dir-phase-title"><a href="./09-tries-bits-advanced-ds-and-math.html">Chapter 9: Tries, Segment/Fenwick Trees, Bit Manipulation &amp; Number Theory</a></div>
+  <div class="dir-links"><a href="./09-tries-bits-advanced-ds-and-math.html#dsa-18-tries-advanced-ds-bits">18. Tries, Segment &amp; Fenwick Trees, Sparse Table &amp; Bit Manipulation</a> &middot; <a class="dir-mcq-link" href="./09-tries-bits-advanced-ds-and-math.html#mcqs-topic-dsa-18">📝 18: 6 MCQs</a> &middot; <a href="./09-tries-bits-advanced-ds-and-math.html#dsa-19-number-theory-and-combinatorics">19. Competitive Math, Primes, Modular Arithmetic &amp; Combinatorics</a> &middot; <a class="dir-mcq-link" href="./09-tries-bits-advanced-ds-and-math.html#mcqs-topic-dsa-19">📝 19: 6 MCQs</a></div>
+</div>
+<div class="dir-phase">
+  <div class="dir-phase-title"><a href="./10-dsa-patterns-java-cheatsheet-and-roadmap.html">Chapter 10: 20 Coding Patterns, Java Collections Cheat Sheet &amp; 12-Week Plan</a></div>
+  <div class="dir-links"><a href="./10-dsa-patterns-java-cheatsheet-and-roadmap.html#dsa-20-patterns-java-and-roadmap">20. Complete 20-Pattern Matcher, Java DSA Cheat Sheet &amp; 12-Week Mastery Plan</a> &middot; <a href="./10-dsa-patterns-java-cheatsheet-and-roadmap.html#dsa-9step-and-roadmap">9-Step Coding Interview Protocol &amp; 12-Week / 400-Problem Plan</a> &middot; <a href="./10-dsa-patterns-java-cheatsheet-and-roadmap.html#dsa-top-revision-qa">Top DSA Interview Rapid Revision Q&amp;As</a> &middot; <a href="./10-dsa-patterns-java-cheatsheet-and-roadmap.html#dsa-qa-1">1. Why does Dijkstra break on negative edge weights, and when does 0-1 BFS or Bellman-Ford replace it?</a> &middot; <a href="./10-dsa-patterns-java-cheatsheet-and-roadmap.html#dsa-qa-2">2. Explain the single inner-loop flip between 0/1 Knapsack and Unbounded Knapsack / Coin Change II.</a> &middot; <a href="./10-dsa-patterns-java-cheatsheet-and-roadmap.html#dsa-qa-3">3. Contrast Binary Tree Top/Bottom View vs. Longest Increasing Subsequence O(N log N).</a> &middot; <a class="dir-mcq-link" href="./10-dsa-patterns-java-cheatsheet-and-roadmap.html#mcqs-topic-dsa-20">📝 20: 6 MCQs</a></div>
+</div>
+    </section>
+  </main>
+  <script src="../assets/search-index.js"></script>
+  <script src="../assets/data/mcqs-dsa.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

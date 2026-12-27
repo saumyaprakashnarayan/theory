@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 320" width="100%" style="max-width:860px;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="860" height="320" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="430" y="28" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0f172a">TCP Kernel Queues (SYN vs Accept), Nagle Clash &amp; TIME_WAIT</text>
+  <rect x="30" y="56" width="200" height="120" rx="9" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+  <text x="130.0" y="95.2" text-anchor="middle" font-size="12" font-weight="700" fill="#075985">1. Incoming SYN</text>
+  <text x="130.0" y="113.2" text-anchor="middle" font-size="10" fill="#334155">Client sends SYN(seq=x)</text>
+  <text x="130.0" y="127.2" text-anchor="middle" font-size="10" fill="#334155">Kernel hashes 4-tuple</text>
+  <text x="130.0" y="141.2" text-anchor="middle" font-size="10" fill="#334155">Allocates request_sock</text><line x1="230" y1="116" x2="285" y2="116" stroke="#4f46e5" stroke-width="2" marker-end="url(#arr)"/><text x="258" y="102" text-anchor="middle" font-size="9.5" font-weight="700" fill="#4f46e5">Enqueue</text><rect x="285" y="56" width="235" height="120" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="402.5" y="95.2" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">2. SYN Queue (Backlog)</text>
+  <text x="402.5" y="113.2" text-anchor="middle" font-size="10" fill="#334155">State: SYN_RCVD</text>
+  <text x="402.5" y="127.2" text-anchor="middle" font-size="10" fill="#334155">Half-open connections</text>
+  <text x="402.5" y="141.2" text-anchor="middle" font-size="10" fill="#334155">SYN-ACK retransmits here</text><line x1="520" y1="116" x2="580" y2="116" stroke="#0d9488" stroke-width="2" marker-end="url(#arr-teal)"/><text x="550" y="102" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0d9488">ACK</text><rect x="580" y="56" width="250" height="120" rx="9" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="705.0" y="95.2" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">3. Accept Queue (somaxconn)</text>
+  <text x="705.0" y="113.2" text-anchor="middle" font-size="10" fill="#334155">State: ESTABLISHED</text>
+  <text x="705.0" y="127.2" text-anchor="middle" font-size="10" fill="#334155">Ready for app accept()</text>
+  <text x="705.0" y="141.2" text-anchor="middle" font-size="10" fill="#334155">Drops/SYN-cookies if full!</text><rect x="30" y="202" width="390" height="96" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="225.0" y="229.2" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">Nagle + Delayed ACK Deadlock (200ms Stall)</text>
+  <text x="225.0" y="247.2" text-anchor="middle" font-size="10" fill="#334155">Nagle buffers small writes waiting for ACK;</text>
+  <text x="225.0" y="261.2" text-anchor="middle" font-size="10" fill="#334155">Receiver Delayed ACK waits up to 200ms for piggyback.</text>
+  <text x="225.0" y="275.2" text-anchor="middle" font-size="10" fill="#334155">Fix: Set TCP_NODELAY = 1 for interactive RPC/APIs!</text><rect x="440" y="202" width="390" height="96" rx="9" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+  <text x="635.0" y="229.2" text-anchor="middle" font-size="12" font-weight="700" fill="#3730a3">TIME_WAIT (2 * MSL = 60s–120s)</text>
+  <text x="635.0" y="247.2" text-anchor="middle" font-size="10" fill="#334155">Active closer holds 4-tuple port open so late duplicate</text>
+  <text x="635.0" y="261.2" text-anchor="middle" font-size="10" fill="#334155">packets never corrupt the next connection.</text>
+  <text x="635.0" y="275.2" text-anchor="middle" font-size="10" fill="#334155">Fix under port churn: Connection Pool or SO_REUSEADDR!</text>
+</svg>

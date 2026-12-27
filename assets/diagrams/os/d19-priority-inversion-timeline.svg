@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 210" width="100%" style="max-width:820px;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="820" height="210" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  
+    <text x="410" y="28" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0f172a">Timeline of Unbounded Priority Inversion (Mars Pathfinder Bug)</text>
+    <rect x="40" y="54" width="120" height="44" rx="6" fill="#94a3b8"/><text x="100" y="78" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">L runs</text><text x="100" y="92" text-anchor="middle" fill="#f8fafc" font-size="9.5">Locks Mutex X</text>
+    <rect x="160" y="54" width="130" height="44" rx="6" fill="#dc2626"/><text x="225" y="74" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">H Preempts L</text><text x="225" y="90" text-anchor="middle" fill="#fee2e2" font-size="9.5">Needs X → Blocks!</text>
+    <rect x="290" y="54" width="330" height="44" rx="6" fill="#d97706"/><text x="455" y="74" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Medium-Priority M Preempts L Indefinitely!</text><text x="455" y="90" text-anchor="middle" fill="#fef3c7" font-size="10">L cannot run to unlock X → High-Priority H Starves!</text>
+    <rect x="620" y="54" width="160" height="44" rx="6" fill="#16a34a"/><text x="700" y="74" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">With PIP Fix:</text><text x="700" y="90" text-anchor="middle" fill="#dcfce7" font-size="9.5">L boosted → Unlocks fast</text>
+    <rect x="40" y="122" width="740" height="64" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="410" y="148" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Priority Inheritance Protocol (PIP): L inherits H's priority while holding X</text>
+    <text x="410" y="168" text-anchor="middle" font-size="11" fill="#475569">M can no longer preempt L; L finishes critical section quickly, drops priority, and H runs immediately.</text>
+    
+</svg>

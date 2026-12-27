@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 4B: SQL Window Functions &amp; Top 20 Interview SQL Queries | Database Management Systems | SDE Mastery Book</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-root-prefix="../" data-subject="dbms">
+  <div id="read-progress"></div>
+<header class="topbar">
+  <div class="topbar-left">
+    <button id='menu-toggle' class='icon-btn menu-toggle' type='button'>☰ Menu</button>
+    <a class="brand" href="../index.html">
+      <span class="brand-badge">CS</span>
+      <span>SDE Mastery Book</span>
+    </a>
+    <nav class="topbar-nav">
+      <a class="nav-pill " href="../index.html">All 7 Subjects</a>
+      <a class="nav-pill " href="../dbms/index.html">DBMS Index</a>
+      <a class="nav-pill " href="../practice.html?subject=dbms">Practice Bank</a>
+      <a class="nav-pill hide-mobile " href="../diagrams.html?subject=dbms">Visual Diagrams</a>
+      <a class="nav-pill hide-mobile " href="../revision.html">Revision Hub</a>
+    </nav>
+  </div>
+  <div class="topbar-controls">
+    <button id="search-open-btn" class="icon-btn" type="button" title="Quick Search Across All 7 Subjects (Ctrl+K or /)">Search (/)</button>
+    <button id="font-dec" class="icon-btn" type="button" title="Decrease font size">A-</button>
+    <button id="font-inc" class="icon-btn" type="button" title="Increase font size">A+</button>
+    <button id="theme-toggle" class="icon-btn" type="button" title="Switch color mode">☀ Light</button>
+    <button id="focus-toggle" class="icon-btn" type="button" title="Toggle focus reading mode (F)">Focus (F)</button>
+  </div>
+</header>
+<div id="search-modal-backdrop" class="search-modal-backdrop">
+  <div class="search-modal">
+    <div class="search-modal-head">
+      <span>🔎</span>
+      <input id="search-modal-input" class="search-modal-input" type="text" placeholder="Search any topic across OS, CN, DBMS, OOP, LLD, HLD, DSA... (Esc to close)">
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</div>
+  <div class="study-shell">
+    <aside id="sidebar" class="sidebar">
+  <div class="sidebar-section-title">Switch Subject</div>
+  <div class="subject-switcher-pills"><a class="subj-chip " href="../os/index.html" title="Operating Systems">OS</a><a class="subj-chip " href="../cn/index.html" title="Computer Networks">CN</a><a class="subj-chip active" href="../dbms/index.html" title="Database Management Systems">DBMS</a><a class="subj-chip " href="../oop/index.html" title="Object-Oriented Programming">OOP</a><a class="subj-chip " href="../lld/index.html" title="Low-Level Design">LLD</a><a class="subj-chip " href="../hld/index.html" title="High-Level System Design">HLD</a><a class="subj-chip " href="../dsa/index.html" title="Data Structures &amp; Algorithms">DSA</a></div>
+  <div class="sidebar-section-title">DBMS Navigation</div>
+  <a class="sidebar-link" href="../index.html"><span>📚 All 7 Subjects Home</span></a>
+  <a class="sidebar-link" href="./index.html"><span>📖 DBMS Subject &amp; Topic Index</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=dbms#mcqs-section"><span>📝 DBMS MCQs</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=dbms#interview-section"><span>💬 DBMS Interview Qs</span></a>
+  <a class="sidebar-link" href="../diagrams.html?subject=dbms"><span>🎨 DBMS Visual Diagrams</span></a>
+  <div class="sidebar-section-title">Chapters (1–12)</div>
+  <a class="sidebar-link " href="./01-dbms-fundamentals-and-er.html"><span>1. Fundamentals &amp; ER Model</span><span class="done-dot" data-phase-dot="dbms:1"></span></a><a class="sidebar-link " href="./02-relational-model-and-keys.html"><span>2. Relational Model &amp; Keys</span><span class="done-dot" data-phase-dot="dbms:2"></span></a><a class="sidebar-link " href="./03-sql-fundamentals-joins-subqueries.html"><span>3. SQL Clauses, Joins &amp; Subqueries</span><span class="done-dot" data-phase-dot="dbms:3"></span></a><a class="sidebar-link active" href="./04-sql-window-functions-and-problems.html"><span>4. Window Functions &amp; 20 SQL Qs</span><span class="done-dot" data-phase-dot="dbms:4"></span></a><a class="sidebar-link " href="./05-functional-dependencies-normalization.html"><span>5. FDs &amp; Normalization</span><span class="done-dot" data-phase-dot="dbms:5"></span></a><a class="sidebar-link " href="./06-transactions-acid-concurrency.html"><span>6. ACID, Isolation &amp; MVCC</span><span class="done-dot" data-phase-dot="dbms:6"></span></a><a class="sidebar-link " href="./07-indexing-b-trees-hashing.html"><span>7. Indexing, B+ Trees &amp; Hashing</span><span class="done-dot" data-phase-dot="dbms:7"></span></a><a class="sidebar-link " href="./08-storage-query-optimization-recovery.html"><span>8. Storage, Optimizer &amp; WAL</span><span class="done-dot" data-phase-dot="dbms:8"></span></a><a class="sidebar-link " href="./09-database-design-case-studies.html"><span>9. 10 DB Schema Case Studies</span><span class="done-dot" data-phase-dot="dbms:9"></span></a><a class="sidebar-link " href="./10-nosql-cap-distributed-db.html"><span>10. NoSQL, CAP &amp; Sharding</span><span class="done-dot" data-phase-dot="dbms:10"></span></a><a class="sidebar-link " href="./11-views-triggers-backend-db.html"><span>11. Views, Triggers &amp; Backend DB</span><span class="done-dot" data-phase-dot="dbms:11"></span></a><a class="sidebar-link " href="./12-dbms-comparisons-and-roadmap.html"><span>12. 33 Comparisons &amp; Study Plan</span><span class="done-dot" data-phase-dot="dbms:12"></span></a>
+</aside>
+    <main class="doc-main">
+      <div class="doc-header-bar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <a class="nav-pill" href="./index.html">&larr; DBMS Index</a>
+          <span class="badge badge-vhigh">Priority: Very High</span>
+          <a class="nav-pill" href="../practice.html?subject=dbms&amp;phase=dbms:4#mcqs-section">Practice Ch.4 Qs &rarr;</a>
+        </div>
+        <button type="button" class="phase-complete-btn" data-toggle-phase="dbms:4">○ Mark Completed</button>
+      </div>
+      <article class="doc-content">
+        <h1 id="chapter-4b-sql-window-functions-top-20-interview-sql-queries">Chapter 4B: SQL Window Functions &amp; Top 20 Interview SQL Queries</h1>
+<p><strong>Priority:</strong> Very High &nbsp;&bull;&nbsp; <strong>Core Goal:</strong> Master SQL window functions and fluently solve all 20 staple product-company SQL problems with edge-case rigor and index awareness.</p>
+<hr>
+
+<h2 id="dbms-8-sql-window-functions" class="topic-banner">8. SQL Window Functions Deep Dive<a class="heading-anchor" href="#dbms-8-sql-window-functions" aria-label="Link to section">#</a></h2>
+<div class="topic-prereq-bar"><p><strong>Why It Matters:</strong> Product-based SDE interviews (Amazon, Flipkart, Uber, Google, Razorpay) heavily test Window Functions because they express top-N per group, consecutive streaks, moving averages, and time-series deltas cleanly in a single pass.<br><strong>How It Works:</strong> Unlike <code>GROUP BY</code>, which collapses rows into one summary row per bucket, <code>OVER (...)</code> computes an aggregate, ranking, or offset across a related sliding window while <strong>preserving every input row</strong>.<br><strong>When Applied:</strong> Leaderboards, pagination/deduplication, retention streaks, running revenue, and cohort growth analytics.</p><div class="topic-prereq-list"><span class="prereq-pill">Prereq: Ch 3: SQL Execution Order &amp; Aggregates</span></div></div><figure class="visual-figure"><img src="../assets/diagrams/dbms/06-window-functions-ranking.svg" alt="Diagram 4.1 — Comparing ROW_NUMBER(), RANK(), DENSE_RANK() &amp; LAG() on Salary Ties" loading="lazy"><figcaption>Diagram 4.1 — Comparing ROW_NUMBER(), RANK(), DENSE_RANK() &amp; LAG() on Salary Ties</figcaption></figure>
+<h3 id="window-function-families">Ranking, Analytical &amp; Aggregate Window Functions<a class="heading-anchor" href="#window-function-families" aria-label="Link to section">#</a></h3>
+<p>Window functions execute <strong>after</strong> <code>FROM</code>, <code>WHERE</code>, <code>GROUP BY</code>, and <code>HAVING</code>, and right alongside <code>SELECT</code> (before <code>DISTINCT</code>, <code>ORDER BY</code>, and <code>LIMIT</code>). Because they run after <code>WHERE</code>, you <strong>cannot</strong> put <code>WHERE ROW_NUMBER() OVER (...) = 1</code> directly—always wrap in a CTE or subquery first (some engines like Snowflake/BigQuery/DuckDB also offer <code>QUALIFY</code>).</p>
+<div class="table-wrap"><table><thead><tr><th>Category</th><th>Function</th><th>Exact Behavior &amp; Tie Trace on <code>[100, 90, 90, 80]</code></th></tr></thead><tbody><tr><td><strong>Ranking</strong></td><td><code>ROW_NUMBER()</code></td><td>Strict unique integers <code>1, 2, 3, 4</code> (add tie-breaker in <code>ORDER BY</code> for determinism!).</td></tr><tr><td><strong>Ranking</strong></td><td><code>RANK()</code></td><td>Peers tie at same rank, skips next: <code>1, 2, 2, 4</code> (Olympics podium style).</td></tr><tr><td><strong>Ranking</strong></td><td><code>DENSE_RANK()</code></td><td>Peers tie with <strong>zero rank gaps</strong>: <code>1, 2, 2, 3</code> (gold standard for Nth highest!).</td></tr><tr><td><strong>Ranking</strong></td><td><code>NTILE(N)</code></td><td>Distributes sorted rows into <code>N</code> nearly equal buckets (e.g., <code>NTILE(4)</code> quartiles).</td></tr><tr><td><strong>Analytical</strong></td><td><code>LAG(col, k, def)</code></td><td>Reads value <code>k</code> rows <em>before</em> current row (defaults: <code>k=1</code>, <code>def=NULL</code>).</td></tr><tr><td><strong>Analytical</strong></td><td><code>LEAD(col, k, def)</code></td><td>Peeks <code>k</code> rows <em>ahead</em> without expensive self-joins.</td></tr><tr><td><strong>Analytical</strong></td><td><code>FIRST_VALUE()</code> / <code>LAST_VALUE()</code> / <code>NTH_VALUE(col, n)</code></td><td>Extracts first, last, or Nth value inside the <em>current window frame</em> (watch the <code>LAST_VALUE</code> trap!).</td></tr><tr><td><strong>Aggregate</strong></td><td><code>SUM / AVG / COUNT / MIN / MAX() OVER(...)</code></td><td>Applies standard aggregates over partition/frame while preserving all individual rows.</td></tr></tbody></table></div>
+<h3 id="partition-order-and-rows-vs-range"><code>PARTITION BY</code>, <code>ORDER BY</code> &amp; The <code>ROWS</code> vs. <code>RANGE</code> Frame Trap<a class="heading-anchor" href="#partition-order-and-rows-vs-range" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong><code>PARTITION BY</code>:</strong> Splits rows into independent logical buckets (like <code>GROUP BY</code> without collapsing rows). Omitting <code>PARTITION BY</code> treats the entire result set as one single window.</li>
+<li><strong><code>ORDER BY</code> Inside <code>OVER(...)</code>:</strong> Defines row ordering within each partition—AND silently shifts the default window frame!
+  <ul>
+  <li><strong>No <code>ORDER BY</code> in <code>OVER()</code>:</strong> Default frame = entire partition (<code>ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING</code>).</li>
+  <li><strong>With <code>ORDER BY</code> in <code>OVER()</code>:</strong> Default frame = <strong><code>RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW</code></strong>!</li>
+  </ul>
+</li>
+<li><strong><code>ROWS</code> vs. <code>RANGE</code> vs. <code>GROUPS</code>:</strong>
+  <ul>
+  <li><strong><code>ROWS</code>:</strong> Counts exact physical row positions (<code>ROWS BETWEEN 6 PRECEDING AND CURRENT ROW</code> computes a 7-row moving window!).</li>
+  <li><strong><code>RANGE</code>:</strong> Includes <em>all peer rows sharing the exact same <code>ORDER BY</code> value</em>! On duplicate dates in a running total, <code>RANGE</code> jumps both rows together on the first peer, whereas <code>ROWS</code> accumulates strictly row-by-row. Also supports logical value offsets like <code>RANGE BETWEEN INTERVAL '6 days' PRECEDING AND CURRENT ROW</code> (great when calendar days have gaps!).</li>
+  <li><strong><code>GROUPS</code>:</strong> Counts distinct peer groups rather than individual rows or numeric offsets (SQL:2011 / Postgres 11+).</li>
+  </ul>
+</li>
+</ul>
+<blockquote class="callout-warn"><span class="callout-label">⚠️ Classic Window Frame Bug: Why LAST_VALUE() Returns Only the Current Row!</span><p>Writing <code>LAST_VALUE(salary) OVER (PARTITION BY dept_id ORDER BY salary)</code> uses the default frame ending at <code>CURRENT ROW</code>—so <code>LAST_VALUE</code> returns the current employee's own salary on every single row! Fix it explicitly: <code>LAST_VALUE(salary) OVER (PARTITION BY dept_id ORDER BY salary ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING)</code>.</p></blockquote><div class="code-wrap"><div class="code-toolbar"><span>SQL</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-cmt">-- Running Total vs. 3-Day Moving Average vs. Partition High/Low in ONE Scan</span>
+<span class="tok-kw">SELECT</span>
+  order_date,
+  daily_rev,
+  SUM(daily_rev) <span class="tok-kw">OVER</span> (
+    <span class="tok-kw">ORDER</span> <span class="tok-kw">BY</span> order_date
+    <span class="tok-kw">ROWS</span> <span class="tok-kw">BETWEEN</span> UNBOUNDED PRECEDING <span class="tok-kw">AND</span> CURRENT ROW
+  ) <span class="tok-kw">AS</span> running_total,
+  ROUND(AVG(daily_rev) <span class="tok-kw">OVER</span> (
+    <span class="tok-kw">ORDER</span> <span class="tok-kw">BY</span> order_date
+    <span class="tok-kw">ROWS</span> <span class="tok-kw">BETWEEN</span> <span class="tok-num">2</span> PRECEDING <span class="tok-kw">AND</span> CURRENT ROW
+  ), <span class="tok-num">2</span>) <span class="tok-kw">AS</span> moving_3_row_avg,
+  LAST_VALUE(daily_rev) <span class="tok-kw">OVER</span> (
+    <span class="tok-kw">ORDER</span> <span class="tok-kw">BY</span> order_date
+    <span class="tok-kw">ROWS</span> <span class="tok-kw">BETWEEN</span> UNBOUNDED PRECEDING <span class="tok-kw">AND</span> UNBOUNDED FOLLOWING
+  ) <span class="tok-kw">AS</span> final_day_rev
+<span class="tok-kw">FROM</span> DailySales;</code></pre></div><div class="pros-cons-grid"><div class="pros-box"><h4 id="window-function-superpowers">✓ Window Function Superpowers<a class="heading-anchor" href="#window-function-superpowers" aria-label="Link to section">#</a></h4><ul><li>Replaces ugly <code>O(N^2)</code> self-joins and correlated subqueries with a single <code>O(N log N)</code> partition-sort pass.</li><li>Keeps detailed row columns (employee name, timestamp) right next to department totals, ranks, and prior-row deltas.</li></ul></div><div class="cons-box"><h4 id="performance-syntax-caveats">✗ Performance &amp; Syntax Caveats<a class="heading-anchor" href="#performance-syntax-caveats" aria-label="Link to section">#</a></h4><ul><li>Cannot be placed directly in <code>WHERE</code> or <code>HAVING</code> (must wrap in a CTE/subquery first).</li><li>Multiple incompatible <code>OVER(ORDER BY ...)</code> clauses in one <code>SELECT</code> force multiple expensive sorts on huge tables.</li></ul></div></div><h3 id="topic-interview-questions-deep-dive-answers">Topic Interview Questions &amp; Deep-Dive Answers<a class="heading-anchor" href="#topic-interview-questions-deep-dive-answers" aria-label="Link to section">#</a></h3><details class="qa-card"><summary id="qa-dbms8-1"><span><span class="qa-tag">Conceptual</span>Explain the difference between <code>ROW_NUMBER()</code>, <code>RANK()</code>, and <code>DENSE_RANK()</code> when finding Top-N salaries per department.</span></summary><div class="qa-card-body"><p>Suppose Engineering salaries are <code>[200, 180, 180, 150]</code>. Asking for Top-3: <code>ROW_NUMBER()</code> gives <code>1,2,3,4</code> (arbitrarily picks one 180 if no tie-breaker and drops 150). <code>RANK()</code> gives <code>1,2,2,4</code> (keeps both 180s and omits 150 because rank 3 was skipped!). <code>DENSE_RANK()</code> gives <code>1,2,2,3</code> (returns all 4 employees because 150 is the 3rd highest distinct tier!). Always clarify with the interviewer whether Top-N means N rows or N distinct salary tiers.</p></div></details><details class="qa-card"><summary id="qa-dbms8-2"><span><span class="qa-tag qa-tag-trap">Trap</span>If two sales occur on <code>2026-01-05</code> ($100 and $200), what difference do you see between <code>SUM(amt) OVER (ORDER BY sale_date)</code> using default <code>RANGE</code> vs <code>ROWS</code>?</span></summary><div class="qa-card-body"><p>Default <code>RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW</code> treats both <code>2026-01-05</code> rows as peers and outputs <strong>$300</strong> for BOTH rows! By contrast, <code>ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW</code> steps physically one row at a time, outputting <strong>$100</strong> on row 1 and <strong>$300</strong> on row 2.</p></div></details><details class="qa-card"><summary id="qa-dbms8-3"><span><span class="qa-tag qa-tag-scenario">Scenario</span>You need a <strong>7-day calendar moving average</strong> of daily signups, even though some weekends have zero signups (missing rows in the table!). Why does <code>ROWS BETWEEN 6 PRECEDING</code> break?</span></summary><div class="qa-card-body"><p><code>ROWS BETWEEN 6 PRECEDING</code> counts 6 physical table rows back—if 2 weekend days are missing, it silently reaches back 9 calendar days! Instead use <code>RANGE BETWEEN INTERVAL '6 days' PRECEDING AND CURRENT ROW</code> (after aggregating daily counts) or generate a continuous calendar spine via <code>GENERATE_SERIES</code> + <code>LEFT JOIN</code> + <code>COALESCE(cnt, 0)</code> first!</p></div></details><details class="qa-card"><summary id="qa-dbms8-4"><span><span class="qa-tag qa-tag-company">Company</span>Can you combine <code>GROUP BY</code> and Window Functions in the exact same <code>SELECT</code> query without a CTE? Explain how <code>SUM(SUM(salary)) OVER ()</code> works.</span></summary><div class="qa-card-body"><p>Yes! Because <code>GROUP BY</code> executes <em>before</em> Window Functions, the window phase runs directly over the grouped output rows! In <code>SELECT dept_id, SUM(salary) AS dept_sal, SUM(SUM(salary)) OVER () AS company_total FROM Employees GROUP BY dept_id</code>, the inner <code>SUM(salary)</code> produces one row per department, and the outer <code>SUM(...) OVER ()</code> sums those department sums across all buckets!</p></div></details><div class="quick-revision-box"><h4 id="quick-revision-notes-key-takeaways">📝 Quick Revision Notes &amp; Key Takeaways<a class="heading-anchor" href="#quick-revision-notes-key-takeaways" aria-label="Link to section">#</a></h4><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem">Fast Memory Checklist:</p><ul style="margin:0 0 12px"><li>Ranking ties on [100,90,90,80]: ROW_NUMBER = 1,2,3,4; RANK = 1,2,2,4; DENSE_RANK = 1,2,2,3.</li><li>LAG / LEAD peek backward/forward without self-joins; wrap window filters (`WHERE rnk <= 3`) in a CTE.</li><li>Default frame WITH <code>ORDER BY</code> is <code>RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW</code> (always override for <code>LAST_VALUE</code>!).</li><li>Index <code>(partition_col, order_col)</code> eliminates expensive runtime window sorts (<code>WindowAgg</code>).</li></ul><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem;color:var(--success)">Critical Interview Takeaways:</p><ul style="margin:0"><li>Always clarify whether 'Top K' wants strict K rows (<code>ROW_NUMBER</code>) or K distinct tiers (<code>DENSE_RANK</code>).</li><li>Use <code>ROWS</code> for physical row offsets and <code>RANGE ... INTERVAL</code> (or date-spine LEFT JOIN) for calendar windows with missing days.</li></ul></div>
+<section class="topic-mcq-section" id="mcqs-topic-dbms-8" data-mcq-topic="dbms-8" data-mcq-title="8. SQL Window Functions"></section>
+
+<hr>
+<h2 id="dbms-9-top-20-sql-interview-problems" class="practice-banner-h2">9. Top 20 Classic SQL Interview Problems (Complete Worked Solutions)<a class="heading-anchor" href="#dbms-9-top-20-sql-interview-problems" aria-label="Link to section">#</a></h2>
+<p>Below are all <strong>20 essential product-company SQL problems</strong> with realistic sample inputs/outputs, clean executable SQL, edge-case defenses, and production index-tuning tips. Base schemas used across problems:</p>
+<div class="code-wrap"><div class="code-toolbar"><span>SQL</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-cmt">-- Reference Schemas Used Across All 20 Worked Problems</span>
+<span class="tok-cmt">-- Employees(id PK, name, salary, dept_id FK, manager_id FK, join_date)</span>
+<span class="tok-cmt">-- Departments(id PK, dept_name)</span>
+<span class="tok-cmt">-- Users(id PK, email)  |  Logins(user_id, login_date)</span>
+<span class="tok-cmt">-- Customers(id PK, name) | Products(id PK, title, price)</span>
+<span class="tok-cmt">-- Orders(id PK, customer_id FK, product_id FK, order_date, amount)</span></code></pre></div><div class="worked-card"><h4 id="problem-1-find-the-second-highest-salary">Problem 1: Find the Second-Highest Salary<a class="heading-anchor" href="#problem-1-find-the-second-highest-salary" aria-label="Link to section">#</a></h4><p><strong>Sample Input (<code>Employees.salary</code>):</strong> <code>[5000, 8000, 8000, 6500]</code> &rarr; <strong>Expected Output:</strong> <code>6500</code> (or <code>NULL</code> if all employees earn the same salary or table has &lt; 2 rows).</p><div class="code-wrap"><div class="code-toolbar"><span>SQL</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-cmt">-- Approach A: Pure Aggregate (Cleanly returns NULL if &lt; 2 distinct salaries!)</span>
+<span class="tok-kw">SELECT</span> MAX(salary) <span class="tok-kw">AS</span> second_highest_salary
+<span class="tok-kw">FROM</span> Employees
+<span class="tok-kw">WHERE</span> salary &lt; (<span class="tok-kw">SELECT</span> MAX(salary) <span class="tok-kw">FROM</span> Employees);
+
+<span class="tok-cmt">-- Approach B: DENSE_RANK wrapped in scalar subquery for NULL fallback</span>
+<span class="tok-kw">SELECT</span> (
+  <span class="tok-kw">SELECT</span> <span class="tok-kw">DISTINCT</span> salary
+  <span class="tok-kw">FROM</span> (<span class="tok-kw">SELECT</span> salary, DENSE_RANK() <span class="tok-kw">OVER</span> (<span class="tok-kw">ORDER</span> <span class="tok-kw">BY</span> salary <span class="tok-kw">DESC</span>) <span class="tok-kw">AS</span> rnk <span class="tok-kw">FROM</span> Employees) t
+  <span class="tok-kw">WHERE</span> rnk = <span class="tok-num">2</span>
+) <span class="tok-kw">AS</span> second_highest_salary;</code></pre></div><p><strong>Explanation &amp; Edge Cases:</strong> A naive <code>ORDER BY salary DESC LIMIT 1 OFFSET 1</code> fails on ties (returns <code>8000</code> instead of <code>6500</code>!) and returns 0 rows instead of <code>NULL</code> when only 1 salary exists. Approach A runs two fast index-max lookups and handles ties + single-row tables automatically.<br><strong>Index Tip:</strong> Add a B+ Tree index <code>CREATE INDEX idx_emp_sal ON Employees(salary DESC);</code> so <code>MAX(salary)</code> resolves in <code>O(log N)</code> by reading the leftmost leaf entry without scanning the table!</p></div><div class="worked-card"><h4 id="problem-2-find-the-nth-highest-salary-general-parameter-n">Problem 2: Find the Nth-Highest Salary (General Parameter N)<a class="heading-anchor" href="#problem-2-find-the-nth-highest-salary-general-parameter-n" aria-label="Link to section">#</a></h4><p><strong>Sample Input:</strong> <code>[9000, 8000, 8000, 7000, 6000]</code>, <code>N = 3</code> &rarr; <strong>Expected Output:</strong> <code>7000</code>.</p><div class="code-wrap"><div class="code-toolbar"><span>SQL</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-cmt">-- Best Production Solution (O(N log N) single sort via DENSE_RANK)</span>
+<span class="tok-kw">WITH</span> Ranked <span class="tok-kw">AS</span> (
+  <span class="tok-kw">SELECT</span> salary, DENSE_RANK() <span class="tok-kw">OVER</span> (<span class="tok-kw">ORDER</span> <span class="tok-kw">BY</span> salary <span class="tok-kw">DESC</span>) <span class="tok-kw">AS</span> rnk
+  <span class="tok-kw">FROM</span> Employees
+)
+<span class="tok-kw">SELECT</span> MAX(salary) <span class="tok-kw">AS</span> nth_highest_salary  <span class="tok-cmt">-- MAX() guarantees 1 NULL row if N doesn&#x27;t exist!</span>
+<span class="tok-kw">FROM</span> Ranked
+<span class="tok-kw">WHERE</span> rnk = <span class="tok-num">3</span>;
+
+<span class="tok-cmt">-- Classic Pre-Window Correlated Fallback (O(N^2) worst case, works everywhere)</span>
+<span class="tok-kw">SELECT</span> <span class="tok-kw">DISTINCT</span> e1.salary <span class="tok-kw">AS</span> nth_highest_salary
+<span class="tok-kw">FROM</span> Employees e1
+<span class="tok-kw">WHERE</span> (<span class="tok-kw">SELECT</span> COUNT(<span class="tok-kw">DISTINCT</span> e2.salary) <span class="tok-kw">FROM</span> Employees e2 <span class="tok-kw">WHERE</span> e2.salary &gt; e1.salary) = <span class="tok-num">3</span> - <span class="tok-num">1</span>;</code></pre></div><p><strong>Explanation &amp; Edge Cases:</strong> Wrapping the result in <code>MAX(salary)</code> ensures <code>NULL</code> is returned when fewer than <code>N</code> distinct salaries exist (e.g., <code>N = 10</code> on a 3-person startup). Avoid correlated <code>COUNT(DISTINCT)</code> on large tables since it evaluates quadratically without index-assisted rewriting.<br><strong>Index Tip:</strong> Index <code>Employees(salary DESC)</code>; even better, query <code>DISTINCT salary</code> or use <code>ORDER BY salary DESC OFFSET (N-1) LIMIT 1</code> on a pre-deduplicated CTE.</p></div><div class="worked-card"><h4 id="problem-3-find-the-highest-salary-in-each-department-with-ties-preserved">Problem 3: Find the Highest Salary in Each Department (With Ties Preserved)<a class="heading-anchor" href="#problem-3-find-the-highest-salary-in-each-department-with-ties-preserved" aria-label="Link to section">#</a></h4><p><strong>Sample Input:</strong> <code>Dept 1: [(Aarav, 90k), (Diya, 90k)]</code>, <code>Dept 2: [(Rohan, 70k)]</code> &rarr; <strong>Output:</strong> <code>(1, Aarav, 90k), (1, Diya, 90k), (2, Rohan, 70k)</code>.</p><div class="code-wrap"><div class="code-toolbar"><span>SQL</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-kw">WITH</span> DeptRanked <span class="tok-kw">AS</span> (
+  <span class="tok-kw">SELECT</span> dept_id, name, salary,
+         DENSE_RANK() <span class="tok-kw">OVER</span> (<span class="tok-kw">PARTITION</span> <span class="tok-kw">BY</span> dept_id <span class="tok-kw">ORDER</span> <span class="tok-kw">BY</span> salary <span class="tok-kw">DESC</span>) <span class="tok-kw">AS</span> rnk
+  <span class="tok-kw">FROM</span> Employees
+)
+<span class="tok-kw">SELECT</span> dept_id, name, salary
+<span class="tok-kw">FROM</span> DeptRanked
+<span class="tok-kw">WHERE</span> rnk = <span class="tok-num">1</span>;</code></pre></div><p><strong>Explanation &amp; Edge Cases:</strong> Using <code>DENSE_RANK()</code> (or <code>RANK()</code>) guarantees both Aarav and Diya appear if tied for #1—whereas <code>ROW_NUMBER()</code> would silently drop one! If you also need department names for empty departments with 0 employees, <code>LEFT JOIN</code> starting from <code>Departments</code>.<br><strong>Index Tip:</strong> Composite covering index <code>CREATE INDEX idx_emp_dept_sal ON Employees(dept_id, salary DESC) INCLUDE (name);</code> enables a sorted index-only scan with zero external sort!</p></div><div class="worked-card"><h4 id="problem-4-find-employees-earning-more-than-their-managers">Problem 4: Find Employees Earning More Than Their Managers<a class="heading-anchor" href="#problem-4-find-employees-earning-more-than-their-managers" aria-label="Link to section">#</a></h4><p><strong>Sample Input:</strong> <code>(1, 'Joe', 90k, mgr=3)</code>, <code>(2, 'Sam', 60k, mgr=3)</code>, <code>(3, 'Max', 80k, mgr=NULL)</code> &rarr; <strong>Output:</strong> <code>Joe</code>.</p><div class="code-wrap"><div class="code-toolbar"><span>SQL</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-kw">SELECT</span> e.id, e.name <span class="tok-kw">AS</span> employee_name, e.salary <span class="tok-kw">AS</span> emp_sal, m.salary <span class="tok-kw">AS</span> mgr_sal
+<span class="tok-kw">FROM</span> Employees e
+<span class="tok-kw">JOIN</span> Employees m <span class="tok-kw">ON</span> e.manager_id = m.id
+<span class="tok-kw">WHERE</span> e.salary &gt; m.salary;</code></pre></div><p><strong>Explanation &amp; Edge Cases:</strong> Self-join pairs each employee row <code>e</code> with their manager row <code>m</code>. Top executives with <code>manager_id = NULL</code> are cleanly excluded by <code>INNER JOIN</code> because <code>NULL = m.id</code> is <code>UNKNOWN</code>.<br><strong>Index Tip:</strong> Ensure <code>Employees(id)</code> is PK and add <code>CREATE INDEX idx_emp_mgr ON Employees(manager_id) INCLUDE (salary, name);</code> for fast join probing.</p></div><div class="worked-card"><h4 id="problem-5-find-duplicate-records-duplicate-emails">Problem 5: Find Duplicate Records (Duplicate Emails)<a class="heading-anchor" href="#problem-5-find-duplicate-records-duplicate-emails" aria-label="Link to section">#</a></h4><p><strong>Sample Input (<code>Users</code>):</strong> <code>[(1, 'a@x.com'), (2, 'b@x.com'), (3, 'a@x.com')]</code> &rarr; <strong>Output:</strong> <code>('a@x.com', 2)</code>.</p><div class="code-wrap"><div class="code-toolbar"><span>SQL</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-cmt">-- Case-insensitive duplicate check ignoring NULL emails</span>
+<span class="tok-kw">SELECT</span> LOWER(email) <span class="tok-kw">AS</span> normalized_email, COUNT(*) <span class="tok-kw">AS</span> occurrences
+<span class="tok-kw">FROM</span> Users
+<span class="tok-kw">WHERE</span> email <span class="tok-kw">IS</span> <span class="tok-kw">NOT</span> <span class="tok-kw">NULL</span>
+<span class="tok-kw">GROUP</span> <span class="tok-kw">BY</span> LOWER(email)
+<span class="tok-kw">HAVING</span> COUNT(*) &gt; <span class="tok-num">1</span>;</code></pre></div><p><strong>Explanation &amp; Edge Cases:</strong> Always clarify case sensitivity (<code>'A@x.com'</code> vs <code>'a@x.com'</code>) and whether <code>NULL</code> counts as a duplicate (<code>WHERE email IS NOT NULL</code> prevents grouping all missing emails into one fake duplicate bucket!).<br><strong>Index Tip:</strong> Prevent duplicates structurally with a functional unique index: <code>CREATE UNIQUE INDEX uq_users_email_lower ON Users(LOWER(email));</code>.</p></div><div class="worked-card"><h4 id="problem-6-delete-duplicate-records-keeping-the-lowest-id">Problem 6: Delete Duplicate Records Keeping the Lowest ID<a class="heading-anchor" href="#problem-6-delete-duplicate-records-keeping-the-lowest-id" aria-label="Link to section">#</a></h4><p><strong>Sample Input:</strong> <code>[(1, 'a@x.com'), (2, 'b@x.com'), (3, 'a@x.com')]</code> &rarr; <strong>Action:</strong> Delete row <code>id=3</code>, keeping <code>id=1</code> and <code>id=2</code>.</p><div class="code-wrap"><div class="code-toolbar"><span>SQL</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-cmt">-- PostgreSQL / Standard SQL Safe Pattern (Window Function + Primary Key)</span>
+<span class="tok-kw">DELETE</span> <span class="tok-kw">FROM</span> Users
+<span class="tok-kw">WHERE</span> id <span class="tok-kw">IN</span> (
+  <span class="tok-kw">SELECT</span> id <span class="tok-kw">FROM</span> (
+    <span class="tok-kw">SELECT</span> id, ROW_NUMBER() <span class="tok-kw">OVER</span> (<span class="tok-kw">PARTITION</span> <span class="tok-kw">BY</span> email <span class="tok-kw">ORDER</span> <span class="tok-kw">BY</span> id <span class="tok-kw">ASC</span>) <span class="tok-kw">AS</span> rn
+    <span class="tok-kw">FROM</span> Users
+  ) dupes
+  <span class="tok-kw">WHERE</span> rn &gt; <span class="tok-num">1</span>
+);
+
+<span class="tok-cmt">-- MySQL Self-Join Delete Syntax</span>
+<span class="tok-kw">DELETE</span> u1 <span class="tok-kw">FROM</span> Users u1
+<span class="tok-kw">JOIN</span> Users u2 <span class="tok-kw">ON</span> u1.email = u2.email <span class="tok-kw">AND</span> u1.id &gt; u2.id;</code></pre></div><p><strong>Explanation &amp; Edge Cases:</strong> Note that PostgreSQL does not support MySQL's <code>DELETE u1 FROM ... JOIN ...</code> syntax directly (Postgres uses <code>DELETE FROM Users u1 USING Users u2 WHERE ...</code>). Window <code>ROW_NUMBER()</code> handles even multi-column natural duplicates cleanly without N^2 explosion.<br><strong>Index Tip:</strong> Create a temporary index on <code>Users(email, id)</code> before running large batch cleanup deletes, and delete in chunks of 10k rows to avoid long WAL/lock stalls!</p></div><div class="worked-card"><h4 id="problem-7-find-employees-who-joined-in-a-particular-year-eg-2025">Problem 7: Find Employees Who Joined in a Particular Year (e.g., 2025)<a class="heading-anchor" href="#problem-7-find-employees-who-joined-in-a-particular-year-eg-2025" aria-label="Link to section">#</a></h4><p><strong>Sample Input:</strong> Employees with <code>join_date</code> timestamps across 2024–2026 &rarr; <strong>Output:</strong> Only hires between <code>2025-01-01 00:00:00</code> and <code>2025-12-31 23:59:59.999</code>.</p><div class="code-wrap"><div class="code-toolbar"><span>SQL</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-cmt">-- BEST: SARGable Half-Open Range (Uses B+ Tree Index cleanly!)</span>
+<span class="tok-kw">SELECT</span> id, name, join_date
+<span class="tok-kw">FROM</span> Employees
+<span class="tok-kw">WHERE</span> join_date &gt;= <span class="tok-str">&#x27;2025-01-01&#x27;</span>
+  <span class="tok-kw">AND</span> join_date &lt;  <span class="tok-str">&#x27;2026-01-01&#x27;</span>;
+
+<span class="tok-cmt">-- ANTI-PATTERN: Avoid YEAR(join_date) = 2025 or BETWEEN &#x27;2025-01-01&#x27; AND &#x27;2025-12-31&#x27;!</span></code></pre></div><p><strong>Explanation &amp; Edge Cases:</strong> Wrapping <code>join_date</code> inside <code>YEAR(join_date) = 2025</code> or <code>EXTRACT(YEAR FROM join_date) = 2025</code> breaks SARGability—forcing a Sequential Scan over millions of rows! Meanwhile, <code>BETWEEN '2025-01-01' AND '2025-12-31'</code> drops Dec 31 afternoon hires if the column is a <code>TIMESTAMP</code>.<br><strong>Index Tip:</strong> <code>CREATE INDEX idx_emp_join_date ON Employees(join_date);</code> turns this into an instantaneous B+ Tree Range Scan.</p></div><div class="worked-card"><h4 id="problem-8-find-departments-with-more-than-five-employees">Problem 8: Find Departments With More Than Five Employees<a class="heading-anchor" href="#problem-8-find-departments-with-more-than-five-employees" aria-label="Link to section">#</a></h4><p><strong>Sample Input:</strong> Eng (8 emps), Sales (5 emps), HR (3 emps) &rarr; <strong>Output:</strong> <code>Eng (8)</code> (strictly &gt; 5).</p><div class="code-wrap"><div class="code-toolbar"><span>SQL</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-kw">SELECT</span> d.id, d.dept_name, COUNT(e.id) <span class="tok-kw">AS</span> emp_count
+<span class="tok-kw">FROM</span> Departments d
+<span class="tok-kw">JOIN</span> Employees e <span class="tok-kw">ON</span> d.id = e.dept_id
+<span class="tok-kw">GROUP</span> <span class="tok-kw">BY</span> d.id, d.dept_name
+<span class="tok-kw">HAVING</span> COUNT(e.id) &gt; <span class="tok-num">5</span>;</code></pre></div><p><strong>Explanation &amp; Edge Cases:</strong> Notice grouping by <code>d.id, d.dept_name</code> (never just <code>dept_name</code> alone in case two branches share a name!) and counting <code>e.id</code> instead of <code>*</code> as good defensive habit. Using <code>HAVING</code> filters post-aggregation.<br><strong>Index Tip:</strong> Index FK <code>Employees(dept_id)</code>; an Index-Only Scan over <code>dept_id</code> counts sizes without reading full employee rows!</p></div><div class="worked-card"><h4 id="problem-9-find-employees-earning-more-than-their-department-average">Problem 9: Find Employees Earning More Than Their Department Average<a class="heading-anchor" href="#problem-9-find-employees-earning-more-than-their-department-average" aria-label="Link to section">#</a></h4><p><strong>Sample Input:</strong> <code>Dept 1: [(A, 100k), (B, 60k)]</code> (avg 80k) &rarr; <strong>Output:</strong> <code>(A, Dept 1, 100k, dept_avg 80k)</code>.</p><div class="code-wrap"><div class="code-toolbar"><span>SQL</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-cmt">-- Approach A: Single-Pass Window Function (Fastest &amp; cleanest!)</span>
+<span class="tok-kw">WITH</span> WithAvg <span class="tok-kw">AS</span> (
+  <span class="tok-kw">SELECT</span> id, name, dept_id, salary,
+         AVG(salary) <span class="tok-kw">OVER</span> (<span class="tok-kw">PARTITION</span> <span class="tok-kw">BY</span> dept_id) <span class="tok-kw">AS</span> dept_avg
+  <span class="tok-kw">FROM</span> Employees
+)
+<span class="tok-kw">SELECT</span> id, name, dept_id, salary, ROUND(dept_avg, <span class="tok-num">2</span>) <span class="tok-kw">AS</span> dept_avg
+<span class="tok-kw">FROM</span> WithAvg
+<span class="tok-kw">WHERE</span> salary &gt; dept_avg;
+
+<span class="tok-cmt">-- Approach B: Derived Aggregate Join</span>
+<span class="tok-kw">SELECT</span> e.id, e.name, e.dept_id, e.salary
+<span class="tok-kw">FROM</span> Employees e
+<span class="tok-kw">JOIN</span> (<span class="tok-kw">SELECT</span> dept_id, AVG(salary) <span class="tok-kw">AS</span> dept_avg <span class="tok-kw">FROM</span> Employees <span class="tok-kw">GROUP</span> <span class="tok-kw">BY</span> dept_id) d
+  <span class="tok-kw">ON</span> e.dept_id = d.dept_id
+<span class="tok-kw">WHERE</span> e.salary &gt; d.dept_avg;</code></pre></div><p><strong>Explanation &amp; Edge Cases:</strong> Employees with <code>dept_id = NULL</code> form a NULL partition in Approach A (and drop in Approach B's <code>INNER JOIN</code>)—clarify handling of unassigned staff. Window <code>AVG() OVER()</code> computes the average in one pass without joining the table back to itself.<br><strong>Index Tip:</strong> <code>CREATE INDEX idx_emp_dept_sal ON Employees(dept_id, salary) INCLUDE (name);</code> satisfies the query via Index-Only Scan.</p></div><div class="worked-card"><h4 id="problem-10-find-customers-who-never-placed-an-order">Problem 10: Find Customers Who Never Placed an Order<a class="heading-anchor" href="#problem-10-find-customers-who-never-placed-an-order" aria-label="Link to section">#</a></h4><p><strong>Sample Input:</strong> <code>Customers: [(1, 'Ali'), (2, 'Bea')]</code>, <code>Orders: [(100, cust_id=1), (101, cust_id=NULL)]</code> &rarr; <strong>Output:</strong> <code>(2, 'Bea')</code>.</p><div class="code-wrap"><div class="code-toolbar"><span>SQL</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-cmt">-- Safe Option 1: Anti-Join via LEFT JOIN ... IS NULL</span>
+<span class="tok-kw">SELECT</span> c.id, c.name
+<span class="tok-kw">FROM</span> Customers c
+<span class="tok-kw">LEFT</span> <span class="tok-kw">JOIN</span> Orders o <span class="tok-kw">ON</span> c.id = o.customer_id
+<span class="tok-kw">WHERE</span> o.id <span class="tok-kw">IS</span> <span class="tok-kw">NULL</span>;
+
+<span class="tok-cmt">-- Safe Option 2: NOT EXISTS (Often optimal when Orders is indexed on customer_id)</span>
+<span class="tok-kw">SELECT</span> c.id, c.name
+<span class="tok-kw">FROM</span> Customers c
+<span class="tok-kw">WHERE</span> <span class="tok-kw">NOT</span> <span class="tok-kw">EXISTS</span> (<span class="tok-kw">SELECT</span> <span class="tok-num">1</span> <span class="tok-kw">FROM</span> Orders o <span class="tok-kw">WHERE</span> o.customer_id = c.id);</code></pre></div><p><strong>Explanation &amp; Edge Cases:</strong> NEVER write <code>WHERE c.id NOT IN (SELECT customer_id FROM Orders)</code> because row <code>(101, cust_id=NULL)</code> makes <code>NOT IN</code> return <strong>0 rows</strong>! Also check <code>WHERE o.id IS NULL</code> (the PK of Orders), not a nullable column like <code>o.shipped_at IS NULL</code>.<br><strong>Index Tip:</strong> Always index Foreign Keys: <code>CREATE INDEX idx_orders_cust ON Orders(customer_id);</code>.</p></div><div class="worked-card"><h4 id="problem-11-find-products-that-were-never-sold">Problem 11: Find Products That Were Never Sold<a class="heading-anchor" href="#problem-11-find-products-that-were-never-sold" aria-label="Link to section">#</a></h4><p><strong>Sample Input:</strong> <code>Products: [(1, 'Laptop'), (2, 'Mouse'), (3, 'Webcam')]</code>, <code>OrderItems(product_id): [1, 1, 2]</code> &rarr; <strong>Output:</strong> <code>(3, 'Webcam')</code>.</p><div class="code-wrap"><div class="code-toolbar"><span>SQL</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-kw">SELECT</span> p.id, p.title
+<span class="tok-kw">FROM</span> Products p
+<span class="tok-kw">WHERE</span> <span class="tok-kw">NOT</span> <span class="tok-kw">EXISTS</span> (
+  <span class="tok-kw">SELECT</span> <span class="tok-num">1</span> <span class="tok-kw">FROM</span> Orders o <span class="tok-kw">WHERE</span> o.product_id = p.id
+);</code></pre></div><p><strong>Explanation &amp; Edge Cases:</strong> Symmetric anti-join pattern to Problem 10. If canceled/refunded orders don't count as "sold", put <code>AND o.status = 'COMPLETED'</code> inside the <code>NOT EXISTS</code> subquery (or inside the <code>ON</code> clause if using <code>LEFT JOIN</code>—never in <code>WHERE</code>!).<br><strong>Index Tip:</strong> <code>CREATE INDEX idx_orders_prod_status ON Orders(product_id, status);</code> enables instant semi-join probing.</p></div><div class="worked-card"><h4 id="problem-12-find-users-with-3-consecutive-login-days-gaps-islands">Problem 12: Find Users With 3+ Consecutive Login Days (Gaps & Islands)<a class="heading-anchor" href="#problem-12-find-users-with-3-consecutive-login-days-gaps-islands" aria-label="Link to section">#</a></h4><p><strong>Sample Input (<code>Logins</code>):</strong> User 1 logged in <code>Jan 1, Jan 1 (dup), Jan 2, Jan 3, Jan 6</code> &rarr; <strong>Output:</strong> <code>user_id = 1</code> (streak Jan 1–3, length 3).</p><div class="code-wrap"><div class="code-toolbar"><span>SQL</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-cmt">-- Classic Gaps-and-Islands: Subtract ROW_NUMBER() days from deduplicated calendar dates!</span>
+<span class="tok-kw">WITH</span> UniqueDays <span class="tok-kw">AS</span> (
+  <span class="tok-kw">SELECT</span> <span class="tok-kw">DISTINCT</span> user_id, CAST(login_date <span class="tok-kw">AS</span> DATE) <span class="tok-kw">AS</span> dt
+  <span class="tok-kw">FROM</span> Logins
+),
+Islands <span class="tok-kw">AS</span> (
+  <span class="tok-kw">SELECT</span> user_id, dt,
+         dt - (ROW_NUMBER() <span class="tok-kw">OVER</span> (<span class="tok-kw">PARTITION</span> <span class="tok-kw">BY</span> user_id <span class="tok-kw">ORDER</span> <span class="tok-kw">BY</span> dt) * INTERVAL <span class="tok-str">&#x27;1 day&#x27;</span>) <span class="tok-kw">AS</span> grp_anchor
+         <span class="tok-cmt">-- MySQL syntax: DATE_SUB(dt, INTERVAL ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY dt) DAY)</span>
+  <span class="tok-kw">FROM</span> UniqueDays
+)
+<span class="tok-kw">SELECT</span> <span class="tok-kw">DISTINCT</span> user_id
+<span class="tok-kw">FROM</span> Islands
+<span class="tok-kw">GROUP</span> <span class="tok-kw">BY</span> user_id, grp_anchor
+<span class="tok-kw">HAVING</span> COUNT(*) &gt;= <span class="tok-num">3</span>;</code></pre></div><p><strong>Explanation &amp; Edge Cases:</strong> Why it works: consecutive dates <code>Jan 1, Jan 2, Jan 3</code> minus <code>1, 2, 3</code> days all collapse to the exact same anchor <code>Dec 31</code>! A gap at <code>Jan 6</code> minus <code>4</code> shifts to <code>Jan 2</code> (a new island). Step 1 <code>DISTINCT</code> is mandatory—without deduplicating same-day logins or stripping timestamps, duplicate rows break the 1-to-1 date increment!<br><strong>Index Tip:</strong> Index <code>Logins(user_id, login_date)</code> so sorting per user stays stream-ordered.</p></div><div class="worked-card"><h4 id="problem-13-find-the-top-three-salaries-in-each-department-leetcode-185">Problem 13: Find the Top Three Salaries in Each Department (LeetCode 185)<a class="heading-anchor" href="#problem-13-find-the-top-three-salaries-in-each-department-leetcode-185" aria-label="Link to section">#</a></h4><p><strong>Sample Input:</strong> Dept IT salaries <code>[90k, 85k, 85k, 70k, 60k]</code> &rarr; <strong>Output:</strong> <code>90k, 85k, 85k, 70k</code> (Top 3 distinct salary tiers).</p><div class="code-wrap"><div class="code-toolbar"><span>SQL</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-kw">WITH</span> Ranked <span class="tok-kw">AS</span> (
+  <span class="tok-kw">SELECT</span> d.dept_name, e.name, e.salary,
+         DENSE_RANK() <span class="tok-kw">OVER</span> (<span class="tok-kw">PARTITION</span> <span class="tok-kw">BY</span> e.dept_id <span class="tok-kw">ORDER</span> <span class="tok-kw">BY</span> e.salary <span class="tok-kw">DESC</span>) <span class="tok-kw">AS</span> rnk
+  <span class="tok-kw">FROM</span> Employees e
+  <span class="tok-kw">JOIN</span> Departments d <span class="tok-kw">ON</span> e.dept_id = d.id
+)
+<span class="tok-kw">SELECT</span> dept_name, name, salary
+<span class="tok-kw">FROM</span> Ranked
+<span class="tok-kw">WHERE</span> rnk &lt;= <span class="tok-num">3</span>
+<span class="tok-kw">ORDER</span> <span class="tok-kw">BY</span> dept_name, salary <span class="tok-kw">DESC</span>;</code></pre></div><p><strong>Explanation &amp; Edge Cases:</strong> LeetCode #185 explicitly wants top 3 <em>unique</em> salaries per department, making <code>DENSE_RANK()</code> exact. Departments with fewer than 3 employees return all available staff cleanly.<br><strong>Index Tip:</strong> <code>Employees(dept_id, salary DESC) INCLUDE (name)</code> avoids sorting <code>Employees</code> before joining <code>Departments</code>.</p></div><div class="worked-card"><h4 id="problem-14-percentage-contribution-of-each-department-to-total-salary">Problem 14: Percentage Contribution of Each Department to Total Salary<a class="heading-anchor" href="#problem-14-percentage-contribution-of-each-department-to-total-salary" aria-label="Link to section">#</a></h4><p><strong>Sample Input:</strong> Eng $600k, Sales $300k, HR $100k (Total $1,000k) &rarr; <strong>Output:</strong> <code>Eng 60.00%, Sales 30.00%, HR 10.00%</code>.</p><div class="code-wrap"><div class="code-toolbar"><span>SQL</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-kw">SELECT</span>
+  d.dept_name,
+  COALESCE(SUM(e.salary), <span class="tok-num">0</span>) <span class="tok-kw">AS</span> dept_total,
+  ROUND(
+    <span class="tok-num">100.0</span> * COALESCE(SUM(e.salary), <span class="tok-num">0</span>) / NULLIF(SUM(COALESCE(SUM(e.salary), <span class="tok-num">0</span>)) <span class="tok-kw">OVER</span> (), <span class="tok-num">0</span>),
+    <span class="tok-num">2</span>
+  ) <span class="tok-kw">AS</span> pct_share
+<span class="tok-kw">FROM</span> Departments d
+<span class="tok-kw">LEFT</span> <span class="tok-kw">JOIN</span> Employees e <span class="tok-kw">ON</span> d.id = e.dept_id
+<span class="tok-kw">GROUP</span> <span class="tok-kw">BY</span> d.id, d.dept_name
+<span class="tok-kw">ORDER</span> <span class="tok-kw">BY</span> pct_share <span class="tok-kw">DESC</span>;</code></pre></div><p><strong>Explanation &amp; Edge Cases:</strong> Notice two subtle guards: <code>100.0 *</code> forces floating/decimal math (avoiding integer division returning <code>0</code>!), and <code>NULLIF(..., 0)</code> protects against empty company payroll crashing with division by zero. <code>LEFT JOIN</code> preserves departments currently at $0.<br><strong>Index Tip:</strong> Covering index <code>Employees(dept_id) INCLUDE (salary)</code> computes group sums via Index-Only Scan.</p></div><div class="worked-card"><h4 id="problem-15-find-customers-who-purchased-every-product-relational-division">Problem 15: Find Customers Who Purchased Every Product (Relational Division)<a class="heading-anchor" href="#problem-15-find-customers-who-purchased-every-product-relational-division" aria-label="Link to section">#</a></h4><p><strong>Sample Input:</strong> <code>Products</code> has 3 items <code>[P1, P2, P3]</code>. Customer 7 bought <code>[P1, P1, P2, P3]</code> &rarr; <strong>Output:</strong> <code>customer_id = 7</code>.</p><div class="code-wrap"><div class="code-toolbar"><span>SQL</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-cmt">-- Assumes FK guarantee: every Orders.product_id exists in Products &amp; is NOT NULL</span>
+<span class="tok-kw">SELECT</span> o.customer_id
+<span class="tok-kw">FROM</span> Orders o
+<span class="tok-kw">GROUP</span> <span class="tok-kw">BY</span> o.customer_id
+<span class="tok-kw">HAVING</span> COUNT(<span class="tok-kw">DISTINCT</span> o.product_id) = (<span class="tok-kw">SELECT</span> COUNT(*) <span class="tok-kw">FROM</span> Products);
+
+<span class="tok-cmt">-- Defensive Double-NOT-EXISTS (works even without FK or if Products can be empty!)</span>
+<span class="tok-kw">SELECT</span> c.id, c.name
+<span class="tok-kw">FROM</span> Customers c
+<span class="tok-kw">WHERE</span> <span class="tok-kw">EXISTS</span> (<span class="tok-kw">SELECT</span> <span class="tok-num">1</span> <span class="tok-kw">FROM</span> Products)  <span class="tok-cmt">-- Guard against vacuously true on 0 products</span>
+  <span class="tok-kw">AND</span> <span class="tok-kw">NOT</span> <span class="tok-kw">EXISTS</span> (
+    <span class="tok-kw">SELECT</span> <span class="tok-num">1</span> <span class="tok-kw">FROM</span> Products p
+    <span class="tok-kw">WHERE</span> <span class="tok-kw">NOT</span> <span class="tok-kw">EXISTS</span> (
+      <span class="tok-kw">SELECT</span> <span class="tok-num">1</span> <span class="tok-kw">FROM</span> Orders o <span class="tok-kw">WHERE</span> o.customer_id = c.id <span class="tok-kw">AND</span> o.product_id = p.id
+    )
+  );</code></pre></div><p><strong>Explanation &amp; Edge Cases:</strong> <code>COUNT(DISTINCT o.product_id)</code> is mandatory so buying P1 three times doesn't falsely equal 3 products! If <code>Orders.product_id</code> could contain discontinued items deleted from <code>Products</code>, join <code>Orders</code> to <code>Products</code> first.<br><strong>Index Tip:</strong> Composite index <code>Orders(customer_id, product_id)</code> speeds up per-customer distinct counting.</p></div><div class="worked-card"><h4 id="problem-16-difference-between-consecutive-transactions-per-user">Problem 16: Difference Between Consecutive Transactions per User<a class="heading-anchor" href="#problem-16-difference-between-consecutive-transactions-per-user" aria-label="Link to section">#</a></h4><p><strong>Sample Input:</strong> User 1 txns <code>[(Jan 1, $100), (Jan 3, $140), (Jan 5, $90)]</code> &rarr; <strong>Output:</strong> <code>[(Jan 1, 100, NULL), (Jan 3, 140, +40), (Jan 5, 90, -50)]</code>.</p><div class="code-wrap"><div class="code-toolbar"><span>SQL</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-kw">SELECT</span>
+  customer_id,
+  id <span class="tok-kw">AS</span> order_id,
+  order_date,
+  amount,
+  amount - LAG(amount) <span class="tok-kw">OVER</span> (<span class="tok-kw">PARTITION</span> <span class="tok-kw">BY</span> customer_id <span class="tok-kw">ORDER</span> <span class="tok-kw">BY</span> order_date, id) <span class="tok-kw">AS</span> delta_from_prev
+<span class="tok-kw">FROM</span> Orders;</code></pre></div><p><strong>Explanation &amp; Edge Cases:</strong> Adding <code>id</code> as a tie-breaker in <code>ORDER BY order_date, id</code> makes consecutive ordering strictly deterministic when two orders share the exact same timestamp! The first transaction for each user yields <code>NULL</code> (or pass <code>LAG(amount, 1, 0)</code> if 0 baseline is preferred).<br><strong>Index Tip:</strong> <code>CREATE INDEX idx_orders_cust_date ON Orders(customer_id, order_date, id) INCLUDE (amount);</code> streams partitions pre-sorted!</p></div><div class="worked-card"><h4 id="problem-17-highest-paid-employee-in-each-department-without-window-functions">Problem 17: Highest-Paid Employee in Each Department WITHOUT Window Functions<a class="heading-anchor" href="#problem-17-highest-paid-employee-in-each-department-without-window-functions" aria-label="Link to section">#</a></h4><p><strong>Sample Input:</strong> Same as Problem 3 (Dept 1 max 90k tied twice; Dept 2 max 70k) &rarr; <strong>Output:</strong> All tied max earners per dept.</p><div class="code-wrap"><div class="code-toolbar"><span>SQL</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-cmt">-- Approach A: Join against per-department MAX subquery (Clean &amp; fast!)</span>
+<span class="tok-kw">SELECT</span> e.dept_id, e.name, e.salary
+<span class="tok-kw">FROM</span> Employees e
+<span class="tok-kw">JOIN</span> (
+  <span class="tok-kw">SELECT</span> dept_id, MAX(salary) <span class="tok-kw">AS</span> max_sal
+  <span class="tok-kw">FROM</span> Employees
+  <span class="tok-kw">GROUP</span> <span class="tok-kw">BY</span> dept_id
+) m <span class="tok-kw">ON</span> e.dept_id = m.dept_id <span class="tok-kw">AND</span> e.salary = m.max_sal;
+
+<span class="tok-cmt">-- Approach B: Anti-join (No employee in same dept earns strictly more!)</span>
+<span class="tok-kw">SELECT</span> e.dept_id, e.name, e.salary
+<span class="tok-kw">FROM</span> Employees e
+<span class="tok-kw">WHERE</span> <span class="tok-kw">NOT</span> <span class="tok-kw">EXISTS</span> (
+  <span class="tok-kw">SELECT</span> <span class="tok-num">1</span> <span class="tok-kw">FROM</span> Employees e2
+  <span class="tok-kw">WHERE</span> e2.dept_id = e.dept_id <span class="tok-kw">AND</span> e2.salary &gt; e.salary
+);</code></pre></div><p><strong>Explanation &amp; Edge Cases:</strong> Interviewers ask this explicitly to test relational thinking without modern <code>OVER()</code> syntax! Note Approach A drops rows where <code>dept_id IS NULL</code> (because <code>NULL = NULL</code> fails), whereas Approach B requires <code>IS NOT DISTINCT FROM</code> if <code>dept_id</code> can be null.<br><strong>Index Tip:</strong> <code>Employees(dept_id, salary DESC)</code> makes Approach B resolve each dept max in 1 index probe!</p></div><div class="worked-card"><h4 id="problem-18-users-who-made-purchases-on-consecutive-days-2-days-back-to-back">Problem 18: Users Who Made Purchases on Consecutive Days (2+ Days Back-to-Back)<a class="heading-anchor" href="#problem-18-users-who-made-purchases-on-consecutive-days-2-days-back-to-back" aria-label="Link to section">#</a></h4><p><strong>Sample Input:</strong> User 5 bought on <code>Mar 10, Mar 10 (twice!), Mar 11</code>; User 8 bought on <code>Mar 10, Mar 12</code> &rarr; <strong>Output:</strong> <code>user_id = 5</code>.</p><div class="code-wrap"><div class="code-toolbar"><span>SQL</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-cmt">-- Step 1: Collapse multiple orders on the same calendar day first!</span>
+<span class="tok-kw">WITH</span> DailyBuyers <span class="tok-kw">AS</span> (
+  <span class="tok-kw">SELECT</span> <span class="tok-kw">DISTINCT</span> customer_id, CAST(order_date <span class="tok-kw">AS</span> DATE) <span class="tok-kw">AS</span> buy_day
+  <span class="tok-kw">FROM</span> Orders
+),
+WithPrevDay <span class="tok-kw">AS</span> (
+  <span class="tok-kw">SELECT</span> customer_id, buy_day,
+         LAG(buy_day) <span class="tok-kw">OVER</span> (<span class="tok-kw">PARTITION</span> <span class="tok-kw">BY</span> customer_id <span class="tok-kw">ORDER</span> <span class="tok-kw">BY</span> buy_day) <span class="tok-kw">AS</span> prev_day
+  <span class="tok-kw">FROM</span> DailyBuyers
+)
+<span class="tok-kw">SELECT</span> <span class="tok-kw">DISTINCT</span> customer_id
+<span class="tok-kw">FROM</span> WithPrevDay
+<span class="tok-kw">WHERE</span> buy_day - prev_day = <span class="tok-num">1</span>;  <span class="tok-cmt">-- MySQL: DATEDIFF(buy_day, prev_day) = 1</span></code></pre></div><p><strong>Explanation &amp; Edge Cases:</strong> Without collapsing same-day purchases in Step 1, buying twice on Mar 10 gives <code>LAG = Mar 10</code> (diff 0), which would mask a Mar 9 &rarr; Mar 10 pair! <code>LAG</code> solves 2-day streaks concisely; for <code>K &ge; 3</code> consecutive days, use Problem 12's Gaps-and-Islands anchor subtraction.<br><strong>Index Tip:</strong> <code>CREATE INDEX idx_orders_cust_date ON Orders(customer_id, order_date);</code> accelerates per-customer grouping.</p></div><div class="worked-card"><h4 id="problem-19-calculate-cumulative-running-sales-over-time">Problem 19: Calculate Cumulative (Running) Sales Over Time<a class="heading-anchor" href="#problem-19-calculate-cumulative-running-sales-over-time" aria-label="Link to section">#</a></h4><p><strong>Sample Input:</strong> <code>Jan 1: $200, Jan 1: $100, Jan 2: $400</code> &rarr; <strong>Output:</strong> <code>(Jan 1, $300, cum $300), (Jan 2, $400, cum $700)</code>.</p><div class="code-wrap"><div class="code-toolbar"><span>SQL</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-kw">WITH</span> DailyTotals <span class="tok-kw">AS</span> (
+  <span class="tok-kw">SELECT</span> CAST(order_date <span class="tok-kw">AS</span> DATE) <span class="tok-kw">AS</span> sale_day, SUM(amount) <span class="tok-kw">AS</span> daily_sales
+  <span class="tok-kw">FROM</span> Orders
+  <span class="tok-kw">GROUP</span> <span class="tok-kw">BY</span> CAST(order_date <span class="tok-kw">AS</span> DATE)
+)
+<span class="tok-kw">SELECT</span>
+  sale_day,
+  daily_sales,
+  SUM(daily_sales) <span class="tok-kw">OVER</span> (
+    <span class="tok-kw">ORDER</span> <span class="tok-kw">BY</span> sale_day
+    <span class="tok-kw">ROWS</span> <span class="tok-kw">BETWEEN</span> UNBOUNDED PRECEDING <span class="tok-kw">AND</span> CURRENT ROW
+  ) <span class="tok-kw">AS</span> cumulative_sales
+<span class="tok-kw">FROM</span> DailyTotals
+<span class="tok-kw">ORDER</span> <span class="tok-kw">BY</span> sale_day;</code></pre></div><p><strong>Explanation &amp; Edge Cases:</strong> Pre-aggregating daily revenue first avoids duplicate-date row ambiguity and produces a clean daily curve. If you want cumulative sum on raw transactions preserving every order row, use <code>ORDER BY order_date, id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW</code>.<br><strong>Index Tip:</strong> Index <code>Orders(order_date) INCLUDE (amount)</code> (or partition monthly by <code>order_date</code>) for fast time-series aggregation.</p></div><div class="worked-card"><h4 id="problem-20-calculate-month-over-month-mom-revenue-growth">Problem 20: Calculate Month-over-Month (MoM) Revenue Growth %<a class="heading-anchor" href="#problem-20-calculate-month-over-month-mom-revenue-growth" aria-label="Link to section">#</a></h4><p><strong>Sample Input:</strong> <code>2026-01: $10,000</code>, <code>2026-02: $12,500</code>, <code>2026-03: $10,000</code> &rarr; <strong>Output:</strong> <code>Jan: NULL</code>, <code>Feb: +25.00%</code>, <code>Mar: -20.00%</code>.</p><div class="code-wrap"><div class="code-toolbar"><span>SQL</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-kw">WITH</span> MonthlyRev <span class="tok-kw">AS</span> (
+  <span class="tok-kw">SELECT</span> DATE_TRUNC(<span class="tok-str">&#x27;month&#x27;</span>, order_date)::DATE <span class="tok-kw">AS</span> month_start,
+         <span class="tok-cmt">-- MySQL: DATE_FORMAT(order_date, &#x27;%Y-%m-01&#x27;)</span>
+         SUM(amount) <span class="tok-kw">AS</span> revenue
+  <span class="tok-kw">FROM</span> Orders
+  <span class="tok-kw">GROUP</span> <span class="tok-kw">BY</span> <span class="tok-num">1</span>
+),
+WithLag <span class="tok-kw">AS</span> (
+  <span class="tok-kw">SELECT</span> month_start, revenue,
+         LAG(revenue) <span class="tok-kw">OVER</span> (<span class="tok-kw">ORDER</span> <span class="tok-kw">BY</span> month_start) <span class="tok-kw">AS</span> prev_month_rev
+  <span class="tok-kw">FROM</span> MonthlyRev
+)
+<span class="tok-kw">SELECT</span>
+  month_start,
+  revenue,
+  prev_month_rev,
+  ROUND(<span class="tok-num">100.0</span> * (revenue - prev_month_rev) / NULLIF(prev_month_rev, <span class="tok-num">0</span>), <span class="tok-num">2</span>) <span class="tok-kw">AS</span> mom_growth_pct
+<span class="tok-kw">FROM</span> WithLag
+<span class="tok-kw">ORDER</span> <span class="tok-kw">BY</span> month_start;</code></pre></div><p><strong>Explanation &amp; Edge Cases:</strong> Key traps: (1) Always group by full <code>YYYY-MM</code> (never <code>MONTH(order_date)</code> alone, which merges Jan 2025 with Jan 2026!), (2) Wrap denominator in <code>NULLIF(prev_month_rev, 0)</code> against divide-by-zero, (3) If a month has $0 sales (missing row entirely!), <code>LAG</code> compares March to January instead of February—fix by <code>LEFT JOIN</code>ing a 12-month calendar CTE via <code>GENERATE_SERIES</code>!<br><strong>Index Tip:</strong> Range-partition <code>Orders</code> by month + covering index <code>(order_date) INCLUDE (amount)</code>.</p></div><h3 id="topic-interview-questions-deep-dive-answers-2">Topic Interview Questions &amp; Deep-Dive Answers<a class="heading-anchor" href="#topic-interview-questions-deep-dive-answers-2" aria-label="Link to section">#</a></h3><details class="qa-card"><summary id="qa-dbms9-1"><span><span class="qa-tag qa-tag-trap">Trap</span>In Problem 20 (MoM growth), why is <code>GROUP BY EXTRACT(MONTH FROM order_date)</code> a bug on multi-year datasets, and how do missing zero-sale months break <code>LAG()</code>?</span></summary><div class="qa-card-body"><p>Grouping only by month integer (<code>1..12</code>) lumps January 2024, 2025, and 2026 into one fake bucket! Always truncate to <code>YYYY-MM</code> (<code>DATE_TRUNC('month', order_date)</code>). Furthermore, if February had zero orders and disappears from the table, <code>LAG()</code> on March compares March against January! Generate a continuous monthly spine with <code>GENERATE_SERIES</code> and <code>LEFT JOIN</code> actual sales so February becomes <code>0</code>.</p></div></details><details class="qa-card"><summary id="qa-dbms9-2"><span><span class="qa-tag qa-tag-scenario">Scenario</span>In Problem 12 (Consecutive Logins), why do we subtract <code>ROW_NUMBER()</code> from <code>login_date</code> instead of just writing 3 self-joins?</span></summary><div class="qa-card-body"><p>Writing self-joins scales terribly (if the interviewer asks for a 30-day streak instead of 3 days, you'd need 29 joins!). Subtracting <code>ROW_NUMBER()</code> days from sorted distinct dates runs in one clean <code>O(N log N)</code> partition sort and handles ANY streak length <code>K</code> just by changing <code>HAVING COUNT(*) &gt;= K</code>!</p></div></details><details class="qa-card"><summary id="qa-dbms9-3"><span><span class="qa-tag qa-tag-trap">Follow-up</span>How would you adapt Problem 6 (Delete Duplicates) safely on a live 80-million-row production table without locking the entire table for 10 minutes?</span></summary><div class="qa-card-body"><p>Never run one monolithic 80M-row <code>DELETE</code>—it creates massive undo logs, holds long locks, and blocks replication! Instead: (1) Create a supporting index on <code>(email, id)</code> <code>CONCURRENTLY</code>, (2) Delete in bounded batches of 5,000 IDs per short transaction (<code>LIMIT 5000</code> loop with brief sleep), and (3) Add <code>UNIQUE</code> constraint only after duplicates are cleared.</p></div></details><details class="qa-card"><summary id="qa-dbms9-4"><span><span class="qa-tag qa-tag-company">Company</span>Why did Problem 7 avoid <code>WHERE YEAR(join_date) = 2025</code>? Is there ANY way to make a function predicate use an index?</span></summary><div class="qa-card-body"><p>Calling <code>YEAR(join_date)</code> breaks B+ Tree range ordering (non-SARGable), forcing a full scan. Rewriting to <code>join_date &gt;= '2025-01-01' AND join_date &lt; '2026-01-01'</code> keeps <code>join_date</code> bare so the index works natively. Alternatively, PostgreSQL allows creating an explicit Expression Index (<code>CREATE INDEX ON Employees (EXTRACT(YEAR FROM join_date))</code>), though bare range rewrites require zero extra index write overhead!</p></div></details><div class="quick-revision-box"><h4 id="quick-revision-notes-key-takeaways-2">📝 Quick Revision Notes &amp; Key Takeaways<a class="heading-anchor" href="#quick-revision-notes-key-takeaways-2" aria-label="Link to section">#</a></h4><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem">Fast Memory Checklist:</p><ul style="margin:0 0 12px"><li>Nth Highest / Top-K per Group: <code>DENSE_RANK() OVER (PARTITION BY ... ORDER BY ... DESC)</code> + wrap empty fallback in <code>MAX()</code>.</li><li>Unmatched Anti-Joins: ALWAYS use <code>LEFT JOIN ... WHERE right.pk IS NULL</code> or <code>NOT EXISTS</code> (NEVER <code>NOT IN</code> on nullable FKs!).</li><li>Consecutive Streaks (Gaps &amp; Islands): Deduplicate dates first, then <code>GROUP BY user_id, (dt - ROW_NUMBER() days)</code>.</li><li>MoM / YoY Growth: Truncate to <code>YYYY-MM</code>, protect denominator with <code>NULLIF(prev, 0)</code>, and use <code>100.0 *</code> for decimals.</li></ul><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem;color:var(--success)">Critical Interview Takeaways:</p><ul style="margin:0"><li>Keep filter columns bare (SARGable) on dates and strings (`>= '2025-01-01' AND < '2026-01-01'`) so B+ Tree indexes fire.</li><li>Include a unique tie-breaker (<code>ORDER BY order_date, id</code>) inside <code>LAG</code>/<code>LEAD</code> for deterministic production behavior.</li></ul></div>
+<section class="topic-mcq-section" id="mcqs-topic-dbms-9" data-mcq-topic="dbms-9" data-mcq-title="9. Classic SQL Interview Problems"></section>
+
+      </article>
+      <nav class="pager-nav">
+        <a class="pager-card prev" href="./03-sql-fundamentals-joins-subqueries.html"><span class="pager-label">&larr; Previous</span><span class="pager-title">3. SQL Clauses, Joins &amp; Subqueries</span></a>
+        <a class="pager-card next" href="./05-functional-dependencies-normalization.html"><span class="pager-label">Next &rarr;</span><span class="pager-title">5. FDs &amp; Normalization</span></a>
+      </nav>
+    </main>
+    <aside class="toc-rail">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-list">
+        <li class="toc-h2"><a href="#dbms-8-sql-window-functions">8. SQL Window Functions Deep Dive</a></li>
+<li class="toc-h3"><a href="#window-function-families">Ranking, Analytical &amp; Aggregate Window Functions</a></li>
+<li class="toc-h3"><a href="#partition-order-and-rows-vs-range">PARTITION BY, ORDER BY &amp; The ROWS vs. RANGE Frame Trap</a></li>
+<li class="toc-h3"><a href="#topic-interview-questions-deep-dive-answers">Topic Interview Questions &amp; Deep-Dive Answers</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-dbms-8">📝 Practice MCQs (8)</a></li>
+<li class="toc-h2"><a href="#dbms-9-top-20-sql-interview-problems">9. Top 20 Classic SQL Interview Problems (Complete Worked Solutions)</a></li>
+<li class="toc-h3"><a href="#topic-interview-questions-deep-dive-answers-2">Topic Interview Questions &amp; Deep-Dive Answers</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-dbms-9">📝 Practice MCQs (9)</a></li>
+      </ul>
+    </aside>
+  </div>
+  <script src="../assets/search-index.js"></script>
+  <script src="../assets/data/mcqs-dbms.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

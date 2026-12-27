@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 9: Tries, Segment/Fenwick Trees, Bit Manipulation &amp; Number Theory | Data Structures &amp; Algorithms | SDE Mastery Book</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-root-prefix="../" data-subject="dsa">
+  <div id="read-progress"></div>
+<header class="topbar">
+  <div class="topbar-left">
+    <button id='menu-toggle' class='icon-btn menu-toggle' type='button'>☰ Menu</button>
+    <a class="brand" href="../index.html">
+      <span class="brand-badge">CS</span>
+      <span>SDE Mastery Book</span>
+    </a>
+    <nav class="topbar-nav">
+      <a class="nav-pill " href="../index.html">All 7 Subjects</a>
+      <a class="nav-pill " href="../dsa/index.html">DSA Index</a>
+      <a class="nav-pill " href="../practice.html?subject=dsa">Practice Bank</a>
+      <a class="nav-pill hide-mobile " href="../diagrams.html?subject=dsa">Visual Diagrams</a>
+      <a class="nav-pill hide-mobile " href="../revision.html">Revision Hub</a>
+    </nav>
+  </div>
+  <div class="topbar-controls">
+    <button id="search-open-btn" class="icon-btn" type="button" title="Quick Search Across All 7 Subjects (Ctrl+K or /)">Search (/)</button>
+    <button id="font-dec" class="icon-btn" type="button" title="Decrease font size">A-</button>
+    <button id="font-inc" class="icon-btn" type="button" title="Increase font size">A+</button>
+    <button id="theme-toggle" class="icon-btn" type="button" title="Switch color mode">☀ Light</button>
+    <button id="focus-toggle" class="icon-btn" type="button" title="Toggle focus reading mode (F)">Focus (F)</button>
+  </div>
+</header>
+<div id="search-modal-backdrop" class="search-modal-backdrop">
+  <div class="search-modal">
+    <div class="search-modal-head">
+      <span>🔎</span>
+      <input id="search-modal-input" class="search-modal-input" type="text" placeholder="Search any topic across OS, CN, DBMS, OOP, LLD, HLD, DSA... (Esc to close)">
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</div>
+  <div class="study-shell">
+    <aside id="sidebar" class="sidebar">
+  <div class="sidebar-section-title">Switch Subject</div>
+  <div class="subject-switcher-pills"><a class="subj-chip " href="../os/index.html" title="Operating Systems">OS</a><a class="subj-chip " href="../cn/index.html" title="Computer Networks">CN</a><a class="subj-chip " href="../dbms/index.html" title="Database Management Systems">DBMS</a><a class="subj-chip " href="../oop/index.html" title="Object-Oriented Programming">OOP</a><a class="subj-chip " href="../lld/index.html" title="Low-Level Design">LLD</a><a class="subj-chip " href="../hld/index.html" title="High-Level System Design">HLD</a><a class="subj-chip active" href="../dsa/index.html" title="Data Structures &amp; Algorithms">DSA</a></div>
+  <div class="sidebar-section-title">DSA Navigation</div>
+  <a class="sidebar-link" href="../index.html"><span>📚 All 7 Subjects Home</span></a>
+  <a class="sidebar-link" href="./index.html"><span>📖 DSA Subject &amp; Topic Index</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=dsa#mcqs-section"><span>📝 DSA MCQs</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=dsa#interview-section"><span>💬 DSA Interview Qs</span></a>
+  <a class="sidebar-link" href="../diagrams.html?subject=dsa"><span>🎨 DSA Visual Diagrams</span></a>
+  <div class="sidebar-section-title">Chapters (1–10)</div>
+  <a class="sidebar-link " href="./01-complexity-arrays-and-strings.html"><span>1. Complexity, Arrays &amp; Strings</span><span class="done-dot" data-phase-dot="dsa:1"></span></a><a class="sidebar-link " href="./02-binary-search-and-sorting.html"><span>2. Binary Search &amp; Sorting</span><span class="done-dot" data-phase-dot="dsa:2"></span></a><a class="sidebar-link " href="./03-linked-lists-stacks-and-queues.html"><span>3. Linked Lists, Stacks &amp; Queues</span><span class="done-dot" data-phase-dot="dsa:3"></span></a><a class="sidebar-link " href="./04-hashing-recursion-and-backtracking.html"><span>4. Hashing, Recursion &amp; Backtracking</span><span class="done-dot" data-phase-dot="dsa:4"></span></a><a class="sidebar-link " href="./05-trees-bst-and-heaps.html"><span>5. Trees, BST &amp; Heaps</span><span class="done-dot" data-phase-dot="dsa:5"></span></a><a class="sidebar-link " href="./06-greedy-and-intervals.html"><span>6. Greedy &amp; Intervals</span><span class="done-dot" data-phase-dot="dsa:6"></span></a><a class="sidebar-link " href="./07-graphs-and-shortest-paths.html"><span>7. Graphs, Dijkstra, MST &amp; DSU</span><span class="done-dot" data-phase-dot="dsa:7"></span></a><a class="sidebar-link " href="./08-dynamic-programming.html"><span>8. Dynamic Programming Patterns</span><span class="done-dot" data-phase-dot="dsa:8"></span></a><a class="sidebar-link active" href="./09-tries-bits-advanced-ds-and-math.html"><span>9. Tries, Range Trees, Bits &amp; Math</span><span class="done-dot" data-phase-dot="dsa:9"></span></a><a class="sidebar-link " href="./10-dsa-patterns-java-cheatsheet-and-roadmap.html"><span>10. 20 Patterns, Java &amp; 12-Week Plan</span><span class="done-dot" data-phase-dot="dsa:10"></span></a>
+</aside>
+    <main class="doc-main">
+      <div class="doc-header-bar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <a class="nav-pill" href="./index.html">&larr; DSA Index</a>
+          <span class="badge badge-high">Priority: P1 — Differentiator</span>
+          <a class="nav-pill" href="../practice.html?subject=dsa&amp;phase=dsa:9#mcqs-section">Practice Ch.9 Qs &rarr;</a>
+        </div>
+        <button type="button" class="phase-complete-btn" data-toggle-phase="dsa:9">○ Mark Completed</button>
+      </div>
+      <article class="doc-content">
+        <h1 id="chapter-9-tries-segmentfenwick-trees-bit-manipulation-number-theory">Chapter 9: Tries, Segment/Fenwick Trees, Bit Manipulation &amp; Number Theory</h1>
+<p><strong>Priority:</strong> P1 — Differentiator &nbsp;&bull;&nbsp; <strong>Core Goal:</strong> Implement Prefix & Bit Tries cleanly, build range query structures in minutes, and solve bit/math puzzles smoothly.</p>
+<hr>
+<h2 id="dsa-18-tries-advanced-ds-bits" class="topic-banner">18. Tries, Segment &amp; Fenwick Trees, Sparse Table &amp; Bit Manipulation<a class="heading-anchor" href="#dsa-18-tries-advanced-ds-bits" aria-label="Link to section">#</a></h2><figure class="visual-figure"><img src="../assets/diagrams/dsa/14-trie-segment-tree-bits.svg" alt="Diagram 9.1 — Prefix &amp; Binary Bitwise Trie, Segment Tree Range Intervals &amp; Brian Kernighan n &amp; (n-1)" loading="lazy"><figcaption>Diagram 9.1 — Prefix &amp; Binary Bitwise Trie, Segment Tree Range Intervals &amp; Brian Kernighan n &amp; (n-1)</figcaption></figure><ul class="def-list"><li><strong>Trie (Prefix Tree):</strong> Root node branches via <code>children[26]</code>, marking <code>isEnd</code> / word reference. Powers Autocomplete, Search Suggestions, Replace Words, <strong>Word Search II</strong> (prune dead grid walks immediately when Trie child is <code>null</code> instead of repeating full board DFS per dictionary word!), and <strong>Maximum XOR of Two Numbers in Array</strong> via <strong>Binary Bitwise Trie</strong> (<code>bit 30 down to 0</code>, greedily step toward opposite bit <code>1 ^ bit</code> in <code>O(32 * N)</code>!).</li><li><strong>Range Query Data Structures:</strong><br>&bull; <strong>Segment Tree (<code>4 * N</code> array):</strong> Supports arbitrary associative range queries (<code>min, max, sum, gcd</code>) + single point OR <strong>Lazy Propagation Range Updates</strong> in guaranteed <code>O(log N)</code>!<br>&bull; <strong>Fenwick Tree / BIT (<code>Binary Indexed Tree</code>):</strong> Uses least-significant bit <strong><code>idx += idx &amp; -idx</code></strong> (update) and <strong><code>idx -= idx &amp; -idx</code></strong> (prefix query) cleanly in just 10 lines &amp; <code>N + 1</code> RAM!<br>&bull; <strong>Sparse Table:</strong> Static (no updates!) precomputed power-of-2 ranges answering <code>min / max / gcd</code> in <strong><code>O(1)</code> time</strong>! Plus <strong>O(1) LFU Cache</strong> (<code>freqBuckets + minFreq</code>) and <strong>Monotonic Queue</strong>!</li><li><strong>Bit Manipulation Toolkit:</strong> Check/Set/Clear/Toggle bit <code>i</code> using <code>(1 &lt;&lt; i)</code>. Check Odd (<code>(n &amp; 1) == 1</code>). <strong>Brian Kernighan <code>n &amp; (n - 1)</code></strong> strips lowest set <code>1</code>-bit &rarr; gives <code>O(popcount)</code> bit counting AND <code>O(1)</code> Power-of-2 check (<code>n &gt; 0 &amp;&amp; (n &amp; (n-1)) == 0</code>)! XOR (<code>x^x=0</code>): solves <strong>Single Number I</strong> (XOR all), <strong>Missing Number</strong>, <strong>Single Number II</strong> (mod-3 per-bit counts), <strong>Single Number III</strong> (two unique elements split via <code>diff &amp; -diff</code> lowest set difference bit!). Compute <code>Divide Two Integers</code> cleanly using shifted powers of 2 (<code>&lt;&lt;</code>) while guarding <code>Integer.MIN_VALUE / -1</code> overflow!</li></ul><div class="code-wrap"><div class="code-toolbar"><span>JAVA</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-cmt">// Fenwick Tree (BIT) in 10 Lines + Binary Bitwise Ops</span>
+<span class="tok-kw">class</span> Fenwick {
+    <span class="tok-type">int</span>[] tree;
+    Fenwick(<span class="tok-type">int</span> n) { tree = <span class="tok-kw">new</span> <span class="tok-type">int</span>[n + <span class="tok-num">1</span>]; }
+    <span class="tok-kw">void</span> add(<span class="tok-type">int</span> idx, <span class="tok-type">int</span> delta) { <span class="tok-cmt">// 1-indexed!</span>
+        <span class="tok-kw">for</span> (; idx &lt; tree.length; idx += idx &amp; -idx) tree[idx] += delta;
+    }
+    <span class="tok-type">int</span> prefixSum(<span class="tok-type">int</span> idx) {
+        <span class="tok-type">int</span> s = <span class="tok-num">0</span>;
+        <span class="tok-kw">for</span> (; idx &gt; <span class="tok-num">0</span>; idx -= idx &amp; -idx) s += tree[idx];
+        <span class="tok-kw">return</span> s;
+    }
+}
+<span class="tok-cmt">// Strip lowest 1-bit cleanly: int cleared = n &amp; (n - 1);</span>
+<span class="tok-cmt">// Extract lowest 1-bit cleanly: int lsb = n &amp; -n;</span></code></pre></div><section class="topic-mcq-section" id="mcqs-topic-dsa-18" data-mcq-topic="dsa-18" data-mcq-title="18. Tries, Segment/Fenwick Trees &amp; Bit Manipulation"></section><hr><h2 id="dsa-19-number-theory-and-combinatorics" class="topic-banner">19. Competitive Math, Primes, Modular Arithmetic &amp; Combinatorics<a class="heading-anchor" href="#dsa-19-number-theory-and-combinatorics" aria-label="Link to section">#</a></h2><ul class="def-list"><li><strong>Euclidean GCD &amp; LCM:</strong> <code>gcd(a, b) = b == 0 ? a : gcd(b, a % b)</code> runs in <code>O(log(min(a,b)))</code>. Always compute LCM as **<code>(a / gcd(a, b)) * b</code>** dividing FIRST to avoid 64-bit intermediate overflow!</li><li><strong>Primes &amp; Sieve of Eratosthenes (<code>O(N log log N)</code>):</strong> Mark multiples starting at <code>p * p</code> (<code>long</code> check!) up to <code>p * p &le; N</code> (<code>Count Primes</code>). Precompute Smallest Prime Factor (<code>spf[]</code>) for ultra-fast <code>O(log N)</code> query factorization!</li><li><strong>Binary Fast Exponentiation &amp; Modular Inverse:</strong> Compute <code>a<sup>b</sup> % M</code> in <code>O(log b)</code> squaring base per set bit (<code>Pow(x, n)</code> carefully converts <code>n = Integer.MIN_VALUE</code> to <code>long</code> before negating!). Modular Inverse under prime <code>P</code> (<code>MOD = 1e9+7</code>): <strong>Fermat's Little Theorem</strong> computes <code>a<sup>-1</sup> &equiv; a<sup>P-2</sup> (mod P)</code> solving <code>nCr % P</code> effortlessly!</li><li><strong>Catalan Numbers &amp; Pigeonhole Principle:</strong> <code>C_n = C(2n, n) / (n + 1)</code> counts valid N-pair parentheses, Unique BST structures of <code>N</code> nodes, and Polygon triangulations! <strong>Classic Math Interviews:</strong> <code>Sqrt(x)</code> via Binary Search (<code>mid &lt;= x / mid</code> prevents overflow!), <code>Happy Number</code> (Floyd cycle detection on digit squares—no infinite loops!), <code>Fraction to Recurring Decimal</code> (<code>HashMap&lt;Remainder, StringPos&gt;</code> detects repeating cycle <code>(0.(3))</code> cleanly!).</li></ul><section class="topic-mcq-section" id="mcqs-topic-dsa-19" data-mcq-topic="dsa-19" data-mcq-title="19. GCD, Sieve, Modular Arithmetic &amp; Math Classics"></section>
+      </article>
+      <nav class="pager-nav">
+        <a class="pager-card prev" href="./08-dynamic-programming.html"><span class="pager-label">&larr; Previous</span><span class="pager-title">8. Dynamic Programming Patterns</span></a>
+        <a class="pager-card next" href="./10-dsa-patterns-java-cheatsheet-and-roadmap.html"><span class="pager-label">Next &rarr;</span><span class="pager-title">10. 20 Patterns, Java &amp; 12-Week Plan</span></a>
+      </nav>
+    </main>
+    <aside class="toc-rail">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-list">
+        <li class="toc-h2"><a href="#dsa-18-tries-advanced-ds-bits">18. Tries, Segment &amp; Fenwick Trees, Sparse Table &amp; Bit Manipulation</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-dsa-18">📝 Practice MCQs (18)</a></li>
+<li class="toc-h2"><a href="#dsa-19-number-theory-and-combinatorics">19. Competitive Math, Primes, Modular Arithmetic &amp; Combinatorics</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-dsa-19">📝 Practice MCQs (19)</a></li>
+      </ul>
+    </aside>
+  </div>
+  <script src="../assets/search-index.js"></script>
+  <script src="../assets/data/mcqs-dsa.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

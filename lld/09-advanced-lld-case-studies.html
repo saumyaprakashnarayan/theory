@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 9: Advanced LLD &amp; Machine Coding Systems (All 12 Problems) | Low-Level Design | SDE Mastery Book</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-root-prefix="../" data-subject="lld">
+  <div id="read-progress"></div>
+<header class="topbar">
+  <div class="topbar-left">
+    <button id='menu-toggle' class='icon-btn menu-toggle' type='button'>☰ Menu</button>
+    <a class="brand" href="../index.html">
+      <span class="brand-badge">CS</span>
+      <span>SDE Mastery Book</span>
+    </a>
+    <nav class="topbar-nav">
+      <a class="nav-pill " href="../index.html">All 7 Subjects</a>
+      <a class="nav-pill " href="../lld/index.html">LLD Index</a>
+      <a class="nav-pill " href="../practice.html?subject=lld">Practice Bank</a>
+      <a class="nav-pill hide-mobile " href="../diagrams.html?subject=lld">Visual Diagrams</a>
+      <a class="nav-pill hide-mobile " href="../revision.html">Revision Hub</a>
+    </nav>
+  </div>
+  <div class="topbar-controls">
+    <button id="search-open-btn" class="icon-btn" type="button" title="Quick Search Across All 7 Subjects (Ctrl+K or /)">Search (/)</button>
+    <button id="font-dec" class="icon-btn" type="button" title="Decrease font size">A-</button>
+    <button id="font-inc" class="icon-btn" type="button" title="Increase font size">A+</button>
+    <button id="theme-toggle" class="icon-btn" type="button" title="Switch color mode">☀ Light</button>
+    <button id="focus-toggle" class="icon-btn" type="button" title="Toggle focus reading mode (F)">Focus (F)</button>
+  </div>
+</header>
+<div id="search-modal-backdrop" class="search-modal-backdrop">
+  <div class="search-modal">
+    <div class="search-modal-head">
+      <span>🔎</span>
+      <input id="search-modal-input" class="search-modal-input" type="text" placeholder="Search any topic across OS, CN, DBMS, OOP, LLD, HLD, DSA... (Esc to close)">
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</div>
+  <div class="study-shell">
+    <aside id="sidebar" class="sidebar">
+  <div class="sidebar-section-title">Switch Subject</div>
+  <div class="subject-switcher-pills"><a class="subj-chip " href="../os/index.html" title="Operating Systems">OS</a><a class="subj-chip " href="../cn/index.html" title="Computer Networks">CN</a><a class="subj-chip " href="../dbms/index.html" title="Database Management Systems">DBMS</a><a class="subj-chip " href="../oop/index.html" title="Object-Oriented Programming">OOP</a><a class="subj-chip active" href="../lld/index.html" title="Low-Level Design">LLD</a><a class="subj-chip " href="../hld/index.html" title="High-Level System Design">HLD</a><a class="subj-chip " href="../dsa/index.html" title="Data Structures &amp; Algorithms">DSA</a></div>
+  <div class="sidebar-section-title">LLD Navigation</div>
+  <a class="sidebar-link" href="../index.html"><span>📚 All 7 Subjects Home</span></a>
+  <a class="sidebar-link" href="./index.html"><span>📖 LLD Subject &amp; Topic Index</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=lld#mcqs-section"><span>📝 LLD MCQs</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=lld#interview-section"><span>💬 LLD Interview Qs</span></a>
+  <a class="sidebar-link" href="../diagrams.html?subject=lld"><span>🎨 LLD Visual Diagrams</span></a>
+  <div class="sidebar-section-title">Chapters (1–10)</div>
+  <a class="sidebar-link " href="./01-oop-for-lld-and-solid.html"><span>1. OOP Foundations &amp; SOLID</span><span class="done-dot" data-phase-dot="lld:1"></span></a><a class="sidebar-link " href="./02-uml-diagrams-and-modeling.html"><span>2. UML Diagrams &amp; Modeling</span><span class="done-dot" data-phase-dot="lld:2"></span></a><a class="sidebar-link " href="./03-creational-design-patterns.html"><span>3. Creational Design Patterns</span><span class="done-dot" data-phase-dot="lld:3"></span></a><a class="sidebar-link " href="./04-structural-design-patterns.html"><span>4. Structural Design Patterns</span><span class="done-dot" data-phase-dot="lld:4"></span></a><a class="sidebar-link " href="./05-behavioral-design-patterns.html"><span>5. Behavioral Design Patterns</span><span class="done-dot" data-phase-dot="lld:5"></span></a><a class="sidebar-link " href="./06-java-collections-and-concurrency-for-lld.html"><span>6. Java Collections &amp; Concurrency</span><span class="done-dot" data-phase-dot="lld:6"></span></a><a class="sidebar-link " href="./07-beginner-lld-case-studies.html"><span>7. Beginner LLD Case Studies (8)</span><span class="done-dot" data-phase-dot="lld:7"></span></a><a class="sidebar-link " href="./08-intermediate-lld-case-studies.html"><span>8. Intermediate LLD Case Studies (10)</span><span class="done-dot" data-phase-dot="lld:8"></span></a><a class="sidebar-link active" href="./09-advanced-lld-case-studies.html"><span>9. Advanced LLD Systems (12)</span><span class="done-dot" data-phase-dot="lld:9"></span></a><a class="sidebar-link " href="./10-architecture-testing-and-roadmap.html"><span>10. Architecture, Testing &amp; Roadmap</span><span class="done-dot" data-phase-dot="lld:10"></span></a>
+</aside>
+    <main class="doc-main">
+      <div class="doc-header-bar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <a class="nav-pill" href="./index.html">&larr; LLD Index</a>
+          <span class="badge badge-vhigh">Priority: P0 — Must Know</span>
+          <a class="nav-pill" href="../practice.html?subject=lld&amp;phase=lld:9#mcqs-section">Practice Ch.9 Qs &rarr;</a>
+        </div>
+        <button type="button" class="phase-complete-btn" data-toggle-phase="lld:9">○ Mark Completed</button>
+      </div>
+      <article class="doc-content">
+        <h1 id="chapter-9-advanced-lld-machine-coding-systems-all-12-problems">Chapter 9: Advanced LLD &amp; Machine Coding Systems (All 12 Problems)</h1>
+<p><strong>Priority:</strong> P0 — Must Know &nbsp;&bull;&nbsp; <strong>Core Goal:</strong> Implement bar-raiser data-structure & concurrency engines (O(1) LRU/LFU, Rate Limiters, DFS Debt Simplifier, Delay Scheduler, Indexed DB) from scratch.</p>
+<hr>
+<h2 id="lld-17-lru-ratelimiter-splitwise-fs" class="topic-banner">17. O(1) LRU &amp; LFU Cache, Rate Limiters, Splitwise DFS Simplifier &amp; Composite File System<a class="heading-anchor" href="#lld-17-lru-ratelimiter-splitwise-fs" aria-label="Link to section">#</a></h2><div class="topic-prereq-bar"><p><strong>Why this matters:</strong> Google, Uber, Rippling, PhonePe, and Atlassian love data-structure-heavy LLD rounds where pure OOP isn't enough—you must combine Strategy/Composite architecture with exact <code>O(1)</code> doubly linked lists, lazy token math, and backtracking graph algorithms. <strong>How it works:</strong> Decouple <code>Cache</code> storage from pluggable <code>EvictionPolicy</code> (<code>LRU</code> / <code>LFU</code>), calculate rate-limit refill mathematically on arrival without idle timers, reduce net balance graphs via DFS backtracking, and unify File/Directory nodes via <code>TreeMap</code> Composite. <strong>When to apply:</strong> For senior/SDE-2 interviews and bar-raiser SDE-1 machine coding prompts.</p><div class="topic-prereq-list"><span class="prereq-pill">Prereq: 8. Composite Pattern</span><span class="prereq-pill">Prereq: 11. HashMap & Deque</span><span class="prereq-pill">Prereq: 12. ReadWriteLock</span></div></div><figure class="visual-figure"><img src="../assets/diagrams/lld/13-case-rate-limiter-lru.svg" alt="Diagram 9.1 — O(1) LRU Cache (HashMap + Doubly Linked List) &amp; Per-User Token Bucket Rate Limiter" loading="lazy"><figcaption>Diagram 9.1 — O(1) LRU Cache (HashMap + Doubly Linked List) &amp; Per-User Token Bucket Rate Limiter</figcaption></figure><figure class="visual-figure"><img src="../assets/diagrams/lld/19-lru-lfu-o1-internals.svg" alt="Diagram 9.2 — O(1) LFU Cache Internals: Dual HashMap + Per-Frequency Doubly Linked Lists" loading="lazy"><figcaption>Diagram 9.2 — O(1) LFU Cache Internals: Dual HashMap + Per-Frequency Doubly Linked Lists</figcaption></figure><figure class="visual-figure"><img src="../assets/diagrams/lld/12-case-splitwise-graph.svg" alt="Diagram 9.3 — Splitwise Debt Graph Reduction: Calculating Net Balances &amp; Minimizing Settlement Transfers" loading="lazy"><figcaption>Diagram 9.3 — Splitwise Debt Graph Reduction: Calculating Net Balances &amp; Minimizing Settlement Transfers</figcaption></figure><div class="complexity-row"><span class="metric-pill">LRU & LFU get/put: O(1)</span><span class="metric-pill">Token Bucket: O(1) Time & Space/User</span><span class="metric-pill">Splitwise Simplifier: Pruned DFS Backtracking</span><span class="metric-pill">FileSystem ls: O(K log K) TreeMap</span></div><h3 id="lld-17-lru-lfu-cache">17.1 Generic Thread-Safe <code>O(1)</code> LRU &amp; LFU Cache (<code>EvictionPolicy</code> Strategy)<a class="heading-anchor" href="#lld-17-lru-lfu-cache" aria-label="Link to section">#</a></h3><ul class="def-list"><li><strong>Clean Architecture:</strong> Split <code>Cache&lt;K, V&gt;</code> into <code>Storage</code> + <code>EvictionPolicy&lt;K&gt;</code> (<strong>Strategy</strong>) guarded by a <code>ReentrantReadWriteLock</code> (note: in LRU/LFU even <code>get()</code> mutates eviction recency/frequency, so <code>get()</code> acquires the write lock—or per-shard striped locks for multi-core scale!).</li><li><strong>O(1) LRU Mechanics:</strong> Combine <code>HashMap&lt;K, Node&lt;K,V&gt;&gt;</code> with a custom <strong>Doubly Linked List</strong> using dummy <code>head</code> (MRU side) and <code>tail</code> (LRU side) sentinel nodes so unlinking and promoting never need <code>null</code> edge checks!</li><li><strong>O(1) LFU Mechanics:</strong> Maintain <code>keyMap&lt;K, Node&gt;</code>, <code>freqBuckets: Map&lt;Integer, DoublyLinkedList&gt;</code> (each frequency bucket keeps keys in LRU tie-breaking order!), and <code>int minFreq</code>. On <code>get(k)</code>/<code>put(existing)</code>: unlink node from <code>freq</code>, increment <code>node.freq</code>, push to <code>freq + 1</code> bucket, and increment <code>minFreq++</code> if the old bucket equals <code>minFreq</code> and becomes empty! On capacity eviction: pop <code>tail.prev</code> from <code>freqBuckets.get(minFreq)</code> in <code>O(1)</code>! On brand-new key insert: always reset <code>minFreq = 1</code>.</li></ul><h3 id="lld-17-rate-limiter">17.2 Pluggable Rate Limiter (Token Bucket vs. Sliding Window Log)<a class="heading-anchor" href="#lld-17-rate-limiter" aria-label="Link to section">#</a></h3><ul class="def-list"><li><strong>Lazy Token Bucket (<code>RateLimiter</code> Strategy):</strong> Each user gets a tiny <code>Bucket(double tokens, long lastRefillNanos)</code>. No background refill thread needed! On <code>allow(userId)</code>, compute <code>added = ((now - lastRefillNanos) / 1e9) * refillPerSec</code>, clamp <code>tokens = min(capacity, tokens + added)</code>, consume <code>1.0</code> if available! Allows smooth burst traffic up to <code>capacity</code>.</li><li><strong>Sliding Window Log:</strong> Stores exact epoch millis in a <code>Deque&lt;Long&gt;</code> per user, evicts timestamps <code>&lt;= now - windowMs</code>, and allows if <code>deque.size() &lt; maxRequests</code>. Eliminates the <strong>Fixed Window 2&times; Boundary Burst</strong> flaw cleanly at <code>O(maxRequests)</code> RAM per active user!</li></ul><h3 id="lld-17-splitwise-simplifier-and-fs">17.3 Splitwise Min-Transfers DFS Simplifier &amp; Composite File System<a class="heading-anchor" href="#lld-17-splitwise-simplifier-and-fs" aria-label="Link to section">#</a></h3><ul class="def-list"><li><strong>Splitwise Debt Simplifier:</strong> Sum net balances across all transactions (<code>net[receiver] += amt</code>, <code>net[payer] -= amt</code>). Cyclic chains like <code>A&rarr;B $10, B&rarr;C $10, C&rarr;A $10</code> reduce instantly to <code>0</code>! Filter out <code>0</code> balances and run recursive DFS backtracking settling <code>bal[idx]</code> against each opposite-sign <code>bal[i]</code> (<code>bal[i] * bal[idx] &lt; 0</code>), pruning duplicate balance values (<code>if (i &gt; idx+1 &amp;&amp; bal[i] == bal[i-1]) continue;</code>) and settling exact opposite pairs first!</li><li><strong>In-Memory Composite File System:</strong> <code>abstract class FsNode</code> extended by <code>FileNode(String content)</code> and <code>DirectoryNode(TreeMap&lt;String, FsNode&gt; children)</code> supporting <code>mkdir -p</code>, <code>addContentToFile</code>, <code>readContent</code>, and lexicographically sorted <code>ls</code>!</li></ul><div class="worked-card"><h4 id="worked-lru-lfu-ratelimiter-splitwise">Worked Java Code: Full O(1) LRU + O(1) LFU Cache, Token Bucket + Sliding Log Rate Limiters, Splitwise DFS &amp; Composite FS<a class="heading-anchor" href="#worked-lru-lfu-ratelimiter-splitwise" aria-label="Link to section">#</a></h4><div class="code-wrap"><div class="code-toolbar"><span>JAVA</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-kw">import</span> java.util.*;
+<span class="tok-kw">import</span> java.util.concurrent.*;
+
+<span class="tok-cmt">// === 1. O(1) THREAD-SAFE GENERIC LRU CACHE (HashMap + Dummy Sentinel DLL) ===</span>
+<span class="tok-kw">class</span> LRUCache&lt;K, V&gt; {
+    <span class="tok-kw">private</span> <span class="tok-kw">static</span> <span class="tok-kw">class</span> Node&lt;K, V&gt; {
+        K key; V val; Node&lt;K, V&gt; prev, next;
+        Node(K k, V v) { key = k; val = v; }
+    }
+    <span class="tok-kw">private</span> <span class="tok-kw">final</span> <span class="tok-type">int</span> cap;
+    <span class="tok-kw">private</span> <span class="tok-kw">final</span> <span class="tok-type">Map</span>&lt;K, Node&lt;K, V&gt;&gt; map = <span class="tok-kw">new</span> <span class="tok-type">HashMap</span>&lt;&gt;();
+    <span class="tok-kw">private</span> <span class="tok-kw">final</span> Node&lt;K, V&gt; head = <span class="tok-kw">new</span> Node&lt;&gt;(null, null), tail = <span class="tok-kw">new</span> Node&lt;&gt;(null, null);
+
+    <span class="tok-kw">public</span> LRUCache(<span class="tok-type">int</span> cap) {
+        <span class="tok-kw">this</span>.cap = cap; head.next = tail; tail.prev = head;
+    }
+    <span class="tok-kw">public</span> <span class="tok-kw">synchronized</span> V get(K key) {
+        Node&lt;K, V&gt; n = map.get(key);
+        <span class="tok-kw">if</span> (n == null) <span class="tok-kw">return</span> null;
+        unlink(n); insertAfterHead(n); <span class="tok-cmt">// Promote to MRU in O(1)</span>
+        <span class="tok-kw">return</span> n.val;
+    }
+    <span class="tok-kw">public</span> <span class="tok-kw">synchronized</span> <span class="tok-kw">void</span> put(K key, V val) {
+        <span class="tok-kw">if</span> (map.containsKey(key)) {
+            Node&lt;K, V&gt; n = map.get(key); n.val = val;
+            unlink(n); insertAfterHead(n);
+            <span class="tok-kw">return</span>;
+        }
+        <span class="tok-kw">if</span> (map.size() == cap) {
+            Node&lt;K, V&gt; lru = tail.prev;
+            unlink(lru); map.remove(lru.key);
+        }
+        Node&lt;K, V&gt; fresh = <span class="tok-kw">new</span> Node&lt;&gt;(key, val);
+        map.put(key, fresh); insertAfterHead(fresh);
+    }
+    <span class="tok-kw">private</span> <span class="tok-kw">void</span> unlink(Node&lt;K, V&gt; n) { n.prev.next = n.next; n.next.prev = n.prev; }
+    <span class="tok-kw">private</span> <span class="tok-kw">void</span> insertAfterHead(Node&lt;K, V&gt; n) {
+        n.next = head.next; n.prev = head; head.next.prev = n; head.next = n;
+    }
+}
+
+<span class="tok-cmt">// === 2. O(1) LFU CACHE (keyMap + Map&lt;Freq, DLL&gt; + minFreq) ===</span>
+<span class="tok-kw">class</span> LFUCache&lt;K, V&gt; {
+    <span class="tok-kw">private</span> <span class="tok-kw">static</span> <span class="tok-kw">class</span> Node&lt;K, V&gt; {
+        K key; V val; <span class="tok-type">int</span> freq = <span class="tok-num">1</span>; Node&lt;K, V&gt; prev, next;
+        Node(K k, V v) { key = k; val = v; }
+    }
+    <span class="tok-kw">private</span> <span class="tok-kw">static</span> <span class="tok-kw">class</span> DLL&lt;K, V&gt; {
+        <span class="tok-kw">final</span> Node&lt;K, V&gt; head = <span class="tok-kw">new</span> Node&lt;&gt;(null, null), tail = <span class="tok-kw">new</span> Node&lt;&gt;(null, null);
+        <span class="tok-type">int</span> size = <span class="tok-num">0</span>;
+        DLL() { head.next = tail; tail.prev = head; }
+        <span class="tok-kw">void</span> addFirst(Node&lt;K, V&gt; n) {
+            n.next = head.next; n.prev = head; head.next.prev = n; head.next = n; size++;
+        }
+        <span class="tok-kw">void</span> remove(Node&lt;K, V&gt; n) { n.prev.next = n.next; n.next.prev = n.prev; size<span class="tok-cmt">--; }</span>
+        Node&lt;K, V&gt; removeLast() { <span class="tok-kw">if</span> (size == <span class="tok-num">0</span>) <span class="tok-kw">return</span> null; Node&lt;K, V&gt; n = tail.prev; remove(n); <span class="tok-kw">return</span> n; }
+    }
+    <span class="tok-kw">private</span> <span class="tok-kw">final</span> <span class="tok-type">int</span> cap;
+    <span class="tok-kw">private</span> <span class="tok-type">int</span> minFreq = <span class="tok-num">0</span>;
+    <span class="tok-kw">private</span> <span class="tok-kw">final</span> <span class="tok-type">Map</span>&lt;K, Node&lt;K, V&gt;&gt; keyMap = <span class="tok-kw">new</span> <span class="tok-type">HashMap</span>&lt;&gt;();
+    <span class="tok-kw">private</span> <span class="tok-kw">final</span> <span class="tok-type">Map</span>&lt;<span class="tok-type">Integer</span>, DLL&lt;K, V&gt;&gt; freqMap = <span class="tok-kw">new</span> <span class="tok-type">HashMap</span>&lt;&gt;();
+
+    <span class="tok-kw">public</span> LFUCache(<span class="tok-type">int</span> cap) { <span class="tok-kw">this</span>.cap = cap; }
+    <span class="tok-kw">public</span> <span class="tok-kw">synchronized</span> V get(K key) {
+        Node&lt;K, V&gt; n = keyMap.get(key);
+        <span class="tok-kw">if</span> (n == null) <span class="tok-kw">return</span> null;
+        bumpFreq(n);
+        <span class="tok-kw">return</span> n.val;
+    }
+    <span class="tok-kw">public</span> <span class="tok-kw">synchronized</span> <span class="tok-kw">void</span> put(K key, V val) {
+        <span class="tok-kw">if</span> (cap &lt;= <span class="tok-num">0</span>) <span class="tok-kw">return</span>;
+        <span class="tok-kw">if</span> (keyMap.containsKey(key)) {
+            Node&lt;K, V&gt; n = keyMap.get(key); n.val = val; bumpFreq(n); <span class="tok-kw">return</span>;
+        }
+        <span class="tok-kw">if</span> (keyMap.size() == cap) {
+            Node&lt;K, V&gt; evict = freqMap.get(minFreq).removeLast();
+            keyMap.remove(evict.key);
+        }
+        Node&lt;K, V&gt; fresh = <span class="tok-kw">new</span> Node&lt;&gt;(key, val);
+        keyMap.put(key, fresh);
+        freqMap.computeIfAbsent(<span class="tok-num">1</span>, f -&gt; <span class="tok-kw">new</span> DLL&lt;&gt;()).addFirst(fresh);
+        minFreq = <span class="tok-num">1</span>; <span class="tok-cmt">// New key always resets minFreq to 1!</span>
+    }
+    <span class="tok-kw">private</span> <span class="tok-kw">void</span> bumpFreq(Node&lt;K, V&gt; n) {
+        DLL&lt;K, V&gt; oldList = freqMap.get(n.freq);
+        oldList.remove(n);
+        <span class="tok-kw">if</span> (n.freq == minFreq &amp;&amp; oldList.size == <span class="tok-num">0</span>) minFreq++;
+        n.freq++;
+        freqMap.computeIfAbsent(n.freq, f -&gt; <span class="tok-kw">new</span> DLL&lt;&gt;()).addFirst(n);
+    }
+}
+
+<span class="tok-cmt">// === 3. RATE LIMITERS: LAZY TOKEN BUCKET &amp; SLIDING WINDOW LOG ===</span>
+<span class="tok-kw">interface</span> RateLimiter { <span class="tok-type">boolean</span> allowRequest(<span class="tok-type">String</span> clientId); }
+
+<span class="tok-kw">class</span> TokenBucketRateLimiter <span class="tok-kw">implements</span> RateLimiter {
+    <span class="tok-kw">private</span> <span class="tok-kw">static</span> <span class="tok-kw">class</span> Bucket {
+        <span class="tok-type">double</span> tokens; <span class="tok-type">long</span> lastNanos;
+        Bucket(<span class="tok-type">double</span> cap) { tokens = cap; lastNanos = System.nanoTime(); }
+    }
+    <span class="tok-kw">private</span> <span class="tok-kw">final</span> <span class="tok-type">double</span> capacity, refillPerSec;
+    <span class="tok-kw">private</span> <span class="tok-kw">final</span> <span class="tok-type">ConcurrentHashMap</span>&lt;<span class="tok-type">String</span>, Bucket&gt; buckets = <span class="tok-kw">new</span> <span class="tok-type">ConcurrentHashMap</span>&lt;&gt;();
+
+    <span class="tok-kw">public</span> TokenBucketRateLimiter(<span class="tok-type">double</span> cap, <span class="tok-type">double</span> refillPerSec) {
+        <span class="tok-kw">this</span>.capacity = cap; <span class="tok-kw">this</span>.refillPerSec = refillPerSec;
+    }
+    <span class="tok-kw">public</span> <span class="tok-type">boolean</span> allowRequest(<span class="tok-type">String</span> clientId) {
+        Bucket b = buckets.computeIfAbsent(clientId, k -&gt; <span class="tok-kw">new</span> Bucket(capacity));
+        <span class="tok-kw">synchronized</span> (b) {
+            <span class="tok-type">long</span> now = System.nanoTime();
+            b.tokens = Math.min(capacity, b.tokens + ((now - b.lastNanos) / 1e9) * refillPerSec);
+            b.lastNanos = now;
+            <span class="tok-kw">if</span> (b.tokens &gt;= <span class="tok-num">1.0</span>) { b.tokens -= <span class="tok-num">1.0</span>; <span class="tok-kw">return</span> true; }
+            <span class="tok-kw">return</span> false;
+        }
+    }
+}
+
+<span class="tok-kw">class</span> SlidingWindowLogRateLimiter <span class="tok-kw">implements</span> RateLimiter {
+    <span class="tok-kw">private</span> <span class="tok-kw">final</span> <span class="tok-type">int</span> maxReqs; <span class="tok-kw">private</span> <span class="tok-kw">final</span> <span class="tok-type">long</span> windowMs;
+    <span class="tok-kw">private</span> <span class="tok-kw">final</span> <span class="tok-type">ConcurrentHashMap</span>&lt;<span class="tok-type">String</span>, <span class="tok-type">Deque</span>&lt;<span class="tok-type">Long</span>&gt;&gt; logs = <span class="tok-kw">new</span> <span class="tok-type">ConcurrentHashMap</span>&lt;&gt;();
+    <span class="tok-kw">public</span> SlidingWindowLogRateLimiter(<span class="tok-type">int</span> maxReqs, <span class="tok-type">long</span> windowMs) {
+        <span class="tok-kw">this</span>.maxReqs = maxReqs; <span class="tok-kw">this</span>.windowMs = windowMs;
+    }
+    <span class="tok-kw">public</span> <span class="tok-type">boolean</span> allowRequest(<span class="tok-type">String</span> clientId) {
+        <span class="tok-type">Deque</span>&lt;<span class="tok-type">Long</span>&gt; dq = logs.computeIfAbsent(clientId, k -&gt; <span class="tok-kw">new</span> <span class="tok-type">ArrayDeque</span>&lt;&gt;());
+        <span class="tok-kw">synchronized</span> (dq) {
+            <span class="tok-type">long</span> now = System.currentTimeMillis();
+            <span class="tok-kw">while</span> (!dq.isEmpty() &amp;&amp; dq.peekFirst() &lt;= now - windowMs) dq.pollFirst();
+            <span class="tok-kw">if</span> (dq.size() &lt; maxReqs) { dq.addLast(now); <span class="tok-kw">return</span> true; }
+            <span class="tok-kw">return</span> false;
+        }
+    }
+}
+
+<span class="tok-cmt">// === 4. SPLITWISE MINIMUM TRANSFERS DFS GRAPH SIMPLIFIER ===</span>
+<span class="tok-kw">class</span> DebtSimplifier {
+    <span class="tok-kw">public</span> <span class="tok-kw">static</span> <span class="tok-type">int</span> minTransfers(<span class="tok-type">int</span>[][] transactions) {
+        <span class="tok-type">Map</span>&lt;<span class="tok-type">Integer</span>, <span class="tok-type">Integer</span>&gt; net = <span class="tok-kw">new</span> <span class="tok-type">HashMap</span>&lt;&gt;();
+        <span class="tok-kw">for</span> (<span class="tok-type">int</span>[] t : transactions) { <span class="tok-cmt">// t = [from, to, amount]</span>
+            net.merge(t[<span class="tok-num">0</span>], -t[<span class="tok-num">2</span>], <span class="tok-type">Integer</span>::sum);
+            net.merge(t[<span class="tok-num">1</span>], +t[<span class="tok-num">2</span>], <span class="tok-type">Integer</span>::sum);
+        }
+        <span class="tok-type">List</span>&lt;<span class="tok-type">Integer</span>&gt; bal = <span class="tok-kw">new</span> <span class="tok-type">ArrayList</span>&lt;&gt;();
+        <span class="tok-kw">for</span> (<span class="tok-type">int</span> v : net.values()) <span class="tok-kw">if</span> (v != <span class="tok-num">0</span>) bal.add(v);
+        <span class="tok-kw">return</span> dfs(<span class="tok-num">0</span>, bal);
+    }
+    <span class="tok-kw">private</span> <span class="tok-kw">static</span> <span class="tok-type">int</span> dfs(<span class="tok-type">int</span> idx, <span class="tok-type">List</span>&lt;<span class="tok-type">Integer</span>&gt; bal) {
+        <span class="tok-kw">while</span> (idx &lt; bal.size() &amp;&amp; bal.get(idx) == <span class="tok-num">0</span>) idx++;
+        <span class="tok-kw">if</span> (idx == bal.size()) <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+        <span class="tok-type">int</span> cur = bal.get(idx), minTxns = <span class="tok-type">Integer</span>.MAX_VALUE;
+        <span class="tok-type">Set</span>&lt;<span class="tok-type">Integer</span>&gt; tried = <span class="tok-kw">new</span> <span class="tok-type">HashSet</span>&lt;&gt;(); <span class="tok-cmt">// Prune identical debt amounts at same depth</span>
+        <span class="tok-kw">for</span> (<span class="tok-type">int</span> i = idx + <span class="tok-num">1</span>; i &lt; bal.size(); i++) {
+            <span class="tok-type">int</span> nextVal = bal.get(i);
+            <span class="tok-kw">if</span> ((<span class="tok-type">long</span>) cur * nextVal &lt; <span class="tok-num">0</span> &amp;&amp; tried.add(nextVal)) {
+                bal.set(i, nextVal + cur); <span class="tok-cmt">// Settle idx cleanly into i</span>
+                minTxns = Math.min(minTxns, <span class="tok-num">1</span> + dfs(idx + <span class="tok-num">1</span>, bal));
+                bal.set(i, nextVal);       <span class="tok-cmt">// Backtrack</span>
+                <span class="tok-kw">if</span> (cur + nextVal == <span class="tok-num">0</span>) <span class="tok-kw">break</span>; <span class="tok-cmt">// Exact opposite cancellation is always optimal!</span>
+            }
+        }
+        <span class="tok-kw">return</span> minTxns;
+    }
+}
+
+<span class="tok-cmt">// === 5. COMPOSITE IN-MEMORY FILE SYSTEM ===</span>
+<span class="tok-kw">class</span> InMemoryFileSystem {
+    <span class="tok-kw">private</span> <span class="tok-kw">static</span> <span class="tok-kw">class</span> Node {
+        <span class="tok-type">boolean</span> isFile; StringBuilder content = <span class="tok-kw">new</span> StringBuilder();
+        <span class="tok-type">TreeMap</span>&lt;<span class="tok-type">String</span>, Node&gt; children = <span class="tok-kw">new</span> <span class="tok-type">TreeMap</span>&lt;&gt;();
+    }
+    <span class="tok-kw">private</span> <span class="tok-kw">final</span> Node root = <span class="tok-kw">new</span> Node();
+
+    <span class="tok-kw">public</span> <span class="tok-kw">void</span> mkdir(<span class="tok-type">String</span> path) { traverse(path, true, false); }
+    <span class="tok-kw">public</span> <span class="tok-kw">void</span> addContentToFile(<span class="tok-type">String</span> path, <span class="tok-type">String</span> data) { traverse(path, true, true).content.append(data); }
+    <span class="tok-kw">public</span> <span class="tok-type">String</span> readContent(<span class="tok-type">String</span> path) { <span class="tok-kw">return</span> traverse(path, false, false).content.toString(); }
+    <span class="tok-kw">public</span> <span class="tok-type">List</span>&lt;<span class="tok-type">String</span>&gt; ls(<span class="tok-type">String</span> path) {
+        Node n = traverse(path, false, false);
+        <span class="tok-kw">if</span> (n.isFile) {
+            <span class="tok-type">String</span>[] parts = path.split(<span class="tok-str">&quot;/&quot;</span>);
+            <span class="tok-kw">return</span> <span class="tok-type">List</span>.of(parts[parts.length - <span class="tok-num">1</span>]);
+        }
+        <span class="tok-kw">return</span> <span class="tok-kw">new</span> <span class="tok-type">ArrayList</span>&lt;&gt;(n.children.keySet());
+    }
+    <span class="tok-kw">private</span> Node traverse(<span class="tok-type">String</span> path, <span class="tok-type">boolean</span> createMissing, <span class="tok-type">boolean</span> markFile) {
+        Node cur = root;
+        <span class="tok-kw">if</span> (!path.equals(<span class="tok-str">&quot;/&quot;</span>)) {
+            <span class="tok-kw">for</span> (<span class="tok-type">String</span> p : path.substring(<span class="tok-num">1</span>).split(<span class="tok-str">&quot;/&quot;</span>)) {
+                cur = createMissing ? cur.children.computeIfAbsent(p, k -&gt; <span class="tok-kw">new</span> Node()) : cur.children.get(p);
+                <span class="tok-kw">if</span> (cur == null) <span class="tok-kw">throw</span> <span class="tok-kw">new</span> IllegalArgumentException(<span class="tok-str">&quot;Missing path: &quot;</span> + path);
+            }
+        }
+        <span class="tok-kw">if</span> (markFile) cur.isFile = true;
+        <span class="tok-kw">return</span> cur;
+    }
+}</code></pre></div></div><div class="table-wrap"><table><thead><tr><th>Rate Limiter Algorithm</th><th>Burst Handling</th><th>Memory per User</th><th>Pros &amp; Trade-offs</th></tr></thead><tbody><tr><td><strong>Token Bucket</strong></td><td>Allows controlled burst up to <code>capacity</code></td><td><code>O(1)</code> (2 numbers)</td><td>Best general API gateway choice; zero idle timer threads</td></tr><tr><td><strong>Leaky Bucket</strong></td><td>Smooths output to constant fixed pace</td><td><code>O(capacity)</code> queue</td><td>Great for protecting fragile downstream DBs from bursts</td></tr><tr><td><strong>Fixed Window Counter</strong></td><td><strong>2&times; burst bug</strong> at window edges</td><td><code>O(1)</code></td><td>Simplest counter, inaccurate across minute boundaries</td></tr><tr><td><strong>Sliding Window Log</strong></td><td>Exact timestamp enforcement (0 boundary bug)</td><td><code>O(maxReqs)</code> Deque</td><td>Strict accuracy, higher RAM under huge limits</td></tr></tbody></table></div><blockquote class="callout-warn"><span class="callout-label">Common Traps — LFU, Token Bucket &amp;amp; Splitwise Simplifier</span><ul><li><strong>LFU <code>minFreq</code> Bug:</strong> On <code>put()</code> of a brand-new key, ALWAYS set <code>minFreq = 1</code>—and inside <code>bumpFreq()</code>, increment <code>minFreq++</code> <em>only</em> when <code>n.freq == minFreq</code> AND that bucket just became empty!</li><li><strong>Token Bucket Float Precision:</strong> Compute elapsed seconds via <code>System.nanoTime()</code> (monotonic clock!) instead of <code>System.currentTimeMillis()</code> (which can jump backward during NTP clock syncs!).</li><li><strong>Splitwise Complexity Reality:</strong> Exact minimum-transactions debt simplification is NP-Complete in general; state that openly to the interviewer, optimize via <code>net == 0</code> removal + exact-pair match + greedy/DFS pruning, and mention it runs instantaneously for typical friend groups (<code>N &le; 15</code>).</li></ul></blockquote><h3 id="lld-17-interview-qa">Topic 17 Interview Questions<a class="heading-anchor" href="#lld-17-interview-qa" aria-label="Link to section">#</a></h3><details class="qa-card"><summary id="lld17-iq-1"><span><span class="qa-tag">Conceptual</span>How do you scale a single-lock <code>LRUCache</code> when 64 threads read cached hot keys at 500k QPS?</span></summary><div class="qa-card-body"><p>Because even <code>get()</code> mutates doubly-linked-list pointers in LRU, a single <code>synchronized</code> or <code>ReentrantReadWriteLock</code> becomes a serial bottleneck under extreme QPS. Fix this via <strong>Lock Striping / Sharded Cache</strong> (partition keys by <code>hash(key) % 64</code> across 64 independent <code>LRUCache</code> shards so disjoint keys never contend!) or batched probabilistic/ring-buffer promotion (like Caffeine's <code>Window-TinyLFU</code>!).</p></div></details><details class="qa-card"><summary id="lld17-iq-2"><span><span class="qa-tag qa-tag-scenario">Scenario</span>Why does a lazy <code>TokenBucketRateLimiter</code> beat spawning a <code>ScheduledExecutorService</code> adding tokens every second across 2 million users?</span></summary><div class="qa-card-body"><p>A background thread iterating 2 million user buckets every 100ms burns massive CPU and locks inactive users needlessly. Lazy mathematical refill (<code>elapsed * rate</code>) stores zero background jobs and consumes <code>O(1)</code> time strictly for active users sending traffic!</p></div></details><details class="qa-card"><summary id="lld17-iq-3"><span><span class="qa-tag qa-tag-trap">Follow-up Trap</span>In <code>Splitwise</code>, why does simplifying <code>A owes B $10</code> and <code>B owes C $10</code> directly into <code>A pays C $10</code> sometimes upset group members if unexplained?</span></summary><div class="qa-card-body"><p>Group simplification cuts total transfers from 2 to 1, yet makes <code>A</code> pay <code>C</code> (whom <code>A</code> never borrowed from directly!). Real Splitwise makes debt simplification a <strong>Group-level opt-in Strategy (<code>SimplifyDebtsStrategy</code>)</strong> rather than forcing it unconditionally across unrelated personal expenses.</p></div></details><details class="qa-card"><summary id="lld17-iq-4"><span><span class="qa-tag qa-tag-company">Company / Advanced</span>Why do LRU Caches struggle under a one-time full table scan (<code>100k</code> cold keys), and how does <code>LFU</code> or <code>W-TinyLFU</code> solve scan pollution?</span></summary><div class="qa-card-body"><p>A sequential scan flushes every hot item out of a pure LRU cache in one pass! <code>LFU</code> retains high-frequency hot items (<code>freq = 500</code>) ahead of one-hit scan keys (<code>freq = 1</code>). Production caches like Caffeine go further with <strong>W-TinyLFU</strong>, using a tiny admission window + Count-Min Sketch frequency filter so stale historical items don't permanently hog LFU slots either!</p></div></details><div class="quick-revision-box"><h4 id="rev-lld-17">📝 Quick Revision Notes &amp; Key Takeaways<a class="heading-anchor" href="#rev-lld-17" aria-label="Link to section">#</a></h4><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem">Fast Memory Checklist:</p><ul style="margin:0 0 12px"><li><strong>LRU:</strong> <code>HashMap&lt;K, Node&gt;</code> + Dummy-Sentinel DLL (<code>O(1)</code>).</li><li><strong>LFU:</strong> <code>keyMap</code> + <code>Map&lt;Freq, DLL&gt;</code> + <code>minFreq</code> (<code>O(1)</code> with LRU tie-break).</li><li><strong>Rate Limiter:</strong> Monotonic <code>System.nanoTime()</code> lazy Token Bucket vs <code>Deque</code> Sliding Window Log.</li><li><strong>Splitwise Simplifier:</strong> Net balances &rarr; strip 0s &rarr; pruned DFS backtracking.</li><li><strong>FileSystem:</strong> Composite <code>Node</code> with <code>TreeMap</code> children.</li></ul><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem;color:var(--success)">Critical Interview Takeaways:</p><ul style="margin:0"><li>Always use <code>System.nanoTime()</code> (monotonic!) rather than wall-clock <code>currentTimeMillis()</code> in rate limiters!</li><li>Separate <code>Storage</code> from <code>EvictionPolicy</code> Strategy in Cache interviews.</li></ul></div><section class="topic-mcq-section" id="mcqs-topic-lld-17" data-mcq-topic="lld-17" data-mcq-title="17. LRU/LFU Cache, Rate Limiter &amp; Splitwise Simplifier"></section><hr><h2 id="lld-18-scheduler-inmemdb-uber-and-more" class="topic-banner">18. Delay Task Scheduler, Indexed In-Memory DB &amp; 6 More Advanced LLD Blueprints<a class="heading-anchor" href="#lld-18-scheduler-inmemdb-uber-and-more" aria-label="Link to section">#</a></h2><div class="topic-prereq-bar"><p><strong>Why this matters:</strong> Task Schedulers, In-Memory Databases, Ride Sharing (Uber), Messaging (WhatsApp), Amazon Locker, Cricbuzz, Inventory Mgmt, and Payment Gateway Routers represent the full breadth of Level-3 machine coding and SDE-2 design rounds. <strong>How it works:</strong> Condition-signaled min-heaps eliminate busy-wait polling; secondary inverted hash maps accelerate <code>WHERE</code> queries from <code>O(N)</code> to <code>O(1)</code>; idempotency caches and circuit breakers keep payment flows resilient. <strong>When to apply:</strong> Whenever asked to design an engine, stateful marketplace, or infrastructure library.</p><div class="topic-prereq-list"><span class="prereq-pill">Prereq: 11. HashMap & TreeMap</span><span class="prereq-pill">Prereq: 12. ReentrantLock & Condition</span></div></div><figure class="visual-figure"><img src="../assets/diagrams/lld/18-task-scheduler-inmemdb-lld.svg" alt="Diagram 9.4 — Advanced LLD Internals: Condition-Signaled Scheduler &amp; Indexed In-Mem Table" loading="lazy"><figcaption>Diagram 9.4 — Advanced LLD Internals: Condition-Signaled Scheduler &amp; Indexed In-Mem Table</figcaption></figure><div class="complexity-row"><span class="metric-pill">Scheduler Wait: O(log N) Heap + Zero Spin</span><span class="metric-pill">In-Mem DB Indexed WHERE: O(1)</span><span class="metric-pill">Payment Router: Idempotency + Circuit Breaker</span></div><h3 id="lld-18-scheduler-and-inmemdb">18.1 Condition-Signaled Delay Task Scheduler &amp; Indexed In-Memory Database<a class="heading-anchor" href="#lld-18-scheduler-and-inmemdb" aria-label="Link to section">#</a></h3><ul class="def-list"><li><strong>In-Memory Task Scheduler (<code>OneTime</code> + <code>Recurring</code>):</strong> Store <code>ScheduledJob(Runnable task, long runAtNanos, long intervalNanos)</code> inside a Min-Heap <code>PriorityQueue</code> ordered by <code>runAtNanos</code> guarded by a single <code>ReentrantLock</code> + <code>Condition wakeUp</code>. The dispatcher loop checks <code>pq.peek()</code>: if empty, <code>wakeUp.await()</code>; if earliest job is in the future, <code>wakeUp.awaitNanos(job.runAtNanos - now)</code>; when due, pop and submit to an <code>ExecutorService</code> worker pool (never run user jobs synchronously on the scheduler thread!). If <code>schedule(...)</code> inserts an earlier job, <code>wakeUp.signal()</code> wakes the thread immediately—zero <code>Thread.sleep(10)</code> polling jitter or CPU burn!</li><li><strong>Indexed In-Memory Relational Database:</strong> <code>Database</code> &rarr; `Table(Map&lt;String, ColumnType&gt; schema, Map&lt;Integer, Map&lt;String, Object&gt;&gt; rows, Map&lt;String, Map&lt;Object, Set&lt;Integer&gt;&gt;&gt; indexes)<code>. Supports </code>createIndex(col)<code> (backfills existing rows), </code>insert(row)<code> (checks </code>NOT NULL<code> / column types + updates all secondary hash indexes atomically), </code>selectWhere(col, val)<code> (hits index in </code>O(1)<code> vs </code>O(N)<code> scan!), and </code>deleteById(id)` (cleans secondary index entries!).</li></ul><div class="worked-card"><h4 id="worked-scheduler-inmemdb">Worked Java Implementations: Condition-Signaled Delay Task Scheduler &amp; Indexed In-Memory DB<a class="heading-anchor" href="#worked-scheduler-inmemdb" aria-label="Link to section">#</a></h4><div class="code-wrap"><div class="code-toolbar"><span>JAVA</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-kw">import</span> java.util.*;
+<span class="tok-kw">import</span> java.util.concurrent.*;
+<span class="tok-kw">import</span> java.util.concurrent.locks.*;
+
+<span class="tok-cmt">// === 1. CONDITION-SIGNALED DELAY TASK SCHEDULER (ZERO BUSY POLLING!) ===</span>
+<span class="tok-kw">class</span> TaskScheduler {
+    <span class="tok-kw">private</span> <span class="tok-kw">static</span> <span class="tok-kw">class</span> Job <span class="tok-kw">implements</span> Comparable&lt;Job&gt; {
+        <span class="tok-kw">final</span> <span class="tok-type">Runnable</span> task;
+        <span class="tok-type">long</span> nextRunNanos;
+        <span class="tok-kw">final</span> <span class="tok-type">long</span> periodNanos; <span class="tok-cmt">// 0 for one-shot, &gt; 0 for fixed-rate recurring</span>
+        Job(<span class="tok-type">Runnable</span> task, <span class="tok-type">long</span> nextRunNanos, <span class="tok-type">long</span> periodNanos) {
+            <span class="tok-kw">this</span>.task = task; <span class="tok-kw">this</span>.nextRunNanos = nextRunNanos; <span class="tok-kw">this</span>.periodNanos = periodNanos;
+        }
+        <span class="tok-kw">public</span> <span class="tok-type">int</span> compareTo(Job o) { <span class="tok-kw">return</span> <span class="tok-type">Long</span>.compare(<span class="tok-kw">this</span>.nextRunNanos, o.nextRunNanos); }
+    }
+
+    <span class="tok-kw">private</span> <span class="tok-kw">final</span> <span class="tok-type">PriorityQueue</span>&lt;Job&gt; pq = <span class="tok-kw">new</span> <span class="tok-type">PriorityQueue</span>&lt;&gt;();
+    <span class="tok-kw">private</span> <span class="tok-kw">final</span> <span class="tok-type">ReentrantLock</span> lock = <span class="tok-kw">new</span> <span class="tok-type">ReentrantLock</span>();
+    <span class="tok-kw">private</span> <span class="tok-kw">final</span> Condition wakeUp = lock.newCondition();
+    <span class="tok-kw">private</span> <span class="tok-kw">final</span> <span class="tok-type">ExecutorService</span> workers;
+    <span class="tok-kw">private</span> <span class="tok-kw">volatile</span> <span class="tok-type">boolean</span> running = true;
+
+    <span class="tok-kw">public</span> TaskScheduler(<span class="tok-type">int</span> workerCount) {
+        <span class="tok-kw">this</span>.workers = Executors.newFixedThreadPool(workerCount);
+        Thread dispatcher = <span class="tok-kw">new</span> Thread(<span class="tok-kw">this</span>::dispatchLoop, <span class="tok-str">&quot;scheduler-dispatcher&quot;</span>);
+        dispatcher.start();
+    }
+
+    <span class="tok-kw">public</span> <span class="tok-kw">void</span> scheduleAfter(<span class="tok-type">Runnable</span> task, <span class="tok-type">long</span> delayMs) {
+        enqueue(<span class="tok-kw">new</span> Job(task, System.nanoTime() + TimeUnit.MILLISECONDS.toNanos(delayMs), <span class="tok-num">0</span>));
+    }
+    <span class="tok-kw">public</span> <span class="tok-kw">void</span> scheduleAtFixedRate(<span class="tok-type">Runnable</span> task, <span class="tok-type">long</span> initialDelayMs, <span class="tok-type">long</span> periodMs) {
+        enqueue(<span class="tok-kw">new</span> Job(task, System.nanoTime() + TimeUnit.MILLISECONDS.toNanos(initialDelayMs),
+                TimeUnit.MILLISECONDS.toNanos(periodMs)));
+    }
+    <span class="tok-kw">private</span> <span class="tok-kw">void</span> enqueue(Job job) {
+        lock.lock();
+        <span class="tok-kw">try</span> {
+            pq.offer(job);
+            <span class="tok-kw">if</span> (pq.peek() == job) wakeUp.signal(); <span class="tok-cmt">// Earlier deadline arrived -&gt; wake immediately!</span>
+        } <span class="tok-kw">finally</span> { lock.unlock(); }
+    }
+    <span class="tok-kw">private</span> <span class="tok-kw">void</span> dispatchLoop() {
+        <span class="tok-kw">while</span> (running) {
+            lock.lock();
+            <span class="tok-kw">try</span> {
+                <span class="tok-kw">while</span> (running &amp;&amp; pq.isEmpty()) wakeUp.<span class="tok-kw">await</span>();
+                <span class="tok-kw">if</span> (!running) <span class="tok-kw">break</span>;
+                Job top = pq.peek();
+                <span class="tok-type">long</span> waitNs = top.nextRunNanos - System.nanoTime();
+                <span class="tok-kw">if</span> (waitNs &gt; <span class="tok-num">0</span>) {
+                    wakeUp.awaitNanos(waitNs); <span class="tok-cmt">// Sleep exactly until earliest due job!</span>
+                } <span class="tok-kw">else</span> {
+                    pq.poll();
+                    <span class="tok-kw">if</span> (top.periodNanos &gt; <span class="tok-num">0</span>) { <span class="tok-cmt">// Reschedule fixed-rate next occurrence</span>
+                        top.nextRunNanos += top.periodNanos;
+                        pq.offer(top);
+                    }
+                    workers.submit(top.task); <span class="tok-cmt">// Execute asynchronously on worker pool!</span>
+                }
+            } <span class="tok-kw">catch</span> (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            } <span class="tok-kw">finally</span> { lock.unlock(); }
+        }
+    }
+    <span class="tok-kw">public</span> <span class="tok-kw">void</span> shutdown() {
+        running = false;
+        lock.lock(); <span class="tok-kw">try</span> { wakeUp.signalAll(); } <span class="tok-kw">finally</span> { lock.unlock(); }
+        workers.shutdown();
+    }
+}
+
+<span class="tok-cmt">// === 2. INDEXED IN-MEMORY RELATIONAL TABLE ===</span>
+<span class="tok-kw">class</span> InMemoryTable {
+    <span class="tok-kw">private</span> <span class="tok-type">int</span> seqId = <span class="tok-num">1</span>;
+    <span class="tok-kw">private</span> <span class="tok-kw">final</span> <span class="tok-type">Map</span>&lt;<span class="tok-type">String</span>, Class&lt;?&gt;&gt; schema;
+    <span class="tok-kw">private</span> <span class="tok-kw">final</span> <span class="tok-type">Map</span>&lt;<span class="tok-type">Integer</span>, <span class="tok-type">Map</span>&lt;<span class="tok-type">String</span>, <span class="tok-type">Object</span>&gt;&gt; rows = <span class="tok-kw">new</span> LinkedHashMap&lt;&gt;();
+    <span class="tok-kw">private</span> <span class="tok-kw">final</span> <span class="tok-type">Map</span>&lt;<span class="tok-type">String</span>, <span class="tok-type">Map</span>&lt;<span class="tok-type">Object</span>, <span class="tok-type">Set</span>&lt;<span class="tok-type">Integer</span>&gt;&gt;&gt; indexes = <span class="tok-kw">new</span> <span class="tok-type">HashMap</span>&lt;&gt;();
+
+    <span class="tok-kw">public</span> InMemoryTable(<span class="tok-type">Map</span>&lt;<span class="tok-type">String</span>, Class&lt;?&gt;&gt; schema) { <span class="tok-kw">this</span>.schema = <span class="tok-type">Map</span>.copyOf(schema); }
+
+    <span class="tok-kw">public</span> <span class="tok-kw">synchronized</span> <span class="tok-kw">void</span> createIndex(<span class="tok-type">String</span> col) {
+        <span class="tok-type">Map</span>&lt;<span class="tok-type">Object</span>, <span class="tok-type">Set</span>&lt;<span class="tok-type">Integer</span>&gt;&gt; idx = <span class="tok-kw">new</span> <span class="tok-type">HashMap</span>&lt;&gt;();
+        <span class="tok-kw">for</span> (var entry : rows.entrySet()) {
+            <span class="tok-type">Object</span> val = entry.getValue().get(col);
+            idx.computeIfAbsent(val, k -&gt; <span class="tok-kw">new</span> <span class="tok-type">HashSet</span>&lt;&gt;()).add(entry.getKey());
+        }
+        indexes.put(col, idx);
+    }
+
+    <span class="tok-kw">public</span> <span class="tok-kw">synchronized</span> <span class="tok-type">int</span> insert(<span class="tok-type">Map</span>&lt;<span class="tok-type">String</span>, <span class="tok-type">Object</span>&gt; row) {
+        <span class="tok-kw">for</span> (var col : schema.entrySet()) {
+            <span class="tok-type">Object</span> val = row.get(col.getKey());
+            <span class="tok-kw">if</span> (val == null || !col.getValue().isInstance(val))
+                <span class="tok-kw">throw</span> <span class="tok-kw">new</span> IllegalArgumentException(<span class="tok-str">&quot;Schema violation on column: &quot;</span> + col.getKey());
+        }
+        <span class="tok-type">int</span> id = seqId++;
+        <span class="tok-type">Map</span>&lt;<span class="tok-type">String</span>, <span class="tok-type">Object</span>&gt; copy = <span class="tok-kw">new</span> <span class="tok-type">HashMap</span>&lt;&gt;(row);
+        copy.put(<span class="tok-str">&quot;_id&quot;</span>, id);
+        rows.put(id, copy);
+        <span class="tok-kw">for</span> (var idx : indexes.entrySet()) {
+            idx.getValue().computeIfAbsent(copy.get(idx.getKey()), k -&gt; <span class="tok-kw">new</span> <span class="tok-type">HashSet</span>&lt;&gt;()).add(id);
+        }
+        <span class="tok-kw">return</span> id;
+    }
+
+    <span class="tok-kw">public</span> <span class="tok-kw">synchronized</span> <span class="tok-type">List</span>&lt;<span class="tok-type">Map</span>&lt;<span class="tok-type">String</span>, <span class="tok-type">Object</span>&gt;&gt; selectWhere(<span class="tok-type">String</span> col, <span class="tok-type">Object</span> val) {
+        <span class="tok-kw">if</span> (indexes.containsKey(col)) { <span class="tok-cmt">// O(1) Index Hit!</span>
+            <span class="tok-type">Set</span>&lt;<span class="tok-type">Integer</span>&gt; ids = indexes.get(col).getOrDefault(val, <span class="tok-type">Set</span>.of());
+            <span class="tok-type">List</span>&lt;<span class="tok-type">Map</span>&lt;<span class="tok-type">String</span>, <span class="tok-type">Object</span>&gt;&gt; res = <span class="tok-kw">new</span> <span class="tok-type">ArrayList</span>&lt;&gt;();
+            <span class="tok-kw">for</span> (<span class="tok-type">int</span> id : ids) res.add(rows.get(id));
+            <span class="tok-kw">return</span> res;
+        }
+        <span class="tok-type">List</span>&lt;<span class="tok-type">Map</span>&lt;<span class="tok-type">String</span>, <span class="tok-type">Object</span>&gt;&gt; res = <span class="tok-kw">new</span> <span class="tok-type">ArrayList</span>&lt;&gt;(); <span class="tok-cmt">// O(N) Full Scan fallback</span>
+        <span class="tok-kw">for</span> (var row : rows.values()) <span class="tok-kw">if</span> (Objects.equals(row.get(col), val)) res.add(row);
+        <span class="tok-kw">return</span> res;
+    }
+}</code></pre></div></div><h3 id="lld-18-six-blueprints">18.2 Six Additional Advanced LLD Blueprints (Uber, WhatsApp, Locker, Cricbuzz, Inventory, Payment Gateway)<a class="heading-anchor" href="#lld-18-six-blueprints" aria-label="Link to section">#</a></h3><div class="table-wrap"><table><thead><tr><th>Problem</th><th>Core Entities</th><th>Patterns &amp; Data Structures</th><th>Critical Concurrency / Fault-Tolerance Edge</th></tr></thead><tbody><tr><td><strong>19. Ride Sharing (Uber)</strong></td><td><code>Rider</code>, <code>Driver</code>, <code>Location</code>, <code>Trip</code>, <code>FareReceipt</code></td><td><strong>Strategy</strong> (<code>DriverMatching</code> + <code>SurgePricing</code>), <strong>State</strong> (<code>REQUESTED &rarr; ASSIGNED &rarr; STARTED &rarr; COMPLETED</code>), <strong>Observer</strong></td><td>Atomic <code>driver.tryAssign()</code> CAS prevents assigning 2 trips simultaneously; spatial grid cell lookup.</td></tr><tr><td><strong>20. Messaging (WhatsApp)</strong></td><td><code>User</code>, <code>Chat</code> (<code>Direct</code> vs <code>Group</code>), <code>Message</code>, <code>Receipt</code></td><td><strong>Mediator</strong> (<code>GroupChat</code>), <strong>Observer</strong> (Push &amp; Presence), <strong>State</strong> (<code>SENT &rarr; DELIVERED &rarr; READ</code>)</td><td>Per-chat monotonic <code>seqId</code> ordering + offline message queue sync on reconnect.</td></tr><tr><td><strong>21. Amazon Locker</strong></td><td><code>LockerHub</code>, <code>Compartment(S/M/L)</code>, <code>Parcel</code>, <code>OtpToken</code></td><td><strong>Strategy</strong> (<code>BestFitCompartment</code>), per-size free <code>ArrayDeque</code>, <strong>State</strong></td><td>Smallest sufficient fit (<code>SMALL</code> parcel skips <code>LARGE</code> locker if <code>SMALL</code> free!) + OTP TTL expiry &amp; return.</td></tr><tr><td><strong>23. Cricbuzz Scoreboard</strong></td><td><code>Match</code>, <code>Innings</code>, <code>Over</code>, <code>BallEvent</code>, <code>PlayerStats</code></td><td><strong>Observer</strong> (<code>BattingCard</code>, <code>BowlingCard</code>, <code>Commentary</code>, <code>RunRateProjection</code>), <strong>State</strong></td><td>Immutable <code>BallEvent</code> broadcast; extras (<code>WIDE</code>/<code>NO_BALL</code>) don't increment legal balls-in-over count!</td></tr><tr><td><strong>24. Inventory &amp; Warehouse</strong></td><td><code>Warehouse</code>, <code>SkuInventory(avail, reserved)</code>, <code>Shipment</code></td><td><strong>Strategy</strong> (<code>NearestWarehouse</code> / <code>SplitOrder</code>), <strong>Observer</strong> (Low-stock alert)</td><td>Atomic <code>avail -= qty; reserved += qty;</code> under per-SKU lock + TTL reservation release on timeout.</td></tr><tr><td><strong>25. Payment Gateway Router</strong></td><td><code>PaymentReq</code>, <code>PspAdapter</code>, <code>Transaction</code>, <code>CircuitState</code></td><td><strong>Adapter</strong> (<code>Stripe</code>, <code>Razorpay</code>), <strong>Strategy</strong> (<code>RoutingPolicy</code>), <strong>State</strong> (Circuit Breaker)</td><td>Mandatory <strong>Idempotency-Key</strong> cache prevents double charging on mobile retries + Circuit Breaker failover!</td></tr></tbody></table></div><blockquote class="callout-warn"><span class="callout-label">Common Traps on Scheduler, In-Mem DB &amp;amp; Payment Gateway</span><ul><li><strong>Scheduler Thread Blocking Trap:</strong> Never run <code>top.task.run()</code> directly inside the dispatcher thread! A slow 5-second task would stall all other scheduled jobs—always submit to a separate <code>ExecutorService</code> worker pool!</li><li><strong>Payment Retry Double-Charge Bug:</strong> Mobile networks routinely retry timed-out POST <code>/pay</code> requests. Without an <code>Idempotency-Key</code> store returning the cached original result atomically, retries debit a user's card multiple times!</li><li><strong>In-Memory DB Delete Leak:</strong> Deleting a row without removing its <code>rowId</code> from secondary hash indexes causes stale ghost IDs and <code>NullPointerException</code>s on subsequent <code>selectWhere()</code> calls.</li></ul></blockquote><h3 id="lld-18-interview-qa">Topic 18 Interview Questions<a class="heading-anchor" href="#lld-18-interview-qa" aria-label="Link to section">#</a></h3><details class="qa-card"><summary id="lld18-iq-1"><span><span class="qa-tag">Conceptual</span>In your <code>TaskScheduler</code>, explain why <code>pq.peek() == job</code> triggers <code>wakeUp.signal()</code>, and what happens if you forget <code>signal()</code>?</span></summary><div class="qa-card-body"><p>Suppose the dispatcher thread went to sleep via <code>wakeUp.awaitNanos(60_minutes)</code> because the earliest task was due in 1 hour. Five seconds later, another caller schedules an urgent task due in <code>2 seconds</code>! If <code>enqueue()</code> doesn't check <code>pq.peek() == job</code> and call <code>wakeUp.signal()</code>, the dispatcher stays asleep for the full 60 minutes and misses the 2-second job completely!</p></div></details><details class="qa-card"><summary id="lld18-iq-2"><span><span class="qa-tag qa-tag-scenario">Scenario</span>In a Payment Gateway Router, Razorpay starts returning 500 errors on 60% of requests. How does a Circuit Breaker + Routing Strategy handle this automatically?</span></summary><div class="qa-card-body"><p>Track sliding success/failure rates per PSP inside a <strong>Circuit Breaker</strong> (<code>CLOSED &rarr; OPEN &rarr; HALF_OPEN</code>). Once failure rate crosses threshold, trip Razorpay <code>OPEN</code> for a cooldown window (30s) so <code>RoutingStrategy</code> immediately routes traffic to backup <code>StripeAdapter</code> without piling latency, then probe periodically in <code>HALF_OPEN</code> before restoring Razorpay!</p></div></details><details class="qa-card"><summary id="lld18-iq-3"><span><span class="qa-tag qa-tag-trap">Follow-up Trap</span>Compare Fixed-Rate (<code>scheduleAtFixedRate</code>) vs. Fixed-Delay (<code>scheduleWithFixedDelay</code>) scheduling in <code>TaskScheduler</code>.</span></summary><div class="qa-card-body"><p><strong>Fixed-Rate</strong> schedules the next run at <code>previousScheduledTime + period</code> (good for periodic heartbeats/metrics; can pile up if a job runs longer than period). <strong>Fixed-Delay</strong> schedules the next run at <code>actualCompletionTime + delay</code> inside the worker callback (safe for heavy DB cleanup jobs that must never overlap!).</p></div></details><details class="qa-card"><summary id="lld18-iq-4"><span><span class="qa-tag qa-tag-company">Company / Advanced</span>How would you add transaction <code>BEGIN / COMMIT / ROLLBACK</code> isolation to your <code>InMemoryTable</code>?</span></summary><div class="qa-card-body"><p>Maintain a per-transaction write buffer (<code>Map&lt;RowId, UndoEntry&gt;</code> or Optimistic MVCC version map): <code>insert/update/delete</code> inside a transaction log old row snapshots onto an undo stack (or stage changes locally) and acquire row/table locks. On <code>rollback()</code>, replay undo entries in reverse to restore exact state AND secondary indexes cleanly!</p></div></details><div class="quick-revision-box"><h4 id="rev-lld-18">📝 Quick Revision Notes &amp; Key Takeaways<a class="heading-anchor" href="#rev-lld-18" aria-label="Link to section">#</a></h4><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem">Fast Memory Checklist:</p><ul style="margin:0 0 12px"><li><strong>Task Scheduler:</strong> <code>PriorityQueue</code> + <code>ReentrantLock</code> + <code>Condition.awaitNanos</code> + worker <code>ExecutorService</code>.</li><li><strong>In-Mem DB:</strong> Schema validation + <code>Map&lt;Col, Map&lt;Val, Set&lt;Id&gt;&gt;&gt;</code> secondary indexes.</li><li><strong>Payment Router:</strong> PSP Adapters + Routing Strategy + Idempotency-Key + Circuit Breaker.</li><li><strong>Uber / WhatsApp / Locker / Cricbuzz / Inventory:</strong> Atomic CAS claims, Mediator groups, Best-Fit queue, Observer scoreboards, Reserve/Commit stock.</li></ul><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem;color:var(--success)">Critical Interview Takeaways:</p><ul style="margin:0"><li>Always explain <strong>Idempotency-Key</strong> on Payment Gateway and <strong>Condition.signal() on earlier heap head</strong> in Task Scheduler!</li><li>Never execute scheduled tasks directly on the priority-queue dispatcher thread.</li></ul></div><section class="topic-mcq-section" id="mcqs-topic-lld-18" data-mcq-topic="lld-18" data-mcq-title="18. Task Scheduler, In-Memory DB, Uber &amp; Advanced Blueprints"></section>
+      </article>
+      <nav class="pager-nav">
+        <a class="pager-card prev" href="./08-intermediate-lld-case-studies.html"><span class="pager-label">&larr; Previous</span><span class="pager-title">8. Intermediate LLD Case Studies (10)</span></a>
+        <a class="pager-card next" href="./10-architecture-testing-and-roadmap.html"><span class="pager-label">Next &rarr;</span><span class="pager-title">10. Architecture, Testing &amp; Roadmap</span></a>
+      </nav>
+    </main>
+    <aside class="toc-rail">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-list">
+        <li class="toc-h2"><a href="#lld-17-lru-ratelimiter-splitwise-fs">17. O(1) LRU &amp; LFU Cache, Rate Limiters, Splitwise DFS Simplifier &amp; Composite File System</a></li>
+<li class="toc-h3"><a href="#lld-17-lru-lfu-cache">17.1 Generic Thread-Safe O(1) LRU &amp; LFU Cache (EvictionPolicy Strategy)</a></li>
+<li class="toc-h3"><a href="#lld-17-rate-limiter">17.2 Pluggable Rate Limiter (Token Bucket vs. Sliding Window Log)</a></li>
+<li class="toc-h3"><a href="#lld-17-splitwise-simplifier-and-fs">17.3 Splitwise Min-Transfers DFS Simplifier &amp; Composite File System</a></li>
+<li class="toc-h3"><a href="#lld-17-interview-qa">Topic 17 Interview Questions</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-lld-17">📝 Practice MCQs (17)</a></li>
+<li class="toc-h2"><a href="#lld-18-scheduler-inmemdb-uber-and-more">18. Delay Task Scheduler, Indexed In-Memory DB &amp; 6 More Advanced LLD Blueprints</a></li>
+<li class="toc-h3"><a href="#lld-18-scheduler-and-inmemdb">18.1 Condition-Signaled Delay Task Scheduler &amp; Indexed In-Memory Database</a></li>
+<li class="toc-h3"><a href="#lld-18-six-blueprints">18.2 Six Additional Advanced LLD Blueprints (Uber, WhatsApp, Locker, Cricbuzz, Inventory, Payment Gateway)</a></li>
+<li class="toc-h3"><a href="#lld-18-interview-qa">Topic 18 Interview Questions</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-lld-18">📝 Practice MCQs (18)</a></li>
+      </ul>
+    </aside>
+  </div>
+  <script src="../assets/search-index.js"></script>
+  <script src="../assets/data/mcqs-lld.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

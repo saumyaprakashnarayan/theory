@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 6: Greedy Algorithms &amp; Interval / Sweep-Line Patterns | Data Structures &amp; Algorithms | SDE Mastery Book</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-root-prefix="../" data-subject="dsa">
+  <div id="read-progress"></div>
+<header class="topbar">
+  <div class="topbar-left">
+    <button id='menu-toggle' class='icon-btn menu-toggle' type='button'>☰ Menu</button>
+    <a class="brand" href="../index.html">
+      <span class="brand-badge">CS</span>
+      <span>SDE Mastery Book</span>
+    </a>
+    <nav class="topbar-nav">
+      <a class="nav-pill " href="../index.html">All 7 Subjects</a>
+      <a class="nav-pill " href="../dsa/index.html">DSA Index</a>
+      <a class="nav-pill " href="../practice.html?subject=dsa">Practice Bank</a>
+      <a class="nav-pill hide-mobile " href="../diagrams.html?subject=dsa">Visual Diagrams</a>
+      <a class="nav-pill hide-mobile " href="../revision.html">Revision Hub</a>
+    </nav>
+  </div>
+  <div class="topbar-controls">
+    <button id="search-open-btn" class="icon-btn" type="button" title="Quick Search Across All 7 Subjects (Ctrl+K or /)">Search (/)</button>
+    <button id="font-dec" class="icon-btn" type="button" title="Decrease font size">A-</button>
+    <button id="font-inc" class="icon-btn" type="button" title="Increase font size">A+</button>
+    <button id="theme-toggle" class="icon-btn" type="button" title="Switch color mode">☀ Light</button>
+    <button id="focus-toggle" class="icon-btn" type="button" title="Toggle focus reading mode (F)">Focus (F)</button>
+  </div>
+</header>
+<div id="search-modal-backdrop" class="search-modal-backdrop">
+  <div class="search-modal">
+    <div class="search-modal-head">
+      <span>🔎</span>
+      <input id="search-modal-input" class="search-modal-input" type="text" placeholder="Search any topic across OS, CN, DBMS, OOP, LLD, HLD, DSA... (Esc to close)">
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</div>
+  <div class="study-shell">
+    <aside id="sidebar" class="sidebar">
+  <div class="sidebar-section-title">Switch Subject</div>
+  <div class="subject-switcher-pills"><a class="subj-chip " href="../os/index.html" title="Operating Systems">OS</a><a class="subj-chip " href="../cn/index.html" title="Computer Networks">CN</a><a class="subj-chip " href="../dbms/index.html" title="Database Management Systems">DBMS</a><a class="subj-chip " href="../oop/index.html" title="Object-Oriented Programming">OOP</a><a class="subj-chip " href="../lld/index.html" title="Low-Level Design">LLD</a><a class="subj-chip " href="../hld/index.html" title="High-Level System Design">HLD</a><a class="subj-chip active" href="../dsa/index.html" title="Data Structures &amp; Algorithms">DSA</a></div>
+  <div class="sidebar-section-title">DSA Navigation</div>
+  <a class="sidebar-link" href="../index.html"><span>📚 All 7 Subjects Home</span></a>
+  <a class="sidebar-link" href="./index.html"><span>📖 DSA Subject &amp; Topic Index</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=dsa#mcqs-section"><span>📝 DSA MCQs</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=dsa#interview-section"><span>💬 DSA Interview Qs</span></a>
+  <a class="sidebar-link" href="../diagrams.html?subject=dsa"><span>🎨 DSA Visual Diagrams</span></a>
+  <div class="sidebar-section-title">Chapters (1–10)</div>
+  <a class="sidebar-link " href="./01-complexity-arrays-and-strings.html"><span>1. Complexity, Arrays &amp; Strings</span><span class="done-dot" data-phase-dot="dsa:1"></span></a><a class="sidebar-link " href="./02-binary-search-and-sorting.html"><span>2. Binary Search &amp; Sorting</span><span class="done-dot" data-phase-dot="dsa:2"></span></a><a class="sidebar-link " href="./03-linked-lists-stacks-and-queues.html"><span>3. Linked Lists, Stacks &amp; Queues</span><span class="done-dot" data-phase-dot="dsa:3"></span></a><a class="sidebar-link " href="./04-hashing-recursion-and-backtracking.html"><span>4. Hashing, Recursion &amp; Backtracking</span><span class="done-dot" data-phase-dot="dsa:4"></span></a><a class="sidebar-link " href="./05-trees-bst-and-heaps.html"><span>5. Trees, BST &amp; Heaps</span><span class="done-dot" data-phase-dot="dsa:5"></span></a><a class="sidebar-link active" href="./06-greedy-and-intervals.html"><span>6. Greedy &amp; Intervals</span><span class="done-dot" data-phase-dot="dsa:6"></span></a><a class="sidebar-link " href="./07-graphs-and-shortest-paths.html"><span>7. Graphs, Dijkstra, MST &amp; DSU</span><span class="done-dot" data-phase-dot="dsa:7"></span></a><a class="sidebar-link " href="./08-dynamic-programming.html"><span>8. Dynamic Programming Patterns</span><span class="done-dot" data-phase-dot="dsa:8"></span></a><a class="sidebar-link " href="./09-tries-bits-advanced-ds-and-math.html"><span>9. Tries, Range Trees, Bits &amp; Math</span><span class="done-dot" data-phase-dot="dsa:9"></span></a><a class="sidebar-link " href="./10-dsa-patterns-java-cheatsheet-and-roadmap.html"><span>10. 20 Patterns, Java &amp; 12-Week Plan</span><span class="done-dot" data-phase-dot="dsa:10"></span></a>
+</aside>
+    <main class="doc-main">
+      <div class="doc-header-bar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <a class="nav-pill" href="./index.html">&larr; DSA Index</a>
+          <span class="badge badge-vhigh">Priority: P0 — Must Know</span>
+          <a class="nav-pill" href="../practice.html?subject=dsa&amp;phase=dsa:6#mcqs-section">Practice Ch.6 Qs &rarr;</a>
+        </div>
+        <button type="button" class="phase-complete-btn" data-toggle-phase="dsa:6">○ Mark Completed</button>
+      </div>
+      <article class="doc-content">
+        <h1 id="chapter-6-greedy-algorithms-interval-sweep-line-patterns">Chapter 6: Greedy Algorithms &amp; Interval / Sweep-Line Patterns</h1>
+<p><strong>Priority:</strong> P0 — Must Know &nbsp;&bull;&nbsp; <strong>Core Goal:</strong> Distinguish problems solved cleanly in O(N log N) Greedy from DP problems and master every canonical Interval sorting trick.</p>
+<hr>
+<h2 id="dsa-12-greedy-algorithms" class="topic-banner">12. Greedy Choice Strategy &amp; Classic Optimization Problems<a class="heading-anchor" href="#dsa-12-greedy-algorithms" aria-label="Link to section">#</a></h2><blockquote class="callout-analogy"><span class="callout-label">💡 Greedy vs. Dynamic Programming Litmus Test</span><p>Greedy works ONLY when committing to the locally optimal choice right now <em>never</em> locks out a better global solution later! Test with Coin Change <code>[1, 3, 4]</code> for <code>target = 6</code>: Greedy grabs <code>4 + 1 + 1</code> (<strong>3 coins</strong>), whereas DP picks <code>3 + 3</code> (<strong>2 coins</strong>)! Use Greedy when Exchange Arguments prove local choice is always safe.</p></blockquote><ul class="def-list"><li><strong>Sort-by-End-Time Interval Exchange (<code>Activity Selection / N Meetings / Non-Overlapping / Balloons</code>):</strong> Pick activities finishing <strong>earliest</strong> (<code>sort by end[i]</code>)—leaving maximum remaining timeline for future meetings! Min Removals = <code>N - maxDisjoint</code>.</li><li><strong>Fractional Knapsack vs. 0/1 Knapsack:</strong> Sorting by <code>value / weight</code> descending is optimal for <em>Fractional</em> (items divisible), whereas indivisible items MUST use 0/1 DP!</li><li><strong>Job Sequencing with Deadlines:</strong> Sort by Profit descending &rarr; place each job in the latest free slot <code>&le; deadline</code> (optimize via DSU parent compression!).</li><li><strong>Array Jump &amp; Circular Tour Classics:</strong> <em>Jump Game I</em> checks <code>if (i &gt; farthest) return false; farthest = max(farthest, i + nums[i])</code>. <em>Jump Game II</em> counts minimum BFS-style level jumps (<code>curEnd = farthest</code> increments <code>jumps++</code>). <em>Gas Station</em> resets <code>start = i + 1; tank = 0</code> whenever <code>tank &lt; 0</code> (guaranteed valid unique start if <code>totalGas &gt;= totalCost</code>!). <em>Candy</em> guarantees rating slope neighbors via 2 passes (L&rarr;R then R&rarr;L <code>max</code>).</li><li><strong>Huffman Coding Tree:</strong> Lossless optimal variable-bit encoding placing frequent chars shallowest—repeatedly extract top-2 lowest-freq nodes from a <strong>Min-Heap</strong>, merge sum back into Heap (<code>O(C log C)</code>).</li></ul><section class="topic-mcq-section" id="mcqs-topic-dsa-12" data-mcq-topic="dsa-12" data-mcq-title="12. Greedy Optimization &amp; Classic Proofs"></section><hr><h2 id="dsa-13-intervals-and-sweep-line" class="topic-banner">13. Interval Merging, Meeting Rooms &amp; Sweep Line Events<a class="heading-anchor" href="#dsa-13-intervals-and-sweep-line" aria-label="Link to section">#</a></h2><ul class="def-list"><li><strong>Canonical Interval Overlap Test:</strong> Sort intervals ascending by <strong><code>start</code></strong>. Two intervals <code>[s1, e1]</code> and <code>[s2, e2]</code> intersect iff <code>s1 &lt;= e2 &amp;&amp; e1 &gt;= s2</code> (use strict <code>&lt;</code> if touching endpoints <code>[1,5]</code> &amp; <code>[5,8]</code> do NOT conflict, e.g., Meeting Rooms!).</li><li><strong>Merge Overlapping Intervals:</strong> Sort by <code>start</code>; push first to output; for each next <code>[s, e]</code>, if <code>s &le; last[1]</code> merge <code>last[1] = max(last[1], e)</code>, else start a new merged block (<code>O(N log N)</code>). <strong>Insert Interval</strong> walks pre-overlap &rarr; expands merged <code>[min(start), max(end)]</code> across overlaps &rarr; copies trailing intervals in single pass <code>O(N)</code>.</li><li><strong>Meeting Rooms I / II &amp; Min Railway Platforms:</strong> <em>Meeting Rooms I</em> simply checks <code>intervals[i][0] &lt; intervals[i-1][1]</code> after sorting. <em>Meeting Rooms II</em> (minimum simultaneous rooms = maximum overlap depth!) tracks active meeting end times in a <strong>Min-Heap</strong> (<code>if (heap.peek() &lt;= start) heap.poll(); heap.offer(end);</code>, returning <code>heap.size()</code>!), OR runs Two-Pointer / <strong>Sweep Line</strong> across sorted <code>(+1 at start, -1 at end)</code> timestamps!</li><li><strong>My Calendar I / II / III &amp; Employee Free Time:</strong> Store boundary deltas inside a <code>TreeMap&lt;Time, Delta&gt;</code> (<code>delta.put(start, +1); delta.put(end, -1);</code>) and run prefix scan for K-booking conflict caps cleanly!</li></ul><div class="code-wrap"><div class="code-toolbar"><span>JAVA</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-cmt">// Meeting Rooms II / Minimum Overlapping Rooms via Min-Heap &amp; Interval Merge in O(N log N)</span>
+<span class="tok-type">int</span> minMeetingRooms(<span class="tok-type">int</span>[][] intervals) {
+    java.util.Arrays.sort(intervals, (a, b) -&gt; <span class="tok-type">Integer</span>.compare(a[<span class="tok-num">0</span>], b[<span class="tok-num">0</span>]));
+    java.util.<span class="tok-type">PriorityQueue</span>&lt;<span class="tok-type">Integer</span>&gt; activeEnds = <span class="tok-kw">new</span> java.util.<span class="tok-type">PriorityQueue</span>&lt;&gt;();
+    <span class="tok-kw">for</span> (<span class="tok-type">int</span>[] iv : intervals) {
+        <span class="tok-kw">if</span> (!activeEnds.isEmpty() &amp;&amp; activeEnds.peek() &lt;= iv[<span class="tok-num">0</span>]) {
+            activeEnds.poll(); <span class="tok-cmt">// Earliest ending room became free cleanly!</span>
+        }
+        activeEnds.offer(iv[<span class="tok-num">1</span>]);
+    }
+    <span class="tok-kw">return</span> activeEnds.size();
+}</code></pre></div><section class="topic-mcq-section" id="mcqs-topic-dsa-13" data-mcq-topic="dsa-13" data-mcq-title="13. Interval Merging, Meeting Rooms &amp; Sweep Line"></section>
+      </article>
+      <nav class="pager-nav">
+        <a class="pager-card prev" href="./05-trees-bst-and-heaps.html"><span class="pager-label">&larr; Previous</span><span class="pager-title">5. Trees, BST &amp; Heaps</span></a>
+        <a class="pager-card next" href="./07-graphs-and-shortest-paths.html"><span class="pager-label">Next &rarr;</span><span class="pager-title">7. Graphs, Dijkstra, MST &amp; DSU</span></a>
+      </nav>
+    </main>
+    <aside class="toc-rail">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-list">
+        <li class="toc-h2"><a href="#dsa-12-greedy-algorithms">12. Greedy Choice Strategy &amp; Classic Optimization Problems</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-dsa-12">📝 Practice MCQs (12)</a></li>
+<li class="toc-h2"><a href="#dsa-13-intervals-and-sweep-line">13. Interval Merging, Meeting Rooms &amp; Sweep Line Events</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-dsa-13">📝 Practice MCQs (13)</a></li>
+      </ul>
+    </aside>
+  </div>
+  <script src="../assets/search-index.js"></script>
+  <script src="../assets/data/mcqs-dsa.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

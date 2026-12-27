@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 355" width="100%" style="max-width:860px;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="860" height="355" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="430" y="28" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0f172a">Normalization Progression (1NF → 2NF → 3NF → BCNF) &amp; Guarantees</text>
+  <rect x="25" y="54" width="186" height="128" rx="9" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+  <text x="118.0" y="104.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#075985">1NF: Atomic Values</text>
+  <text x="118.0" y="122.0" text-anchor="middle" font-size="9.5" fill="#334155">No repeating groups</text>
+  <text x="118.0" y="135.5" text-anchor="middle" font-size="9.5" fill="#334155">Unique rows (PK exists)</text>
+<line x1="211" y1="118" x2="229" y2="118" stroke="#4f46e5" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="233" y="54" width="186" height="128" rx="9" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+  <text x="326.0" y="104.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3730a3">2NF: No Partial Dep</text>
+  <text x="326.0" y="122.0" text-anchor="middle" font-size="9.5" fill="#334155">Every non-prime attr depends</text>
+  <text x="326.0" y="135.5" text-anchor="middle" font-size="9.5" fill="#334155">on WHOLE candidate key</text>
+<line x1="419" y1="118" x2="437" y2="118" stroke="#4f46e5" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="441" y="54" width="186" height="128" rx="9" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="534.0" y="104.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#115e59">3NF: No Transitive Dep</text>
+  <text x="534.0" y="122.0" text-anchor="middle" font-size="9.5" fill="#334155">Non-prime -&gt; Non-prime</text>
+  <text x="534.0" y="135.5" text-anchor="middle" font-size="9.5" fill="#334155">forbidden (X-&gt;SK or Y prime)</text>
+<line x1="627" y1="118" x2="645" y2="118" stroke="#4f46e5" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="649" y="54" width="186" height="128" rx="9" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="742.0" y="104.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534">BCNF: All Det = SuperKey</text>
+  <text x="742.0" y="122.0" text-anchor="middle" font-size="9.5" fill="#334155">Every determinant X-&gt;Y</text>
+  <text x="742.0" y="135.5" text-anchor="middle" font-size="9.5" fill="#334155">MUST be a Super Key!</text>
+<rect x="25" y="200" width="810" height="140" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+<text x="430" y="224" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">Normalization Trade-Off &amp; Key Decomposition Rules</text>
+<text x="430" y="248" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">Eliminates: Insertion Anomaly, Update Anomaly, Deletion Anomaly &amp; Data Redundancy</text>
+<text x="430" y="272" text-anchor="middle" font-size="10.5" font-weight="500" fill="#334155">Lossless Join Property: (R1 ∩ R2) MUST be a Super Key of either R1 or R2 (no spurious rows on join!)</text>
+<text x="430" y="294" text-anchor="middle" font-size="10.5" font-weight="500" fill="#334155">3NF vs BCNF: 3NF ALWAYS preserves both Lossless Join AND Functional Dependencies; BCNF guarantees zero redundancy</text>
+<text x="430" y="316" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">Denormalization: Intentionally adding redundant columns in read-heavy OLAP/microservices to avoid expensive JOINs</text>
+</svg>

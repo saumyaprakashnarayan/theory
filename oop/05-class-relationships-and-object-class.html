@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 5: Class Relationships, Object Class &amp; Cloning | Object-Oriented Programming | SDE Mastery Book</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-root-prefix="../" data-subject="oop">
+  <div id="read-progress"></div>
+<header class="topbar">
+  <div class="topbar-left">
+    <button id='menu-toggle' class='icon-btn menu-toggle' type='button'>☰ Menu</button>
+    <a class="brand" href="../index.html">
+      <span class="brand-badge">CS</span>
+      <span>SDE Mastery Book</span>
+    </a>
+    <nav class="topbar-nav">
+      <a class="nav-pill " href="../index.html">All 7 Subjects</a>
+      <a class="nav-pill " href="../oop/index.html">OOP Index</a>
+      <a class="nav-pill " href="../practice.html?subject=oop">Practice Bank</a>
+      <a class="nav-pill hide-mobile " href="../diagrams.html?subject=oop">Visual Diagrams</a>
+      <a class="nav-pill hide-mobile " href="../revision.html">Revision Hub</a>
+    </nav>
+  </div>
+  <div class="topbar-controls">
+    <button id="search-open-btn" class="icon-btn" type="button" title="Quick Search Across All 7 Subjects (Ctrl+K or /)">Search (/)</button>
+    <button id="font-dec" class="icon-btn" type="button" title="Decrease font size">A-</button>
+    <button id="font-inc" class="icon-btn" type="button" title="Increase font size">A+</button>
+    <button id="theme-toggle" class="icon-btn" type="button" title="Switch color mode">☀ Light</button>
+    <button id="focus-toggle" class="icon-btn" type="button" title="Toggle focus reading mode (F)">Focus (F)</button>
+  </div>
+</header>
+<div id="search-modal-backdrop" class="search-modal-backdrop">
+  <div class="search-modal">
+    <div class="search-modal-head">
+      <span>🔎</span>
+      <input id="search-modal-input" class="search-modal-input" type="text" placeholder="Search any topic across OS, CN, DBMS, OOP, LLD, HLD, DSA... (Esc to close)">
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</div>
+  <div class="study-shell">
+    <aside id="sidebar" class="sidebar">
+  <div class="sidebar-section-title">Switch Subject</div>
+  <div class="subject-switcher-pills"><a class="subj-chip " href="../os/index.html" title="Operating Systems">OS</a><a class="subj-chip " href="../cn/index.html" title="Computer Networks">CN</a><a class="subj-chip " href="../dbms/index.html" title="Database Management Systems">DBMS</a><a class="subj-chip active" href="../oop/index.html" title="Object-Oriented Programming">OOP</a><a class="subj-chip " href="../lld/index.html" title="Low-Level Design">LLD</a><a class="subj-chip " href="../hld/index.html" title="High-Level System Design">HLD</a><a class="subj-chip " href="../dsa/index.html" title="Data Structures &amp; Algorithms">DSA</a></div>
+  <div class="sidebar-section-title">OOP Navigation</div>
+  <a class="sidebar-link" href="../index.html"><span>📚 All 7 Subjects Home</span></a>
+  <a class="sidebar-link" href="./index.html"><span>📖 OOP Subject &amp; Topic Index</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=oop#mcqs-section"><span>📝 OOP MCQs</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=oop#interview-section"><span>💬 OOP Interview Qs</span></a>
+  <a class="sidebar-link" href="../diagrams.html?subject=oop"><span>🎨 OOP Visual Diagrams</span></a>
+  <div class="sidebar-section-title">Chapters (1–9)</div>
+  <a class="sidebar-link " href="./01-oop-paradigms-classes-objects.html"><span>1. Paradigms, Classes &amp; Objects</span><span class="done-dot" data-phase-dot="oop:1"></span></a><a class="sidebar-link " href="./02-four-pillars-encapsulation-abstraction.html"><span>2. Encapsulation &amp; Abstraction</span><span class="done-dot" data-phase-dot="oop:2"></span></a><a class="sidebar-link " href="./03-four-pillars-inheritance-polymorphism.html"><span>3. Inheritance &amp; Polymorphism</span><span class="done-dot" data-phase-dot="oop:3"></span></a><a class="sidebar-link " href="./04-constructors-modifiers-keywords.html"><span>4. Constructors &amp; Keywords</span><span class="done-dot" data-phase-dot="oop:4"></span></a><a class="sidebar-link active" href="./05-class-relationships-and-object-class.html"><span>5. Relationships &amp; Object Class</span><span class="done-dot" data-phase-dot="oop:5"></span></a><a class="sidebar-link " href="./06-memory-gc-and-immutability.html"><span>6. Memory, GC &amp; Immutability</span><span class="done-dot" data-phase-dot="oop:6"></span></a><a class="sidebar-link " href="./07-solid-coupling-and-design-patterns.html"><span>7. SOLID, Coupling &amp; Patterns</span><span class="done-dot" data-phase-dot="oop:7"></span></a><a class="sidebar-link " href="./08-exceptions-generics-collections-serialization.html"><span>8. Exceptions, Generics &amp; Collections</span><span class="done-dot" data-phase-dot="oop:8"></span></a><a class="sidebar-link " href="./09-oop-coding-problems-qa-roadmap.html"><span>9. Coding, 30 Q&amp;As &amp; 7-Day Plan</span><span class="done-dot" data-phase-dot="oop:9"></span></a>
+</aside>
+    <main class="doc-main">
+      <div class="doc-header-bar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <a class="nav-pill" href="./index.html">&larr; OOP Index</a>
+          <span class="badge badge-vhigh">Priority: P1 — Very High</span>
+          <a class="nav-pill" href="../practice.html?subject=oop&amp;phase=oop:5#mcqs-section">Practice Ch.5 Qs &rarr;</a>
+        </div>
+        <button type="button" class="phase-complete-btn" data-toggle-phase="oop:5">○ Mark Completed</button>
+      </div>
+      <article class="doc-content">
+        <h1 id="chapter-5-class-relationships-object-class-cloning">Chapter 5: Class Relationships, Object Class &amp; Cloning</h1>
+<p><strong>Priority:</strong> P1 — Very High &nbsp;&bull;&nbsp; <strong>Core Goal:</strong> Model domain ownership boundaries cleanly, avoid HashMap key/collision bugs, and eliminate shallow-copy aliasing hazards.</p>
+<hr>
+<h2 id="oop-8-class-relationships" class="topic-banner">8. Relationships Between Classes: Association, Aggregation &amp; Composition<a class="heading-anchor" href="#oop-8-class-relationships" aria-label="Link to section">#</a></h2>
+<div class="topic-prereq-bar"><p><strong>Why this matters:</strong> In every Low-Level Design (LLD) and machine-coding round, interviewers evaluate whether you pick the right ownership boundary (<code>University-Student</code> vs. <code>House-Room</code>) instead of abusing inheritance everywhere. <strong>How it works:</strong> Classes collaborate via <strong>IS-A</strong> (Inheritance), <strong>HAS-A</strong> (Aggregation or Composition), or transient <strong>Uses-A</strong> (Dependency) links. <strong>When to apply:</strong> Choose <strong>Composition</strong> when parts have a dependent lifecycle; <strong>Aggregation</strong> when parts exist independently; <strong>Composition over Inheritance</strong> whenever runtime behavior needs flexibility.</p><div class="topic-prereq-list"><span class="prereq-pill">Prereq: 1. Classes &amp; Objects</span><span class="prereq-pill">Prereq: 4. Inheritance</span></div></div>
+<div class="complexity-row"><span class="metric-pill">UML Aggregation: ◇ Hollow Diamond (Weak HAS-A)</span><span class="metric-pill">UML Composition: ◆ Filled Diamond (Strong HAS-A)</span><span class="metric-pill">GoF Rule: Favor Composition Over Inheritance</span></div>
+<figure class="visual-figure"><img src="../assets/diagrams/oop/07-class-relationships.svg" alt="Diagram 5.1 - Association vs. Aggregation (Weak HAS-A) vs. Composition (Strong HAS-A) vs. Inheritance (IS-A)" loading="lazy"><figcaption>Diagram 5.1 - Association vs. Aggregation (Weak HAS-A) vs. Composition (Strong HAS-A) vs. Inheritance (IS-A)</figcaption></figure>
+<h3 id="association-aggregation-composition-explained">Association, Aggregation (University–Student) vs. Composition (House–Room)<a class="heading-anchor" href="#association-aggregation-composition-explained" aria-label="Link to section">#</a></h3>
+<ul class='def-list'><li><strong>Dependency (Uses-A — Dashed Arrow):</strong> The weakest, temporary relationship: class <code>OrderService</code> takes a <code>TaxCalculator</code> as a method parameter without storing it as a field.</li><li><strong>Association (Knows-A — Solid Line):</strong> Structural reference stored between two independent classes. Classified by <strong>Multiplicity</strong> (<code>1:1</code> Passport–Citizen, <code>1:N</code> Department–Employees, <code>M:N</code> Student–Course) and <strong>Navigation</strong>: <em>Unidirectional</em> (<code>Order &rarr; Customer</code>) or <em>Bidirectional</em> (<code>Doctor &harr; Patient</code>). <em>Trap:</em> Bidirectional references easily cause infinite recursion <code>StackOverflowError</code> inside naive <code>toString()</code>, <code>hashCode()</code>, or JSON serialization unless one side is excluded!</li><li><strong>Aggregation (Weak HAS-A — Hollow Diamond ◇):</strong> Whole contains Parts, yet <strong>Parts survive independently</strong> if the Whole is destroyed! Code signature: Parts are constructed <em>outside</em> and passed in via constructor/setter injection. Examples: <strong>University ◇&rarr; Student</strong> (if University closes, Students still exist), <strong>Department ◇&rarr; Professor</strong>, <strong>Library ◇&rarr; Book</strong>.</li><li><strong>Composition (Strong HAS-A — Filled Diamond ◆):</strong> Whole <em>exclusively owns</em> its Parts with a <strong>dependent lifecycle</strong>—destroying the Whole destroys its Parts! Code signature: Parts are instantiated inside and owned privately by the Whole (never exposed directly for external sharing). Examples: <strong>House ◆&rarr; Room</strong> (demolishing the House destroys its Rooms), <strong>Order ◆&rarr; OrderItem</strong>, <strong>Car ◆&rarr; Engine</strong> (when built/owned as a dedicated internal component).</li></ul>
+<div class="table-wrap"><table><thead><tr><th>Relationship</th><th>Ownership &amp; Lifecycle</th><th>Code Pattern</th><th>Classic Examples</th></tr></thead><tbody><tr><td><strong>Dependency</strong> (Uses-A)</td><td>Transient local/parameter usage; zero stored field</td><td><code>void pay(Gateway g)</code></td><td><code>Checkout &rarr; PaymentValidator</code></td></tr><tr><td><strong>Association</strong> (Knows-A)</td><td>Independent peers holding references</td><td><code>private Teacher advisor;</code></td><td><code>Doctor &harr; Patient</code>, <code>Student &harr; Course</code></td></tr><tr><td><strong>Aggregation</strong> (Weak HAS-A)</td><td>Whole references Parts; <strong>Parts outlive Whole</strong></td><td>Injected externally via constructor/setter</td><td><code>University ◇&rarr; Student</code>, <code>Library ◇&rarr; Book</code>, <code>Dept ◇&rarr; Prof</code></td></tr><tr><td><strong>Composition</strong> (Strong HAS-A)</td><td>Whole owns Parts; <strong>Parts die with Whole</strong></td><td>Created &amp; owned privately inside Whole</td><td><code>House ◆&rarr; Room</code>, <code>Order ◆&rarr; OrderItem</code>, <code>Car ◆&rarr; Engine</code></td></tr><tr><td><strong>Inheritance</strong> (IS-A)</td><td>Compile-time subtyping; tightest coupling</td><td><code>class Dog extends Animal</code></td><td><code>SavingsAccount &rarr; Account</code></td></tr></tbody></table></div>
+<div class="worked-card"><h4 id="worked-aggregation-vs-composition">Worked Code: Aggregation (University &amp; Student) vs. Composition (House &amp; Room)<a class="heading-anchor" href="#worked-aggregation-vs-composition" aria-label="Link to section">#</a></h4><div class="code-wrap"><div class="code-toolbar"><span>JAVA</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-kw">import</span> java.util.*;
+
+<span class="tok-cmt">// AGGREGATION: Students are created externally and outlive University!</span>
+<span class="tok-kw">class</span> Student {
+    <span class="tok-kw">private</span> <span class="tok-kw">final</span> <span class="tok-type">String</span> name;
+    Student(<span class="tok-type">String</span> name) { <span class="tok-kw">this</span>.name = name; }
+    <span class="tok-kw">public</span> <span class="tok-type">String</span> getName() { <span class="tok-kw">return</span> name; }
+}
+
+<span class="tok-kw">class</span> University {
+    <span class="tok-kw">private</span> <span class="tok-kw">final</span> <span class="tok-type">List</span>&lt;Student&gt; enrolled = <span class="tok-kw">new</span> <span class="tok-type">ArrayList</span>&lt;&gt;();
+    <span class="tok-kw">public</span> <span class="tok-kw">void</span> enroll(Student s) { enrolled.add(s); } <span class="tok-cmt">// External object injected!</span>
+}
+
+<span class="tok-cmt">// COMPOSITION: House creates &amp; exclusively owns Rooms. House gone -&gt; Rooms gone!</span>
+<span class="tok-kw">final</span> <span class="tok-kw">class</span> Room {
+    <span class="tok-kw">private</span> <span class="tok-kw">final</span> <span class="tok-type">String</span> label;
+    Room(<span class="tok-type">String</span> label) { <span class="tok-kw">this</span>.label = label; }
+    <span class="tok-kw">public</span> <span class="tok-type">String</span> getLabel() { <span class="tok-kw">return</span> label; }
+}
+
+<span class="tok-kw">class</span> House {
+    <span class="tok-kw">private</span> <span class="tok-kw">final</span> <span class="tok-type">List</span>&lt;Room&gt; rooms = <span class="tok-kw">new</span> <span class="tok-type">ArrayList</span>&lt;&gt;();
+    House(<span class="tok-type">List</span>&lt;<span class="tok-type">String</span>&gt; roomLabels) {
+        <span class="tok-kw">for</span> (<span class="tok-type">String</span> lbl : roomLabels) {
+            <span class="tok-kw">this</span>.rooms.add(<span class="tok-kw">new</span> Room(lbl)); <span class="tok-cmt">// Created internally! Never passed out raw!</span>
+        }
+    }
+    <span class="tok-kw">public</span> <span class="tok-type">List</span>&lt;Room&gt; getRooms() { <span class="tok-kw">return</span> Collections.unmodifiableList(rooms); }
+}</code></pre></div></div>
+<h3 id="composition-over-inheritance">Why GoF Advises: "Favor Composition Over Inheritance"<a class="heading-anchor" href="#composition-over-inheritance" aria-label="Link to section">#</a></h3>
+<div class="pros-cons-grid"><div class="pros-box"><h4 id="why-composition-beats-deep-inheritance">✓ Why Composition Beats Deep Inheritance<a class="heading-anchor" href="#why-composition-beats-deep-inheritance" aria-label="Link to section">#</a></h4><ul><li><strong>Runtime Flexibility:</strong> Composition lets a <code>Character</code> swap a <code>WeaponStrategy</code> at runtime (<code>setWeapon(new Bow())</code>), whereas inheritance fixes behavior permanently at compile time.</li><li><strong>Avoids Subclass Combinatorial Explosion:</strong> Mixing 3 movement styles &times; 4 attack styles needs <code>3 &times; 4 = 12</code> subclasses via inheritance, vs. <code>3 + 4 = 7</code> small Strategy classes via composition!</li><li><strong>Preserves Encapsulation:</strong> Composition relies purely on public interfaces without risking the Fragile Base Class bug (remember <em>Effective Java</em> Item 18: <code>InstrumentedHashSet extends HashSet</code> double-counting trap because <code>HashSet.addAll()</code> internally calls <code>add()</code>!).</li></ul></div><div class="cons-box"><h4 id="trade-offs-of-composition-wrappers">✗ Trade-offs of Composition Wrappers<a class="heading-anchor" href="#trade-offs-of-composition-wrappers" aria-label="Link to section">#</a></h4><ul><li><strong>Delegation Boilerplate:</strong> Forwarding wrapper methods (e.g., <code>size()</code>, <code>contains()</code>) requires explicit delegation lines unless using interfaces or language delegation.</li><li><strong>No Automatic Subtype Polymorphism:</strong> Without implementing a common interface, a composing wrapper isn't automatically substitutable for its delegate.</li></ul></div></div>
+<blockquote class="callout-warn"><span class="callout-label">Common Misconceptions in Class Modeling</span><ul><li><strong>Myth 1:</strong> <em>"Every field inside a class is Composition."</em> False! If <code>Department</code> accepts an existing <code>Professor</code> object created outside (who continues teaching after the department dissolves), that is <strong>Aggregation</strong>!</li><li><strong>Myth 2:</strong> <em>"Extending <code>ArrayList</code> or <code>HashSet</code> is cleaner than wrapping one as a field."</em> Classic trap! Internal self-calls inside JDK superclasses (e.g., <code>addAll</code> calling <code>add</code>) break subclass invariants whenever JDK internals change.</li></ul></blockquote>
+<h3 id="oop-8-interview-qa">Topic 8 Interview Questions<a class="heading-anchor" href="#oop-8-interview-qa" aria-label="Link to section">#</a></h3>
+<details class="qa-card"><summary id="oop8-iq-1"><span><span class="qa-tag">Conceptual</span>What single lifecycle test separates Aggregation from Composition in an LLD diagram?</span></summary><div class="qa-card-body"><p>Ask: <em>"If I delete the parent container right now, do the child objects logically cease to exist or do they continue living independently?"</em> If they die with the container (<code>House &rarr; Room</code>, <code>Order &rarr; OrderItem</code>), it is <strong>Composition</strong>. If they survive independently or can belong to multiple containers (<code>University &rarr; Student</code>, <code>Playlist &rarr; Song</code>), it is <strong>Aggregation</strong>.</p></div></details>
+<details class="qa-card"><summary id="oop8-iq-2"><span><span class="qa-tag qa-tag-scenario">Scenario</span>Explain Joshua Bloch's classic <code>InstrumentedHashSet extends HashSet</code> bug and how Composition fixes it.</span></summary><div class="qa-card-body"><p>Suppose <code>InstrumentedHashSet</code> overrides both <code>add()</code> and <code>addAll()</code> to increment an <code>addCount</code> counter. Calling <code>addAll(3 items)</code> adds 3 in <code>addAll()</code>, then calls <code>super.addAll()</code>—which internally calls <code>this.add()</code> 3 more times, double-counting to <strong>6</strong>! Fixing it via Composition (<code>class InstrumentedSet implements Set</code> wrapping a <code>private final Set</code> field) decouples your wrapper completely from <code>HashSet</code>'s internal implementation.</p></div></details>
+<details class="qa-card"><summary id="oop8-iq-3"><span><span class="qa-tag qa-tag-trap">Follow-up Trap</span>What runtime crash happens with naive bidirectional associations like <code>Parent &harr; Child</code>?</span></summary><div class="qa-card-body"><p>Infinite mutual recursion causing <code>StackOverflowError</code>! If <code>Parent.toString()</code> (or <code>equals</code>, <code>hashCode</code>, Jackson JSON serializer) prints <code>children</code> and <code>Child.toString()</code> prints <code>parent</code>, they ping-pong until the Thread Stack overflows. Fix by excluding the back-reference from <code>toString/hashCode</code> or using <code>@JsonBackReference</code>.</p></div></details>
+<div class="quick-revision-box"><h4 id="quick-revision-notes-key-takeaways">📝 Quick Revision Notes &amp; Key Takeaways<a class="heading-anchor" href="#quick-revision-notes-key-takeaways" aria-label="Link to section">#</a></h4><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem">Fast Memory Checklist:</p><ul style="margin:0 0 12px"><li><strong>Dependency:</strong> Temporary parameter/local use (<code>uses-a</code>).</li><li><strong>Association:</strong> Persistent independent reference (<code>1:1</code>, <code>1:N</code>, <code>M:N</code>; uni/bidirectional).</li><li><strong>Aggregation (◇):</strong> Weak HAS-A; injected externally; independent lifetime (<code>University–Student</code>, <code>Library–Book</code>).</li><li><strong>Composition (◆):</strong> Strong HAS-A; owned internally; dependent lifetime (<code>House–Room</code>, <code>Order–OrderItem</code>).</li></ul><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem;color:var(--success)">Critical Interview Takeaways:</p><ul style="margin:0"><li>Default to <strong>Composition + Interfaces</strong> over class Inheritance unless true Liskov IS-A holds.</li><li>Watch for bidirectional <code>toString()</code> / <code>hashCode()</code> infinite loops.</li></ul></div>
+<section class="topic-mcq-section" id="mcqs-topic-oop-8" data-mcq-topic="oop-8" data-mcq-title="8. Class Relationships (IS-A vs HAS-A)"></section>
+<hr>
+<h2 id="oop-9-object-class-and-cloning" class="topic-banner">9. <code>Object</code> Class, HashMap Treeification &amp; Cloning<a class="heading-anchor" href="#oop-9-object-class-and-cloning" aria-label="Link to section">#</a></h2>
+<div class="topic-prereq-bar"><p><strong>Why this matters:</strong> Silent <code>HashMap</code> key lookups returning <code>null</code>, subtle aliasing corruption from shallow clones, and thread signaling errors all trace back to <code>java.lang.Object</code> contracts. <strong>How it works:</strong> Every class implicitly inherits <code>Object</code>; hash-based collections pair <code>hashCode()</code> bucket routing with <code>equals()</code> verification (upgrading dense buckets to Red-Black Trees in Java 8+). <strong>When to apply:</strong> Whenever custom objects act as keys in <code>HashMap</code>/<code>HashSet</code>, override both <code>equals()</code> and <code>hashCode()</code>; whenever copying objects, prefer Copy Constructors over <code>clone()</code>.</p><div class="topic-prereq-list"><span class="prereq-pill">Prereq: 1. Classes &amp; Objects</span><span class="prereq-pill">Prereq: 5. Polymorphism</span></div></div>
+<div class="complexity-row"><span class="metric-pill">HashMap Lookup: O(1) Avg | O(log N) Treeified</span><span class="metric-pill">Treeify Threshold: 8 Nodes (Capacity &gt;= 64)</span><span class="metric-pill">Untreeify Threshold: 6 Nodes</span><span class="metric-pill">Object.clone(): Shallow by Default</span></div>
+<h3 id="object-class-methods-and-equals-contract"><code>java.lang.Object</code> Methods &amp; The 5 Rules of <code>equals()</code><a class="heading-anchor" href="#object-class-methods-and-equals-contract" aria-label="Link to section">#</a></h3>
+<p>Every Java class without an explicit superclass implicitly extends <code>java.lang.Object</code>, inheriting 9 core methods:</p><ul><li><strong>Identity &amp; Introspection:</strong> <code>getClass()</code> (exact runtime <code>Class&lt;?&gt;</code>, final), <code>toString()</code> (defaults to <code>ClassName@hexHash</code>), <code>equals(Object)</code> (defaults to <code>==</code>), <code>hashCode()</code> (native, often derived from memory/PRNG), <code>clone()</code> (protected shallow bitwise field copy).</li><li><strong>Monitor Concurrency:</strong> <code>wait()</code>, <code>notify()</code>, <code>notifyAll()</code> (must be called inside a <code>synchronized</code> block on that exact monitor object!).</li><li><strong>Lifecycle (Deprecated):</strong> <code>finalize()</code> (deprecated Java 9+).</li></ul>
+<p><strong><code>==</code> vs. <code>equals()</code> &amp; The Mathematical Contract:</strong> Operator <code>==</code> compares raw primitive values OR tests whether two reference variables store the <em>exact same Heap memory address</em>. Overriding <code>equals(Object o)</code> defines <em>logical equality</em> and MUST obey five rules: <strong>Reflexive</strong> (<code>x.equals(x)</code>), <strong>Symmetric</strong> (<code>x.equals(y) == y.equals(x)</code>), <strong>Transitive</strong>, <strong>Consistent</strong>, and <strong>Non-null</strong> (<code>x.equals(null) == false</code>).</p>
+<h3 id="hashmap-collision-and-treeification">HashMap Internals: <code>equals()</code>, <code>hashCode()</code>, Collisions &amp; Treeification (&gt;= 8 &amp; &gt;= 64)<a class="heading-anchor" href="#hashmap-collision-and-treeification" aria-label="Link to section">#</a></h3>
+<figure class="visual-figure"><img src="../assets/diagrams/oop/08-equals-hashcode-hashmap.svg" alt="Diagram 5.2 - Reference vs. equals(), hashCode() Contract and Java 8+ HashMap Bucket Resolution" loading="lazy"><figcaption>Diagram 5.2 - Reference vs. equals(), hashCode() Contract and Java 8+ HashMap Bucket Resolution</figcaption></figure>
+<p><strong>The Ironclad <code>equals/hashCode</code> Contract:</strong></p><ol class='step-list'><li>If <code>a.equals(b) == true</code>, then <strong><code>a.hashCode() == b.hashCode()</code> MUST be true!</strong></li><li>If <code>a.hashCode() == b.hashCode()</code>, <code>a.equals(b)</code> is <strong>NOT</strong> required to be true (that is simply a normal <em>hash collision</em>!).</li></ol>
+<div class="worked-card"><h4 id="worked-hashmap-treeify-trace">Worked Trace: HashMap Put, Collision Chain, Treeification (&gt;= 8 &amp; &gt;= 64) &amp; Lost Key Bug<a class="heading-anchor" href="#worked-hashmap-treeify-trace" aria-label="Link to section">#</a></h4><div class="code-wrap"><div class="code-toolbar"><span>JAVA</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-kw">import</span> java.util.*;
+
+<span class="tok-kw">final</span> <span class="tok-kw">class</span> OrderKey {
+    <span class="tok-kw">private</span> <span class="tok-kw">final</span> <span class="tok-type">long</span> tenantId;
+    <span class="tok-kw">private</span> <span class="tok-kw">final</span> <span class="tok-type">String</span> orderNo;
+
+    OrderKey(<span class="tok-type">long</span> tenantId, <span class="tok-type">String</span> orderNo) {
+        <span class="tok-kw">this</span>.tenantId = tenantId;
+        <span class="tok-kw">this</span>.orderNo = orderNo;
+    }
+
+    @Override
+    <span class="tok-kw">public</span> <span class="tok-type">boolean</span> equals(<span class="tok-type">Object</span> o) {
+        <span class="tok-kw">if</span> (<span class="tok-kw">this</span> == o) <span class="tok-kw">return</span> true; <span class="tok-cmt">// Fast path: same reference!</span>
+        <span class="tok-kw">if</span> (!(o instanceof OrderKey other)) <span class="tok-kw">return</span> false; <span class="tok-cmt">// Safe null + type check</span>
+        <span class="tok-kw">return</span> tenantId == other.tenantId &amp;&amp; Objects.equals(orderNo, other.orderNo);
+    }
+
+    @Override
+    <span class="tok-kw">public</span> <span class="tok-type">int</span> hashCode() {
+        <span class="tok-kw">return</span> Objects.hash(tenantId, orderNo); <span class="tok-cmt">// Uses SAME fields as equals()!</span>
+    }
+}</code></pre></div><p><strong>Step-by-Step Internal Trace Inside <code>HashMap.put(k, val)</code> &amp; <code>get(k)</code>:</strong></p><ol class='step-list'><li><strong>Hash Perturbation:</strong> Java computes <code>int h = key.hashCode()</code>, then mixes upper bits down via <code>hash = h ^ (h &gt;&gt;&gt; 16)</code> so high bits still influence small power-of-2 tables!</li><li><strong>Bucket Index Calculation:</strong> Computes <code>index = (n - 1) &amp; hash</code> (fast bitwise AND since capacity <code>n</code> is always a power of 2, initially 16).</li><li><strong>Collision Handling:</strong> If bucket <code>table[index]</code> is occupied, <code>HashMap</code> walks nodes checking <code>(node.hash == hash &amp;&amp; (node.key == key || key.equals(node.key)))</code>. Notice why <code>equals()</code> without <code>hashCode()</code> breaks: <code>new OrderKey(1, "A")</code> gets a different default memory hash, lands in a different bucket index, and <code>get()</code> returns <code>null</code>!</li><li><strong>Java 8+ Bucket Treeification (DoS Defense):</strong> When a single bucket reaches <strong><code>TREEIFY_THRESHOLD = 8</code></strong> collided nodes, Java checks table capacity <code>n</code>:<ul><li>If <code>n &lt; MIN_TREEIFY_CAPACITY (64)</code>: Java <strong>resizes/doubles the table</strong> instead of treeifying (often spreading keys cleanly!).</li><li>If <code>n &gt;= 64</code>: Java converts that bucket from an <code>O(N)</code> linked list into a balanced <strong>Red-Black Tree (<code>TreeNode</code>)</strong>, capping worst-case lookup at <code>O(log N)</code>! (If shrinking drops nodes to <strong><code>UNTREEIFY_THRESHOLD = 6</code></strong>, it reverts back to a linked list.)</li></ul></li><li><strong>Mutable Key Trap:</strong> If a key's fields mutate <em>after</em> <code>map.put(key, val)</code>, its <code>hashCode()</code> changes while it sits stranded in the old bucket—making the entry unreachable by <code>get()</code> AND <code>remove()</code> (causing a classic memory leak!).</li></ol></div>
+<h3 id="cloning-shallow-deep-copy-constructor">Cloning: Shallow Copy vs. Deep Copy vs. Copy Constructor vs. Serialization<a class="heading-anchor" href="#cloning-shallow-deep-copy-constructor" aria-label="Link to section">#</a></h3>
+<p>Why did Joshua Bloch call Java's <code>Cloneable</code> + <code>Object.clone()</code> broken in <em>Effective Java</em>? First, <code>Cloneable</code> has <strong>zero methods</strong> (<code>clone()</code> lives as <code>protected</code> on <code>Object</code>!). Second, calling <code>super.clone()</code> performs a naive <strong>Shallow Copy</strong>—copying primitives and top-level pointers so original and clone share mutable nested objects! Third, <code>clone()</code> bypasses constructors and cannot cleanly reassign <code>final</code> object fields.</p>
+<div class="code-wrap"><div class="code-toolbar"><span>JAVA</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-kw">class</span> Address {
+    <span class="tok-type">String</span> city;
+    Address(<span class="tok-type">String</span> city) { <span class="tok-kw">this</span>.city = city; }
+    Address(Address other) { <span class="tok-kw">this</span>.city = other.city; } <span class="tok-cmt">// Copy Constructor!</span>
+}
+
+<span class="tok-kw">class</span> Customer <span class="tok-kw">implements</span> Cloneable {
+    <span class="tok-kw">final</span> <span class="tok-type">String</span> name;
+    Address addr; <span class="tok-cmt">// Mutable nested object!</span>
+
+    Customer(<span class="tok-type">String</span> name, Address addr) { <span class="tok-kw">this</span>.name = name; <span class="tok-kw">this</span>.addr = addr; }
+
+    <span class="tok-cmt">// 1. PREFERRED: Clean, type-safe Deep Copy Constructor!</span>
+    Customer(Customer other) {
+        <span class="tok-kw">this</span>.name = other.name;              <span class="tok-cmt">// String is immutable -&gt; safe!</span>
+        <span class="tok-kw">this</span>.addr = <span class="tok-kw">new</span> Address(other.addr); <span class="tok-cmt">// Deep copy of mutable nested object!</span>
+    }
+
+    <span class="tok-cmt">// 2. If forced to override clone(): must manually deep-copy mutable fields!</span>
+    @Override <span class="tok-kw">public</span> Customer clone() <span class="tok-kw">throws</span> CloneNotSupportedException {
+        Customer copy = (Customer) <span class="tok-kw">super</span>.clone(); <span class="tok-cmt">// Shallow copy first</span>
+        copy.addr = <span class="tok-kw">new</span> Address(<span class="tok-kw">this</span>.addr);       <span class="tok-cmt">// Fix shallow aliasing!</span>
+        <span class="tok-kw">return</span> copy;
+    }
+}</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>Copy Strategy</th><th>Handles Nested Objects?</th><th><code>final</code> Field Friendly?</th><th>Verdict</th></tr></thead><tbody><tr><td><strong>Default <code>super.clone()</code> (Shallow)</strong></td><td>No — shares nested mutable pointers!</td><td>Fails to replace <code>final</code> refs</td><td>Bug-prone aliasing hazard</td></tr><tr><td><strong>Manual Deep <code>clone()</code></strong></td><td>Yes (if every nested class implements <code>clone()</code>)</td><td>Cannot reassign <code>final</code> nested fields</td><td>Verbose &amp; checked-exception clunky</td></tr><tr><td><strong>Copy Constructor / Static Factory</strong></td><td><strong>Yes — clean &amp; recursive</strong></td><td><strong>Yes!</strong> Normal constructor assignment</td><td><strong>Best Practice</strong> in production Java</td></tr><tr><td><strong>Serialization Round-Trip</strong></td><td>Yes — clones entire reachable graph</td><td>Yes (calls no constructors!)</td><td>Slow I/O overhead; requires all classes <code>Serializable</code></td></tr></tbody></table></div>
+<blockquote class="callout-warn"><span class="callout-label">Common Misconceptions in Equality &amp; Cloning</span><ul><li><strong>Bug 1 (Wrong Signature!):</strong> Writing <code>public boolean equals(OrderKey other)</code> instead of <code>equals(Object other)</code> <strong>OVERLOADS</strong> instead of overriding <code>Object.equals(Object)</code>! <code>HashMap</code> calls <code>equals(Object)</code>, silently ignoring your overload! Always write <code>@Override</code>!</li><li><strong>Bug 2 (Broken Symmetry in Inheritance):</strong> Using <code>instanceof</code> inside <code>equals()</code> when a subclass adds new fields (<code>Point</code> vs <code>ColorPoint</code>) breaks symmetry/transitivity; either use Composition or <code>getClass() == o.getClass()</code> (or mark value classes <code>final</code>!).</li></ul></blockquote>
+<h3 id="oop-9-interview-qa">Topic 9 Interview Questions<a class="heading-anchor" href="#oop-9-interview-qa" aria-label="Link to section">#</a></h3>
+<details class="qa-card"><summary id="oop9-iq-1"><span><span class="qa-tag">Conceptual</span>What happens in <code>HashMap</code> if you override <code>equals()</code> and forget <code>hashCode()</code>? What if you override <code>hashCode()</code> to always return <code>1</code>?</span></summary><div class="qa-card-body"><p>Forgetting <code>hashCode()</code> leaves <code>Object.hashCode()</code> returning distinct address-derived numbers for logically equal objects, so <code>map.get(equalKey)</code> checks the wrong bucket and returns <code>null</code>! Conversely, returning a constant <code>1</code> obeys the contract legally, yet forces <strong>every key into bucket 1</strong>—degrading <code>HashMap</code> from <code>O(1)</code> into an <code>O(N)</code> linked list (or <code>O(log N)</code> tree once size reaches 8 and capacity &gt;= 64)!</p></div></details>
+<details class="qa-card"><summary id="oop9-iq-2"><span><span class="qa-tag qa-tag-company">Company / Advanced</span>Why does Java 8 <code>HashMap</code> require BOTH bucket length &gt;= 8 AND table capacity &gt;= 64 before treeifying?</span></summary><div class="qa-card-body"><p>Because when a table is small (say 16 buckets), collisions often come from normal modulo wrapping rather than pathological hash functions. Doubling the table capacity (resizing) redistributes keys across twice as many buckets for cheap <code>O(1)</code> performance without paying the extra memory cost of heavyweight Red-Black <code>TreeNode</code> objects (~2x size of regular <code>Node</code>).</p></div></details>
+<details class="qa-card"><summary id="oop9-iq-3"><span><span class="qa-tag qa-tag-trap">Follow-up Trap</span>Why does <code>Cloneable</code> have zero methods inside it, and how does <code>Object.clone()</code> behave if you forget <code>implements Cloneable</code>?</span></summary><div class="qa-card-body"><p><code>Cloneable</code> is a historical Java 1.0 <strong>Marker Interface</strong>. <code>Object.clone()</code> is a protected native method that checks at runtime whether <code>this instanceof Cloneable</code>—if not, it immediately throws <code>CloneNotSupportedException</code>. Because this violates normal interface contracts and requires no constructor, prefer Copy Constructors (<code>new Foo(existingFoo)</code>).</p></div></details>
+<div class="quick-revision-box"><h4 id="quick-revision-notes-key-takeaways-2">📝 Quick Revision Notes &amp; Key Takeaways<a class="heading-anchor" href="#quick-revision-notes-key-takeaways-2" aria-label="Link to section">#</a></h4><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem">Fast Memory Checklist:</p><ul style="margin:0 0 12px"><li><strong><code>==</code> vs <code>equals()</code>:</strong> <code>==</code> compares pointer addresses; <code>equals()</code> compares logical content (always annotate <code>@Override</code>!).</li><li><strong>Contract:</strong> Equal objects MUST yield equal <code>hashCode()</code>s; equal <code>hashCode()</code>s do NOT imply equality.</li><li><strong>HashMap Treeify:</strong> Bucket &gt;= 8 AND capacity &gt;= 64 &rarr; Red-Black Tree; shrinks &lt;= 6 &rarr; Linked List.</li><li><strong>Cloning:</strong> <code>super.clone()</code> = Shallow; Copy Constructor = idiomatic Deep Copy.</li></ul><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem;color:var(--success)">Critical Interview Takeaways:</p><ul style="margin:0"><li>Never put mutable fields inside <code>hashCode()</code>/<code>equals()</code> for keys stored in a <code>HashMap</code>/<code>HashSet</code>.</li><li>Always defend against the <code>equals(MyClass o)</code> overloading mistake using <code>@Override</code>.</li></ul></div>
+<section class="topic-mcq-section" id="mcqs-topic-oop-9" data-mcq-topic="oop-9" data-mcq-title="9. Object Class, Equality &amp; Cloning"></section>
+      </article>
+      <nav class="pager-nav">
+        <a class="pager-card prev" href="./04-constructors-modifiers-keywords.html"><span class="pager-label">&larr; Previous</span><span class="pager-title">4. Constructors &amp; Keywords</span></a>
+        <a class="pager-card next" href="./06-memory-gc-and-immutability.html"><span class="pager-label">Next &rarr;</span><span class="pager-title">6. Memory, GC &amp; Immutability</span></a>
+      </nav>
+    </main>
+    <aside class="toc-rail">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-list">
+        <li class="toc-h2"><a href="#oop-8-class-relationships">8. Relationships Between Classes: Association, Aggregation &amp; Composition</a></li>
+<li class="toc-h3"><a href="#association-aggregation-composition-explained">Association, Aggregation (University–Student) vs. Composition (House–Room)</a></li>
+<li class="toc-h3"><a href="#composition-over-inheritance">Why GoF Advises: &quot;Favor Composition Over Inheritance&quot;</a></li>
+<li class="toc-h3"><a href="#oop-8-interview-qa">Topic 8 Interview Questions</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-oop-8">📝 Practice MCQs (8)</a></li>
+<li class="toc-h2"><a href="#oop-9-object-class-and-cloning">9. Object Class, HashMap Treeification &amp; Cloning</a></li>
+<li class="toc-h3"><a href="#object-class-methods-and-equals-contract">java.lang.Object Methods &amp; The 5 Rules of equals()</a></li>
+<li class="toc-h3"><a href="#hashmap-collision-and-treeification">HashMap Internals: equals(), hashCode(), Collisions &amp; Treeification (&gt;= 8 &amp; &gt;= 64)</a></li>
+<li class="toc-h3"><a href="#cloning-shallow-deep-copy-constructor">Cloning: Shallow Copy vs. Deep Copy vs. Copy Constructor vs. Serialization</a></li>
+<li class="toc-h3"><a href="#oop-9-interview-qa">Topic 9 Interview Questions</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-oop-9">📝 Practice MCQs (9)</a></li>
+      </ul>
+    </aside>
+  </div>
+  <script src="../assets/search-index.js"></script>
+  <script src="../assets/data/mcqs-oop.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

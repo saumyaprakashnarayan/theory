@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 340" width="100%" style="max-width:860px;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="860" height="340" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="430" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Disk Head Trajectory (Start=53, Moving Up): SCAN vs. LOOK vs. C-LOOK</text>
+  <!-- Axis 0..199 -->
+  <line x1="70" y1="62" x2="790" y2="62" stroke="#334155" stroke-width="2"/>
+  <line x1="70.0" y1="56" x2="70.0" y2="68" stroke="#64748b"/><text x="70.0" y="49" text-anchor="middle" font-size="10" fill="#475569">0</text><line x1="120.4" y1="56" x2="120.4" y2="68" stroke="#64748b"/><text x="120.4" y="49" text-anchor="middle" font-size="10" fill="#475569">14</text><line x1="203.2" y1="56" x2="203.2" y2="68" stroke="#64748b"/><text x="203.2" y="49" text-anchor="middle" font-size="10" fill="#475569">37</text><line x1="260.8" y1="56" x2="260.8" y2="68" stroke="#64748b"/><text x="260.8" y="49" text-anchor="middle" font-size="10" fill="#475569">53</text><line x1="304.0" y1="56" x2="304.0" y2="68" stroke="#64748b"/><text x="304.0" y="49" text-anchor="middle" font-size="10" fill="#475569">65</text><line x1="422.8" y1="56" x2="422.8" y2="68" stroke="#64748b"/><text x="422.8" y="49" text-anchor="middle" font-size="10" fill="#475569">98</text><line x1="516.4" y1="56" x2="516.4" y2="68" stroke="#64748b"/><text x="516.4" y="49" text-anchor="middle" font-size="10" fill="#475569">124</text><line x1="728.8" y1="56" x2="728.8" y2="68" stroke="#64748b"/><text x="728.8" y="49" text-anchor="middle" font-size="10" fill="#475569">183</text><line x1="786.4" y1="56" x2="786.4" y2="68" stroke="#64748b"/><text x="786.4" y="49" text-anchor="middle" font-size="10" fill="#475569">199</text>
+
+  <!-- Legend -->
+  <text x="24" y="100" font-size="12" font-weight="700" fill="#4f46e5">SCAN (331 cyl)</text>
+  <polyline points="260.8,88 786.4,108 120.4,130" fill="none" stroke="#4f46e5" stroke-width="2.5"/>
+  <circle cx="260.8" cy="88" r="4" fill="#4f46e5"/>
+  <circle cx="786.4" cy="108" r="4" fill="#4f46e5"/>
+  <circle cx="120.4" cy="130" r="4" fill="#4f46e5"/>
+  <text x="750.4" y="102" font-size="9.5" fill="#4f46e5">hits 199 edge</text>
+
+  <text x="24" y="182" font-size="12" font-weight="700" fill="#0d9488">LOOK (299 cyl)</text>
+  <polyline points="260.8,164 728.8,186 120.4,208" fill="none" stroke="#0d9488" stroke-width="2.5"/>
+  <circle cx="260.8" cy="164" r="4" fill="#0d9488"/>
+  <circle cx="728.8" cy="186" r="4" fill="#0d9488"/>
+  <circle cx="120.4" cy="208" r="4" fill="#0d9488"/>
+  <text x="674.8" y="179" font-size="9.5" fill="#0f766e">reverses at 183!</text>
+
+  <text x="24" y="264" font-size="12" font-weight="700" fill="#d97706">C-LOOK (322 cyl)</text>
+  <polyline points="260.8,240 728.8,262" fill="none" stroke="#d97706" stroke-width="2.5"/>
+  <line x1="728.8" y1="262" x2="120.4" y2="280" stroke="#d97706" stroke-width="2" stroke-dasharray="5,4"/>
+  <polyline points="120.4,280 203.2,298" fill="none" stroke="#d97706" stroke-width="2.5"/>
+  <circle cx="260.8" cy="240" r="4" fill="#d97706"/>
+  <circle cx="728.8" cy="262" r="4" fill="#d97706"/>
+  <circle cx="120.4" cy="280" r="4" fill="#d97706"/>
+  <circle cx="203.2" cy="298" r="4" fill="#d97706"/>
+  <text x="422.8" y="294" font-size="10" fill="#92400e">Jumps straight 183 → 14 (uniform wait!)</text>
+
+</svg>

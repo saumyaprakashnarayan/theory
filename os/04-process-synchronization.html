@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phase 4: Process Synchronization | Operating Systems | SDE Mastery Book</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-root-prefix="../" data-subject="os">
+  <div id="read-progress"></div>
+<header class="topbar">
+  <div class="topbar-left">
+    <button id='menu-toggle' class='icon-btn menu-toggle' type='button'>☰ Menu</button>
+    <a class="brand" href="../index.html">
+      <span class="brand-badge">CS</span>
+      <span>SDE Mastery Book</span>
+    </a>
+    <nav class="topbar-nav">
+      <a class="nav-pill " href="../index.html">All 7 Subjects</a>
+      <a class="nav-pill " href="../os/index.html">OS Index</a>
+      <a class="nav-pill " href="../practice.html?subject=os">Practice Bank</a>
+      <a class="nav-pill hide-mobile " href="../diagrams.html?subject=os">Visual Diagrams</a>
+      <a class="nav-pill hide-mobile " href="../revision.html">Revision Hub</a>
+    </nav>
+  </div>
+  <div class="topbar-controls">
+    <button id="search-open-btn" class="icon-btn" type="button" title="Quick Search Across All 7 Subjects (Ctrl+K or /)">Search (/)</button>
+    <button id="font-dec" class="icon-btn" type="button" title="Decrease font size">A-</button>
+    <button id="font-inc" class="icon-btn" type="button" title="Increase font size">A+</button>
+    <button id="theme-toggle" class="icon-btn" type="button" title="Switch color mode">☀ Light</button>
+    <button id="focus-toggle" class="icon-btn" type="button" title="Toggle focus reading mode (F)">Focus (F)</button>
+  </div>
+</header>
+<div id="search-modal-backdrop" class="search-modal-backdrop">
+  <div class="search-modal">
+    <div class="search-modal-head">
+      <span>🔎</span>
+      <input id="search-modal-input" class="search-modal-input" type="text" placeholder="Search any topic across OS, CN, DBMS, OOP, LLD, HLD, DSA... (Esc to close)">
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</div>
+  <div class="study-shell">
+    <aside id="sidebar" class="sidebar">
+  <div class="sidebar-section-title">Switch Subject</div>
+  <div class="subject-switcher-pills"><a class="subj-chip active" href="../os/index.html" title="Operating Systems">OS</a><a class="subj-chip " href="../cn/index.html" title="Computer Networks">CN</a><a class="subj-chip " href="../dbms/index.html" title="Database Management Systems">DBMS</a><a class="subj-chip " href="../oop/index.html" title="Object-Oriented Programming">OOP</a><a class="subj-chip " href="../lld/index.html" title="Low-Level Design">LLD</a><a class="subj-chip " href="../hld/index.html" title="High-Level System Design">HLD</a><a class="subj-chip " href="../dsa/index.html" title="Data Structures &amp; Algorithms">DSA</a></div>
+  <div class="sidebar-section-title">OS Navigation</div>
+  <a class="sidebar-link" href="../index.html"><span>📚 All 7 Subjects Home</span></a>
+  <a class="sidebar-link" href="./index.html"><span>📖 OS Subject &amp; Topic Index</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=os#mcqs-section"><span>📝 OS MCQs</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=os#interview-section"><span>💬 OS Interview Qs</span></a>
+  <a class="sidebar-link" href="../diagrams.html?subject=os"><span>🎨 OS Visual Diagrams</span></a>
+  <div class="sidebar-section-title">Chapters (1–19)</div>
+  <a class="sidebar-link " href="./01-os-fundamentals.html"><span>1. OS Fundamentals</span><span class="done-dot" data-phase-dot="os:1"></span></a><a class="sidebar-link " href="./02-processes-and-threads.html"><span>2. Processes &amp; Threads</span><span class="done-dot" data-phase-dot="os:2"></span></a><a class="sidebar-link " href="./03-cpu-scheduling.html"><span>3. CPU Scheduling</span><span class="done-dot" data-phase-dot="os:3"></span></a><a class="sidebar-link active" href="./04-process-synchronization.html"><span>4. Synchronization</span><span class="done-dot" data-phase-dot="os:4"></span></a><a class="sidebar-link " href="./05-deadlocks.html"><span>5. Deadlocks</span><span class="done-dot" data-phase-dot="os:5"></span></a><a class="sidebar-link " href="./06-memory-management.html"><span>6. Memory Management</span><span class="done-dot" data-phase-dot="os:6"></span></a><a class="sidebar-link " href="./07-virtual-memory.html"><span>7. Virtual Memory</span><span class="done-dot" data-phase-dot="os:7"></span></a><a class="sidebar-link " href="./08-file-systems.html"><span>8. File Systems</span><span class="done-dot" data-phase-dot="os:8"></span></a><a class="sidebar-link " href="./09-disk-scheduling.html"><span>9. Disk &amp; RAID</span><span class="done-dot" data-phase-dot="os:9"></span></a><a class="sidebar-link " href="./10-ipc.html"><span>10. IPC</span><span class="done-dot" data-phase-dot="os:10"></span></a><a class="sidebar-link " href="./11-system-calls-and-interrupts.html"><span>11. Syscalls &amp; Interrupts</span><span class="done-dot" data-phase-dot="os:11"></span></a><a class="sidebar-link " href="./12-io-management.html"><span>12. I/O Management</span><span class="done-dot" data-phase-dot="os:12"></span></a><a class="sidebar-link " href="./13-protection-and-security.html"><span>13. Protection &amp; Security</span><span class="done-dot" data-phase-dot="os:13"></span></a><a class="sidebar-link " href="./14-linux-fundamentals.html"><span>14. Linux Fundamentals</span><span class="done-dot" data-phase-dot="os:14"></span></a><a class="sidebar-link " href="./15-advanced-os-concepts.html"><span>15. Advanced OS</span><span class="done-dot" data-phase-dot="os:15"></span></a><a class="sidebar-link " href="./16-os-comparisons.html"><span>16. All 40 Comparisons</span><span class="done-dot" data-phase-dot="os:16"></span></a><a class="sidebar-link " href="./17-interview-practice-and-scenarios.html"><span>17. Practice &amp; Scenarios</span><span class="done-dot" data-phase-dot="os:17"></span></a><a class="sidebar-link " href="./18-study-plan-and-roadmap.html"><span>18. 21-Day Study Plan</span><span class="done-dot" data-phase-dot="os:18"></span></a><a class="sidebar-link " href="./19-extra-topics-and-formulas.html"><span>19. Extra Topics &amp; Formulas</span><span class="done-dot" data-phase-dot="os:19"></span></a>
+</aside>
+    <main class="doc-main">
+      <div class="doc-header-bar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <a class="nav-pill" href="./index.html">&larr; OS Index</a>
+          <span class="badge badge-vhigh">Priority: Very High</span>
+          <a class="nav-pill" href="../practice.html?subject=os&amp;phase=os:4#mcqs-section">Practice Ch.4 Qs &rarr;</a>
+        </div>
+        <button type="button" class="phase-complete-btn" data-toggle-phase="os:4">○ Mark Completed</button>
+      </div>
+      <article class="doc-content">
+        <h1 id="phase-4-process-synchronization">Phase 4: Process Synchronization</h1>
+<p><strong>Priority:</strong> Very High   <strong>Core Goal:</strong> Understand race conditions down to machine instructions, master mutexes, semaphores, monitors, condition variables, classical concurrency problems, and modern hardware/lock-free synchronization primitives.</p>
+<hr>
+<h2 id="8-critical-section-problem" class="topic-banner">8. Critical Section Problem<a class="heading-anchor" href="#8-critical-section-problem" aria-label="Link to section">#</a></h2>
+<figure class="visual-figure"><img src="../assets/illustrations/illust-concurrency.jpg" alt="Visual Concept — Mutual Exclusion Gate Protecting Shared Mutable State" loading="lazy"><figcaption>Visual Concept — Mutual Exclusion Gate Protecting Shared Mutable State</figcaption></figure>
+<h3 id="process-synchronization-and-race-conditions">Process Synchronization and Race Conditions<a class="heading-anchor" href="#process-synchronization-and-race-conditions" aria-label="Link to section">#</a></h3>
+<p><strong>Process Synchronization</strong> is the coordination of concurrent processes or threads sharing resources (shared memory, files, data structures) so that concurrent execution does not corrupt shared state.</p>
+<p>A <strong>Race Condition</strong> occurs when multiple threads/processes access and at least one modifies shared data concurrently, and the <strong>final outcome depends on the unpredictable timing/interleaving</strong> of execution.</p>
+<h4 id="how-count-fails-assembly-level-interleaving">How <code>count++</code> Fails (Assembly-Level Interleaving)<a class="heading-anchor" href="#how-count-fails-assembly-level-interleaving" aria-label="Link to section">#</a></h4>
+<p>Suppose <code>count = 5</code>. Thread A executes <code>count++</code> while Thread B executes <code>count--</code>. In machine code, neither is one instruction:</p>
+<figure class="visual-figure"><img src="../assets/diagrams/os/d17-race-interleaving.svg" alt="Diagram 4.1 — Lost Update Race Condition (count++ vs. count--)" loading="lazy"><figcaption>Diagram 4.1 — Lost Update Race Condition (count++ vs. count--)</figcaption></figure>
+<p>Expected final value: <code>5</code>. Actual result: <strong><code>6</code></strong> (or <strong><code>4</code></strong> if order flips)! One update was silently lost.</p>
+<hr>
+<h3 id="structure-of-the-critical-section-problem">Structure of the Critical Section Problem<a class="heading-anchor" href="#structure-of-the-critical-section-problem" aria-label="Link to section">#</a></h3>
+<p>Every cooperating thread follows four code segments:</p>
+<div class="code-wrap"><div class="code-toolbar"><span>C</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-kw">do</span> {
+    <span class="tok-cmt">// 1. Entry Section: Request permission to enter critical section</span>
+    <span class="tok-cmt">// 2. Critical Section: Access/modify shared resources</span>
+    <span class="tok-cmt">// 3. Exit Section: Release permission</span>
+    <span class="tok-cmt">// 4. Remainder Section: Independent non-shared work</span>
+} <span class="tok-kw">while</span> (<span class="tok-kw">true</span>);</code></pre></div>
+<ul class="def-list">
+<li><strong>Critical Section (CS):</strong> The code segment accessing shared mutable resources where concurrent execution must be serialized.</li>
+<li><strong>Entry Section:</strong> Protocol enforcing safe admission into CS.</li>
+<li><strong>Exit Section:</strong> Cleanup/release notification after leaving CS.</li>
+<li><strong>Remainder Section:</strong> Everything else.</li>
+</ul>
+<hr>
+<h3 id="three-requirements-of-a-valid-solution">Three Requirements of a Valid Solution<a class="heading-anchor" href="#three-requirements-of-a-valid-solution" aria-label="Link to section">#</a></h3>
+<p>Any correct solution to the Critical Section Problem <strong>must satisfy ALL THREE</strong>:</p>
+<ol class="step-list">
+<li><strong>Mutual Exclusion:</strong> If process <span class="math-inline">P<sub>i</sub></span> is executing in its critical section, then <strong>no other process</strong> can execute in its critical section simultaneously.</li>
+<li><strong>Progress:</strong> If no process is currently in its critical section and some processes wish to enter, <strong>only processes not in their remainder sections</strong> can participate in deciding who enters next, and this selection <strong>cannot be postponed indefinitely</strong> (no deadlock, and a paused process in its remainder section cannot block active processes!).</li>
+<li><strong>Bounded Waiting:</strong> There exists an <strong>upper bound</strong> on the number of times other processes are allowed to enter their critical sections after process <span class="math-inline">P<sub>i</sub></span> has requested entry and before <span class="math-inline">P<sub>i</sub></span>&#x27;s request is granted (prevents <strong>starvation</strong>!).</li>
+</ol>
+<hr>
+<h3 id="atomic-operations-busy-waiting-and-spinlocks">Atomic Operations, Busy Waiting, and Spinlocks<a class="heading-anchor" href="#atomic-operations-busy-waiting-and-spinlocks" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Atomic Operation:</strong> An operation that executes completely and indivisibly as a single uninterruptible step from the perspective of all other threads/CPUs (either all effects happen or none).</li>
+<li><strong>Busy Waiting (Spinning):</strong> Repeatedly polling a condition inside a tight <code>while</code> loop (<code>while (lock == 1);</code>) until it becomes true, burning 100% of a CPU core while waiting.</li>
+<li><strong>Spinlock:</strong> A lock built using busy waiting.<ul>
+<li><strong>When Spinlocks Are Better Than Blocking Mutexes:</strong><ol>
+<li>On <strong>multicore systems</strong> when the critical section is <strong>ultra-short</strong> (shorter than 2 context switches, e.g., updating a few pointers in the kernel).</li>
+<li>Inside <strong>interrupt handlers</strong> in OS kernels, where sleeping/blocking is illegal!</li>
+</ol></li>
+<li><strong>When Spinlocks Are Terrible:</strong><ol>
+<li>On a <strong>single-core CPU</strong>: Spinning burns the entire quantum while blocking the lock holder from even running to release it!</li>
+<li>For <strong>long critical sections</strong> (disk I/O, heavy computation): wastes massive CPU cycles and power.</li>
+</ol></li>
+</ul></li>
+</ul>
+<hr>
+<h3 id="petersons-solution">Peterson&#x27;s Solution<a class="heading-anchor" href="#petersons-solution" aria-label="Link to section">#</a></h3>
+<p>A classic <strong>pure-software</strong> critical section solution for <strong>two processes</strong> (<span class="math-inline">P<sub>0</sub></span> and <span class="math-inline">P<sub>1</sub></span>) using two shared variables:</p>
+<ul>
+<li><code>bool flag[2] = {false, false};</code> — indicates intent to enter CS.</li>
+<li><code>int turn;</code> — indicates whose turn it is if both want to enter simultaneously.</li>
+</ul>
+<div class="code-wrap"><div class="code-toolbar"><span>C</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-cmt">// For process i (where j = 1 - i):</span>
+flag[i] = <span class="tok-kw">true</span>;          <span class="tok-cmt">// I want to enter</span>
+turn = j;                <span class="tok-cmt">// Politely give priority to the other process</span>
+<span class="tok-kw">while</span> (flag[j] &amp;&amp; turn == j) {
+    <span class="tok-cmt">// Busy wait</span>
+}
+
+<span class="tok-cmt">// --- CRITICAL SECTION ---</span>
+
+flag[i] = <span class="tok-kw">false</span>;         <span class="tok-cmt">// Done; exit section</span></code></pre></div>
+<p><strong>Why It Satisfies All 3 Requirements (under sequential consistency):</strong></p>
+<ol class="step-list">
+<li><strong>Mutual Exclusion:</strong> Both <span class="math-inline">P<sub>0</sub></span> and <span class="math-inline">P<sub>1</sub></span> cannot be in CS at once because if both set <code>flag[0] = flag[1] = true</code>, <code>turn</code> can hold only <code>0</code> or <code>1</code>—whichever wrote <code>turn</code> <em>last</em> overwrote it, letting the <em>earlier</em> writer break out of its <code>while</code> loop while the <em>later</em> writer stays trapped!</li>
+<li><strong>Progress:</strong> If <span class="math-inline">P<sub>1</sub></span> is in Remainder (<code>flag[1] == false</code>), <span class="math-inline">P<sub>0</sub></span> enters immediately without waiting on <code>turn</code>. If both want to enter, <code>turn</code> deterministically breaks the tie immediately.</li>
+<li><strong>Bounded Waiting:</strong> Once <span class="math-inline">P<sub>1</sub></span> exits CS, it sets <code>flag[1] = false</code>, freeing <span class="math-inline">P<sub>0</sub></span>. Even if <span class="math-inline">P<sub>1</sub></span> immediately loops back, it sets <code>turn = 0</code>, giving <span class="math-inline">P<sub>0</sub></span> priority so <span class="math-inline">P<sub>0</sub></span> waits at most <strong>1 turn</strong>.</li>
+</ol>
+<blockquote class="callout-warn"><span class="callout-label">⚠ Watch Out / Trap</span><p><strong>Modern Hardware Caveat (Interview Gold!):</strong> On modern out-of-order CPUs (x86/ARM with store buffers), the CPU or compiler may reorder <code>flag[i] = true</code> and <code>turn = j</code> or reorder the load of <code>flag[j]</code> before the store to <code>flag[i]</code> completes! Thus Peterson&#x27;s solution <strong>breaks on modern hardware unless explicit memory barriers (<code>mfence</code> / <code>std::atomic</code> sequential consistency)</strong> are inserted.</p></blockquote>
+<hr>
+<h3 id="hardware-synchronization-support">Hardware Synchronization Support<a class="heading-anchor" href="#hardware-synchronization-support" aria-label="Link to section">#</a></h3>
+<p>Modern OSes rely on atomic hardware instructions rather than fragile software loops:</p>
+<h4 id="1-disabling-interrupts-single-cpu-approach">1. Disabling Interrupts (Single-CPU Approach)<a class="heading-anchor" href="#1-disabling-interrupts-single-cpu-approach" aria-label="Link to section">#</a></h4>
+<ul>
+<li>Disabling interrupts (<code>CLI</code>) prevents timer preemption mid-CS.</li>
+<li><strong>Why it fails:</strong><ol>
+<li><strong>Does NOT work on multiprocessors!</strong> Disabling interrupts on Core 0 does nothing to stop Core 1 from entering the same critical section simultaneously!</li>
+<li><strong>Unsafe in User Mode:</strong> Allowing user apps to disable interrupts would let any program freeze the whole OS.</li>
+<li>Can lose hardware clock ticks or delay urgent device interrupts.</li>
+</ol></li>
+</ul>
+<h4 id="2-test-and-set-test_and_set">2. Test-and-Set (<code>test_and_set</code>)<a class="heading-anchor" href="#2-test-and-set-test_and_set" aria-label="Link to section">#</a></h4>
+<p>An atomic hardware instruction that reads a boolean, sets it to <code>true</code>, and returns the <strong>old value</strong>:</p>
+<div class="code-wrap"><div class="code-toolbar"><span>C</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-cmt">// Executed atomically by CPU hardware:</span>
+<span class="tok-type">bool</span> test_and_set(<span class="tok-type">bool</span> *target) {
+    <span class="tok-type">bool</span> old = *target;
+    *target = <span class="tok-kw">true</span>;
+    <span class="tok-kw">return</span> old;
+}
+
+<span class="tok-cmt">// Simple Spinlock (satisfies Mutual Exclusion &amp; Progress, NOT Bounded Waiting):</span>
+<span class="tok-type">bool</span> lock = <span class="tok-kw">false</span>;
+<span class="tok-kw">while</span> (test_and_set(&amp;lock)) ; <span class="tok-cmt">// spin</span>
+<span class="tok-cmt">// Critical Section</span>
+lock = <span class="tok-kw">false</span>;</code></pre></div>
+<h4 id="3-compare-and-swap-compare_and_swap--cas">3. Compare-and-Swap (<code>compare_and_swap</code> / CAS)<a class="heading-anchor" href="#3-compare-and-swap-compare_and_swap--cas" aria-label="Link to section">#</a></h4>
+<p>An atomic hardware instruction (<code>LOCK CMPXCHG</code> on x86) that compares <code>*ptr</code> against <code>expected</code>; <strong>only if equal</strong>, writes <code>new_val</code>; always returns the original value (or boolean success):</p>
+<div class="code-wrap"><div class="code-toolbar"><span>C</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-cmt">// Executed atomically by CPU hardware:</span>
+<span class="tok-type">int</span> compare_and_swap(<span class="tok-type">int</span> *ptr, <span class="tok-type">int</span> expected, <span class="tok-type">int</span> new_val) {
+    <span class="tok-type">int</span> actual = *ptr;
+    <span class="tok-kw">if</span> (actual == expected) {
+        *ptr = new_val;
+    }
+    <span class="tok-kw">return</span> actual;
+}
+
+<span class="tok-cmt">// Spinlock using CAS:</span>
+<span class="tok-type">int</span> lock = <span class="tok-num">0</span>;
+<span class="tok-kw">while</span> (compare_and_swap(&amp;lock, <span class="tok-num">0</span>, <span class="tok-num">1</span>) != <span class="tok-num">0</span>) ; <span class="tok-cmt">// spin until we transition 0 -&gt; 1</span>
+<span class="tok-cmt">// Critical Section</span>
+lock = <span class="tok-num">0</span>;</code></pre></div>
+<p><em>(CAS is vastly more powerful than Test-and-Set because it also enables <strong>lock-free data structures</strong> like atomic stacks, queues, and counters!)</em></p>
+<section class="topic-mcq-section" id="mcqs-topic-8" data-mcq-topic="os-8" data-mcq-title="8. Critical Section Problem"></section>
+
+<hr>
+<h2 id="9-mutex-locks" class="topic-banner">9. Mutex Locks<a class="heading-anchor" href="#9-mutex-locks" aria-label="Link to section">#</a></h2>
+<h3 id="what-is-a-mutex-and-how-lockunlock-works">What is a Mutex and How Lock/Unlock Works<a class="heading-anchor" href="#what-is-a-mutex-and-how-lockunlock-works" aria-label="Link to section">#</a></h3>
+<p>A <strong>Mutex</strong> (Mutual Exclusion lock) is the simplest high-level OS synchronization primitive guarding a critical section. Only one thread can <strong>hold</strong> the mutex at a time:</p>
+<ul>
+<li><code>acquire()</code> / <code>lock()</code>: Takes ownership if free; otherwise blocks (or spins briefly) until unlocked.</li>
+<li><code>release()</code> / <code>unlock()</code>: Releases ownership and wakes a waiting thread.</li>
+</ul>
+<hr>
+<h3 id="blocking-vs-spinning-and-mutex-implementation">Blocking vs. Spinning and Mutex Implementation<a class="heading-anchor" href="#blocking-vs-spinning-and-mutex-implementation" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Pure Spinlock:</strong> Busy-waits on the CPU (<code>100%</code> core usage).</li>
+<li><strong>Blocking Mutex:</strong> If the lock is busy, the OS transitions the waiting thread from <strong>Running → Waiting/Blocked</strong> (moving its TCB onto the mutex&#x27;s wait queue) and schedules another thread—consuming <strong>zero CPU</strong> while waiting.</li>
+<li><strong>How Modern OSes Implement Mutexes Fast (<code>futex</code> in Linux — Fast Userspace Mutex):</strong><ul>
+<li><strong>Uncontended case (99% of locks):</strong> A single atomic CAS in <strong>user space</strong> transitions <code>0 → 1</code>. <strong>Zero system calls, zero kernel overhead!</strong></li>
+<li><strong>Contended case:</strong> Only if CAS sees the lock is already held does the thread invoke the <code>futex(FUTEX_WAIT)</code> syscall to sleep in the kernel wait queue until the holder calls <code>futex(FUTEX_WAKE)</code> on unlock.</li>
+</ul></li>
+<li><strong>Adaptive Mutex:</strong> Spins briefly if the lock holder is <em>currently running on another core</em> (expecting quick unlock), and falls back to kernel sleep if the holder is preempted or sleeping!</li>
+</ul>
+<hr>
+<h3 id="mutex-ownership-and-recursive-vs-non-recursive-mutexes">Mutex Ownership and Recursive vs. Non-Recursive Mutexes<a class="heading-anchor" href="#mutex-ownership-and-recursive-vs-non-recursive-mutexes" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Strict Ownership:</strong> A mutex is <strong>owned by the specific thread that locked it</strong>. Only that exact thread may call <code>unlock()</code>. Another thread calling <code>unlock()</code> causes undefined behavior or an error (<code>EPERM</code>).</li>
+<li><strong>Non-Recursive (Normal) Mutex:</strong> If the owning thread calls <code>lock()</code> on the same mutex a <strong>second time</strong> before unlocking, it <strong>self-deadlocks</strong> immediately!</li>
+<li><strong>Recursive (Reentrant) Mutex:</strong> Tracks <code>(owner_tid, recursion_count)</code>. The same owner can call <code>lock()</code> <span class="math-inline">k</span> times (<code>count</code> increments to <span class="math-inline">k</span>) and must call <code>unlock()</code> <span class="math-inline">k</span> times before another thread can acquire it.<ul>
+<li><em>Use case:</em> Recursive traversal algorithms or callback-heavy OO hierarchies calling locked helper methods.</li>
+<li><em>Caution:</em> Can mask broken invariants when a function calls another function expecting shared state to be consistent mid-modification!</li>
+</ul></li>
+</ul>
+<hr>
+<h3 id="mutex-contention-and-common-programming-errors">Mutex Contention and Common Programming Errors<a class="heading-anchor" href="#mutex-contention-and-common-programming-errors" aria-label="Link to section">#</a></h3>
+<ul>
+<li><strong>Mutex Contention:</strong> Occurs when many threads frequently attempt to acquire the same lock, serializing execution (Amdahl&#x27;s Law bottleneck) and causing cache-line bouncing across cores.<ul>
+<li><em>Fixes:</em> Reduce critical section length (compute outside lock), use <strong>fine-grained locking</strong> (lock-per-bucket/stripe instead of one global lock), switch to <strong>read-write locks</strong> for read-heavy workloads, or use <strong>lock-free atomics</strong>.</li>
+</ul></li>
+</ul>
+<p><strong>Common Mutex Errors:</strong></p>
+<ol class="step-list">
+<li><strong>Forgetting to unlock</strong> (especially on early <code>return</code> or thrown exceptions!) → <strong>Permanent Deadlock</strong>! <em>(Always use RAII like C++ <code>std::lock_guard</code> or Python <code>with lock:</code> / Java <code>try-finally</code>.)</em></li>
+<li><strong>Deadlock via inconsistent lock ordering:</strong> Thread 1 locks <code>A</code> then <code>B</code>; Thread 2 locks <code>B</code> then <code>A</code>.</li>
+<li><strong>Double-locking</strong> a non-recursive mutex on the same thread.</li>
+<li><strong>Unlocking a mutex owned by a different thread.</strong></li>
+<li><strong>Holding a mutex while performing blocking I/O or <code>sleep()</code></strong> → stalls every other thread waiting on it.</li>
+<li><strong>Data race by forgetting to lock on ONE access path</strong> (e.g., locking writers but letting readers read unprotected).</li>
+</ol>
+<section class="topic-mcq-section" id="mcqs-topic-9" data-mcq-topic="os-9" data-mcq-title="9. Mutex Locks"></section>
+
+<hr>
+<h2 id="10-semaphores" class="topic-banner">10. Semaphores<a class="heading-anchor" href="#10-semaphores" aria-label="Link to section">#</a></h2>
+<h3 id="what-is-a-semaphore-binary-vs-counting">What is a Semaphore (Binary vs. Counting)<a class="heading-anchor" href="#what-is-a-semaphore-binary-vs-counting" aria-label="Link to section">#</a></h3>
+<p>Introduced by Edsger Dijkstra, a <strong>Semaphore (<span class="math-inline">S</span>)</strong> is an integer-valued synchronization variable accessed only through two atomic operations: <strong><code>wait()</code> (<code>P</code>)</strong> and <strong><code>signal()</code> (<code>V</code>)</strong>.</p>
+<ol class="step-list">
+<li><strong>Counting Semaphore:</strong> Value <span class="math-inline">S</span> can range over an unrestricted integer domain (typically initialized to <span class="math-inline">N &ge; 0</span>, representing <span class="math-inline">N</span> identical available resource units—such as database connection pool slots or empty buffer slots).</li>
+<li><strong>Binary Semaphore:</strong> Value <span class="math-inline">S</span> is restricted to <strong><code>0</code> or <code>1</code></strong>. Can enforce mutual exclusion (initialized to <code>1</code>) OR act as an event signaling flag (initialized to <code>0</code>, where Thread A waits and Thread B signals upon completion).</li>
+</ol>
+<hr>
+<h3 id="wait-p-and-signal-v-operations-and-atomicity">Wait (P) and Signal (V) Operations and Atomicity<a class="heading-anchor" href="#wait-p-and-signal-v-operations-and-atomicity" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong><code>wait(S)</code> / <code>P(S)</code></strong> *(from Dutch <em>proberen</em> — &quot;to test&quot;)*: Decrements <span class="math-inline">S</span>; if <span class="math-inline">S &lt; 0</span> (or <span class="math-inline">S == 0</span> before decrement), the calling process blocks until <span class="math-inline">S &gt; 0</span>.</li>
+<li><strong><code>signal(S)</code> / <code>V(S)</code></strong> *(from Dutch <em>verhogen</em> — &quot;to increment&quot;)*: Increments <span class="math-inline">S</span>; if processes are blocked waiting on <span class="math-inline">S</span>, wakes one of them up.</li>
+</ul>
+<p><strong>Atomicity Requirement:</strong> Both checking/decrementing <span class="math-inline">S</span> in <code>wait()</code> and incrementing/waking in <code>signal()</code> <strong>must execute atomically</strong>; otherwise two threads could both observe <code>S == 1</code>, both decrement it, and enter the critical section simultaneously!</p>
+<hr>
+<h3 id="semaphore-implementation-without-busy-waiting">Semaphore Implementation Without Busy Waiting<a class="heading-anchor" href="#semaphore-implementation-without-busy-waiting" aria-label="Link to section">#</a></h3>
+<div class="code-wrap"><div class="code-toolbar"><span>C</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-kw">typedef</span> <span class="tok-kw">struct</span> {
+    <span class="tok-type">int</span> value;
+    <span class="tok-type">spinlock_t</span> guard;      <span class="tok-cmt">// Short kernel spinlock protecting the queue &amp; value</span>
+    queue_t *wait_queue;   <span class="tok-cmt">// PCB wait list</span>
+} <span class="tok-type">Semaphore</span>;
+
+<span class="tok-type">void</span> wait(<span class="tok-type">Semaphore</span> *S) {
+    spin_lock(&amp;S-&gt;guard);
+    S-&gt;value--;
+    <span class="tok-kw">if</span> (S-&gt;value &lt; <span class="tok-num">0</span>) {
+        <span class="tok-cmt">// Magnitude of negative value = number of blocked processes!</span>
+        enqueue(S-&gt;wait_queue, current_process);
+        current_process-&gt;state = WAITING;
+        spin_unlock(&amp;S-&gt;guard);
+        yield_to_scheduler(); <span class="tok-cmt">// Block (no busy waiting!)</span>
+    } <span class="tok-kw">else</span> {
+        spin_unlock(&amp;S-&gt;guard);
+    }
+}
+
+<span class="tok-type">void</span> signal(<span class="tok-type">Semaphore</span> *S) {
+    spin_lock(&amp;S-&gt;guard);
+    S-&gt;value++;
+    <span class="tok-kw">if</span> (S-&gt;value &lt;= <span class="tok-num">0</span>) {
+        <span class="tok-type">PCB</span> *p = dequeue(S-&gt;wait_queue);
+        p-&gt;state = READY;
+        enqueue(ready_queue, p);
+    }
+    spin_unlock(&amp;S-&gt;guard);
+}</code></pre></div>
+<p><em>Notice:</em> When <code>S-&gt;value</code> is negative (e.g., <code>-3</code>), its absolute value <code>3</code> tells you <strong>3 processes are currently sleeping in <code>wait_queue</code></strong>!</p>
+<hr>
+<h3 id="semaphore-vs-mutex">Semaphore vs. Mutex<a class="heading-anchor" href="#semaphore-vs-mutex" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Feature</th><th>Mutex</th><th>Semaphore</th></tr></thead><tbody><tr><td><strong>Core Purpose</strong></td><td><strong>Mutual exclusion</strong> (protecting a critical section)</td><td><strong>Signaling &amp; Resource Counting</strong> (controlling access to <span class="math-inline">N</span> resources or ordering events)</td></tr>
+<tr><td><strong>Concept</strong></td><td>Locking mechanism (binary ownership)</td><td>Signaling mechanism (integer counter)</td></tr>
+<tr><td><strong>Ownership</strong></td><td><strong>Yes:</strong> Strictly owned by locking thread; ONLY that thread can unlock it</td><td><strong>No:</strong> Any thread can call <code>signal()</code>, even one that never called <code>wait()</code>!</td></tr>
+<tr><td><strong>Values</strong></td><td>Locked / Unlocked</td><td>Non-negative count (or negative tracking sleepers internally)</td></tr>
+<tr><td><strong>Cross-Thread Signaling</strong></td><td>Unsuitable (because of ownership)</td><td>Ideal (Thread A calls <code>wait(done)</code>, Thread B calls <code>signal(done)</code>)</td></tr>
+<tr><td><strong>Priority Inheritance</strong></td><td>Supported by many RTOS/POSIX mutexes (<code>PTHREAD_PRIO_INHERIT</code>)</td><td>Usually <strong>NOT</strong> supported (because the kernel doesn&#x27;t know <em>who</em> will signal!)</td></tr></tbody></table></div>
+<hr>
+<h3 id="classical-synchronization-problems">Classical Synchronization Problems<a class="heading-anchor" href="#classical-synchronization-problems" aria-label="Link to section">#</a></h3>
+<h4 id="1-producer-consumer-bounded-buffer-problem">1. Producer-Consumer (Bounded Buffer) Problem<a class="heading-anchor" href="#1-producer-consumer-bounded-buffer-problem" aria-label="Link to section">#</a></h4>
+<figure class="visual-figure"><img src="../assets/diagrams/os/04-sync-prodcons.svg" alt="Figure 4.1 — Producer-Consumer Semaphore Ordering and Priority Inversion Fix" loading="lazy"><figcaption>Figure 4.1 — Producer-Consumer Semaphore Ordering and Priority Inversion Fix</figcaption></figure>
+<ul class="def-list">
+<li><strong>Problem:</strong> Producers generate items into a fixed-size buffer of size <span class="math-inline">N</span>; Consumers remove items from it.</li>
+<li><strong>Constraints:</strong><ol>
+<li>Producers must wait if the buffer is <strong>full</strong>.</li>
+<li>Consumers must wait if the buffer is <strong>empty</strong>.</li>
+<li>Buffer index/state updates must be <strong>mutually exclusive</strong>.</li>
+</ol></li>
+<li><strong>Semaphores Used:</strong><ul>
+<li><code>semaphore mutex = 1;</code> <em>(protects buffer access)</em></li>
+<li><code>semaphore empty = N;</code> <em>(counts empty slots)</em></li>
+<li><code>semaphore full = 0;</code> <em>(counts filled slots)</em></li>
+</ul></li>
+</ul>
+<div class="code-wrap"><div class="code-toolbar"><span>C</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-cmt">// PRODUCER                          // CONSUMER</span>
+<span class="tok-kw">while</span> (<span class="tok-kw">true</span>) {                       <span class="tok-kw">while</span> (<span class="tok-kw">true</span>) {
+    item = produce_item();               wait(full);      <span class="tok-cmt">// 1. Wait for an item</span>
+    wait(empty);    <span class="tok-cmt">// 1. Need empty     wait(mutex);     // 2. Lock buffer</span>
+    wait(mutex);    <span class="tok-cmt">// 2. Lock buffer    item = remove();</span>
+    insert(item);                        signal(mutex);   <span class="tok-cmt">// 3. Unlock buffer</span>
+    signal(mutex);  <span class="tok-cmt">// 3. Unlock buffer  signal(empty);   // 4. Report empty slot</span>
+    signal(full);   <span class="tok-cmt">// 4. Report full    consume_item(item);</span>
+}                                    }</code></pre></div>
+<blockquote class="callout-warn"><span class="callout-label">⚠ Watch Out / Trap</span><p><strong>CRITICAL INTERVIEW QUESTION — What happens if you swap <code>wait(empty)</code> and <code>wait(mutex)</code>?</strong>   <strong>Deadlock!</strong> Suppose the buffer is full (<code>empty = 0</code>) and Producer executes <code>wait(mutex)</code> first (acquiring <code>mutex</code>), then blocks on <code>wait(empty)</code>. Now Consumer tries to remove an item—it blocks on <code>wait(mutex)</code> before it can ever execute <code>signal(empty)</code>! <strong>Both sleep forever!</strong> Always acquire resource-counting semaphores <em>before</em> acquiring the mutex!</p></blockquote>
+<ul>
+<li><strong>Starvation?</strong> No, assuming fair FIFO wakeup queues on semaphores.</li>
+</ul>
+<hr>
+<h4 id="2-readers-writers-problem">2. Readers-Writers Problem<a class="heading-anchor" href="#2-readers-writers-problem" aria-label="Link to section">#</a></h4>
+<ul class="def-list">
+<li><strong>Problem:</strong> A shared database/cache is accessed by many <strong>Readers</strong> (only reading—safe simultaneously!) and <strong>Writers</strong> (modifying—require exclusive access with no readers and no other writers).</li>
+<li><strong>Where races occur:</strong> Updating <code>read_count</code> concurrently among readers, or reading while a writer writes mid-update.</li>
+</ul>
+<p>##### Solution A: First Readers-Writers (Readers Preference)</p>
+<div class="code-wrap"><div class="code-toolbar"><span>C</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-type">semaphore</span> rw_mutex = <span class="tok-num">1</span>;    <span class="tok-cmt">// Shared by writers and the first/last reader</span>
+<span class="tok-type">semaphore</span> mutex = <span class="tok-num">1</span>;       <span class="tok-cmt">// Protects read_count</span>
+<span class="tok-type">int</span> read_count = <span class="tok-num">0</span>;
+
+<span class="tok-cmt">// WRITER                            // READER</span>
+wait(rw_mutex);                      wait(mutex);
+  <span class="tok-cmt">/* Write shared data */</span>            read_count++;
+signal(rw_mutex);                    <span class="tok-kw">if</span> (read_count == <span class="tok-num">1</span>) wait(rw_mutex); <span class="tok-cmt">// First reader locks writers out</span>
+                                     signal(mutex);
+
+                                       <span class="tok-cmt">/* Read shared data concurrently! */</span>
+
+                                     wait(mutex);
+                                     read_count--;
+                                     <span class="tok-kw">if</span> (read_count == <span class="tok-num">0</span>) signal(rw_mutex); <span class="tok-cmt">// Last reader lets writers in</span>
+                                     signal(mutex);</code></pre></div>
+<ul class="def-list">
+<li><strong>Deadlock?</strong> No.</li>
+<li><strong>Starvation?</strong> <strong>YES — Writers can starve!</strong> As long as overlapping readers keep arriving (<code>read_count</code> never drops to 0), a waiting writer waits forever.</li>
+</ul>
+<p>##### Solution B: Fair / Starvation-Free Solution (Turnstile <code>in_queue</code>) Add a third semaphore <code>semaphore queue = 1;</code> that <strong>both readers and writers must pass through in arrival order</strong>:</p>
+<ul class="def-list">
+<li><strong>Writer:</strong> <code>wait(queue); wait(rw_mutex); signal(queue); /* write */ signal(rw_mutex);</code></li>
+<li><strong>Reader:</strong> <code>wait(queue); wait(mutex); read_count++; if (read_count == 1) wait(rw_mutex); signal(mutex); signal(queue); /* read */ ...</code></li>
+<li>Once a writer waits on <code>queue</code>, new readers line up <strong>behind</strong> the writer instead of barging past it—preventing writer starvation AND reader starvation!</li>
+</ul>
+<hr>
+<h4 id="3-dining-philosophers-problem">3. Dining Philosophers Problem<a class="heading-anchor" href="#3-dining-philosophers-problem" aria-label="Link to section">#</a></h4>
+<ul class="def-list">
+<li><strong>Problem:</strong> <span class="math-inline">N = 5</span> philosophers sit around a circular table with 5 chopsticks (one between each pair). Each philosopher alternates between <strong>thinking</strong> and <strong>eating</strong>. To eat, philosopher <span class="math-inline">i</span> needs both left (<code>chopstick[i]</code>) and right (<code>chopstick[(i+1)%5]</code>) chopsticks.</li>
+<li><strong>Naive Solution Failure (Deadlock!):</strong> If every philosopher simultaneously executes <code>wait(chopstick[i])</code> then <code>wait(chopstick[(i+1)%5])</code>, all 5 hold their left chopstick and wait forever for their right chopstick (<strong>Circular Wait</strong>)!</li>
+</ul>
+<p><strong>Four Deadlock-Free Solutions:</strong></p>
+<ol class="step-list">
+<li><strong>Asymmetric / Resource Ordering (Best &amp; Simplest):</strong> Even philosophers pick <code>left</code> then <code>right</code>; odd philosophers pick <code>right</code> then <code>left</code> (or equivalently, everyone picks the <strong>lower-numbered chopstick first</strong>, then the higher-numbered one—breaking <strong>Circular Wait</strong>!).</li>
+<li><strong>Limit Table Seating (Room Semaphore):</strong> Allow at most <span class="math-inline">N - 1 = 4</span> philosophers into the dining room simultaneously (<code>semaphore room = 4</code>). By the Pigeonhole Principle, at least one philosopher always gets both chopsticks!</li>
+<li><strong>Atomic All-or-Nothing Pickup (Monitor):</strong> Pick up both chopsticks simultaneously only when <em>both</em> neighbors are not eating (breaks <strong>Hold and Wait</strong>).</li>
+<li><strong>Chandy-Misra Solution:</strong> Dirty/clean chopstick token passing—guarantees both deadlock freedom and starvation freedom.</li>
+</ol>
+<ul>
+<li><strong>Note on Starvation:</strong> Simply avoiding deadlock doesn&#x27;t automatically prevent two fast neighbors from conspiring to starve the philosopher between them unless queue fairness or Chandy-Misra aging is enforced.</li>
+</ul>
+<hr>
+<h4 id="4-sleeping-barber-problem">4. Sleeping Barber Problem<a class="heading-anchor" href="#4-sleeping-barber-problem" aria-label="Link to section">#</a></h4>
+<ul class="def-list">
+<li><strong>Problem:</strong> A barbershop has 1 barber, 1 barber chair, and <span class="math-inline">N</span> waiting-room chairs.<ul>
+<li>If no customers are waiting, the barber <strong>sleeps</strong> in the barber chair.</li>
+<li>When a customer arrives: if the barber is asleep, wake him up; if the barber is busy and a waiting chair is free, sit and wait; if all <span class="math-inline">N</span> waiting chairs are full, leave immediately!</li>
+</ul></li>
+<li><strong>Semaphores:</strong> <code>customers = 0</code> (waiting customers), <code>barber = 0</code> (barber readiness), <code>mutex = 1</code> (protects <code>waiting_count</code>), <code>int waiting = 0</code>.</li>
+</ul>
+<div class="code-wrap"><div class="code-toolbar"><span>C</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-cmt">// BARBER                               // CUSTOMER</span>
+<span class="tok-kw">while</span> (<span class="tok-kw">true</span>) {                          wait(mutex);
+    wait(customers); <span class="tok-cmt">// Sleep if 0      if (waiting &lt; N) {</span>
+    wait(mutex);                            waiting++;
+    waiting--;                              signal(customers); <span class="tok-cmt">// Wake barber / register</span>
+    signal(barber);  <span class="tok-cmt">// Ready to cut        signal(mutex);</span>
+    signal(mutex);                          wait(barber);      <span class="tok-cmt">// Wait for barber chair</span>
+    cut_hair();                             get_haircut();
+}                                       } <span class="tok-kw">else</span> {
+                                            signal(mutex);     <span class="tok-cmt">// Shop full, leave</span>
+                                        }</code></pre></div>
+<ul>
+<li><strong>Deadlock?</strong> No. <strong>Starvation?</strong> Prevented if semaphores use FIFO wakeup queues.</li>
+</ul>
+<section class="topic-mcq-section" id="mcqs-topic-10" data-mcq-topic="os-10" data-mcq-title="10. Semaphores"></section>
+
+<hr>
+<h2 id="11-monitors-and-condition-variables" class="topic-banner">11. Monitors and Condition Variables<a class="heading-anchor" href="#11-monitors-and-condition-variables" aria-label="Link to section">#</a></h2>
+<h3 id="monitors-vs-semaphores">Monitors vs. Semaphores<a class="heading-anchor" href="#monitors-vs-semaphores" aria-label="Link to section">#</a></h3>
+<p>Why were <strong>Monitors</strong> invented? Because raw semaphores are error-prone: swapping two <code>wait()</code> calls or forgetting one <code>signal()</code> silently introduces deadlocks or data corruption scattered across files.</p>
+<p>A <strong>Monitor</strong> is a high-level synchronization construct (language-level or pattern: mutex + shared state + condition variables) that guarantees <strong>only ONE thread can actively execute inside the monitor at any time</strong>.</p>
+<div class="table-wrap"><table><thead><tr><th>Feature</th><th>Monitor</th><th>Semaphore</th></tr></thead><tbody><tr><td><strong>Abstraction Level</strong></td><td>High-level encapsulation (shared data + lock + condition queues bundled together)</td><td>Low-level integer counter + <code>P/V</code></td></tr>
+<tr><td><strong>Mutual Exclusion</strong></td><td>Automatic on monitor entry</td><td>Manual (<code>wait</code>/<code>signal</code> discipline by caller)</td></tr>
+<tr><td><strong>Waiting Mechanism</strong></td><td><strong>Condition Variables</strong> (<code>wait</code>, <code>signal</code>, <code>broadcast</code>)</td><td><code>wait(S)</code> directly decrements/blocks</td></tr>
+<tr><td><strong>State Memory</strong></td><td>Condition variable signals are <strong>ephemeral</strong> (if nobody is waiting, <code>signal()</code> is lost!)</td><td>Semaphore increments persist in integer <code>S</code>!</td></tr>
+<tr><td><strong>Semantics</strong></td><td><strong>Mesa</strong> (signaler keeps lock, waiter re-checks in <code>while</code>) or <strong>Hoare</strong> (lock passes immediately to waiter)</td><td>Atomic counter</td></tr></tbody></table></div>
+<hr>
+<h3 id="condition-variables-spurious-wakeups-and-the-while-loop">Condition Variables, Spurious Wakeups, and the while Loop<a class="heading-anchor" href="#condition-variables-spurious-wakeups-and-the-while-loop" aria-label="Link to section">#</a></h3>
+<p>A <strong>Condition Variable (CV)</strong> is a wait queue associated with a <strong>Mutex</strong> allowing a thread inside a critical section to sleep atomically while releasing the mutex until some logical predicate becomes true.</p>
+<ul class="def-list">
+<li><strong><code>wait(&amp;cv, &amp;mutex)</code>:</strong><ol>
+<li><strong>Atomically</strong> releases <code>mutex</code> and puts the thread to sleep on <code>cv</code>. <em>(Why atomic? So another thread cannot slip in between <code>unlock</code> and <code>sleep</code> and miss the <code>signal</code> — the Lost Wakeup problem!)</em></li>
+<li>When woken up, <strong>re-acquires <code>mutex</code></strong> before returning from <code>wait()</code>.</li>
+</ol></li>
+<li><strong><code>signal(&amp;cv)</code> / <code>notify_one()</code>:</strong> Wakes at least one thread waiting on <code>cv</code>.</li>
+<li><strong><code>broadcast(&amp;cv)</code> / <code>notify_all()</code>:</strong> Wakes all threads waiting on <code>cv</code>.</li>
+</ul>
+<h4 id="why-while-condition-instead-of-if-condition-critical">Why <code>while (!condition)</code> Instead of <code>if (!condition)</code>? (CRITICAL!)<a class="heading-anchor" href="#why-while-condition-instead-of-if-condition-critical" aria-label="Link to section">#</a></h4>
+<ol class="step-list">
+<li><strong>Mesa Semantics (Used by POSIX pthreads, C++, Java, Go, Python):</strong> When Thread A calls <code>signal(&amp;cv)</code>, Thread A <strong>keeps the mutex</strong> until it finishes unlocking, and woken Thread B is merely moved to the Ready Queue. Before Thread B re-acquires the mutex, <strong>a third Thread C can barge in</strong>, grab the mutex, consume the item/modify state, and make the condition <strong>false again</strong>!</li>
+<li><strong>Spurious Wakeups:</strong> OS kernels (Linux futex interruptions by signals, hardware SMP races) are explicitly permitted by POSIX/C++ standards to wake a thread from <code>pthread_cond_wait()</code> <strong>even when nobody called <code>signal()</code></strong>!</li>
+<li><strong>Broadcast Wakeups:</strong> If <code>broadcast()</code> wakes 5 consumers when only 1 item was produced, 4 of them will find the buffer empty again once they acquire the mutex!</li>
+</ol>
+<p><strong>Golden Rule:</strong> <strong>ALWAYS wrap condition variable waits in a <code>while</code> loop:</strong></p>
+<div class="code-wrap"><div class="code-toolbar"><span>C</span><button type="button" class="copy-btn">Copy</button></div><pre><code>pthread_mutex_lock(&amp;mutex);
+<span class="tok-kw">while</span> (!condition_is_true) {
+    pthread_cond_wait(&amp;cv, &amp;mutex);
+}
+<span class="tok-cmt">// Condition is guaranteed true AND we hold the mutex!</span>
+pthread_mutex_unlock(&amp;mutex);</code></pre></div>
+<hr>
+<h3 id="producer-consumer-and-reader-writer-with-condition-variables">Producer-Consumer and Reader-Writer with Condition Variables<a class="heading-anchor" href="#producer-consumer-and-reader-writer-with-condition-variables" aria-label="Link to section">#</a></h3>
+<h4 id="bounded-buffer-producer-consumer-using-mutex--condition-variables">Bounded-Buffer Producer-Consumer Using Mutex + Condition Variables<a class="heading-anchor" href="#bounded-buffer-producer-consumer-using-mutex--condition-variables" aria-label="Link to section">#</a></h4>
+<div class="code-wrap"><div class="code-toolbar"><span>C</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-type">pthread_mutex_t</span> lock = PTHREAD_MUTEX_INITIALIZER;
+<span class="tok-type">pthread_cond_t</span> not_full  = PTHREAD_COND_INITIALIZER;
+<span class="tok-type">pthread_cond_t</span> not_empty = PTHREAD_COND_INITIALIZER;
+<span class="tok-type">int</span> count = <span class="tok-num">0</span>; <span class="tok-cmt">// current items in buffer of capacity N</span>
+
+<span class="tok-type">void</span> produce(<span class="tok-type">Item</span> item) {
+    pthread_mutex_lock(&amp;lock);
+    <span class="tok-kw">while</span> (count == N) {
+        pthread_cond_wait(&amp;not_full, &amp;lock);
+    }
+    push_buffer(item);
+    count++;
+    pthread_cond_signal(&amp;not_empty);
+    pthread_mutex_unlock(&amp;lock);
+}
+
+<span class="tok-type">Item</span> consume(<span class="tok-type">void</span>) {
+    pthread_mutex_lock(&amp;lock);
+    <span class="tok-kw">while</span> (count == <span class="tok-num">0</span>) {
+        pthread_cond_wait(&amp;not_empty, &amp;lock);
+    }
+    <span class="tok-type">Item</span> item = pop_buffer();
+    count--;
+    pthread_cond_signal(&amp;not_full);
+    pthread_mutex_unlock(&amp;lock);
+    <span class="tok-kw">return</span> item;
+}</code></pre></div>
+<h4 id="fair-reader-writer-lock-using-condition-variables">Fair Reader-Writer Lock Using Condition Variables<a class="heading-anchor" href="#fair-reader-writer-lock-using-condition-variables" aria-label="Link to section">#</a></h4>
+<div class="code-wrap"><div class="code-toolbar"><span>C</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-cmt">// Writer-preference / fair tracking prevents writer starvation:</span>
+<span class="tok-type">int</span> active_readers = <span class="tok-num">0</span>, waiting_writers = <span class="tok-num">0</span>;
+<span class="tok-type">bool</span> writer_active = <span class="tok-kw">false</span>;
+
+<span class="tok-type">void</span> read_lock() {
+    lock(&amp;m);
+    <span class="tok-kw">while</span> (writer_active || waiting_writers &gt; <span class="tok-num">0</span>)
+        wait(&amp;can_read, &amp;m);
+    active_readers++;
+    unlock(&amp;m);
+}
+<span class="tok-type">void</span> read_unlock() {
+    lock(&amp;m);
+    <span class="tok-kw">if</span> (--active_readers == <span class="tok-num">0</span>) signal(&amp;can_write);
+    unlock(&amp;m);
+}
+<span class="tok-type">void</span> write_lock() {
+    lock(&amp;m);
+    waiting_writers++;
+    <span class="tok-kw">while</span> (writer_active || active_readers &gt; <span class="tok-num">0</span>)
+        wait(&amp;can_write, &amp;m);
+    waiting_writers--;
+    writer_active = <span class="tok-kw">true</span>;
+    unlock(&amp;m);
+}
+<span class="tok-type">void</span> write_unlock() {
+    lock(&amp;m);
+    writer_active = <span class="tok-kw">false</span>;
+    <span class="tok-kw">if</span> (waiting_writers &gt; <span class="tok-num">0</span>) signal(&amp;can_write);
+    <span class="tok-kw">else</span> broadcast(&amp;can_read);
+    unlock(&amp;m);
+}</code></pre></div>
+<section class="topic-mcq-section" id="mcqs-topic-11" data-mcq-topic="os-11" data-mcq-title="11. Monitors and Condition Variables"></section>
+
+<hr>
+<h2 id="12-advanced-synchronization" class="topic-banner">12. Advanced Synchronization<a class="heading-anchor" href="#12-advanced-synchronization" aria-label="Link to section">#</a></h2>
+<h3 id="read-write-locks-spinlocks-vs-mutexes-and-barriers">Read-Write Locks, Spinlocks vs. Mutexes, and Barriers<a class="heading-anchor" href="#read-write-locks-spinlocks-vs-mutexes-and-barriers" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Read-Write Locks (<code>pthread_rwlock_t</code> / <code>std::shared_mutex</code>):</strong><ul>
+<li>Allows <strong>multiple concurrent readers</strong> (<code>rdlock</code> / shared) simultaneously, OR <strong>one exclusive writer</strong> (<code>wrlock</code> / unique).</li>
+<li><em>Best when:</em> Reads vastly outnumber writes (e.g., 95% reads, 5% writes) and read critical sections aren&#x27;t tiny (locking overhead of <code>rwlock</code> is slightly higher than a simple mutex).</li>
+</ul></li>
+<li><strong>Spinlock vs. Mutex:</strong><ul>
+<li>Spinlock busy-waits (0 context switches; great for tiny kernel sections on multicore). Mutex sleeps on contention (0 wasted CPU; great for longer or I/O-touching sections).</li>
+</ul></li>
+<li><strong>Barriers (<code>pthread_barrier_t</code> / <code>std::barrier</code>):</strong><ul>
+<li>Synchronization point where <span class="math-inline">N</span> threads must <strong>all arrive</strong> before <strong>any</strong> thread is allowed to proceed past the barrier (essential in parallel matrix phases, physics simulations, MapReduce barriers).</li>
+</ul></li>
+</ul>
+<hr>
+<h3 id="atomic-variables-lock-free-vs-wait-free-algorithms">Atomic Variables, Lock-Free vs. Wait-Free Algorithms<a class="heading-anchor" href="#atomic-variables-lock-free-vs-wait-free-algorithms" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Atomic Variables (<code>std::atomic&lt;int&gt;</code>):</strong> Hardware-backed operations (<code>fetch_add</code>, <code>exchange</code>, <code>compare_exchange_weak</code>) requiring no OS locks or blocking.</li>
+<li><strong>Progress Hierarchy of Non-Blocking Algorithms:</strong><ol>
+<li><strong>Obstruction-Free:</strong> Weakest guarantee — a thread makes progress if run <em>in isolation</em> without interference.</li>
+<li><strong>Lock-Free:</strong> System-wide progress guaranteed — even if some threads pause/stall forever, <strong>at least one thread</strong> finishes its operation in finite steps (e.g., CAS-loop stack). <em>(Individual threads can theoretically starve under endless contention.)</em></li>
+<li><strong>Wait-Free:</strong> Strongest guarantee — <strong>every single thread</strong> completes its operation in a <strong>bounded finite number of steps</strong>, completely eliminating both deadlock and starvation (e.g., pure atomic <code>fetch_add</code> on x86!).</li>
+</ol></li>
+<li><strong>The ABA Problem in Lock-Free CAS:</strong><ul>
+<li>Thread 1 reads <code>head = A</code>, pauses before CAS. Thread 2 pops <code>A</code>, pops <code>B</code>, frees/reuses <code>A</code>, pushes <code>A</code> back onto stack (<code>head</code> is <code>A</code> again, but <code>A-&gt;next</code> changed!). Thread 1 wakes up, CAS sees <code>head == A</code>, succeeds mistakenly, and corrupts the stack!</li>
+<li><em>Fixes:</em> Tagged/versioned pointers (pointer + monotonic counter via double-width CAS), Hazard Pointers, or Epoch-Based Reclamation.</li>
+</ul></li>
+</ul>
+<hr>
+<h3 id="memory-barriers-and-memory-ordering">Memory Barriers and Memory Ordering<a class="heading-anchor" href="#memory-barriers-and-memory-ordering" aria-label="Link to section">#</a></h3>
+<p>Modern compilers and multi-core CPUs reorder non-dependent memory reads/writes for performance (store buffers, out-of-order execution, invalidation queues).</p>
+<p><strong>Classic Reordering Bug:</strong></p>
+<figure class="visual-figure"><img src="../assets/diagrams/os/d18-memory-reordering.svg" alt="Diagram 4.2 — Store-Buffer Memory Reordering Across CPU Cores" loading="lazy"><figcaption>Diagram 4.2 — Store-Buffer Memory Reordering Across CPU Cores</figcaption></figure>
+<p>Without memory ordering, Core 0&#x27;s store to <code>ready = 1</code> can become visible to Core 1 <strong>before</strong> <code>data = 42</code>, printing <strong><code>0</code></strong>!</p>
+<p><strong>Memory Barriers (Fences) &amp; C++ Memory Orderings:</strong></p>
+<ul class="def-list">
+<li><strong>Acquire-Release (<code>memory_order_acquire</code> / <code>memory_order_release</code>):</strong> Producer does a <code>release</code> store (<code>ready.store(1, release)</code>), ensuring all prior writes (<code>data = 42</code>) are visible before <code>ready = 1</code>. Consumer does an <code>acquire</code> load (<code>ready.load(acquire)</code>), ensuring no subsequent read (<code>print(data)</code>) executes before reading <code>ready</code>.</li>
+<li><strong>Sequential Consistency (<code>memory_order_seq_cst</code>):</strong> Strongest total global ordering across all threads (default in <code>std::atomic</code>, prevents store-load reordering via hardware <code>MFENCE</code>/<code>LOCK</code> instructions).</li>
+</ul>
+<hr>
+<h3 id="deadlock-vs-livelock">Deadlock vs. Livelock<a class="heading-anchor" href="#deadlock-vs-livelock" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Deadlock:</strong> Two or more threads are <strong>permanently blocked (sleeping)</strong> waiting on each other; <strong>state never changes</strong>.</li>
+<li><strong>Livelock:</strong> Two or more threads are <strong>actively executing and changing state</strong> continuously in response to each other, yet <strong>zero useful forward progress</strong> occurs (like two overly polite people stepping left-right-left-right endlessly in a hallway!).<ul>
+<li><em>Code Example:</em> Thread 1 locks A, fails <code>try_lock(B)</code>, unlocks A, immediately retries; Thread 2 locks B, fails <code>try_lock(A)</code>, unlocks B, immediately retries in exact lockstep!</li>
+<li><em>Fix:</em> Randomized exponential backoff before retrying.</li>
+</ul></li>
+</ul>
+<hr>
+<h3 id="priority-inversion-and-priority-inheritance">Priority Inversion and Priority Inheritance<a class="heading-anchor" href="#priority-inversion-and-priority-inheritance" aria-label="Link to section">#</a></h3>
+<p><strong>Priority Inversion:</strong> Occurs when a <strong>high-priority task (<span class="math-inline">H</span>)</strong> is indirectly preempted/delayed indefinitely by a <strong>medium-priority task (<span class="math-inline">M</span>)</strong> because a <strong>low-priority task (<span class="math-inline">L</span>)</strong> holds a resource lock that <span class="math-inline">H</span> needs!</p>
+<figure class="visual-figure"><img src="../assets/diagrams/os/d19-priority-inversion-timeline.svg" alt="Diagram 4.3 — Unbounded Priority Inversion Timeline &amp; Inheritance Fix" loading="lazy"><figcaption>Diagram 4.3 — Unbounded Priority Inversion Timeline &amp; Inheritance Fix</figcaption></figure>
+<p><em>(Famous real-world incident: <strong>1997 Mars Pathfinder</strong> kept resetting its onboard computer due to priority inversion between the high-priority bus scheduler, low-priority meteorological task, and medium-priority comms task!)</em></p>
+<p><strong>Two Classic Solutions:</strong></p>
+<ol class="step-list">
+<li><strong>Priority Inheritance Protocol (PIP):</strong> When <span class="math-inline">H</span> blocks waiting for Lock X held by <span class="math-inline">L</span>, the kernel <strong>temporarily boosts <span class="math-inline">L</span>&#x27;s priority to match <span class="math-inline">H</span>&#x27;s priority</strong>! Now <span class="math-inline">M</span> cannot preempt <span class="math-inline">L</span>; <span class="math-inline">L</span> finishes quickly, unlocks X, drops back to low priority, and <span class="math-inline">H</span> runs immediately!</li>
+<li><strong>Priority Ceiling Protocol (PCP):</strong> Assigns each mutex a priority equal to the highest priority of any thread that might ever lock it; when a thread acquires the mutex, its priority immediately rises to the ceiling (prevents both priority inversion and chained blocking/deadlocks).</li>
+</ol>
+<section class="topic-mcq-section" id="mcqs-topic-12" data-mcq-topic="os-12" data-mcq-title="12. Advanced Synchronization"></section>
+
+<hr>
+<h2 id="phase-4-interview-questions-and-model-answers" class="qa-banner-h2">Phase 4 Interview Questions and Model Answers<a class="heading-anchor" href="#phase-4-interview-questions-and-model-answers" aria-label="Link to section">#</a></h2>
+<details class="qa-card" open><summary id="1-what-is-a-race-condition">1. What is a race condition?</summary><div class="qa-card-body">
+<p>A race condition occurs when multiple threads or processes access shared mutable state concurrently (at least one writing), and the final state depends on the non-deterministic interleaving of their instructions—for example, two threads executing <code>count++</code> (<code>LOAD</code>, <code>INC</code>, <code>STORE</code>) simultaneously and losing an increment.</p>
+</div></details>
+<details class="qa-card" open><summary id="2-what-is-a-critical-section">2. What is a critical section?</summary><div class="qa-card-body">
+<p>A critical section is a segment of code that accesses shared resources (shared variables, files, buffers) which must <strong>not</strong> be executed by more than one thread simultaneously. Any valid solution protecting it must guarantee <strong>Mutual Exclusion, Progress, and Bounded Waiting</strong>.</p>
+</div></details>
+<details class="qa-card" open><summary id="3-what-is-the-difference-between-a-mutex-and-a-semaphore">3. What is the difference between a mutex and a semaphore?</summary><div class="qa-card-body">
+<p>A <strong>mutex</strong> enforces exclusive ownership: only one thread holds it, and <strong>only the exact thread that locked it may unlock it</strong>. A <strong>semaphore</strong> is a signaling and counting mechanism holding an integer counter manipulated atomically by <code>wait()</code> (<code>P</code>) and <code>signal()</code> (<code>V</code>), with <strong>no ownership</strong>—one thread can wait while another thread signals. Use mutexes to protect critical sections and semaphores for resource pools or cross-thread event signaling.</p>
+</div></details>
+<details class="qa-card" open><summary id="4-what-happens-if-a-thread-forgets-to-unlock-a-mutex">4. What happens if a thread forgets to unlock a mutex?</summary><div class="qa-card-body">
+<p>Any other thread attempting to acquire that mutex will <strong>block forever (deadlock)</strong>, and if the same thread later tries to re-acquire a non-recursive mutex, it self-deadlocks too. If the thread terminates while holding a regular mutex without unlocking, waiters remain stuck forever (unless robust mutexes <code>PTHREAD_MUTEX_ROBUST</code> are used). This is why RAII lock guards (<code>std::lock_guard</code>, <code>std::unique_lock</code>) are best practice.</p>
+</div></details>
+<details class="qa-card" open><summary id="5-what-is-busy-waiting">5. What is busy waiting?</summary><div class="qa-card-body">
+<p>Busy waiting occurs when a thread repeatedly polls a condition inside a tight loop (<code>while (!ready);</code>) without yielding the CPU. It wastes 100% of CPU cycles on the core while waiting, though it avoids context-switching latency when wait times are extremely short on multiprocessors.</p>
+</div></details>
+<details class="qa-card" open><summary id="6-what-is-a-spinlock">6. What is a spinlock?</summary><div class="qa-card-body">
+<p>A spinlock is a low-level mutual exclusion lock implemented via busy waiting on an atomic instruction like Test-and-Set or Compare-and-Swap. If the lock is busy, the waiting thread spins in a CPU loop instead of sleeping. Spinlocks are ideal in OS kernels (e.g., interrupt handlers where sleeping is illegal) and ultra-short multicore critical sections, but terrible on single-core CPUs or for long critical sections.</p>
+</div></details>
+<details class="qa-card" open><summary id="7-how-does-the-producer-consumer-problem-work">7. How does the producer-consumer problem work?</summary><div class="qa-card-body">
+<p>Producers insert items into a fixed-size shared buffer while consumers remove them. Synchronization ensures producers wait when the buffer is full, consumers wait when empty, and buffer indices are updated under mutual exclusion. With semaphores (<code>empty=N</code>, <code>full=0</code>, <code>mutex=1</code>), producers wait on <code>empty</code> then <code>mutex</code> and signal <code>mutex</code> then <code>full</code>; consumers wait on <code>full</code> then <code>mutex</code> and signal <code>mutex</code> then <code>empty</code>. Ordering the resource semaphore <em>before</em> <code>mutex</code> is essential to prevent deadlock.</p>
+</div></details>
+<details class="qa-card" open><summary id="8-what-is-priority-inversion">8. What is priority inversion?</summary><div class="qa-card-body">
+<p>Priority inversion occurs when a high-priority task gets blocked waiting for a lock held by a low-priority task, and a medium-priority task (unrelated to the lock) repeatedly preempts the low-priority task—effectively inverting priorities so medium-priority work runs ahead of high-priority work. It is solved using <strong>Priority Inheritance</strong> (boosting the lock holder&#x27;s priority to the waiter&#x27;s priority until unlock) or <strong>Priority Ceiling</strong>.</p>
+</div></details>
+<details class="qa-card" open><summary id="9-why-should-condition-variable-waits-usually-be-placed-inside-a-loop">9. Why should condition-variable waits usually be placed inside a loop?</summary><div class="qa-card-body">
+<p>Under <strong>Mesa semantics</strong> (used by POSIX, C++, Java), calling <code>signal()</code> wakes a waiting thread without immediately handing it the mutex; another thread can run first, take the mutex, and make the condition false again before the woken thread enters. Additionally, OS kernels allow <strong>spurious wakeups</strong> (waking without a signal), and <code>broadcast()</code> wakes multiple threads competing for one resource. Re-checking <code>while (!predicate)</code> guarantees the condition truly holds before proceeding.</p>
+</div></details>
+      </article>
+      <nav class="pager-nav">
+        <a class="pager-card prev" href="./03-cpu-scheduling.html"><span class="pager-label">&larr; Previous</span><span class="pager-title">3. CPU Scheduling</span></a>
+        <a class="pager-card next" href="./05-deadlocks.html"><span class="pager-label">Next &rarr;</span><span class="pager-title">5. Deadlocks</span></a>
+      </nav>
+    </main>
+    <aside class="toc-rail">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-list">
+        <li class="toc-h2"><a href="#8-critical-section-problem">8. Critical Section Problem</a></li>
+<li class="toc-h3"><a href="#process-synchronization-and-race-conditions">Process Synchronization and Race Conditions</a></li>
+<li class="toc-h3"><a href="#structure-of-the-critical-section-problem">Structure of the Critical Section Problem</a></li>
+<li class="toc-h3"><a href="#three-requirements-of-a-valid-solution">Three Requirements of a Valid Solution</a></li>
+<li class="toc-h3"><a href="#atomic-operations-busy-waiting-and-spinlocks">Atomic Operations, Busy Waiting, and Spinlocks</a></li>
+<li class="toc-h3"><a href="#petersons-solution">Peterson&#x27;s Solution</a></li>
+<li class="toc-h3"><a href="#hardware-synchronization-support">Hardware Synchronization Support</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-8">📝 Practice MCQs (8)</a></li>
+<li class="toc-h2"><a href="#9-mutex-locks">9. Mutex Locks</a></li>
+<li class="toc-h3"><a href="#what-is-a-mutex-and-how-lockunlock-works">What is a Mutex and How Lock/Unlock Works</a></li>
+<li class="toc-h3"><a href="#blocking-vs-spinning-and-mutex-implementation">Blocking vs. Spinning and Mutex Implementation</a></li>
+<li class="toc-h3"><a href="#mutex-ownership-and-recursive-vs-non-recursive-mutexes">Mutex Ownership and Recursive vs. Non-Recursive Mutexes</a></li>
+<li class="toc-h3"><a href="#mutex-contention-and-common-programming-errors">Mutex Contention and Common Programming Errors</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-9">📝 Practice MCQs (9)</a></li>
+<li class="toc-h2"><a href="#10-semaphores">10. Semaphores</a></li>
+<li class="toc-h3"><a href="#what-is-a-semaphore-binary-vs-counting">What is a Semaphore (Binary vs. Counting)</a></li>
+<li class="toc-h3"><a href="#wait-p-and-signal-v-operations-and-atomicity">Wait (P) and Signal (V) Operations and Atomicity</a></li>
+<li class="toc-h3"><a href="#semaphore-implementation-without-busy-waiting">Semaphore Implementation Without Busy Waiting</a></li>
+<li class="toc-h3"><a href="#semaphore-vs-mutex">Semaphore vs. Mutex</a></li>
+<li class="toc-h3"><a href="#classical-synchronization-problems">Classical Synchronization Problems</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-10">📝 Practice MCQs (10)</a></li>
+<li class="toc-h2"><a href="#11-monitors-and-condition-variables">11. Monitors and Condition Variables</a></li>
+<li class="toc-h3"><a href="#monitors-vs-semaphores">Monitors vs. Semaphores</a></li>
+<li class="toc-h3"><a href="#condition-variables-spurious-wakeups-and-the-while-loop">Condition Variables, Spurious Wakeups, and the while Loop</a></li>
+<li class="toc-h3"><a href="#producer-consumer-and-reader-writer-with-condition-variables">Producer-Consumer and Reader-Writer with Condition Variables</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-11">📝 Practice MCQs (11)</a></li>
+<li class="toc-h2"><a href="#12-advanced-synchronization">12. Advanced Synchronization</a></li>
+<li class="toc-h3"><a href="#read-write-locks-spinlocks-vs-mutexes-and-barriers">Read-Write Locks, Spinlocks vs. Mutexes, and Barriers</a></li>
+<li class="toc-h3"><a href="#atomic-variables-lock-free-vs-wait-free-algorithms">Atomic Variables, Lock-Free vs. Wait-Free Algorithms</a></li>
+<li class="toc-h3"><a href="#memory-barriers-and-memory-ordering">Memory Barriers and Memory Ordering</a></li>
+<li class="toc-h3"><a href="#deadlock-vs-livelock">Deadlock vs. Livelock</a></li>
+<li class="toc-h3"><a href="#priority-inversion-and-priority-inheritance">Priority Inversion and Priority Inheritance</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-12">📝 Practice MCQs (12)</a></li>
+<li class="toc-h2"><a href="#phase-4-interview-questions-and-model-answers">Phase 4 Interview Questions and Model Answers</a></li>
+      </ul>
+    </aside>
+  </div>
+  <script src="../assets/search-index.js"></script>
+  <script src="../assets/data/mcqs-os.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

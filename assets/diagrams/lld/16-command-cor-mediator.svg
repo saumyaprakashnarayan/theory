@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 270" width="100%" style="max-width:860px;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="860" height="270" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="430" y="28" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0f172a">Behavioral Architectures: Command Invoker-Receiver, Pipeline CoR &amp; Star Mediator</text>
+  <rect x="25" y="60" width="255" height="186" rx="9" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+  <text x="152.5" y="125.2" text-anchor="middle" font-size="12" font-weight="700" fill="#3730a3">Command (Action Object)</text>
+  <text x="152.5" y="143.2" text-anchor="middle" font-size="10" fill="#334155">Invoker -&gt; Command.execute()</text>
+  <text x="152.5" y="157.2" text-anchor="middle" font-size="10" fill="#334155">Calls Receiver internally.</text>
+  <text x="152.5" y="171.2" text-anchor="middle" font-size="10" fill="#334155">Push onto Undo Deque!</text>
+  <text x="152.5" y="185.2" text-anchor="middle" font-size="10" fill="#334155">Undo calls cmd.undo()!</text><rect x="302" y="60" width="255" height="186" rx="9" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="429.5" y="125.2" text-anchor="middle" font-size="12" font-weight="700" fill="#115e59">Chain of Responsibility</text>
+  <text x="429.5" y="143.2" text-anchor="middle" font-size="10" fill="#334155">[Auth] -&gt; [Rate] -&gt; [Validate]</text>
+  <text x="429.5" y="157.2" text-anchor="middle" font-size="10" fill="#334155">Each handler processes,</text>
+  <text x="429.5" y="171.2" text-anchor="middle" font-size="10" fill="#334155">short-circuits, OR forwards to</text>
+  <text x="429.5" y="185.2" text-anchor="middle" font-size="10" fill="#334155">next.handle(req) cleanly!</text><rect x="580" y="60" width="255" height="186" rx="9" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.8"/>
+  <text x="707.5" y="125.2" text-anchor="middle" font-size="12" font-weight="700" fill="#6b21a8">Mediator (Hub Coordination)</text>
+  <text x="707.5" y="143.2" text-anchor="middle" font-size="10" fill="#334155">P1 --\              /-- P3</text>
+  <text x="707.5" y="157.2" text-anchor="middle" font-size="10" fill="#334155">      -&gt; [Mediator] &lt;-</text>
+  <text x="707.5" y="171.2" text-anchor="middle" font-size="10" fill="#334155">P2 --/              \-- P4</text>
+  <text x="707.5" y="185.2" text-anchor="middle" font-size="10" fill="#334155">Turns O(N^2) peer links -&gt; O(N)!</text>
+</svg>

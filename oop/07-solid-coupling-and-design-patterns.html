@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 7: Coupling, Cohesion, SOLID Principles &amp; Design Patterns | Object-Oriented Programming | SDE Mastery Book</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-root-prefix="../" data-subject="oop">
+  <div id="read-progress"></div>
+<header class="topbar">
+  <div class="topbar-left">
+    <button id='menu-toggle' class='icon-btn menu-toggle' type='button'>☰ Menu</button>
+    <a class="brand" href="../index.html">
+      <span class="brand-badge">CS</span>
+      <span>SDE Mastery Book</span>
+    </a>
+    <nav class="topbar-nav">
+      <a class="nav-pill " href="../index.html">All 7 Subjects</a>
+      <a class="nav-pill " href="../oop/index.html">OOP Index</a>
+      <a class="nav-pill " href="../practice.html?subject=oop">Practice Bank</a>
+      <a class="nav-pill hide-mobile " href="../diagrams.html?subject=oop">Visual Diagrams</a>
+      <a class="nav-pill hide-mobile " href="../revision.html">Revision Hub</a>
+    </nav>
+  </div>
+  <div class="topbar-controls">
+    <button id="search-open-btn" class="icon-btn" type="button" title="Quick Search Across All 7 Subjects (Ctrl+K or /)">Search (/)</button>
+    <button id="font-dec" class="icon-btn" type="button" title="Decrease font size">A-</button>
+    <button id="font-inc" class="icon-btn" type="button" title="Increase font size">A+</button>
+    <button id="theme-toggle" class="icon-btn" type="button" title="Switch color mode">☀ Light</button>
+    <button id="focus-toggle" class="icon-btn" type="button" title="Toggle focus reading mode (F)">Focus (F)</button>
+  </div>
+</header>
+<div id="search-modal-backdrop" class="search-modal-backdrop">
+  <div class="search-modal">
+    <div class="search-modal-head">
+      <span>🔎</span>
+      <input id="search-modal-input" class="search-modal-input" type="text" placeholder="Search any topic across OS, CN, DBMS, OOP, LLD, HLD, DSA... (Esc to close)">
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</div>
+  <div class="study-shell">
+    <aside id="sidebar" class="sidebar">
+  <div class="sidebar-section-title">Switch Subject</div>
+  <div class="subject-switcher-pills"><a class="subj-chip " href="../os/index.html" title="Operating Systems">OS</a><a class="subj-chip " href="../cn/index.html" title="Computer Networks">CN</a><a class="subj-chip " href="../dbms/index.html" title="Database Management Systems">DBMS</a><a class="subj-chip active" href="../oop/index.html" title="Object-Oriented Programming">OOP</a><a class="subj-chip " href="../lld/index.html" title="Low-Level Design">LLD</a><a class="subj-chip " href="../hld/index.html" title="High-Level System Design">HLD</a><a class="subj-chip " href="../dsa/index.html" title="Data Structures &amp; Algorithms">DSA</a></div>
+  <div class="sidebar-section-title">OOP Navigation</div>
+  <a class="sidebar-link" href="../index.html"><span>📚 All 7 Subjects Home</span></a>
+  <a class="sidebar-link" href="./index.html"><span>📖 OOP Subject &amp; Topic Index</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=oop#mcqs-section"><span>📝 OOP MCQs</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=oop#interview-section"><span>💬 OOP Interview Qs</span></a>
+  <a class="sidebar-link" href="../diagrams.html?subject=oop"><span>🎨 OOP Visual Diagrams</span></a>
+  <div class="sidebar-section-title">Chapters (1–9)</div>
+  <a class="sidebar-link " href="./01-oop-paradigms-classes-objects.html"><span>1. Paradigms, Classes &amp; Objects</span><span class="done-dot" data-phase-dot="oop:1"></span></a><a class="sidebar-link " href="./02-four-pillars-encapsulation-abstraction.html"><span>2. Encapsulation &amp; Abstraction</span><span class="done-dot" data-phase-dot="oop:2"></span></a><a class="sidebar-link " href="./03-four-pillars-inheritance-polymorphism.html"><span>3. Inheritance &amp; Polymorphism</span><span class="done-dot" data-phase-dot="oop:3"></span></a><a class="sidebar-link " href="./04-constructors-modifiers-keywords.html"><span>4. Constructors &amp; Keywords</span><span class="done-dot" data-phase-dot="oop:4"></span></a><a class="sidebar-link " href="./05-class-relationships-and-object-class.html"><span>5. Relationships &amp; Object Class</span><span class="done-dot" data-phase-dot="oop:5"></span></a><a class="sidebar-link " href="./06-memory-gc-and-immutability.html"><span>6. Memory, GC &amp; Immutability</span><span class="done-dot" data-phase-dot="oop:6"></span></a><a class="sidebar-link active" href="./07-solid-coupling-and-design-patterns.html"><span>7. SOLID, Coupling &amp; Patterns</span><span class="done-dot" data-phase-dot="oop:7"></span></a><a class="sidebar-link " href="./08-exceptions-generics-collections-serialization.html"><span>8. Exceptions, Generics &amp; Collections</span><span class="done-dot" data-phase-dot="oop:8"></span></a><a class="sidebar-link " href="./09-oop-coding-problems-qa-roadmap.html"><span>9. Coding, 30 Q&amp;As &amp; 7-Day Plan</span><span class="done-dot" data-phase-dot="oop:9"></span></a>
+</aside>
+    <main class="doc-main">
+      <div class="doc-header-bar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <a class="nav-pill" href="./index.html">&larr; OOP Index</a>
+          <span class="badge badge-vhigh">Priority: P1 — Very High</span>
+          <a class="nav-pill" href="../practice.html?subject=oop&amp;phase=oop:7#mcqs-section">Practice Ch.7 Qs &rarr;</a>
+        </div>
+        <button type="button" class="phase-complete-btn" data-toggle-phase="oop:7">○ Mark Completed</button>
+      </div>
+      <article class="doc-content">
+        <h1 id="chapter-7-coupling-cohesion-solid-principles-design-patterns">Chapter 7: Coupling, Cohesion, SOLID Principles &amp; Design Patterns</h1>
+<p><strong>Priority:</strong> P1 — Very High &nbsp;&bull;&nbsp; <strong>Core Goal:</strong> Apply SOLID refactoring, Low Coupling / High Cohesion, and core GoF patterns cleanly in Java interviews.</p>
+<hr>
+<h2 id="oop-12-coupling-cohesion-solid" class="topic-banner">12. Coupling, Cohesion &amp; The 5 SOLID Principles<a class="heading-anchor" href="#oop-12-coupling-cohesion-solid" aria-label="Link to section">#</a></h2>
+<div class="topic-prereq-bar"><p><strong>Why this matters:</strong> Clean syntax alone fails in production if adding one new payment provider forces editing 14 existing files. Coupling, Cohesion, and SOLID give you an engineering checklist to refactor rigid monoliths into testable, extensible modules. <strong>How it works:</strong> You minimize cross-module concrete dependencies (<strong>Low Coupling</strong>), keep related logic focused inside dedicated classes (<strong>High Cohesion</strong>), and enforce all 5 SOLID boundaries. <strong>When to apply:</strong> Every time you write domain services, API adapters, or machine-coding / LLD solutions.</p><div class="topic-prereq-list"><span class="prereq-pill">Prereq: 3. Abstract Classes &amp; Interfaces</span><span class="prereq-pill">Prereq: 8. Composition vs. Inheritance</span></div></div>
+<div class="complexity-row"><span class="metric-pill">Goal: Low Coupling + High Cohesion</span><span class="metric-pill">DIP = Principle | DI = Technique</span><span class="metric-pill">OCP: Extend via Interfaces, Not if/else</span><span class="metric-pill">LSP: Honor Behavioral Parent Contracts</span></div>
+<figure class="visual-figure"><img src="../assets/diagrams/oop/10-solid-five-principles.svg" alt="Diagram 7.1 - The Five SOLID Principles and High Cohesion / Low Coupling" loading="lazy"><figcaption>Diagram 7.1 - The Five SOLID Principles and High Cohesion / Low Coupling</figcaption></figure>
+<h3 id="coupling-and-cohesion-deep-dive">Coupling (Minimize) vs. Cohesion (Maximize)<a class="heading-anchor" href="#coupling-and-cohesion-deep-dive" aria-label="Link to section">#</a></h3>
+<ul class='def-list'><li><strong>Coupling (Inter-Class Dependency Strength):</strong> Measures how tightly one module relies on the concrete internals of another. Ranges from worst to best: <em>Content Coupling</em> (reaching into internal state) &rarr; <em>Common/Global Coupling</em> &rarr; <em>Control Coupling</em> (passing boolean flags that dictate internal branches) &rarr; <em>Stamp/Data Coupling</em> &rarr; <strong>Interface / Message Coupling (Loose Coupling!)</strong> where classes collaborate strictly via minimal abstract interfaces injected at runtime.</li><li><strong>Cohesion (Intra-Class Focus):</strong> Measures how tightly the fields and methods inside a single class serve one unified purpose. Ranges from worst to best: <em>Coincidental</em> (random <code>MiscUtils</code> dumping ground) &rarr; <em>Logical/Temporal</em> &rarr; <em>Procedural/Communicational</em> &rarr; <strong>Functional Cohesion (High Cohesion!)</strong> where every method works toward one well-defined responsibility.</li></ul>
+<div class="table-wrap"><table><thead><tr><th>Metric</th><th>Target State</th><th>Symptom of Bad Design</th><th>How SOLID Fixes It</th></tr></thead><tbody><tr><td><strong>Coupling</strong> (Between Classes)</td><td><strong>Loose / Low</strong></td><td><code>new MySQLRepo()</code> hardcoded inside business services; changing DB breaks logic</td><td><strong>DIP + ISP:</strong> Depend on small interfaces injected via constructors</td></tr><tr><td><strong>Cohesion</strong> (Inside a Class)</td><td><strong>High</strong></td><td>2,000-line God class handling SQL + HTTP + tax + PDF generation</td><td><strong>SRP:</strong> Split orthogonal actors/responsibilities into focused classes</td></tr></tbody></table></div>
+<h3 id="solid-five-principles-refactored">All 5 SOLID Principles: Violations &amp; Refactored Java Code<a class="heading-anchor" href="#solid-five-principles-refactored" aria-label="Link to section">#</a></h3>
+<div class="worked-card"><h4 id="worked-solid-violations-and-refactors">Worked Refactor: All 5 SOLID Violations Turned into Clean Extensible Java<a class="heading-anchor" href="#worked-solid-violations-and-refactors" aria-label="Link to section">#</a></h4><div class="code-wrap"><div class="code-toolbar"><span>JAVA</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-cmt">// =========================================================================</span>
+<span class="tok-cmt">// 1. SRP (Single Responsibility): &quot;One class, one actor / reason to change.&quot;</span>
+<span class="tok-cmt">// =========================================================================</span>
+<span class="tok-cmt">// VIOLATION: Invoice computes tax, saves SQL, AND formats PDF in one class!</span>
+<span class="tok-cmt">// REFACTOR: Separate calculation, persistence, and rendering:</span>
+<span class="tok-kw">class</span> Invoice { <span class="tok-kw">final</span> <span class="tok-type">double</span> subtotal; Invoice(<span class="tok-type">double</span> s) { <span class="tok-kw">this</span>.subtotal = s; } }
+<span class="tok-kw">class</span> TaxCalculator { <span class="tok-type">double</span> calcTax(Invoice inv) { <span class="tok-kw">return</span> inv.subtotal * <span class="tok-num">0.18</span>; } }
+<span class="tok-kw">class</span> InvoicePrinter { <span class="tok-kw">void</span> printPdf(Invoice inv) { <span class="tok-cmt">/* PDF layout */</span> } }
+
+<span class="tok-cmt">// =========================================================================</span>
+<span class="tok-cmt">// 2. OCP (Open/Closed): &quot;Open for extension, closed for modification.&quot;</span>
+<span class="tok-cmt">// =========================================================================</span>
+<span class="tok-cmt">// VIOLATION: Adding VIP discount requires editing `if (type.equals(&quot;VIP&quot;))`!</span>
+<span class="tok-cmt">// REFACTOR: Introduce an extensible interface!</span>
+<span class="tok-kw">interface</span> DiscountPolicy { <span class="tok-type">double</span> apply(<span class="tok-type">double</span> price); }
+<span class="tok-kw">class</span> SeasonalDiscount <span class="tok-kw">implements</span> DiscountPolicy {
+    <span class="tok-kw">public</span> <span class="tok-type">double</span> apply(<span class="tok-type">double</span> price) { <span class="tok-kw">return</span> price * <span class="tok-num">0.90</span>; }
+}
+<span class="tok-kw">class</span> VipDiscount <span class="tok-kw">implements</span> DiscountPolicy {
+    <span class="tok-kw">public</span> <span class="tok-type">double</span> apply(<span class="tok-type">double</span> price) { <span class="tok-kw">return</span> price * <span class="tok-num">0.80</span>; }
+}
+<span class="tok-kw">class</span> CheckoutPricer {
+    <span class="tok-type">double</span> finalPrice(<span class="tok-type">double</span> raw, DiscountPolicy policy) { <span class="tok-kw">return</span> policy.apply(raw); }
+}
+
+<span class="tok-cmt">// =========================================================================</span>
+<span class="tok-cmt">// 3. LSP (Liskov Substitution): &quot;Subtypes must honor parent behavior!&quot;</span>
+<span class="tok-cmt">// =========================================================================</span>
+<span class="tok-cmt">// VIOLATION 1: Square extends Rectangle -&gt; setWidth(5); setHeight(10); area != 50!</span>
+<span class="tok-cmt">// VIOLATION 2: Penguin extends Bird -&gt; fly() throws UnsupportedOperationException!</span>
+<span class="tok-cmt">// REFACTOR: Separate capabilities &amp; avoid broken mutable inheritance!</span>
+<span class="tok-kw">interface</span> Shape { <span class="tok-type">double</span> area(); }
+<span class="tok-kw">record</span> Rect(<span class="tok-type">double</span> w, <span class="tok-type">double</span> h) <span class="tok-kw">implements</span> Shape { <span class="tok-kw">public</span> <span class="tok-type">double</span> area() { <span class="tok-kw">return</span> w * h; } }
+<span class="tok-kw">record</span> Square(<span class="tok-type">double</span> side) <span class="tok-kw">implements</span> Shape { <span class="tok-kw">public</span> <span class="tok-type">double</span> area() { <span class="tok-kw">return</span> side * side; } }
+
+<span class="tok-kw">interface</span> Bird { <span class="tok-kw">void</span> eat(); }
+<span class="tok-kw">interface</span> FlyingBird <span class="tok-kw">extends</span> Bird { <span class="tok-kw">void</span> fly(); }
+<span class="tok-kw">class</span> Sparrow <span class="tok-kw">implements</span> FlyingBird { <span class="tok-kw">public</span> <span class="tok-kw">void</span> eat() {} <span class="tok-kw">public</span> <span class="tok-kw">void</span> fly() {} }
+<span class="tok-kw">class</span> Penguin <span class="tok-kw">implements</span> Bird { <span class="tok-kw">public</span> <span class="tok-kw">void</span> eat() {} } <span class="tok-cmt">// Never forced to fake fly()!</span>
+
+<span class="tok-cmt">// =========================================================================</span>
+<span class="tok-cmt">// 4. ISP (Interface Segregation): &quot;No client forced to implement unused methods.&quot;</span>
+<span class="tok-cmt">// =========================================================================</span>
+<span class="tok-cmt">// VIOLATION: Fat `Machine { print(); scan(); fax(); }` breaks SimplePrinter!</span>
+<span class="tok-cmt">// REFACTOR: Split into role-specific interfaces:</span>
+<span class="tok-kw">interface</span> Printer { <span class="tok-kw">void</span> print(<span class="tok-type">String</span> doc); }
+<span class="tok-kw">interface</span> Scanner { <span class="tok-type">String</span> scan(); }
+<span class="tok-kw">class</span> BasicPrinter <span class="tok-kw">implements</span> Printer {
+    <span class="tok-kw">public</span> <span class="tok-kw">void</span> print(<span class="tok-type">String</span> doc) { System.out.println(doc); }
+}
+
+<span class="tok-cmt">// =========================================================================</span>
+<span class="tok-cmt">// 5. DIP (Dependency Inversion): &quot;Depend on abstractions, not concretions.&quot;</span>
+<span class="tok-cmt">// =========================================================================</span>
+<span class="tok-cmt">// VIOLATION: OrderService directly instantiates `new MySQLOrderRepo()`!</span>
+<span class="tok-cmt">// REFACTOR: High-level OrderService + low-level Repo BOTH depend on OrderRepository!</span>
+<span class="tok-kw">interface</span> OrderRepository { <span class="tok-kw">void</span> save(<span class="tok-type">String</span> orderId); }
+<span class="tok-kw">class</span> MySQLOrderRepo <span class="tok-kw">implements</span> OrderRepository {
+    <span class="tok-kw">public</span> <span class="tok-kw">void</span> save(<span class="tok-type">String</span> id) { System.out.println(<span class="tok-str">&quot;Saved to MySQL: &quot;</span> + id); }
+}
+<span class="tok-kw">class</span> OrderService {
+    <span class="tok-kw">private</span> <span class="tok-kw">final</span> OrderRepository repo;
+    <span class="tok-cmt">// Dependency Injection (DI) via constructor implements DIP!</span>
+    OrderService(OrderRepository repo) { <span class="tok-kw">this</span>.repo = repo; }
+    <span class="tok-kw">void</span> placeOrder(<span class="tok-type">String</span> id) { repo.save(id); }
+}</code></pre></div><p><strong>DIP vs. DI vs. IoC Clarified:</strong> <strong>Dependency Inversion (DIP)</strong> is the architectural <em>principle</em> saying high-level policies shouldn't import low-level concrete classes. <strong>Dependency Injection (DI)</strong> is the concrete <em>technique</em> of passing dependencies from outside (constructor/setter injection) instead of calling <code>new</code> inside. <strong>Inversion of Control (IoC)</strong> is the broader pattern (used by Spring/Guice) where an external container wires and drives object lifecycles.</p></div>
+<div class="pros-cons-grid"><div class="pros-box"><h4 id="benefits-of-solid-architecture">✓ Benefits of SOLID Architecture<a class="heading-anchor" href="#benefits-of-solid-architecture" aria-label="Link to section">#</a></h4><ul><li><strong>Effortless Unit Testing:</strong> DIP + ISP let you pass lightweight fake/mock repositories without booting MySQL or hitting Stripe.</li><li><strong>Safer Parallel Feature Delivery:</strong> OCP lets two engineers add new discount or payment plugins independently without merge conflicts.</li></ul></div><div class="cons-box"><h4 id="when-over-applying-solid-hurts">✗ When Over-Applying SOLID Hurts<a class="heading-anchor" href="#when-over-applying-solid-hurts" aria-label="Link to section">#</a></h4><ul><li><strong>Premature Abstraction Over-Engineering:</strong> Splitting trivial 30-line scripts into 9 interfaces and factories harms readability.</li><li><strong>Indirection Navigation Cost:</strong> Excessive layers can hide simple control flow if interfaces only ever have one implementation.</li></ul></div></div>
+<blockquote class="callout-warn"><span class="callout-label">Common Misconceptions About SOLID</span><ul><li><strong>Myth 1:</strong> <em>"Single Responsibility Principle means every class can only have ONE method."</em> False! Uncle Bob defined SRP as <strong>one reason to change</strong> (one stakeholder/actor). A <code>Stack</code> has <code>push</code>, <code>pop</code>, and <code>peek</code>—all cohesive to one single responsibility!</li><li><strong>Myth 2:</strong> <em>"DIP and Dependency Injection mean the same thing."</em> False! You can use DI with a concrete class (weak DIP), or practice DIP via Service Locator without DI—together constructor DI + interfaces realize DIP cleanly.</li></ul></blockquote>
+<h3 id="oop-12-interview-qa">Topic 12 Interview Questions<a class="heading-anchor" href="#oop-12-interview-qa" aria-label="Link to section">#</a></h3>
+<details class="qa-card"><summary id="oop12-iq-1"><span><span class="qa-tag">Conceptual</span>Why does <code>Square extends Rectangle</code> violate the Liskov Substitution Principle even though mathematically a square IS a rectangle?</span></summary><div class="qa-card-body"><p>Because OOP subtyping depends on <strong>behavioral contracts</strong>, not static geometry! A mutable <code>Rectangle</code> promises callers that calling <code>r.setWidth(5); r.setHeight(4);</code> yields <code>r.getArea() == 20</code>. If <code>Square</code> overrides both setters to keep sides equal, <code>setHeight(4)</code> silently overwrites width to <code>4</code>, yielding area <code>16</code> and breaking caller expectations! Fixing it via separate immutable classes sharing a <code>Shape</code> interface honors LSP.</p></div></details>
+<details class="qa-card"><summary id="oop12-iq-2"><span><span class="qa-tag qa-tag-scenario">Scenario</span>Your billing service currently has a 300-line <code>switch (country)</code> block calculating taxes. Which SOLID principles are violated and how do you refactor it?</span></summary><div class="qa-card-body"><p>It violates <strong>SRP</strong> (one file changes whenever any country changes tax law) and <strong>OCP</strong> (adding a new country edits tested existing code). Refactor via a <code>TaxStrategy</code> interface (<code>double calculate(Order)</code>), one concrete class per region (<code>UsTaxStrategy</code>, <code>InGstStrategy</code>), and inject a <code>Map&lt;Country, TaxStrategy&gt;</code> into the billing service (DIP + Strategy!).</p></div></details>
+<details class="qa-card"><summary id="oop12-iq-3"><span><span class="qa-tag qa-tag-trap">Follow-up Trap</span>If you apply ISP and split a 10-method interface into 10 single-method interfaces everywhere, does that cause problems?</span></summary><div class="qa-card-body"><p>Yes—over-fragmentation creates interface sprawl where callers must accept 5 separate interface parameters for one cohesive capability. ISP asks for <strong>client-specific cohesive roles</strong> (grouping methods that clients always use together, like <code>Reader</code> vs <code>Writer</code>), not blindly making 1-method micro-interfaces for everything.</p></div></details>
+<details class="qa-card"><summary id="oop12-iq-4"><span><span class="qa-tag qa-tag-company">Company / Advanced</span>Why is Constructor Injection preferred over Field Injection (<code>@Autowired private Repo repo;</code>) in modern Java/Spring services?</span></summary><div class="qa-card-body"><p>Constructor Injection lets fields be <strong><code>private final</code></strong> (guaranteeing immutability and thread-safe publication!), catches missing dependencies at compile/startup time instead of runtime <code>NullPointerException</code>s, makes dependencies explicit in plain unit tests without Spring reflection, and flags circular dependencies immediately!</p></div></details>
+<div class="quick-revision-box"><h4 id="quick-revision-notes-key-takeaways">📝 Quick Revision Notes &amp; Key Takeaways<a class="heading-anchor" href="#quick-revision-notes-key-takeaways" aria-label="Link to section">#</a></h4><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem">Fast Memory Checklist:</p><ul style="margin:0 0 12px"><li><strong>S (SRP):</strong> One reason to change (high cohesion).</li><li><strong>O (OCP):</strong> Extend via new implementations, not modifying tested branches.</li><li><strong>L (LSP):</strong> Subclasses must honor base behavioral invariants without throwing surprise errors.</li><li><strong>I (ISP):</strong> Split fat interfaces into focused client roles.</li><li><strong>D (DIP):</strong> High &amp; low layers depend on abstractions; Constructor DI wires them.</li></ul><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem;color:var(--success)">Critical Interview Takeaways:</p><ul style="margin:0"><li>Always pair <strong>Low Coupling + High Cohesion</strong> with concrete SOLID violations &amp; Java refactors.</li><li>Remember <code>Square extends Rectangle</code> &amp; <code>Penguin.fly()</code> as canonical LSP violations.</li></ul></div>
+<section class="topic-mcq-section" id="mcqs-topic-oop-12" data-mcq-topic="oop-12" data-mcq-title="12. Coupling, Cohesion &amp; SOLID Principles"></section>
+<hr>
+<h2 id="oop-13-design-patterns-overview" class="topic-banner">13. Core OOP Design Patterns (Creational, Structural &amp; Behavioral)<a class="heading-anchor" href="#oop-13-design-patterns-overview" aria-label="Link to section">#</a></h2>
+<div class="topic-prereq-bar"><p><strong>Why this matters:</strong> Design patterns are battle-tested blueprints solving recurring object creation, composition, and behavioral delegation problems cleanly under SOLID principles. <strong>How it works:</strong> Categorized into <strong>Creational</strong> (how objects instantiate), <strong>Structural</strong> (how classes/objects compose), and <strong>Behavioral</strong> (how objects communicate and swap algorithms). <strong>When to apply:</strong> Use patterns strictly when concrete design pain exists (e.g., telescoping constructors &rarr; Builder; swapping runtime pricing &rarr; Strategy), never just to force buzzwords.</p><div class="topic-prereq-list"><span class="prereq-pill">Prereq: 3. Interfaces</span><span class="prereq-pill">Prereq: 12. SOLID Principles</span></div></div>
+<div class="complexity-row"><span class="metric-pill">Creational: 5 GoF Patterns</span><span class="metric-pill">Structural: 7 GoF Patterns</span><span class="metric-pill">Behavioral: 10 Core Patterns</span><span class="metric-pill">Thread-Safe Singleton: Enum or DCL volatile</span></div>
+<h3 id="creational-patterns-singleton-builder-factory">1. Creational Patterns (Singleton, Factory Method, Abstract Factory, Builder, Prototype)<a class="heading-anchor" href="#creational-patterns-singleton-builder-factory" aria-label="Link to section">#</a></h3>
+<ul class='def-list'><li><strong>Singleton (1 Shared Instance + Global Access):</strong> Variants from weakest to strongest: (1) <em>Eager Init</em> (simple, creates instance even if unused); (2) <em>Naive Lazy</em> (race condition under multithreading!); (3) <em>Synchronized Method</em> (bottlenecks every read); (4) <strong>Double-Checked Locking (DCL)</strong> using <code>private static volatile</code> (prevents thread-A from publishing a half-constructed object due to CPU instruction reordering!); (5) <em>Bill Pugh Static Inner Holder</em> (lazy, lock-free via JVM class-init guarantee!); (6) <strong>Enum Singleton</strong> (Joshua Bloch's gold standard—automatically thread-safe and immune to Reflection AND Serialization attacks!).</li><li><strong>Factory Method:</strong> Encapsulates object creation inside a factory method/subclass (<code>NotificationFactory.create("SMS")</code>), decoupling callers from concrete <code>new</code> class names (follows OCP &amp; DIP).</li><li><strong>Abstract Factory:</strong> A "factory of factories" producing compatible <em>families</em> of related objects (e.g., <code>DarkThemeFactory</code> creates <code>DarkButton</code> + <code>DarkCheckbox</code> so mismatched OS/theme widgets can't mix).</li><li><strong>Builder:</strong> Solves the telescoping constructor problem (<code>new HttpConfig(url, 80, true, false, 3000, null)</code>) by assembling immutable objects step-by-step via readable fluent chaining!</li><li><strong>Prototype:</strong> Clones pre-initialized expensive template instances from a registry (<code>clone()</code> / copy constructor) instead of parsing configs or DB queries repeatedly.</li></ul>
+<div class="code-wrap"><div class="code-toolbar"><span>JAVA</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-cmt">// 1. Thread-Safe Double-Checked Locking Singleton (`volatile` is MANDATORY!)</span>
+<span class="tok-kw">public</span> <span class="tok-kw">final</span> <span class="tok-kw">class</span> AppLogger {
+    <span class="tok-kw">private</span> <span class="tok-kw">static</span> <span class="tok-kw">volatile</span> AppLogger instance;
+    <span class="tok-kw">private</span> AppLogger() {
+        <span class="tok-kw">if</span> (instance != null) <span class="tok-kw">throw</span> <span class="tok-kw">new</span> IllegalStateException(<span class="tok-str">&quot;Use getInstance()&quot;</span>);
+    }
+    <span class="tok-kw">public</span> <span class="tok-kw">static</span> AppLogger getInstance() {
+        <span class="tok-kw">if</span> (instance == null) {                <span class="tok-cmt">// 1st check: fast lock-free read</span>
+            <span class="tok-kw">synchronized</span> (AppLogger.<span class="tok-kw">class</span>) {
+                <span class="tok-kw">if</span> (instance == null) {        <span class="tok-cmt">// 2nd check: guard race on init</span>
+                    instance = <span class="tok-kw">new</span> AppLogger(); <span class="tok-cmt">// `volatile` prevents half-built visibility!</span>
+                }
+            }
+        }
+        <span class="tok-kw">return</span> instance;
+    }
+}
+
+<span class="tok-cmt">// 2. Enum Singleton (Immune to Reflection &amp; Serialization!)</span>
+<span class="tok-kw">enum</span> MetricsRegistry {
+    INSTANCE;
+    <span class="tok-kw">public</span> <span class="tok-kw">void</span> <span class="tok-kw">record</span>(<span class="tok-type">String</span> metric) { <span class="tok-cmt">/* ... */</span> }
+}
+
+<span class="tok-cmt">// 3. Fluent Immutable Builder</span>
+<span class="tok-kw">final</span> <span class="tok-kw">class</span> HttpRequest {
+    <span class="tok-kw">private</span> <span class="tok-kw">final</span> <span class="tok-type">String</span> url;
+    <span class="tok-kw">private</span> <span class="tok-kw">final</span> <span class="tok-type">int</span> timeoutMs;
+    <span class="tok-kw">private</span> <span class="tok-kw">final</span> <span class="tok-type">boolean</span> followRedirects;
+
+    <span class="tok-kw">private</span> HttpRequest(Builder b) {
+        <span class="tok-kw">this</span>.url = b.url; <span class="tok-kw">this</span>.timeoutMs = b.timeoutMs; <span class="tok-kw">this</span>.followRedirects = b.followRedirects;
+    }
+    <span class="tok-kw">public</span> <span class="tok-kw">static</span> <span class="tok-kw">class</span> Builder {
+        <span class="tok-kw">private</span> <span class="tok-kw">final</span> <span class="tok-type">String</span> url; <span class="tok-cmt">// Required</span>
+        <span class="tok-kw">private</span> <span class="tok-type">int</span> timeoutMs = <span class="tok-num">5000</span>;
+        <span class="tok-kw">private</span> <span class="tok-type">boolean</span> followRedirects = true;
+        <span class="tok-kw">public</span> Builder(<span class="tok-type">String</span> url) { <span class="tok-kw">this</span>.url = url; }
+        <span class="tok-kw">public</span> Builder timeoutMs(<span class="tok-type">int</span> ms) { <span class="tok-kw">this</span>.timeoutMs = ms; <span class="tok-kw">return</span> <span class="tok-kw">this</span>; }
+        <span class="tok-kw">public</span> Builder followRedirects(<span class="tok-type">boolean</span> f) { <span class="tok-kw">this</span>.followRedirects = f; <span class="tok-kw">return</span> <span class="tok-kw">this</span>; }
+        <span class="tok-kw">public</span> HttpRequest build() { <span class="tok-kw">return</span> <span class="tok-kw">new</span> HttpRequest(<span class="tok-kw">this</span>); }
+    }
+}</code></pre></div>
+<h3 id="structural-and-behavioral-patterns">2. Structural (7) &amp; Behavioral (10) Patterns Overview<a class="heading-anchor" href="#structural-and-behavioral-patterns" aria-label="Link to section">#</a></h3>
+<ul class='def-list'><li><strong>Structural Patterns (Composing Objects Cleanly):</strong><ul><li><strong>Adapter:</strong> Converts an incompatible legacy/3rd-party interface into the interface your app expects (e.g., wrapping PayPal SDK behind your <code>PaymentGateway</code>).</li><li><strong>Decorator:</strong> Dynamically wraps objects sharing the same interface to layer extra behavior at runtime without subclass explosion (e.g., <code>new BufferedReader(new FileReader(f))</code>, Pizza/Coffee toppings).</li><li><strong>Facade:</strong> Provides one clean high-level entry API over a messy multi-class subsystem (<code>OrderFacade.placeOrder()</code> orchestrating Inventory, Billing, Shipping).</li><li><strong>Proxy:</strong> Controls access to another object with the same interface (Lazy Virtual loading, Auth Protection, Caching, RPC Remote proxy).</li><li><strong>Composite:</strong> Models recursive part-whole trees uniformly (<code>File</code> and <code>Directory</code> both implementing <code>FSNode.getSize()</code>).</li><li><strong>Bridge:</strong> Splits two orthogonal dimensions (e.g., <code>Shape</code> abstraction &times; <code>ColorRenderer</code> implementation) so both evolve independently via composition!</li><li><strong>Flyweight:</strong> Shares immutable <em>intrinsic</em> state across millions of tiny instances while passing <em>extrinsic</em> coordinates per call (e.g., text editor glyph metrics, <code>Integer.valueOf(-128..127)</code> pool!).</li></ul></li><li><strong>Behavioral Patterns (Communication &amp; Runtime Control):</strong><ul><li><strong>Strategy:</strong> Encapsulates interchangeable algorithms behind one interface and swaps them at runtime (<code>PaymentStrategy</code>, <code>Comparator</code>).</li><li><strong>Observer:</strong> 1-to-Many pub-sub notification when a Subject updates state (Event listeners, stock tickers, reactive streams).</li><li><strong>State:</strong> Changes an object's behavior cleanly as its internal state transitions (<code>VendingMachine</code>: Idle &rarr; HasCoin &rarr; Dispensing), removing giant <code>switch(state)</code> blocks.</li><li><strong>Command:</strong> Encapsulates a request as an object—enabling <strong>Undo/Redo</strong> stacks, task queues, and audit logs.</li><li><strong>Template Method:</strong> Abstract superclass locks algorithm skeleton (<code>final execute()</code>) while subclasses fill abstract step hooks.</li><li><strong>Iterator:</strong> Traverses a collection sequentially without exposing underlying arrays/trees (<code>java.util.Iterator</code>).</li><li><strong>Chain of Responsibility:</strong> Passes a request along a pipeline of handlers until handled or passed onward (HTTP servlet filters, Logging levels, ATM cash dispensers).</li><li><strong>Mediator:</strong> Central hub coordinating N-to-N peer communication so peers never reference each other directly (Air Traffic Control tower, ChatRoom mediator!).</li><li><strong>Memento:</strong> Captures and restores an object's internal snapshot without breaking encapsulation (Text editor Undo checkpoints!).</li><li><strong>Visitor:</strong> Separates new operations cleanly from a stable object structure using <strong>double dispatch</strong> (e.g., AST compilers adding TypeCheckVisitor &amp; CodeGenVisitor without editing AST node classes!).</li></ul></li></ul>
+<div class="code-wrap"><div class="code-toolbar"><span>JAVA</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-cmt">// Strategy + Decorator + Observer Mini Showcase</span>
+<span class="tok-kw">interface</span> Coffee { <span class="tok-type">double</span> cost(); }
+<span class="tok-kw">class</span> Espresso <span class="tok-kw">implements</span> Coffee { <span class="tok-kw">public</span> <span class="tok-type">double</span> cost() { <span class="tok-kw">return</span> <span class="tok-num">2.50</span>; } }
+<span class="tok-kw">class</span> MilkDecorator <span class="tok-kw">implements</span> Coffee { <span class="tok-cmt">// Decorator wraps Coffee!</span>
+    <span class="tok-kw">private</span> <span class="tok-kw">final</span> Coffee inner;
+    MilkDecorator(Coffee inner) { <span class="tok-kw">this</span>.inner = inner; }
+    <span class="tok-kw">public</span> <span class="tok-type">double</span> cost() { <span class="tok-kw">return</span> inner.cost() + <span class="tok-num">0.75</span>; }
+}
+
+<span class="tok-kw">interface</span> PriceObserver { <span class="tok-kw">void</span> onPriceDrop(<span class="tok-type">String</span> item, <span class="tok-type">double</span> price); }
+<span class="tok-kw">class</span> PriceTracker { <span class="tok-cmt">// Observer Subject</span>
+    <span class="tok-kw">private</span> <span class="tok-kw">final</span> java.util.<span class="tok-type">List</span>&lt;PriceObserver&gt; subs = <span class="tok-kw">new</span> java.util.<span class="tok-type">ArrayList</span>&lt;&gt;();
+    <span class="tok-kw">void</span> subscribe(PriceObserver o) { subs.add(o); }
+    <span class="tok-kw">void</span> updatePrice(<span class="tok-type">String</span> item, <span class="tok-type">double</span> p) { subs.forEach(o -&gt; o.onPriceDrop(item, p)); }
+}</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>Confused Pair</th><th>Shared Similarity</th><th>Key Difference in Intent &amp; Structure</th></tr></thead><tbody><tr><td><strong>Strategy vs. State</strong></td><td>Both delegate work to an interface field</td><td><strong>Strategy:</strong> Client deliberately picks/swaps an algorithm (Payment type). <strong>State:</strong> States transition automatically inside the context (Order Paid &rarr; Shipped).</td></tr><tr><td><strong>Decorator vs. Proxy</strong></td><td>Both wrap an object of the same interface</td><td><strong>Decorator:</strong> Stacks extra runtime behaviors/features (recursive wrapping). <strong>Proxy:</strong> Controls access, lazy loading, caching, or security on the real target.</td></tr><tr><td><strong>Decorator vs. Adapter</strong></td><td>Both wrap another object</td><td><strong>Decorator:</strong> Keeps the <em>exact same</em> interface while enhancing behavior. <strong>Adapter:</strong> Translates one interface into a <em>different</em> interface.</td></tr><tr><td><strong>Factory vs. Builder</strong></td><td>Both decouple object creation</td><td><strong>Factory:</strong> Returns a finished subtype in 1 call (polymorphism). <strong>Builder:</strong> Constructs one complex object step-by-step with optional fields.</td></tr></tbody></table></div>
+<blockquote class="callout-tip"><span class="callout-label">Deep Dive Next in the Low-Level Design (LLD) Book</span><p>For complete UML class diagrams, thread-safety concurrency patterns, and full code for all 21 GoF patterns + 15+ system case studies (Parking Lot, Splitwise, BookMyShow, Rate Limiter), see the <a href="../lld/03-creational-design-patterns.html"><strong>Low-Level Design (LLD) Book</strong></a>!</p></blockquote>
+<blockquote class="callout-warn"><span class="callout-label">Common Misconceptions About Design Patterns</span><ul><li><strong>Myth 1:</strong> <em>"Singleton is always best practice for shared services."</em> Beware! Classic static Singletons hide global mutable dependencies and make parallel unit testing painful—modern apps prefer <strong>DI-managed single-instance beans</strong> (or <code>enum</code> Singletons when truly global/stateless).</li><li><strong>Myth 2:</strong> <em>"Double-Checked Locking works fine without <code>volatile</code>."</em> Classic concurrency bug! Without <code>volatile</code>, CPU/JIT instruction reordering can assign <code>instance</code>'s reference BEFORE the constructor finishes initializing fields, letting Thread B read half-initialized state!</li></ul></blockquote>
+<h3 id="oop-13-interview-qa">Topic 13 Interview Questions<a class="heading-anchor" href="#oop-13-interview-qa" aria-label="Link to section">#</a></h3>
+<details class="qa-card"><summary id="oop13-iq-1"><span><span class="qa-tag qa-tag-trap">Follow-up Trap</span>Why is <code>volatile</code> strictly mandatory in a Double-Checked Locking Singleton in Java?</span></summary><div class="qa-card-body"><p>Executing <code>instance = new AppLogger();</code> involves 3 low-level steps: (1) allocate memory, (2) run constructor to initialize fields, (3) assign Heap address to <code>instance</code>. Without <code>volatile</code>, the compiler/CPU may reorder steps (2) and (3). Thread A sets <code>instance != null</code> first, and Thread B's outer lock-free check sees non-null and reads <em>uninitialized</em> fields! <code>volatile</code> establishes a happens-before memory barrier forbidding that reordering.</p></div></details>
+<details class="qa-card"><summary id="oop13-iq-2"><span><span class="qa-tag qa-tag-scenario">Scenario</span>How can an attacker break a private-constructor Singleton in Java, and which pattern completely blocks both exploits?</span></summary><div class="qa-card-body"><p>Two exploits: (1) <strong>Reflection</strong> (<code>Constructor.setAccessible(true); ctor.newInstance();</code>), and (2) <strong>Serialization</strong> (deserializing creates a brand-new instance unless <code>readResolve()</code> returns <code>INSTANCE</code>). An <strong><code>enum</code> Singleton</strong> prevents Reflection instantiation at the JVM core level and preserves exact singleton identity across Serialization automatically!</p></div></details>
+<details class="qa-card"><summary id="oop13-iq-3"><span><span class="qa-tag">Conceptual</span>Compare Mediator, Memento, and Visitor patterns with concrete real-world software examples.</span></summary><div class="qa-card-body"><p><strong>Mediator</strong> centralizes many-to-many peer interactions into one hub (e.g., UI dialog coordinator or ChatRoom hub so widgets don't hold references to each other). <strong>Memento</strong> exports opaque state snapshots to a Caretaker so an Originator supports Undo/Rollback without exposing private fields. <strong>Visitor</strong> performs double dispatch to add new operations (like Compiler AST TypeChecker or JSON Exporter) onto stable node classes without modifying node source files.</p></div></details>
+<div class="quick-revision-box"><h4 id="quick-revision-notes-key-takeaways-2">📝 Quick Revision Notes &amp; Key Takeaways<a class="heading-anchor" href="#quick-revision-notes-key-takeaways-2" aria-label="Link to section">#</a></h4><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem">Fast Memory Checklist:</p><ul style="margin:0 0 12px"><li><strong>Creational:</strong> Singleton (<code>enum</code> / <code>volatile</code> DCL), Factory Method, Abstract Factory, Builder (fluent immutable), Prototype.</li><li><strong>Structural:</strong> Adapter (translate), Decorator (enhance same interface), Facade (simplify subsystem), Proxy (control access), Composite (tree), Bridge (2D decouple), Flyweight (share intrinsic state).</li><li><strong>Behavioral:</strong> Strategy, Observer, State, Command, Template Method, Iterator, Chain of Responsibility, Mediator, Memento, Visitor.</li></ul><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem;color:var(--success)">Critical Interview Takeaways:</p><ul style="margin:0"><li>Explain <strong>why <code>volatile</code> fixes instruction reordering</strong> in DCL Singleton.</li><li>Contrast <strong>Strategy vs State</strong> and <strong>Decorator vs Proxy vs Adapter</strong> fluently.</li></ul></div>
+<section class="topic-mcq-section" id="mcqs-topic-oop-13" data-mcq-topic="oop-13" data-mcq-title="13. Core Design Patterns Overview"></section>
+      </article>
+      <nav class="pager-nav">
+        <a class="pager-card prev" href="./06-memory-gc-and-immutability.html"><span class="pager-label">&larr; Previous</span><span class="pager-title">6. Memory, GC &amp; Immutability</span></a>
+        <a class="pager-card next" href="./08-exceptions-generics-collections-serialization.html"><span class="pager-label">Next &rarr;</span><span class="pager-title">8. Exceptions, Generics &amp; Collections</span></a>
+      </nav>
+    </main>
+    <aside class="toc-rail">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-list">
+        <li class="toc-h2"><a href="#oop-12-coupling-cohesion-solid">12. Coupling, Cohesion &amp; The 5 SOLID Principles</a></li>
+<li class="toc-h3"><a href="#coupling-and-cohesion-deep-dive">Coupling (Minimize) vs. Cohesion (Maximize)</a></li>
+<li class="toc-h3"><a href="#solid-five-principles-refactored">All 5 SOLID Principles: Violations &amp; Refactored Java Code</a></li>
+<li class="toc-h3"><a href="#oop-12-interview-qa">Topic 12 Interview Questions</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-oop-12">📝 Practice MCQs (12)</a></li>
+<li class="toc-h2"><a href="#oop-13-design-patterns-overview">13. Core OOP Design Patterns (Creational, Structural &amp; Behavioral)</a></li>
+<li class="toc-h3"><a href="#creational-patterns-singleton-builder-factory">1. Creational Patterns (Singleton, Factory Method, Abstract Factory, Builder, Prototype)</a></li>
+<li class="toc-h3"><a href="#structural-and-behavioral-patterns">2. Structural (7) &amp; Behavioral (10) Patterns Overview</a></li>
+<li class="toc-h3"><a href="#oop-13-interview-qa">Topic 13 Interview Questions</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-oop-13">📝 Practice MCQs (13)</a></li>
+      </ul>
+    </aside>
+  </div>
+  <script src="../assets/search-index.js"></script>
+  <script src="../assets/data/mcqs-oop.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

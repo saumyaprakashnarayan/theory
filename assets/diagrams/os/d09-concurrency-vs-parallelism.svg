@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 175" width="100%" style="max-width:820px;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="820" height="175" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  
+    <text x="410" y="28" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0f172a">Concurrency (Interleaved on 1 Core) vs. Parallelism (Simultaneous on 2 Cores)</text>
+    <rect x="26" y="48" width="372" height="106" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="212" y="70" text-anchor="middle" font-size="12.5" font-weight="700" fill="#3730a3">Concurrency on 1 Core (Time-Sliced)</text>
+    <text x="42" y="114" font-size="11.5" font-weight="700" fill="#334155">Core 1</text>
+    <rect x="96" y="92" width="66" height="34" rx="5" fill="#4f46e5"/><text x="129" y="113" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Task A</text>
+    <rect x="166" y="92" width="66" height="34" rx="5" fill="#0d9488"/><text x="199" y="113" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Task B</text>
+    <rect x="236" y="92" width="66" height="34" rx="5" fill="#4f46e5"/><text x="269" y="113" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Task A</text>
+    <rect x="306" y="92" width="66" height="34" rx="5" fill="#0d9488"/><text x="339" y="113" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Task B</text>
+
+    <rect x="422" y="48" width="372" height="106" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="608" y="70" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e">Parallelism on 2 Cores (Simultaneous)</text>
+    <text x="438" y="102" font-size="11" font-weight="700" fill="#334155">Core 1</text>
+    <rect x="492" y="83" width="280" height="26" rx="5" fill="#4f46e5"/><text x="632" y="100" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Task A Executes Continuously</text>
+    <text x="438" y="136" font-size="11" font-weight="700" fill="#334155">Core 2</text>
+    <rect x="492" y="117" width="280" height="26" rx="5" fill="#0d9488"/><text x="632" y="134" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Task B Executes Simultaneously</text>
+    
+</svg>

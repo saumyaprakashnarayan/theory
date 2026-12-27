@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phase 14: Linux Fundamentals for Interviews | Operating Systems | SDE Mastery Book</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-root-prefix="../" data-subject="os">
+  <div id="read-progress"></div>
+<header class="topbar">
+  <div class="topbar-left">
+    <button id='menu-toggle' class='icon-btn menu-toggle' type='button'>☰ Menu</button>
+    <a class="brand" href="../index.html">
+      <span class="brand-badge">CS</span>
+      <span>SDE Mastery Book</span>
+    </a>
+    <nav class="topbar-nav">
+      <a class="nav-pill " href="../index.html">All 7 Subjects</a>
+      <a class="nav-pill " href="../os/index.html">OS Index</a>
+      <a class="nav-pill " href="../practice.html?subject=os">Practice Bank</a>
+      <a class="nav-pill hide-mobile " href="../diagrams.html?subject=os">Visual Diagrams</a>
+      <a class="nav-pill hide-mobile " href="../revision.html">Revision Hub</a>
+    </nav>
+  </div>
+  <div class="topbar-controls">
+    <button id="search-open-btn" class="icon-btn" type="button" title="Quick Search Across All 7 Subjects (Ctrl+K or /)">Search (/)</button>
+    <button id="font-dec" class="icon-btn" type="button" title="Decrease font size">A-</button>
+    <button id="font-inc" class="icon-btn" type="button" title="Increase font size">A+</button>
+    <button id="theme-toggle" class="icon-btn" type="button" title="Switch color mode">☀ Light</button>
+    <button id="focus-toggle" class="icon-btn" type="button" title="Toggle focus reading mode (F)">Focus (F)</button>
+  </div>
+</header>
+<div id="search-modal-backdrop" class="search-modal-backdrop">
+  <div class="search-modal">
+    <div class="search-modal-head">
+      <span>🔎</span>
+      <input id="search-modal-input" class="search-modal-input" type="text" placeholder="Search any topic across OS, CN, DBMS, OOP, LLD, HLD, DSA... (Esc to close)">
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</div>
+  <div class="study-shell">
+    <aside id="sidebar" class="sidebar">
+  <div class="sidebar-section-title">Switch Subject</div>
+  <div class="subject-switcher-pills"><a class="subj-chip active" href="../os/index.html" title="Operating Systems">OS</a><a class="subj-chip " href="../cn/index.html" title="Computer Networks">CN</a><a class="subj-chip " href="../dbms/index.html" title="Database Management Systems">DBMS</a><a class="subj-chip " href="../oop/index.html" title="Object-Oriented Programming">OOP</a><a class="subj-chip " href="../lld/index.html" title="Low-Level Design">LLD</a><a class="subj-chip " href="../hld/index.html" title="High-Level System Design">HLD</a><a class="subj-chip " href="../dsa/index.html" title="Data Structures &amp; Algorithms">DSA</a></div>
+  <div class="sidebar-section-title">OS Navigation</div>
+  <a class="sidebar-link" href="../index.html"><span>📚 All 7 Subjects Home</span></a>
+  <a class="sidebar-link" href="./index.html"><span>📖 OS Subject &amp; Topic Index</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=os#mcqs-section"><span>📝 OS MCQs</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=os#interview-section"><span>💬 OS Interview Qs</span></a>
+  <a class="sidebar-link" href="../diagrams.html?subject=os"><span>🎨 OS Visual Diagrams</span></a>
+  <div class="sidebar-section-title">Chapters (1–19)</div>
+  <a class="sidebar-link " href="./01-os-fundamentals.html"><span>1. OS Fundamentals</span><span class="done-dot" data-phase-dot="os:1"></span></a><a class="sidebar-link " href="./02-processes-and-threads.html"><span>2. Processes &amp; Threads</span><span class="done-dot" data-phase-dot="os:2"></span></a><a class="sidebar-link " href="./03-cpu-scheduling.html"><span>3. CPU Scheduling</span><span class="done-dot" data-phase-dot="os:3"></span></a><a class="sidebar-link " href="./04-process-synchronization.html"><span>4. Synchronization</span><span class="done-dot" data-phase-dot="os:4"></span></a><a class="sidebar-link " href="./05-deadlocks.html"><span>5. Deadlocks</span><span class="done-dot" data-phase-dot="os:5"></span></a><a class="sidebar-link " href="./06-memory-management.html"><span>6. Memory Management</span><span class="done-dot" data-phase-dot="os:6"></span></a><a class="sidebar-link " href="./07-virtual-memory.html"><span>7. Virtual Memory</span><span class="done-dot" data-phase-dot="os:7"></span></a><a class="sidebar-link " href="./08-file-systems.html"><span>8. File Systems</span><span class="done-dot" data-phase-dot="os:8"></span></a><a class="sidebar-link " href="./09-disk-scheduling.html"><span>9. Disk &amp; RAID</span><span class="done-dot" data-phase-dot="os:9"></span></a><a class="sidebar-link " href="./10-ipc.html"><span>10. IPC</span><span class="done-dot" data-phase-dot="os:10"></span></a><a class="sidebar-link " href="./11-system-calls-and-interrupts.html"><span>11. Syscalls &amp; Interrupts</span><span class="done-dot" data-phase-dot="os:11"></span></a><a class="sidebar-link " href="./12-io-management.html"><span>12. I/O Management</span><span class="done-dot" data-phase-dot="os:12"></span></a><a class="sidebar-link " href="./13-protection-and-security.html"><span>13. Protection &amp; Security</span><span class="done-dot" data-phase-dot="os:13"></span></a><a class="sidebar-link active" href="./14-linux-fundamentals.html"><span>14. Linux Fundamentals</span><span class="done-dot" data-phase-dot="os:14"></span></a><a class="sidebar-link " href="./15-advanced-os-concepts.html"><span>15. Advanced OS</span><span class="done-dot" data-phase-dot="os:15"></span></a><a class="sidebar-link " href="./16-os-comparisons.html"><span>16. All 40 Comparisons</span><span class="done-dot" data-phase-dot="os:16"></span></a><a class="sidebar-link " href="./17-interview-practice-and-scenarios.html"><span>17. Practice &amp; Scenarios</span><span class="done-dot" data-phase-dot="os:17"></span></a><a class="sidebar-link " href="./18-study-plan-and-roadmap.html"><span>18. 21-Day Study Plan</span><span class="done-dot" data-phase-dot="os:18"></span></a><a class="sidebar-link " href="./19-extra-topics-and-formulas.html"><span>19. Extra Topics &amp; Formulas</span><span class="done-dot" data-phase-dot="os:19"></span></a>
+</aside>
+    <main class="doc-main">
+      <div class="doc-header-bar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <a class="nav-pill" href="./index.html">&larr; OS Index</a>
+          <span class="badge badge-high">Priority: High</span>
+          <a class="nav-pill" href="../practice.html?subject=os&amp;phase=os:14#mcqs-section">Practice Ch.14 Qs &rarr;</a>
+        </div>
+        <button type="button" class="phase-complete-btn" data-toggle-phase="os:14">○ Mark Completed</button>
+      </div>
+      <article class="doc-content">
+        <h1 id="phase-14-linux-fundamentals-for-interviews">Phase 14: Linux Fundamentals for Interviews</h1>
+<p><strong>Priority:</strong> High   <strong>Core Goal:</strong> Connect OS theory directly to real Linux internals and command-line diagnostics across processes, memory (<code>VSZ</code>/<code>RSS</code>/<code>OOM</code>), filesystems/permissions/inodes, and networking/shell pipelines.</p>
+<hr>
+<h2 id="29-linux-process-management" class="topic-banner">29. Linux Process Management<a class="heading-anchor" href="#29-linux-process-management" aria-label="Link to section">#</a></h2>
+<figure class="visual-figure"><img src="../assets/illustrations/illust-linux-kernel.jpg" alt="Visual Concept — Linux Kernel Platform Supporting Isolated Containers, File Trees &amp; Network Pipes" loading="lazy"><figcaption>Visual Concept — Linux Kernel Platform Supporting Isolated Containers, File Trees &amp; Network Pipes</figcaption></figure>
+<h3 id="linux-process-model-pids-ppids-and-process-states">Linux Process Model, PIDs, PPIDs, and Process States<a class="heading-anchor" href="#linux-process-model-pids-ppids-and-process-states" aria-label="Link to section">#</a></h3>
+<p>In Linux, every task—whether a single-threaded process, multithreaded thread, or kernel worker—is represented in the kernel by a <strong><code>struct task_struct</code></strong>.</p>
+<ul class="def-list">
+<li><strong>PID vs. TGID:</strong> Inside the kernel, <code>task_struct-&gt;pid</code> is actually the unique <strong>Thread ID (TID)</strong>, while <strong><code>tgid</code> (Thread Group ID)</strong> is what user space calls the <strong>PID</strong> (<code>getpid()</code>)! All threads of one process share the same <code>tgid</code>.</li>
+<li><strong>PPID (<code>getppid()</code>):</strong> Parent PID. Ancestor tree originates at <code>PID 1</code> (<code>systemd</code>/<code>init</code>).</li>
+</ul>
+<p><strong>Linux Process States (<code>ps</code> / <code>top</code> STAT Codes):</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Code</th><th>State Name</th><th>Meaning &amp; Interview Nuance</th></tr></thead><tbody><tr><td><strong><code>R</code></strong></td><td>Running / Runnable</td><td>Currently executing on a CPU core OR waiting in the CPU run queue</td></tr>
+<tr><td><strong><code>S</code></strong></td><td>Interruptible Sleep</td><td>Waiting for an event/I/O/mutex; <strong>wakes up immediately on signals (<code>SIGTERM</code>/<code>SIGKILL</code>)</strong></td></tr>
+<tr><td><strong><code>D</code></strong></td><td><strong>Uninterruptible Sleep</strong></td><td>Waiting inside kernel/driver disk or NFS I/O (<code>wait_event</code>). <strong>Ignores ALL signals—even <code>kill -9</code> cannot kill a <code>D</code>-state process until the hardware/NFS I/O returns or times out!</strong></td></tr>
+<tr><td><strong><code>T</code></strong></td><td>Stopped</td><td>Paused by <code>SIGSTOP</code>/<code>Ctrl+Z</code> (<code>SIGTSTP</code>) or traced by a debugger (<code>gdb</code>)</td></tr>
+<tr><td><strong><code>Z</code></strong></td><td><strong>Zombie</strong></td><td>Terminated, waiting for parent to call <code>wait()</code>/<code>waitpid()</code></td></tr>
+<tr><td><strong><code>X</code></strong></td><td>Dead</td><td>Being torn down; never normally seen in <code>ps</code></td></tr></tbody></table></div>
+<hr>
+<h3 id="fork-exec-zombie-orphan-signals-and-daemons">fork, exec, Zombie, Orphan, Signals, and Daemons<a class="heading-anchor" href="#fork-exec-zombie-orphan-signals-and-daemons" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong><code>fork()</code> &amp; <code>exec()</code>:</strong> Linux implements <code>fork()</code>, <code>vfork()</code>, and <code>pthread_create()</code> all through one unified underlying <strong><code>clone()</code></strong> syscall using bitmask flags!</li>
+<li><strong>Signals:</strong> Control process lifecycle asynchronously:<ul>
+<li><code>SIGTERM (15)</code>: Polite shutdown request (<code>kill &lt;pid&gt;</code>); process can catch, flush buffers, close DB connections, and exit cleanly.</li>
+<li><code>SIGKILL (9)</code>: Immediate kernel termination (<code>kill -9 &lt;pid&gt;</code>); uncatchable, leaves no chance to clean up temp files!</li>
+<li><code>SIGHUP (1)</code>: Terminal hung up; daemons often catch <code>SIGHUP</code> to reload config files without restarting!</li>
+</ul></li>
+<li><strong>Foreground vs. Background Processes:</strong><ul>
+<li>Foreground process holds the controlling terminal&#x27;s stdin (<code>Ctrl+C</code> sends <code>SIGINT</code>, <code>Ctrl+Z</code> sends <code>SIGTSTP</code>).</li>
+<li>Background process (<code>cmd &amp;</code>) runs asynchronously without blocking the shell prompt.</li>
+</ul></li>
+<li><strong>Daemon Processes:</strong> Long-running background services (<code>sshd</code>, <code>nginx</code>, <code>dockerd</code>) detached from any interactive terminal (<code>TTY = ?</code>). Historically created via double-<code>fork()</code> + <code>setsid()</code> + redirecting FDs <code>0/1/2</code> to <code>/dev/null</code> + <code>chdir(&quot;/&quot;)</code>; today typically managed cleanly in foreground mode by <strong><code>systemd</code></strong>.</li>
+</ul>
+<hr>
+<h3 id="process-priorities-scheduling-cfs-and-eevdf-and-threads-in-linux">Process Priorities, Scheduling (CFS and EEVDF), and Threads in Linux<a class="heading-anchor" href="#process-priorities-scheduling-cfs-and-eevdf-and-threads-in-linux" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Nice Values (<code>-20</code> to <code>+19</code>):</strong> Static user-space priority bias (default <code>0</code>). <strong>Lower value = higher priority (<code>-20</code> highest, <code>+19</code> lowest)</strong>. Regular users can only make processes <em>nicer</em> (increase nice value); raising priority (<code>&lt; 0</code>) requires <code>root</code>/<code>CAP_SYS_NICE</code>.</li>
+<li><strong>Linux Scheduler (CFS → EEVDF):</strong><ul>
+<li><strong>CFS (Completely Fair Scheduler):</strong> Replaced fixed time-slice queues with a Red-Black Tree ordered by <strong><code>vruntime</code> (virtual runtime)</strong>—how much CPU time a task has received weighted by its <code>nice</code> priority. The scheduler always picks the leftmost node (smallest <code>vruntime</code>). I/O-bound tasks naturally have tiny <code>vruntime</code> and wake up directly at the front!</li>
+<li><strong>EEVDF (Earliest Eligible Virtual Deadline First, Linux 6.6+):</strong> Refines CFS with explicit latency/slice requests (<code>virtual deadline</code>) for even better low-latency responsiveness.</li>
+<li><strong>Real-Time Classes:</strong> <code>SCHED_FIFO</code> and <code>SCHED_RR</code> (priorities <code>1–99</code>) strictly preempt normal <code>SCHED_NORMAL</code> tasks!</li>
+</ul></li>
+<li><strong>Threads in Linux (1:1 NPTL Model):</strong> Linux makes no rigid kernel distinction between a &quot;process&quot; and a &quot;thread&quot;—a thread is simply a <code>task_struct</code> created via <code>clone(CLONE_VM | CLONE_FS | CLONE_FILES | CLONE_SIGHAND | CLONE_THREAD)</code> that <strong>shares</strong> the parent&#x27;s <code>mm_struct</code> (virtual memory), <code>files_struct</code> (open FDs), and signal handlers while keeping its own stack and registers!</li>
+</ul>
+<hr>
+<h3 id="essential-linux-process-commands">Essential Linux Process Commands<a class="heading-anchor" href="#essential-linux-process-commands" aria-label="Link to section">#</a></h3>
+<div class="code-wrap"><div class="code-toolbar"><span>BASH</span><button type="button" class="copy-btn">Copy</button></div><pre><code>ps                          <span class="tok-cmt"># Processes in current terminal session</span>
+ps aux                      <span class="tok-cmt"># Snapshot of ALL processes (USER, PID, %CPU, %MEM, VSZ, RSS, STAT, COMMAND)</span>
+ps -ef                      <span class="tok-cmt"># Full-format listing showing PPID (great for tracing parent-child!)</span>
+ps -eLf                     <span class="tok-cmt"># Shows individual threads (LWP = Light Weight Process ID)</span>
+top                         <span class="tok-cmt"># Real-time interactive process monitor (press &#x27;H&#x27; to toggle threads, &#x27;1&#x27; for per-CPU)</span>
+htop                        <span class="tok-cmt"># Enhanced color interactive monitor with tree view (&#x27;t&#x27;) and scroll</span>
+pstree -p                   <span class="tok-cmt"># Visual tree of parent-child relationships with PIDs</span>
+kill -<span class="tok-num">15</span> &lt;PID&gt;              <span class="tok-cmt"># Send SIGTERM (graceful shutdown)</span>
+kill -<span class="tok-num">9</span> &lt;PID&gt;               <span class="tok-cmt"># Send SIGKILL (force kill; fails only on D-state or Z-state!)</span>
+nice -n <span class="tok-num">10</span> ./heavy_job      <span class="tok-cmt"># Launch process with lower priority (+10 nice)</span>
+renice -n -<span class="tok-num">5</span> -p &lt;PID&gt;       <span class="tok-cmt"># Change priority of an already running process</span>
+jobs                        <span class="tok-cmt"># List stopped/background jobs in current shell</span>
+fg %<span class="tok-num">1</span>                       <span class="tok-cmt"># Bring job #1 to foreground</span>
+bg %<span class="tok-num">1</span>                       <span class="tok-cmt"># Resume stopped job #1 in the background</span></code></pre></div>
+<section class="topic-mcq-section" id="mcqs-topic-29" data-mcq-topic="os-29" data-mcq-title="29. Linux Process Management"></section>
+
+<hr>
+<h2 id="30-linux-memory-management" class="topic-banner">30. Linux Memory Management<a class="heading-anchor" href="#30-linux-memory-management" aria-label="Link to section">#</a></h2>
+<h3 id="virtual-memory-process-address-space-stack-vs-heap-and-mmap">Virtual Memory, Process Address Space, Stack vs. Heap, and mmap<a class="heading-anchor" href="#virtual-memory-process-address-space-stack-vs-heap-and-mmap" aria-label="Link to section">#</a></h3>
+<p>Inspect any live process&#x27;s memory layout directly via <strong><code>cat /proc/&lt;PID&gt;/maps</code></strong>:</p>
+<ul class="def-list">
+<li><strong>Text (<code>r-xp</code>):</strong> Read-only executable code.</li>
+<li><strong>Data / BSS (<code>rw-p</code>):</strong> Global/static data.</li>
+<li><strong>Heap (<code>[heap]</code>):</strong> Managed via <code>brk()</code>/<code>sbrk()</code> for small allocations in <code>glibc malloc</code>; grows upward.</li>
+<li><strong><code>mmap</code> Region:</strong> Anonymous allocations (<code>malloc</code> requests <span class="math-inline">&ge; 128<span style="font-family:var(--font-sans);font-style:normal"> KB</span></span> in glibc!) and shared libraries (<code>.so</code>). Easily unmapped straight back to OS on <code>free()</code>.</li>
+<li><strong>Stack (<code>[stack]</code>):</strong> Local variables &amp; call frames; grows downward; automatically extended via guard-page faults up to <code>ulimit -s</code> (default <code>8 MB</code>).</li>
+<li><strong><code>[vdso]</code>:</strong> Kernel-mapped read-only page speeding up <code>gettimeofday</code>/<code>clock_gettime</code> with zero syscall overhead.</li>
+</ul>
+<hr>
+<h3 id="page-faults-swap-space-shared-memory-and-oom-killer">Page Faults, Swap Space, Shared Memory, and OOM Killer<a class="heading-anchor" href="#page-faults-swap-space-shared-memory-and-oom-killer" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Page Faults:</strong> Tracked per process as <strong><code>minflt</code></strong> (minor fault—page already in RAM/COW/zero-fill, fast!) and <strong><code>majflt</code></strong> (major fault—disk/swap I/O required, slow!). Inspect with <code>ps -o pid,min_flt,maj_flt,cmd</code>.</li>
+<li><strong>Swap Space:</strong> Disk partition or swapfile (<code>/swapfile</code>) storing evicted anonymous pages. Controlled via <code>/proc/sys/vm/swappiness</code> (<code>0–100/200</code>, default <code>60</code>: higher values prefer swapping idle anonymous pages over dropping hot filesystem Page Cache).</li>
+<li><strong>Shared Memory (<code>/dev/shm</code>):</strong> Memory-backed <code>tmpfs</code> mount powering POSIX <code>shm_open()</code>.</li>
+<li><strong>OOM (Out-of-Memory) Killer:</strong> Because Linux uses <strong>memory overcommit</strong> by default (promising processes more virtual memory via <code>malloc</code> than physical RAM, since most programs allocate far more than they actually touch!), if all processes actually touch all promised RAM + swap at once, Linux invokes the <strong>OOM Killer</strong>:<ul>
+<li>Scores each process (<code>oom_score</code> based mainly on % of RAM used, adjustable via <code>/proc/&lt;PID&gt;/oom_score_adj</code> from <code>-1000</code> immune to <code>+1000</code> kill first).</li>
+<li>Terminates the highest-scoring non-essential process with <code>SIGKILL</code> to rescue the kernel (logged in <code>dmesg</code> / <code>journalctl -k</code>).</li>
+</ul></li>
+</ul>
+<hr>
+<h3 id="vsz-vs-rss-vs-pss-vs-uss-and-memory-commands">VSZ vs. RSS vs. PSS vs. USS and Memory Commands<a class="heading-anchor" href="#vsz-vs-rss-vs-pss-vs-uss-and-memory-commands" aria-label="Link to section">#</a></h3>
+<p>One of the <strong>most common Linux interview questions</strong>: <em>&quot;My <code>ps</code> output says 10 processes each use 500 MB—how is that possible on a 2 GB RAM server?&quot;</em></p>
+<div class="table-wrap"><table><thead><tr><th>Metric</th><th>Meaning</th><th>Shared Libraries (<code>libc.so</code>) Counted?</th></tr></thead><tbody><tr><td><strong>VSZ (Virtual Set Size)</strong></td><td>Total <strong>virtual</strong> memory reserved (<code>mmap</code>, uninitialized arrays, shared libs)—even untouched zero pages!</td><td>Yes (full virtual mapping)</td></tr>
+<tr><td><strong>RSS (Resident Set Size)</strong></td><td>Actual <strong>physical RAM</strong> currently occupied by the process</td><td>Yes—<strong>double-counts</strong> shared pages in every process using them!</td></tr>
+<tr><td><strong>PSS (Proportional Set Size)</strong></td><td>Private RAM + <code>(Shared RAM / # of processes sharing it)</code></td><td>Proportionally divided (<strong>sum of all PSS <span class="math-inline">&approx;</span> true total RAM used!</strong>)</td></tr>
+<tr><td><strong>USS (Unique Set Size)</strong></td><td>RAM private strictly to <strong>this single process</strong> (<strong>exact RAM freed if you kill it!</strong>)</td><td>No</td></tr></tbody></table></div>
+<h4 id="essential-memory-diagnostic-commands">Essential Memory Diagnostic Commands<a class="heading-anchor" href="#essential-memory-diagnostic-commands" aria-label="Link to section">#</a></h4>
+<div class="code-wrap"><div class="code-toolbar"><span>BASH</span><button type="button" class="copy-btn">Copy</button></div><pre><code>free -h                     <span class="tok-cmt"># System RAM summary (LOOK AT &#x27;available&#x27;, NOT &#x27;free&#x27;!)</span>
+vmstat <span class="tok-num">1</span>                    <span class="tok-cmt"># Every 1s: runnable procs (r), blocked I/O (b), swap in/out (si/so!), CPU wait (wa)</span>
+pmap -x &lt;PID&gt;               <span class="tok-cmt"># Detailed virtual memory map &amp; RSS/Dirty breakdown per mapping</span>
+cat /proc/meminfo           <span class="tok-cmt"># Raw kernel memory stats (MemTotal, MemAvailable, Buffers, Cached, Dirty, SwapFree)</span>
+cat /proc/&lt;PID&gt;/status      <span class="tok-cmt"># Process VmPeak, VmSize (VSZ), VmRSS (RSS), Threads, voluntary/nonvoluntary ctxt switches!</span></code></pre></div>
+<blockquote class="callout-warn"><span class="callout-label">⚠ Watch Out / Trap</span><p><strong><code>free -h</code> Interview Trap:</strong> Beginners panic seeing <code>free = 200 MB</code> on a 16 GB Linux server. Linux intentionally uses idle RAM as <strong>Page Cache (<code>buff/cache</code>)</strong> to accelerate disk reads and instantly drops clean cache whenever applications need RAM! Always check the <strong><code>available</code></strong> column—that shows true reclaimable memory!</p></blockquote>
+<section class="topic-mcq-section" id="mcqs-topic-30" data-mcq-topic="os-30" data-mcq-title="30. Linux Memory Management"></section>
+
+<hr>
+<h2 id="31-linux-file-systems-and-permissions" class="topic-banner">31. Linux File Systems and Permissions<a class="heading-anchor" href="#31-linux-file-systems-and-permissions" aria-label="Link to section">#</a></h2>
+<h3 id="linux-directory-structure-fhs">Linux Directory Structure (FHS)<a class="heading-anchor" href="#linux-directory-structure-fhs" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Directory</th><th>Purpose</th></tr></thead><tbody><tr><td><strong><code>/</code></strong></td><td>Root of the single unified filesystem tree</td></tr>
+<tr><td><strong><code>/home</code></strong></td><td>Personal user home directories (<code>/home/alice</code>)</td></tr>
+<tr><td><strong><code>/etc</code></strong></td><td>System-wide static configuration files (<code>fstab</code>, <code>passwd</code>, <code>nginx/</code>)</td></tr>
+<tr><td><strong><code>/var</code></strong></td><td>Variable runtime data: logs (<code>/var/log</code>), databases, spools, mail</td></tr>
+<tr><td><strong><code>/tmp</code></strong></td><td>Temporary files (often <code>tmpfs</code> RAM or cleared on boot; permissions <code>1777</code> sticky bit!)</td></tr>
+<tr><td><strong><code>/proc</code></strong></td><td><strong>Virtual pseudo-filesystem (<code>procfs</code>)</strong> exposing live kernel &amp; process metrics in memory (<code>/proc/&lt;PID&gt;/</code>, <code>/proc/cpuinfo</code>, <code>/proc/meminfo</code>)—occupies <strong>0 bytes on disk</strong>!</td></tr>
+<tr><td><strong><code>/sys</code></strong></td><td>Virtual <code>sysfs</code> exposing hardware devices, drivers, and kernel parameters</td></tr>
+<tr><td><strong><code>/dev</code></strong></td><td>Device nodes representing hardware &amp; pseudo-devices (<code>/dev/nvme0n1</code>, <code>/dev/null</code>, <code>/dev/urandom</code>, <code>/dev/tty</code>)</td></tr>
+<tr><td><strong><code>/bin</code>, <code>/sbin</code>, <code>/usr</code></strong></td><td>Essential binaries (<code>/bin</code>), admin binaries (<code>/sbin</code>), user programs &amp; shared libraries (<code>/usr/lib</code>)</td></tr>
+<tr><td><strong><code>/boot</code></strong></td><td>Kernel image (<code>vmlinuz</code>), <code>initramfs</code>, and bootloader config (<code>/boot/grub</code>)</td></tr></tbody></table></div>
+<hr>
+<h3 id="file-descriptors-and-permissions-chmod-chown-umask">File Descriptors and Permissions (chmod, chown, umask)<a class="heading-anchor" href="#file-descriptors-and-permissions-chmod-chown-umask" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li>Inspect live open FDs of any running process: <code>ls -l /proc/&lt;PID&gt;/fd</code> (<code>0</code>, <code>1</code>, <code>2</code>, sockets, pipes, open files!).</li>
+<li><strong><code>chmod</code> (Change Mode):</strong> <code>r=4, w=2, x=1</code>.<ul>
+<li>Symbolic: <code>chmod u+x,g-w script.sh</code></li>
+<li>Octal: <code>chmod 755 script.sh</code> (<code>rwxr-xr-x</code>), <code>chmod 600 ~/.ssh/id_rsa</code> (<code>rw-------</code>).</li>
+</ul></li>
+<li><strong><code>chown</code> (Change Owner/Group):</strong> <code>chown alice:devs file.txt</code> (<code>-R</code> recursive).</li>
+<li><strong><code>umask</code> (Default Permission Mask):</strong> Specifies permission bits <strong>masked OUT (removed)</strong> when creating new files/directories!<ul>
+<li>Standard creation base: <strong><code>666</code></strong> (<code>rw-rw-rw-</code>) for new files (never executable by default!) and <strong><code>777</code></strong> (<code>rwxrwxrwx</code>) for new directories.</li>
+<li>Subtract/bitwise-AND-NOT <code>umask</code> (commonly <strong><code>022</code></strong>):<ul>
+<li>New File: <code>666 &amp; ~022</code> <span class="math-inline">&rArr;</span> <strong><code>644</code></strong> (<code>rw-r--r--</code>).</li>
+<li>New Directory: <code>777 &amp; ~022</code> <span class="math-inline">&rArr;</span> <strong><code>755</code></strong> (<code>rwxr-xr-x</code>).</li>
+</ul></li>
+<li><em>(Note: Bitwise subtraction trap—if <code>umask = 033</code>, a file doesn&#x27;t become <code>633</code>; removing <code>x</code> from <code>6</code> (<code>rw-</code>, no <code>x</code>) leaves <code>644</code>, NOT <code>633</code>! Always compute <code>base &amp; ~umask</code> in binary!)</em></li>
+</ul></li>
+</ul>
+<hr>
+<h3 id="hard-links-symbolic-links-inodes-mounting-and-disk-usage">Hard Links, Symbolic Links, Inodes, Mounting, and Disk Usage<a class="heading-anchor" href="#hard-links-symbolic-links-inodes-mounting-and-disk-usage" aria-label="Link to section">#</a></h3>
+<div class="code-wrap"><div class="code-toolbar"><span>BASH</span><button type="button" class="copy-btn">Copy</button></div><pre><code>ls -li                      <span class="tok-cmt"># Show inode numbers alongside permissions, link count, size</span>
+stat file.txt               <span class="tok-cmt"># Full inode metadata: Inode, Links, Size, Blocks, Access/Modify/Change times</span>
+ln orig.txt hardlink.txt    <span class="tok-cmt"># Create hard link (same inode, link_count increments)</span>
+ln -s orig.txt symlink.txt  <span class="tok-cmt"># Create symbolic link (new inode storing path string)</span>
+mount /dev/sdb1 /mnt/usb    <span class="tok-cmt"># Mount device onto directory</span>
+umount /mnt/usb             <span class="tok-cmt"># Unmount safely (fails with &quot;target is busy&quot; if any process cwd/FD is inside!)</span>
+df -h                       <span class="tok-cmt"># Filesystem-level free/used disk space (queries superblock stats)</span>
+du -sh /var/log             <span class="tok-cmt"># Directory/file recursive disk usage (sums allocated blocks of visible files)</span></code></pre></div>
+<blockquote class="callout-warn"><span class="callout-label">⚠ Watch Out / Trap</span><p><strong><code>df</code> vs. <code>du</code> Interview Mystery:</strong> Why can <code>df -h</code> say disk <code>/</code> is <strong>100% full</strong>, while <code>du -sh /*</code> only adds up to <strong>40%</strong>?   <strong>Answer:</strong> A running process (like Nginx or Java) had a huge 50 GB log file open, and someone ran <code>rm app.log</code>. The directory entry was unlinked (so <code>du</code> can no longer find it!), <strong>but because the process still holds an open File Descriptor, the kernel hasn&#x27;t freed the disk blocks yet</strong> (<code>df</code> still sees them used!). Find it with <code>lsof +L1</code> and restart/reload the process (or truncate via <code>/proc/&lt;PID&gt;/fd/&lt;FD&gt;</code>)!</p></blockquote>
+<section class="topic-mcq-section" id="mcqs-topic-31" data-mcq-topic="os-31" data-mcq-title="31. Linux File Systems and Permissions"></section>
+
+<hr>
+<h2 id="32-linux-networking-and-ipc-basics" class="topic-banner">32. Linux Networking and IPC Basics<a class="heading-anchor" href="#32-linux-networking-and-ipc-basics" aria-label="Link to section">#</a></h2>
+<h3 id="tcp-vs-udp-sockets-ports-and-unix-domain-sockets">TCP vs. UDP Sockets, Ports, and Unix Domain Sockets<a class="heading-anchor" href="#tcp-vs-udp-sockets-ports-and-unix-domain-sockets" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Ports (<code>0–65535</code>):</strong> 16-bit logical endpoints identifying applications on a host (<code>0–1023</code> well-known privileged ports like <code>80/443/22</code>, <code>1024–49151</code> registered, <code>49152–65535</code> ephemeral client ports).</li>
+<li><strong>TCP vs. UDP Sockets:</strong><ul>
+<li><code>SOCK_STREAM</code> (TCP): Connection-oriented, reliable ordered byte stream, congestion/flow control, 3-way handshake (<code>SYN</code>, <code>SYN-ACK</code>, <code>ACK</code>).</li>
+<li><code>SOCK_DGRAM</code> (UDP): Connectionless, preserves packet boundaries, zero handshake/retransmission overhead, lowest latency.</li>
+</ul></li>
+<li><strong>Socket 5-Tuple:</strong> Uniquely identifies an active network connection: <code>(Protocol, SrcIP, SrcPort, DstIP, DstPort)</code>.</li>
+<li><strong>Unix Domain Sockets (<code>AF_UNIX</code>):</strong> Local filesystem sockets bypassing TCP/IP headers and checksums—drastically faster for local DBs/proxies (<code>Docker</code>, <code>Redis</code>, <code>PostgreSQL</code>) and able to transfer open FDs!</li>
+</ul>
+<hr>
+<h3 id="pipes-signals-shared-memory-and-standard-fds">Pipes, Signals, Shared Memory, and Standard FDs<a class="heading-anchor" href="#pipes-signals-shared-memory-and-standard-fds" aria-label="Link to section">#</a></h3>
+<p>Every Linux process communicates cleanly with its environment via the three standard File Descriptors:</p>
+<ul class="def-list">
+<li><strong><code>0</code> (<code>stdin</code>):</strong> Standard input (keyboard or piped input).</li>
+<li><strong><code>1</code> (<code>stdout</code>):</strong> Standard normal output.</li>
+<li><strong><code>2</code> (<code>stderr</code>):</strong> Standard error output (unbuffered by default so errors display immediately even if process crashes!).</li>
+</ul>
+<hr>
+<h3 id="io-redirection-and-shell-pipelines-internals">I/O Redirection and Shell Pipelines Internals<a class="heading-anchor" href="#io-redirection-and-shell-pipelines-internals" aria-label="Link to section">#</a></h3>
+<div class="code-wrap"><div class="code-toolbar"><span>BASH</span><button type="button" class="copy-btn">Copy</button></div><pre><code>command &gt; output.txt        <span class="tok-cmt"># Redirects FD 1 (stdout) to output.txt (truncates/overwrites)</span>
+command &gt;&gt; output.txt       <span class="tok-cmt"># Redirects FD 1 (stdout) to output.txt (appends)</span>
+command &lt; input.txt         <span class="tok-cmt"># Redirects FD 0 (stdin) to read from input.txt</span>
+command &gt; out.txt <span class="tok-num">2</span>&gt;&amp;<span class="tok-num">1</span>      <span class="tok-cmt"># Redirects FD 1 to out.txt, THEN makes FD 2 point to the same FD 1 target!</span>
+command1 | command2         <span class="tok-cmt"># Connects stdout of command1 to stdin of command2 via an anonymous pipe</span></code></pre></div>
+<h4 id="how-bash-executes-ls--l--wc--l-under-the-hood">How <code>bash</code> Executes <code>ls -l | wc -l</code> Under the Hood!<a class="heading-anchor" href="#how-bash-executes-ls--l--wc--l-under-the-hood" aria-label="Link to section">#</a></h4>
+<ol class="step-list">
+<li>Shell calls <code>pipe(fd)</code> → gets <code>fd[0]</code> (read) and <code>fd[1]</code> (write).</li>
+<li>Shell calls <code>fork()</code> for Child 1 (<code>ls</code>):<ul>
+<li>Child 1 calls <code>dup2(fd[1], STDOUT_FILENO)</code> (replaces FD <code>1</code> with pipe write end!).</li>
+<li>Child 1 closes both <code>fd[0]</code> and <code>fd[1]</code>.</li>
+<li>Child 1 calls <code>execvp(&quot;ls&quot;, ...)</code>.</li>
+</ul></li>
+<li>Shell calls <code>fork()</code> for Child 2 (<code>wc</code>):<ul>
+<li>Child 2 calls <code>dup2(fd[0], STDIN_FILENO)</code> (replaces FD <code>0</code> with pipe read end!).</li>
+<li>Child 2 closes both <code>fd[0]</code> and <code>fd[1]</code>. <em>(Crucial! If Child 2 left <code>fd[1]</code> open, <code>wc</code> would never see EOF and would hang forever!)</em></li>
+<li>Child 2 calls <code>execvp(&quot;wc&quot;, ...)</code>.</li>
+</ul></li>
+<li>Parent shell closes BOTH <code>fd[0]</code> and <code>fd[1]</code> and calls <code>waitpid()</code> on both children!</li>
+</ol>
+      
+<section class="topic-mcq-section" id="mcqs-topic-32" data-mcq-topic="os-32" data-mcq-title="32. Linux Networking and IPC Basics"></section>
+      </article>
+      <nav class="pager-nav">
+        <a class="pager-card prev" href="./13-protection-and-security.html"><span class="pager-label">&larr; Previous</span><span class="pager-title">13. Protection &amp; Security</span></a>
+        <a class="pager-card next" href="./15-advanced-os-concepts.html"><span class="pager-label">Next &rarr;</span><span class="pager-title">15. Advanced OS</span></a>
+      </nav>
+    </main>
+    <aside class="toc-rail">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-list">
+        <li class="toc-h2"><a href="#29-linux-process-management">29. Linux Process Management</a></li>
+<li class="toc-h3"><a href="#linux-process-model-pids-ppids-and-process-states">Linux Process Model, PIDs, PPIDs, and Process States</a></li>
+<li class="toc-h3"><a href="#fork-exec-zombie-orphan-signals-and-daemons">fork, exec, Zombie, Orphan, Signals, and Daemons</a></li>
+<li class="toc-h3"><a href="#process-priorities-scheduling-cfs-and-eevdf-and-threads-in-linux">Process Priorities, Scheduling (CFS and EEVDF), and Threads in Linux</a></li>
+<li class="toc-h3"><a href="#essential-linux-process-commands">Essential Linux Process Commands</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-29">📝 Practice MCQs (29)</a></li>
+<li class="toc-h2"><a href="#30-linux-memory-management">30. Linux Memory Management</a></li>
+<li class="toc-h3"><a href="#virtual-memory-process-address-space-stack-vs-heap-and-mmap">Virtual Memory, Process Address Space, Stack vs. Heap, and mmap</a></li>
+<li class="toc-h3"><a href="#page-faults-swap-space-shared-memory-and-oom-killer">Page Faults, Swap Space, Shared Memory, and OOM Killer</a></li>
+<li class="toc-h3"><a href="#vsz-vs-rss-vs-pss-vs-uss-and-memory-commands">VSZ vs. RSS vs. PSS vs. USS and Memory Commands</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-30">📝 Practice MCQs (30)</a></li>
+<li class="toc-h2"><a href="#31-linux-file-systems-and-permissions">31. Linux File Systems and Permissions</a></li>
+<li class="toc-h3"><a href="#linux-directory-structure-fhs">Linux Directory Structure (FHS)</a></li>
+<li class="toc-h3"><a href="#file-descriptors-and-permissions-chmod-chown-umask">File Descriptors and Permissions (chmod, chown, umask)</a></li>
+<li class="toc-h3"><a href="#hard-links-symbolic-links-inodes-mounting-and-disk-usage">Hard Links, Symbolic Links, Inodes, Mounting, and Disk Usage</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-31">📝 Practice MCQs (31)</a></li>
+<li class="toc-h2"><a href="#32-linux-networking-and-ipc-basics">32. Linux Networking and IPC Basics</a></li>
+<li class="toc-h3"><a href="#tcp-vs-udp-sockets-ports-and-unix-domain-sockets">TCP vs. UDP Sockets, Ports, and Unix Domain Sockets</a></li>
+<li class="toc-h3"><a href="#pipes-signals-shared-memory-and-standard-fds">Pipes, Signals, Shared Memory, and Standard FDs</a></li>
+<li class="toc-h3"><a href="#io-redirection-and-shell-pipelines-internals">I/O Redirection and Shell Pipelines Internals</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-32">📝 Practice MCQs (32)</a></li>
+      </ul>
+    </aside>
+  </div>
+  <script src="../assets/search-index.js"></script>
+  <script src="../assets/data/mcqs-os.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

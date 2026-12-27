@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 2: Four Pillars Part I — Encapsulation &amp; Abstraction | Object-Oriented Programming | SDE Mastery Book</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-root-prefix="../" data-subject="oop">
+  <div id="read-progress"></div>
+<header class="topbar">
+  <div class="topbar-left">
+    <button id='menu-toggle' class='icon-btn menu-toggle' type='button'>☰ Menu</button>
+    <a class="brand" href="../index.html">
+      <span class="brand-badge">CS</span>
+      <span>SDE Mastery Book</span>
+    </a>
+    <nav class="topbar-nav">
+      <a class="nav-pill " href="../index.html">All 7 Subjects</a>
+      <a class="nav-pill " href="../oop/index.html">OOP Index</a>
+      <a class="nav-pill " href="../practice.html?subject=oop">Practice Bank</a>
+      <a class="nav-pill hide-mobile " href="../diagrams.html?subject=oop">Visual Diagrams</a>
+      <a class="nav-pill hide-mobile " href="../revision.html">Revision Hub</a>
+    </nav>
+  </div>
+  <div class="topbar-controls">
+    <button id="search-open-btn" class="icon-btn" type="button" title="Quick Search Across All 7 Subjects (Ctrl+K or /)">Search (/)</button>
+    <button id="font-dec" class="icon-btn" type="button" title="Decrease font size">A-</button>
+    <button id="font-inc" class="icon-btn" type="button" title="Increase font size">A+</button>
+    <button id="theme-toggle" class="icon-btn" type="button" title="Switch color mode">☀ Light</button>
+    <button id="focus-toggle" class="icon-btn" type="button" title="Toggle focus reading mode (F)">Focus (F)</button>
+  </div>
+</header>
+<div id="search-modal-backdrop" class="search-modal-backdrop">
+  <div class="search-modal">
+    <div class="search-modal-head">
+      <span>🔎</span>
+      <input id="search-modal-input" class="search-modal-input" type="text" placeholder="Search any topic across OS, CN, DBMS, OOP, LLD, HLD, DSA... (Esc to close)">
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</div>
+  <div class="study-shell">
+    <aside id="sidebar" class="sidebar">
+  <div class="sidebar-section-title">Switch Subject</div>
+  <div class="subject-switcher-pills"><a class="subj-chip " href="../os/index.html" title="Operating Systems">OS</a><a class="subj-chip " href="../cn/index.html" title="Computer Networks">CN</a><a class="subj-chip " href="../dbms/index.html" title="Database Management Systems">DBMS</a><a class="subj-chip active" href="../oop/index.html" title="Object-Oriented Programming">OOP</a><a class="subj-chip " href="../lld/index.html" title="Low-Level Design">LLD</a><a class="subj-chip " href="../hld/index.html" title="High-Level System Design">HLD</a><a class="subj-chip " href="../dsa/index.html" title="Data Structures &amp; Algorithms">DSA</a></div>
+  <div class="sidebar-section-title">OOP Navigation</div>
+  <a class="sidebar-link" href="../index.html"><span>📚 All 7 Subjects Home</span></a>
+  <a class="sidebar-link" href="./index.html"><span>📖 OOP Subject &amp; Topic Index</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=oop#mcqs-section"><span>📝 OOP MCQs</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=oop#interview-section"><span>💬 OOP Interview Qs</span></a>
+  <a class="sidebar-link" href="../diagrams.html?subject=oop"><span>🎨 OOP Visual Diagrams</span></a>
+  <div class="sidebar-section-title">Chapters (1–9)</div>
+  <a class="sidebar-link " href="./01-oop-paradigms-classes-objects.html"><span>1. Paradigms, Classes &amp; Objects</span><span class="done-dot" data-phase-dot="oop:1"></span></a><a class="sidebar-link active" href="./02-four-pillars-encapsulation-abstraction.html"><span>2. Encapsulation &amp; Abstraction</span><span class="done-dot" data-phase-dot="oop:2"></span></a><a class="sidebar-link " href="./03-four-pillars-inheritance-polymorphism.html"><span>3. Inheritance &amp; Polymorphism</span><span class="done-dot" data-phase-dot="oop:3"></span></a><a class="sidebar-link " href="./04-constructors-modifiers-keywords.html"><span>4. Constructors &amp; Keywords</span><span class="done-dot" data-phase-dot="oop:4"></span></a><a class="sidebar-link " href="./05-class-relationships-and-object-class.html"><span>5. Relationships &amp; Object Class</span><span class="done-dot" data-phase-dot="oop:5"></span></a><a class="sidebar-link " href="./06-memory-gc-and-immutability.html"><span>6. Memory, GC &amp; Immutability</span><span class="done-dot" data-phase-dot="oop:6"></span></a><a class="sidebar-link " href="./07-solid-coupling-and-design-patterns.html"><span>7. SOLID, Coupling &amp; Patterns</span><span class="done-dot" data-phase-dot="oop:7"></span></a><a class="sidebar-link " href="./08-exceptions-generics-collections-serialization.html"><span>8. Exceptions, Generics &amp; Collections</span><span class="done-dot" data-phase-dot="oop:8"></span></a><a class="sidebar-link " href="./09-oop-coding-problems-qa-roadmap.html"><span>9. Coding, 30 Q&amp;As &amp; 7-Day Plan</span><span class="done-dot" data-phase-dot="oop:9"></span></a>
+</aside>
+    <main class="doc-main">
+      <div class="doc-header-bar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <a class="nav-pill" href="./index.html">&larr; OOP Index</a>
+          <span class="badge badge-vhigh">Priority: P0 — Must Know</span>
+          <a class="nav-pill" href="../practice.html?subject=oop&amp;phase=oop:2#mcqs-section">Practice Ch.2 Qs &rarr;</a>
+        </div>
+        <button type="button" class="phase-complete-btn" data-toggle-phase="oop:2">○ Mark Completed</button>
+      </div>
+      <article class="doc-content">
+        <h1 id="chapter-2-four-pillars-part-i-encapsulation-abstraction">Chapter 2: Four Pillars Part I — Encapsulation &amp; Abstraction</h1>
+<p><strong>Priority:</strong> P0 — Must Know &nbsp;&bull;&nbsp; <strong>Core Goal:</strong> Distinguish Encapsulation from Abstraction cleanly and choose between Abstract Classes and Interfaces with precision.</p>
+<hr>
+<figure class="visual-figure"><img src="../assets/diagrams/oop/02-four-pillars-overview.svg" alt="Diagram 2.1 - Overview of All Four Pillars of OOP and Encapsulation vs. Abstraction" loading="lazy"><figcaption>Diagram 2.1 - Overview of All Four Pillars of OOP and Encapsulation vs. Abstraction</figcaption></figure>
+<h2 id="oop-2-encapsulation" class="topic-banner">2. Pillar 1: Encapsulation &amp; Data Hiding<a class="heading-anchor" href="#oop-2-encapsulation" aria-label="Link to section">#</a></h2>
+<div class="topic-prereq-bar"><p><strong>Why this matters:</strong> Public mutable fields allow any caller anywhere in a 100k-line repo to break class invariants (e.g., negative bank balances or inconsistent start/end dates). <strong>How it works:</strong> You combine state and its owning methods inside one class, lock fields with <code>private</code>, and enforce validation at every entry point. <strong>When to apply:</strong> Always hide internal representation fields by default and expose domain operations rather than raw field mutations.</p><div class="topic-prereq-list"><span class="prereq-pill">Prereq: 1. Classes &amp; Objects</span></div></div>
+<div class="complexity-row"><span class="metric-pill">Runtime Overhead: Zero after JIT Inlining</span><span class="metric-pill">Access Rule: Private Fields + Guarded API</span><span class="metric-pill">Anti-Pattern: Blind Getters/Setters (Anemic Model)</span></div>
+<h3 id="encapsulation-vs-data-hiding">Encapsulation vs. Data Hiding vs. Read/Write-Only Access<a class="heading-anchor" href="#encapsulation-vs-data-hiding" aria-label="Link to section">#</a></h3>
+<p>Interviewers frequently test whether you equate <em>Encapsulation</em> with merely hitting "Generate Getters &amp; Setters" in IntelliJ. Distinguish the two concepts crisply:</p>
+<ul class='def-list'><li><strong>Encapsulation (Bundling + Cohesion):</strong> Packaging data members and the methods operating on them together into a single modular unit (the class), so callers depend on the unit's contract rather than its internal data layout (e.g., swapping an internal <code>ArrayList</code> for a <code>LinkedHashSet</code> later without breaking any caller!).</li><li><strong>Data Hiding (Access Restriction):</strong> Using <code>private</code> (and package-private/<code>protected</code>) access modifiers to block unauthorized direct reads or writes that bypass validation invariants.</li><li><strong>Read-Only vs. Write-Only Properties:</strong> Expose only a getter (<code>getAccountId()</code>) for read-only properties; expose only a validating setter (e.g., <code>setNewPinHash()</code> without <code>getPinHash()</code>) for write-only secrets.</li><li><strong>"Tell, Don't Ask" Principle:</strong> Encapsulation is actually <em>stronger</em> without blind setters! Instead of <code>if (acc.getBalance() &gt;= 100) acc.setBalance(acc.getBalance() - 100)</code> (which scatters business rules across callers), expose rich domain behavior: <code>acc.withdraw(100)</code>!</li></ul>
+<div class="table-wrap"><table><thead><tr><th>Concept</th><th>Primary Goal</th><th>Mechanism in Java</th><th>Example</th></tr></thead><tbody><tr><td><strong>Data Hiding</strong></td><td>Protect invariants &amp; prevent illegal state</td><td><code>private</code> fields + validation guards</td><td><code>private double balance;</code> blocking <code>balance = -500</code></td></tr><tr><td><strong>Encapsulation</strong></td><td>Bundle state + behavior &amp; hide representation</td><td>Class unit + domain methods</td><td><code>BankAccount.withdraw(amt)</code> updates balance + ledger atomically</td></tr><tr><td><strong>Abstraction</strong></td><td>Hide low-level complexity behind clean contracts</td><td><code>interface</code> / <code>abstract class</code></td><td><code>PaymentGateway.pay(amt)</code> hides Stripe HTTP retries</td></tr></tbody></table></div>
+<h3 id="encapsulation-worked-examples">Practical Implementations: Bank Account, Salary &amp; Student Systems<a class="heading-anchor" href="#encapsulation-worked-examples" aria-label="Link to section">#</a></h3>
+<div class="worked-card"><h4 id="worked-encapsulation-bank-student">Worked Code: Rich Encapsulation Across BankAccount, Employee &amp; Student<a class="heading-anchor" href="#worked-encapsulation-bank-student" aria-label="Link to section">#</a></h4><div class="code-wrap"><div class="code-toolbar"><span>JAVA</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-kw">import</span> java.util.*;
+
+<span class="tok-kw">public</span> <span class="tok-kw">final</span> <span class="tok-kw">class</span> BankAccount {
+    <span class="tok-kw">private</span> <span class="tok-kw">final</span> <span class="tok-type">String</span> accountId; <span class="tok-cmt">// Read-only identity</span>
+    <span class="tok-kw">private</span> <span class="tok-type">double</span> balance;         <span class="tok-cmt">// Guarded mutable invariant (&gt;= 0)</span>
+    <span class="tok-kw">private</span> <span class="tok-type">String</span> pinHash;         <span class="tok-cmt">// Write-only secret (no getter!)</span>
+
+    <span class="tok-kw">public</span> BankAccount(<span class="tok-type">String</span> accountId, <span class="tok-type">double</span> initialDeposit, <span class="tok-type">String</span> rawPin) {
+        <span class="tok-kw">if</span> (initialDeposit &lt; <span class="tok-num">0</span>) <span class="tok-kw">throw</span> <span class="tok-kw">new</span> IllegalArgumentException(<span class="tok-str">&quot;Negative initial deposit&quot;</span>);
+        <span class="tok-kw">this</span>.accountId = Objects.requireNonNull(accountId);
+        <span class="tok-kw">this</span>.balance = initialDeposit;
+        setPin(rawPin);
+    }
+
+    <span class="tok-kw">public</span> <span class="tok-kw">void</span> deposit(<span class="tok-type">double</span> amount) {
+        <span class="tok-kw">if</span> (amount &lt;= <span class="tok-num">0</span>) <span class="tok-kw">throw</span> <span class="tok-kw">new</span> IllegalArgumentException(<span class="tok-str">&quot;Deposit must be positive&quot;</span>);
+        <span class="tok-kw">this</span>.balance += amount;
+    }
+
+    <span class="tok-kw">public</span> <span class="tok-type">boolean</span> withdraw(<span class="tok-type">double</span> amount) {
+        <span class="tok-kw">if</span> (amount &lt;= <span class="tok-num">0</span> || amount &gt; balance) <span class="tok-kw">return</span> false;
+        <span class="tok-kw">this</span>.balance -= amount;
+        <span class="tok-kw">return</span> true;
+    }
+
+    <span class="tok-kw">public</span> <span class="tok-kw">void</span> setPin(<span class="tok-type">String</span> rawPin) { <span class="tok-cmt">// Write-only property</span>
+        <span class="tok-kw">if</span> (rawPin == null || rawPin.length() &lt; <span class="tok-num">4</span>) <span class="tok-kw">throw</span> <span class="tok-kw">new</span> IllegalArgumentException(<span class="tok-str">&quot;Weak PIN&quot;</span>);
+        <span class="tok-kw">this</span>.pinHash = <span class="tok-type">Integer</span>.toHexString(rawPin.hashCode());
+    }
+
+    <span class="tok-kw">public</span> <span class="tok-type">String</span> getAccountId() { <span class="tok-kw">return</span> accountId; } <span class="tok-cmt">// Read-only</span>
+    <span class="tok-kw">public</span> <span class="tok-type">double</span> getBalance() { <span class="tok-kw">return</span> balance; }
+}
+
+<span class="tok-kw">class</span> StudentRecord {
+    <span class="tok-kw">private</span> <span class="tok-kw">final</span> <span class="tok-type">List</span>&lt;<span class="tok-type">Integer</span>&gt; grades = <span class="tok-kw">new</span> <span class="tok-type">ArrayList</span>&lt;&gt;();
+
+    <span class="tok-kw">public</span> <span class="tok-kw">void</span> addGrade(<span class="tok-type">int</span> score) {
+        <span class="tok-kw">if</span> (score &lt; <span class="tok-num">0</span> || score &gt; <span class="tok-num">100</span>) <span class="tok-kw">throw</span> <span class="tok-kw">new</span> IllegalArgumentException(<span class="tok-str">&quot;Score out of [0,100]&quot;</span>);
+        grades.add(score);
+    }
+
+    <span class="tok-cmt">// Defensive read-only view! Returning `grades` directly would leak mutable list!</span>
+    <span class="tok-kw">public</span> <span class="tok-type">List</span>&lt;<span class="tok-type">Integer</span>&gt; getGrades() {
+        <span class="tok-kw">return</span> Collections.unmodifiableList(grades);
+    }
+}
+
+<span class="tok-kw">class</span> EmployeePayroll {
+    <span class="tok-kw">private</span> <span class="tok-type">double</span> baseSalary;
+    <span class="tok-kw">public</span> EmployeePayroll(<span class="tok-type">double</span> baseSalary) {
+        <span class="tok-kw">if</span> (baseSalary &lt;= <span class="tok-num">0</span>) <span class="tok-kw">throw</span> <span class="tok-kw">new</span> IllegalArgumentException(<span class="tok-str">&quot;Salary must be &gt; 0&quot;</span>);
+        <span class="tok-kw">this</span>.baseSalary = baseSalary;
+    }
+    <span class="tok-kw">public</span> <span class="tok-kw">void</span> applyRaisePercent(<span class="tok-type">double</span> pct) {
+        <span class="tok-kw">if</span> (pct &lt; <span class="tok-num">0</span> || pct &gt; <span class="tok-num">50</span>) <span class="tok-kw">throw</span> <span class="tok-kw">new</span> IllegalArgumentException(<span class="tok-str">&quot;Raise exceeds policy cap 50%&quot;</span>);
+        <span class="tok-kw">this</span>.baseSalary *= (<span class="tok-num">1.0</span> + pct / <span class="tok-num">100.0</span>);
+    }
+    <span class="tok-kw">public</span> <span class="tok-type">double</span> getBaseSalary() { <span class="tok-kw">return</span> baseSalary; }
+}</code></pre></div><p><strong>Notice the Subtle Getter Trap in <code>StudentRecord</code>:</strong> Even with <code>private final List&lt;Integer&gt; grades</code>, writing <code>return grades;</code> allows any caller to run <code>student.getGrades().add(999)</code> and bypass validation! Wrapping in <code>Collections.unmodifiableList(grades)</code> or <code>List.copyOf(grades)</code> preserves true encapsulation.</p></div>
+<div class="pros-cons-grid"><div class="pros-box"><h4 id="advantages-strengths">✓ Advantages &amp; Strengths<a class="heading-anchor" href="#advantages-strengths" aria-label="Link to section">#</a></h4><ul><li><strong>Invariant Guarantees:</strong> Impossible for external callers to put an object into a corrupted half-updated state.</li><li><strong>Zero-Friction Refactoring:</strong> You can rename or change internal fields (e.g., store cents as <code>long</code> instead of <code>double</code>) while keeping public signatures intact.</li><li><strong>Centralized Debugging &amp; Auditing:</strong> Every mutation passes through one method where logging or breakpoints attach cleanly.</li></ul></div><div class="cons-box"><h4 id="disadvantages-trade-offs">✗ Disadvantages &amp; Trade-offs<a class="heading-anchor" href="#disadvantages-trade-offs" aria-label="Link to section">#</a></h4><ul><li><strong>Boilerplate if Overused:</strong> Trivial DTOs wrapped in noisy getters/setters add ceremony without invariant value (solved by Java 17 <code>record</code>).</li><li><strong>Anemic Domain Model Risk:</strong> Exposing public getters and setters for every field leaks state logic outside the class.</li></ul></div></div>
+<blockquote class="callout-warn"><span class="callout-label">Common Misconception: &#x27;Getters &amp; Setters Equal Encapsulation&#x27;</span><p>Declaring <code>private int age;</code> and immediately exposing dumb <code>getAge()</code> + <code>setAge(int age) { this.age = age; }</code> gives you <strong>zero</strong> behavioral encapsulation—callers can still set <code>age = -50</code>! True encapsulation puts business rules and state transitions <em>inside</em> the class methods.</p></blockquote>
+<h3 id="oop-2-interview-qa">Topic 2 Interview Questions<a class="heading-anchor" href="#oop-2-interview-qa" aria-label="Link to section">#</a></h3>
+<details class="qa-card"><summary id="oop2-iq-1"><span><span class="qa-tag">Conceptual</span>Can you achieve encapsulation in Java without writing getters and setters?</span></summary><div class="qa-card-body"><p><strong>Yes—and often you should!</strong> Encapsulation requires hiding raw fields (<code>private</code>) and exposing controlled behavior. A <code>Counter</code> with <code>increment()</code> and <code>currentValue()</code> or a <code>BankAccount</code> with <code>deposit()</code>/<code>withdraw()</code> encapsulates state cleanly without exposing raw setters.</p></div></details>
+<details class="qa-card"><summary id="oop2-iq-2"><span><span class="qa-tag qa-tag-scenario">Scenario</span>A teammate made <code>private List&lt;String&gt; roles;</code> and wrote <code>public List&lt;String&gt; getRoles() { return roles; }</code>. How is encapsulation still broken?</span></summary><div class="qa-card-body"><p>Because <code>roles</code> is a mutable Heap object reference! Any external caller can run <code>user.getRoles().add("ADMIN")</code> without calling any validation method. Fix it by returning <code>List.copyOf(roles)</code> or <code>Collections.unmodifiableList(roles)</code>, and providing guarded <code>assignRole(Role)</code> methods.</p></div></details>
+<details class="qa-card"><summary id="oop2-iq-3"><span><span class="qa-tag qa-tag-trap">Follow-up Trap</span>Does calling getters/setters in Java degrade CPU throughput compared to accessing <code>public</code> fields directly?</span></summary><div class="qa-card-body"><p><strong>No in practice.</strong> While a getter is conceptually a method call, HotSpot's JIT compiler aggressively <strong>inlines</strong> trivial getters/setters into direct field memory reads/writes at runtime—giving you full architectural safety at zero runtime cost.</p></div></details>
+<div class="quick-revision-box"><h4 id="quick-revision-notes-key-takeaways">📝 Quick Revision Notes &amp; Key Takeaways<a class="heading-anchor" href="#quick-revision-notes-key-takeaways" aria-label="Link to section">#</a></h4><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem">Fast Memory Checklist:</p><ul style="margin:0 0 12px"><li><strong>Encapsulation = Bundling + Guarding:</strong> Bind fields + methods in one class; restrict direct access via <code>private</code>.</li><li><strong>Access Patterns:</strong> Read-only = getter only; Write-only = validating setter only; Rich behavior = domain actions (<code>withdraw</code>).</li><li><strong>Mutable Getter Rule:</strong> Never return raw mutable <code>List</code>, <code>Map</code>, or <code>Date</code> fields directly—return unmodifiable views or copies.</li></ul><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem;color:var(--success)">Critical Interview Takeaways:</p><ul style="margin:0"><li>Contrast <strong>Encapsulation</strong> (protecting HOW state changes) vs <strong>Abstraction</strong> (simplifying WHAT capabilities exist).</li><li>Explain <strong>Tell, Don't Ask</strong> to stand out in LLD &amp; SDE interviews.</li></ul></div>
+<section class="topic-mcq-section" id="mcqs-topic-oop-2" data-mcq-topic="oop-2" data-mcq-title="2. Encapsulation &amp; Data Hiding"></section>
+<hr>
+<h2 id="oop-3-abstraction" class="topic-banner">3. Pillar 2: Abstraction (Abstract Classes vs. Interfaces)<a class="heading-anchor" href="#oop-3-abstraction" aria-label="Link to section">#</a></h2>
+<div class="topic-prereq-bar"><p><strong>Why this matters:</strong> Tightly coupling business workflows to concrete vendor SDKs (e.g., Stripe v2 or MySQL) forces rewrites whenever requirements change. <strong>How it works:</strong> Abstraction hides complex mechanics behind minimal contracts (Interfaces or Abstract Classes) so callers program to capabilities rather than concrete classes. <strong>When to apply:</strong> Use Interfaces for multi-implementable capability contracts across unrelated types; use Abstract Classes when a tight IS-A family shares state, constructors, or template workflows.</p><div class="topic-prereq-list"><span class="prereq-pill">Prereq: 2. Encapsulation</span></div></div>
+<div class="complexity-row"><span class="metric-pill">invokevirtual: O(1) Vtable Offset</span><span class="metric-pill">invokeinterface: Itable + Inline Cache</span><span class="metric-pill">Abstract Class: Single Inheritance + State</span><span class="metric-pill">Interface: Multi-Inheritance + Zero Instance State</span></div>
+<h3 id="abstraction-concepts-and-interface-evolution">Hiding Complexity &amp; Evolution of Java Interfaces (Java 7 &rarr; 8 &rarr; 9+)<a class="heading-anchor" href="#abstraction-concepts-and-interface-evolution" aria-label="Link to section">#</a></h3>
+<p><strong>Abstraction</strong> exposes <em>essential operations</em> while hiding volatile implementation details (pressing a car's brake pedal triggers hydraulic/regenerative braking internally; calling <code>List.sort()</code> runs TimSort without exposing pivot buffers). Java provides two primary mechanisms:</p>
+<ul class='def-list'><li><strong>Abstract Class (<code>abstract class</code>):</strong> Cannot be instantiated directly with <code>new</code>. Models <strong>partial abstraction</strong>—it may blend <code>abstract</code> methods (no body, forcing subclasses to implement) with concrete helper methods, <code>private</code>/<code>protected</code> mutable instance fields, static methods, and <strong>constructors</strong> invoked via <code>super(...)</code>! Fun nuance: an abstract class does <em>not</em> strictly need an abstract method (e.g., marking a class <code>abstract</code> solely to prevent direct instantiation).</li><li><strong>Interface (<code>interface</code>):</strong> Defines a pure capability contract across potentially unrelated classes (<code>Flyable</code> implemented by both <code>Bird</code> and <code>Drone</code>). All declared variables are implicitly <code>public static final</code> constants (zero mutable per-instance state). One interface can <code>extends</code> multiple interfaces (<code>interface SmartDevice extends WifiCapable, BluetoothCapable</code>), and a class can <code>implements</code> unlimited interfaces!</li><li><strong>Why "100% Abstraction" Shifted After Java 8:</strong> Before Java 8, interfaces allowed <em>only</em> <code>public abstract</code> methods (hence the textbook label "100% abstraction"). Java 8 introduced <strong><code>default</code> methods</strong> (so JDK could add <code>List.sort()</code> and <code>Collection.stream()</code> without breaking millions of existing classes!) and <strong><code>static</code> utility methods</strong>. Java 9 added <strong><code>private</code> interface methods</strong> to share helper code cleanly between multiple <code>default</code> methods without exposing internals.</li><li><strong>Functional &amp; Marker Interfaces:</strong> A <strong>Functional Interface</strong> (annotated <code>@FunctionalInterface</code>) declares exactly <em>one</em> abstract method (SAM), enabling Lambda expressions (<code>Runnable</code>, <code>Comparator&lt;T&gt;</code>, <code>Predicate&lt;T&gt;</code>). A <strong>Marker Interface</strong> contains <em>zero</em> methods and tags metadata for JVM/frameworks (<code>Serializable</code>, <code>Cloneable</code>, <code>RandomAccess</code>—mostly superseded by Annotations in modern code).</li></ul>
+<div class="table-wrap"><table><thead><tr><th>Feature</th><th>Abstract Class (<code>abstract class</code>)</th><th>Interface (<code>interface</code>)</th></tr></thead><tbody><tr><td><strong>Instantiation</strong></td><td>Cannot instantiate via <code>new</code> directly</td><td>Cannot instantiate directly (unless anonymous impl / lambda)</td></tr><tr><td><strong>Fields / State</strong></td><td>Can hold mutable instance fields (<code>private</code>, <code>protected</code>, etc.)</td><td>All fields implicitly <code>public static final</code> constants only</td></tr><tr><td><strong>Constructors</strong></td><td><strong>Yes!</strong> Runs via <code>super(...)</code> when subclass instantiates</td><td><strong>No constructors</strong> (no instance state to initialize)</td></tr><tr><td><strong>Methods Allowed</strong></td><td><code>abstract</code> + concrete methods + <code>static</code> + <code>final</code></td><td><code>public abstract</code> + Java 8 <code>default</code>/<code>static</code> + Java 9 <code>private</code></td></tr><tr><td><strong>Inheritance Limit</strong></td><td>Single inheritance (<code>extends</code> at most 1 class)</td><td>Multiple implementation &amp; multiple interface <code>extends</code></td></tr><tr><td><strong>Access Modifiers</strong></td><td>Any visibility (<code>private</code>, <code>protected</code>, package, <code>public</code>)</td><td>Members <code>public</code> by default (<code>private</code> helpers in Java 9+)</td></tr><tr><td><strong>Bytecode Dispatch</strong></td><td><code>invokevirtual</code> (fixed vtable slot)</td><td><code>invokeinterface</code> (itable lookup + inline cache)</td></tr><tr><td><strong>Design Intent</strong></td><td>Share code &amp; state across tightly related <strong>IS-A</strong> hierarchy</td><td>Define swappable role/capability contract (<strong>CAN-DO</strong>)</td></tr></tbody></table></div>
+<h3 id="abstraction-worked-implementations">Practical Implementations: Payment Gateway &amp; Abstract Template ATM/Vehicle<a class="heading-anchor" href="#abstraction-worked-implementations" aria-label="Link to section">#</a></h3>
+<div class="worked-card"><h4 id="worked-payment-vehicle-abstraction">Worked Code: Interface Contract (PaymentGateway) + Abstract Template (Vehicle)<a class="heading-anchor" href="#worked-payment-vehicle-abstraction" aria-label="Link to section">#</a></h4><div class="code-wrap"><div class="code-toolbar"><span>JAVA</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-cmt">// 1. Interface Contract: Unrelated gateways implement the same capability</span>
+<span class="tok-kw">interface</span> PaymentGateway {
+    <span class="tok-type">double</span> MAX_LIMIT = 100_000.<span class="tok-num">0</span>; <span class="tok-cmt">// Implicitly public static final</span>
+
+    <span class="tok-type">boolean</span> authorize(<span class="tok-type">String</span> orderId, <span class="tok-type">double</span> amount); <span class="tok-cmt">// Implicitly public abstract</span>
+
+    <span class="tok-kw">default</span> <span class="tok-kw">void</span> printReceipt(<span class="tok-type">String</span> orderId, <span class="tok-type">double</span> amt) {
+        logAudit(orderId, amt);
+        System.out.println(<span class="tok-str">&quot;Receipt: order=&quot;</span> + orderId + <span class="tok-str">&quot; paid=$&quot;</span> + amt);
+    }
+
+    <span class="tok-kw">static</span> <span class="tok-type">boolean</span> isWithinLimit(<span class="tok-type">double</span> amt) { <span class="tok-kw">return</span> amt &gt; <span class="tok-num">0</span> &amp;&amp; amt &lt;= MAX_LIMIT; }
+
+    <span class="tok-kw">private</span> <span class="tok-kw">void</span> logAudit(<span class="tok-type">String</span> id, <span class="tok-type">double</span> amt) { <span class="tok-cmt">// Java 9 private helper</span>
+        System.out.println(<span class="tok-str">&quot;[AUDIT] &quot;</span> + id + <span class="tok-str">&quot; -&gt; &quot;</span> + amt);
+    }
+}
+
+<span class="tok-kw">class</span> StripeGateway <span class="tok-kw">implements</span> PaymentGateway {
+    @Override <span class="tok-kw">public</span> <span class="tok-type">boolean</span> authorize(<span class="tok-type">String</span> orderId, <span class="tok-type">double</span> amount) {
+        <span class="tok-kw">return</span> PaymentGateway.isWithinLimit(amount);
+    }
+}
+
+<span class="tok-cmt">// 2. Abstract Class: Shared state, constructor &amp; Template Method skeleton</span>
+<span class="tok-kw">abstract</span> <span class="tok-kw">class</span> Vehicle {
+    <span class="tok-kw">private</span> <span class="tok-kw">final</span> <span class="tok-type">String</span> vin; <span class="tok-cmt">// Shared immutable state!</span>
+    <span class="tok-kw">protected</span> <span class="tok-type">int</span> speed = <span class="tok-num">0</span>;
+
+    <span class="tok-kw">protected</span> Vehicle(<span class="tok-type">String</span> vin) { <span class="tok-kw">this</span>.vin = vin; } <span class="tok-cmt">// Constructor runs via super()!</span>
+
+    <span class="tok-cmt">// Concrete template workflow combining fixed steps + abstract hook</span>
+    <span class="tok-kw">public</span> <span class="tok-kw">final</span> <span class="tok-kw">void</span> startTrip() {
+        runDiagnostics();
+        igniteEngine(); <span class="tok-cmt">// Subclass-specific!</span>
+        System.out.println(<span class="tok-str">&quot;Vehicle &quot;</span> + vin + <span class="tok-str">&quot; rolling!&quot;</span>);
+    }
+
+    <span class="tok-kw">private</span> <span class="tok-kw">void</span> runDiagnostics() { System.out.println(<span class="tok-str">&quot;Checking battery &amp; brakes...&quot;</span>); }
+    <span class="tok-kw">protected</span> <span class="tok-kw">abstract</span> <span class="tok-kw">void</span> igniteEngine();
+}
+
+<span class="tok-kw">class</span> ElectricCar <span class="tok-kw">extends</span> Vehicle {
+    ElectricCar(<span class="tok-type">String</span> vin) { <span class="tok-kw">super</span>(vin); }
+    @Override <span class="tok-kw">protected</span> <span class="tok-kw">void</span> igniteEngine() { System.out.println(<span class="tok-str">&quot;High-voltage inverter online.&quot;</span>); }
+}</code></pre></div></div>
+<div class="pros-cons-grid"><div class="pros-box"><h4 id="strengths-of-abstraction-mechanisms">✓ Strengths of Abstraction Mechanisms<a class="heading-anchor" href="#strengths-of-abstraction-mechanisms" aria-label="Link to section">#</a></h4><ul><li><strong>Interfaces Unlock Decoupling &amp; Testability:</strong> Inject mock <code>PaymentGateway</code> implementations in unit tests without hitting live Stripe/Razorpay APIs.</li><li><strong>Abstract Classes Eliminate Duplicate Boilerplate:</strong> Centralize shared constructor validation, state, and Template Method hooks in one base class.</li></ul></div><div class="cons-box"><h4 id="trade-offs-pitfalls">✗ Trade-offs &amp; Pitfalls<a class="heading-anchor" href="#trade-offs-pitfalls" aria-label="Link to section">#</a></h4><ul><li><strong>Abstract Class Single-Inheritance Lock-In:</strong> Once a class extends an abstract class, it cannot extend any other class.</li><li><strong>Over-Abstraction Indirection:</strong> Creating an interface for a class that will only ever have one implementation adds clutter (prefer YAGNI until a second implementation or mock boundary is justified).</li></ul></div></div>
+<blockquote class="callout-warn"><span class="callout-label">Common Misconceptions About Abstract Classes &amp; Interfaces</span><ul><li><strong>Myth 1:</strong> <em>"Abstract classes cannot have constructors because you cannot instantiate them."</em> False! Subclasses invoke the abstract class constructor via <code>super()</code> to initialize shared inherited state.</li><li><strong>Myth 2:</strong> <em>"An interface cannot have any implemented methods."</em> Outdated since 2014 (Java 8)! <code>default</code>, <code>static</code>, and Java 9 <code>private</code> methods all have bodies inside interfaces—still with zero instance fields.</li><li><strong>Myth 3:</strong> <em>"An abstract class can be marked final."</em> Compile error! <code>abstract</code> requires subclassing while <code>final</code> forbids subclassing.</li></ul></blockquote>
+<h3 id="oop-3-interview-qa">Topic 3 Interview Questions<a class="heading-anchor" href="#oop-3-interview-qa" aria-label="Link to section">#</a></h3>
+<details class="qa-card"><summary id="oop3-iq-1"><span><span class="qa-tag">Conceptual</span>Why can an abstract class have a constructor when <code>new AbstractClass()</code> fails to compile?</span></summary><div class="qa-card-body"><p>Because an abstract class can declare <code>private</code> or <code>protected</code> instance fields that still live inside every concrete subclass object. When <code>new ConcreteChild()</code> executes, constructor chaining automatically invokes the abstract parent's constructor via <code>super(...)</code> to initialize those base fields safely.</p></div></details>
+<details class="qa-card"><summary id="oop3-iq-2"><span><span class="qa-tag qa-tag-scenario">Scenario</span>You are designing a Notification framework (Email, SMS, Push) and a Vehicle hierarchy (Sedan, Truck, Bike). Where do you use an Interface vs. an Abstract Class?</span></summary><div class="qa-card-body"><p>Use an <strong>Interface</strong> (<code>NotificationChannel</code>) for Email/SMS/Push because they share no common state or ancestor—they only share a capability contract (<code>send(Message)</code>), and an adapter might also implement <code>Retryable</code> or <code>Auditable</code>. Use an <strong>Abstract Class</strong> (or interface + composition) for <code>Vehicle</code> if all vehicles genuinely share base state (<code>vin</code>, <code>odometer</code>) and common template initialization logic.</p></div></details>
+<details class="qa-card"><summary id="oop3-iq-3"><span><span class="qa-tag qa-tag-trap">Follow-up Trap</span>Why did Java 8 introduce <code>default</code> methods in interfaces if Abstract Classes already existed?</span></summary><div class="qa-card-body"><p>For <strong>backward-compatible API evolution</strong>! Adding a new abstract method like <code>stream()</code> to <code>java.util.Collection</code> in Java 8 would have broken every third-party collection library on Earth. Making <code>stream()</code> a <code>default</code> method gave every existing implementer automatic behavior without breaking source or binary compatibility.</p></div></details>
+<details class="qa-card"><summary id="oop3-iq-4"><span><span class="qa-tag qa-tag-company">Company / Advanced</span>Compare a Marker Interface (e.g., <code>Serializable</code>) vs. a Runtime Annotation (e.g., <code>@Entity</code>). When might you still prefer a Marker Interface?</span></summary><div class="qa-card-body"><p>A Marker Interface defines a compile-time <strong>Java type</strong>, allowing you to restrict method parameters (<code>void save(Serializable obj)</code>) so invalid types fail at compile time rather than runtime! Annotations offer richer metadata key-value attributes and apply to methods/fields too, which Marker Interfaces cannot.</p></div></details>
+<div class="quick-revision-box"><h4 id="quick-revision-notes-key-takeaways-2">📝 Quick Revision Notes &amp; Key Takeaways<a class="heading-anchor" href="#quick-revision-notes-key-takeaways-2" aria-label="Link to section">#</a></h4><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem">Fast Memory Checklist:</p><ul style="margin:0 0 12px"><li><strong>Abstraction vs Encapsulation:</strong> Encapsulation hides <em>data/state</em> inside a capsule; Abstraction hides <em>implementation complexity</em> behind contracts.</li><li><strong>Abstract Class:</strong> Single inheritance, has constructors &amp; mutable state, shares base code.</li><li><strong>Interface:</strong> Multi-implementable contract, constants only (<code>public static final</code>), supports <code>default</code> (Java 8), <code>static</code> (Java 8), <code>private</code> (Java 9).</li><li><strong>Special Interfaces:</strong> Functional (1 abstract method, enables Lambdas) &amp; Marker (0 methods, compile-time type tag).</li></ul><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem;color:var(--success)">Critical Interview Takeaways:</p><ul style="margin:0"><li>Always know why Java 8 added <code>default</code> methods (backward-compatible interface evolution like <code>Collection.stream()</code>).</li><li>Effective Java rule: <strong>Prefer Interfaces over Abstract Classes</strong> for defining extensible contracts—pair with abstract skeletal implementations if needed.</li></ul></div>
+<section class="topic-mcq-section" id="mcqs-topic-oop-3" data-mcq-topic="oop-3" data-mcq-title="3. Abstraction, Abstract Classes &amp; Interfaces"></section>
+      </article>
+      <nav class="pager-nav">
+        <a class="pager-card prev" href="./01-oop-paradigms-classes-objects.html"><span class="pager-label">&larr; Previous</span><span class="pager-title">1. Paradigms, Classes &amp; Objects</span></a>
+        <a class="pager-card next" href="./03-four-pillars-inheritance-polymorphism.html"><span class="pager-label">Next &rarr;</span><span class="pager-title">3. Inheritance &amp; Polymorphism</span></a>
+      </nav>
+    </main>
+    <aside class="toc-rail">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-list">
+        <li class="toc-h2"><a href="#oop-2-encapsulation">2. Pillar 1: Encapsulation &amp; Data Hiding</a></li>
+<li class="toc-h3"><a href="#encapsulation-vs-data-hiding">Encapsulation vs. Data Hiding vs. Read/Write-Only Access</a></li>
+<li class="toc-h3"><a href="#encapsulation-worked-examples">Practical Implementations: Bank Account, Salary &amp; Student Systems</a></li>
+<li class="toc-h3"><a href="#oop-2-interview-qa">Topic 2 Interview Questions</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-oop-2">📝 Practice MCQs (2)</a></li>
+<li class="toc-h2"><a href="#oop-3-abstraction">3. Pillar 2: Abstraction (Abstract Classes vs. Interfaces)</a></li>
+<li class="toc-h3"><a href="#abstraction-concepts-and-interface-evolution">Hiding Complexity &amp; Evolution of Java Interfaces (Java 7 → 8 → 9+)</a></li>
+<li class="toc-h3"><a href="#abstraction-worked-implementations">Practical Implementations: Payment Gateway &amp; Abstract Template ATM/Vehicle</a></li>
+<li class="toc-h3"><a href="#oop-3-interview-qa">Topic 3 Interview Questions</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-oop-3">📝 Practice MCQs (3)</a></li>
+      </ul>
+    </aside>
+  </div>
+  <script src="../assets/search-index.js"></script>
+  <script src="../assets/data/mcqs-oop.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

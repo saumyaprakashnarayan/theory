@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapters 5–6: Functional Dependencies &amp; Normalization (1NF–5NF) | Database Management Systems | SDE Mastery Book</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-root-prefix="../" data-subject="dbms">
+  <div id="read-progress"></div>
+<header class="topbar">
+  <div class="topbar-left">
+    <button id='menu-toggle' class='icon-btn menu-toggle' type='button'>☰ Menu</button>
+    <a class="brand" href="../index.html">
+      <span class="brand-badge">CS</span>
+      <span>SDE Mastery Book</span>
+    </a>
+    <nav class="topbar-nav">
+      <a class="nav-pill " href="../index.html">All 7 Subjects</a>
+      <a class="nav-pill " href="../dbms/index.html">DBMS Index</a>
+      <a class="nav-pill " href="../practice.html?subject=dbms">Practice Bank</a>
+      <a class="nav-pill hide-mobile " href="../diagrams.html?subject=dbms">Visual Diagrams</a>
+      <a class="nav-pill hide-mobile " href="../revision.html">Revision Hub</a>
+    </nav>
+  </div>
+  <div class="topbar-controls">
+    <button id="search-open-btn" class="icon-btn" type="button" title="Quick Search Across All 7 Subjects (Ctrl+K or /)">Search (/)</button>
+    <button id="font-dec" class="icon-btn" type="button" title="Decrease font size">A-</button>
+    <button id="font-inc" class="icon-btn" type="button" title="Increase font size">A+</button>
+    <button id="theme-toggle" class="icon-btn" type="button" title="Switch color mode">☀ Light</button>
+    <button id="focus-toggle" class="icon-btn" type="button" title="Toggle focus reading mode (F)">Focus (F)</button>
+  </div>
+</header>
+<div id="search-modal-backdrop" class="search-modal-backdrop">
+  <div class="search-modal">
+    <div class="search-modal-head">
+      <span>🔎</span>
+      <input id="search-modal-input" class="search-modal-input" type="text" placeholder="Search any topic across OS, CN, DBMS, OOP, LLD, HLD, DSA... (Esc to close)">
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</div>
+  <div class="study-shell">
+    <aside id="sidebar" class="sidebar">
+  <div class="sidebar-section-title">Switch Subject</div>
+  <div class="subject-switcher-pills"><a class="subj-chip " href="../os/index.html" title="Operating Systems">OS</a><a class="subj-chip " href="../cn/index.html" title="Computer Networks">CN</a><a class="subj-chip active" href="../dbms/index.html" title="Database Management Systems">DBMS</a><a class="subj-chip " href="../oop/index.html" title="Object-Oriented Programming">OOP</a><a class="subj-chip " href="../lld/index.html" title="Low-Level Design">LLD</a><a class="subj-chip " href="../hld/index.html" title="High-Level System Design">HLD</a><a class="subj-chip " href="../dsa/index.html" title="Data Structures &amp; Algorithms">DSA</a></div>
+  <div class="sidebar-section-title">DBMS Navigation</div>
+  <a class="sidebar-link" href="../index.html"><span>📚 All 7 Subjects Home</span></a>
+  <a class="sidebar-link" href="./index.html"><span>📖 DBMS Subject &amp; Topic Index</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=dbms#mcqs-section"><span>📝 DBMS MCQs</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=dbms#interview-section"><span>💬 DBMS Interview Qs</span></a>
+  <a class="sidebar-link" href="../diagrams.html?subject=dbms"><span>🎨 DBMS Visual Diagrams</span></a>
+  <div class="sidebar-section-title">Chapters (1–12)</div>
+  <a class="sidebar-link " href="./01-dbms-fundamentals-and-er.html"><span>1. Fundamentals &amp; ER Model</span><span class="done-dot" data-phase-dot="dbms:1"></span></a><a class="sidebar-link " href="./02-relational-model-and-keys.html"><span>2. Relational Model &amp; Keys</span><span class="done-dot" data-phase-dot="dbms:2"></span></a><a class="sidebar-link " href="./03-sql-fundamentals-joins-subqueries.html"><span>3. SQL Clauses, Joins &amp; Subqueries</span><span class="done-dot" data-phase-dot="dbms:3"></span></a><a class="sidebar-link " href="./04-sql-window-functions-and-problems.html"><span>4. Window Functions &amp; 20 SQL Qs</span><span class="done-dot" data-phase-dot="dbms:4"></span></a><a class="sidebar-link active" href="./05-functional-dependencies-normalization.html"><span>5. FDs &amp; Normalization</span><span class="done-dot" data-phase-dot="dbms:5"></span></a><a class="sidebar-link " href="./06-transactions-acid-concurrency.html"><span>6. ACID, Isolation &amp; MVCC</span><span class="done-dot" data-phase-dot="dbms:6"></span></a><a class="sidebar-link " href="./07-indexing-b-trees-hashing.html"><span>7. Indexing, B+ Trees &amp; Hashing</span><span class="done-dot" data-phase-dot="dbms:7"></span></a><a class="sidebar-link " href="./08-storage-query-optimization-recovery.html"><span>8. Storage, Optimizer &amp; WAL</span><span class="done-dot" data-phase-dot="dbms:8"></span></a><a class="sidebar-link " href="./09-database-design-case-studies.html"><span>9. 10 DB Schema Case Studies</span><span class="done-dot" data-phase-dot="dbms:9"></span></a><a class="sidebar-link " href="./10-nosql-cap-distributed-db.html"><span>10. NoSQL, CAP &amp; Sharding</span><span class="done-dot" data-phase-dot="dbms:10"></span></a><a class="sidebar-link " href="./11-views-triggers-backend-db.html"><span>11. Views, Triggers &amp; Backend DB</span><span class="done-dot" data-phase-dot="dbms:11"></span></a><a class="sidebar-link " href="./12-dbms-comparisons-and-roadmap.html"><span>12. 33 Comparisons &amp; Study Plan</span><span class="done-dot" data-phase-dot="dbms:12"></span></a>
+</aside>
+    <main class="doc-main">
+      <div class="doc-header-bar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <a class="nav-pill" href="./index.html">&larr; DBMS Index</a>
+          <span class="badge badge-vhigh">Priority: Very High</span>
+          <a class="nav-pill" href="../practice.html?subject=dbms&amp;phase=dbms:5#mcqs-section">Practice Ch.5 Qs &rarr;</a>
+        </div>
+        <button type="button" class="phase-complete-btn" data-toggle-phase="dbms:5">○ Mark Completed</button>
+      </div>
+      <article class="doc-content">
+        <h1 id="chapters-56-functional-dependencies-normalization-1nf5nf">Chapters 5–6: Functional Dependencies &amp; Normalization (1NF–5NF)</h1>
+<p><strong>Priority:</strong> Very High &nbsp;&bull;&nbsp; <strong>Core Goal:</strong> Compute attribute closures, candidate keys, and minimal covers rigorously, and decompose schemas without losing joins or dependencies.</p>
+<hr>
+
+<h2 id="dbms-10-functional-dependencies" class="topic-banner">10. Functional Dependencies, Attribute Closure &amp; Canonical (Minimal) Cover<a class="heading-anchor" href="#dbms-10-functional-dependencies" aria-label="Link to section">#</a></h2>
+<div class="topic-prereq-bar"><p><strong>Why It Matters:</strong> Normalization is not guesswork—it is exact mathematics built on Functional Dependencies (FDs). Knowing how to derive attribute closures, find every candidate key, and compute a minimal cover lets you prove whether any schema decomposition is safe.<br><strong>How It Works:</strong> FDs formalize semantic rules (<code>emp_id &rarr; salary</code>), and Armstrong's Axioms deduce every implied constraint algorithmically.<br><strong>When Applied:</strong> Relational schema design reviews, removing update anomalies, and technical whiteboard normalization proofs.</p><div class="topic-prereq-list"><span class="prereq-pill">Prereq: Ch 2: Super Keys &amp; Candidate Keys</span></div></div>
+<h3 id="fd-fundamentals-and-armstrong-axioms">Functional Dependencies &amp; Armstrong's Axioms<a class="heading-anchor" href="#fd-fundamentals-and-armstrong-axioms" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Functional Dependency (<code>X &rarr; Y</code>):</strong> In relation <code>R</code>, attribute set <code>X</code> (the <strong>determinant</strong>) functionally determines <code>Y</code> iff whenever two tuples agree on all values of <code>X</code>, they MUST agree on all values of <code>Y</code> (e.g., <code>isbn &rarr; title, author</code>).
+  <ul>
+  <li><strong>Trivial FD:</strong> <code>Y &sube; X</code> (always satisfied in every table, e.g., <code>{emp_id, name} &rarr; name</code>).</li>
+  <li><strong>Non-Trivial FD:</strong> <code>Y</code> is not a subset of <code>X</code> (<code>Y &nsubseteq; X</code>, e.g., <code>{emp_id, dept_id} &rarr; {dept_id, budget}</code>).</li>
+  <li><strong>Completely Non-Trivial FD:</strong> <code>X &cap; Y = &empty;</code> (e.g., <code>emp_id &rarr; salary</code>).</li>
+  </ul>
+</li>
+<li><strong>Armstrong's Axioms (Sound &amp; Complete Rules Generating Closure <code>F<sup>+</sup></code>):</strong>
+  <ol class="step-list">
+  <li><strong>Reflexivity:</strong> If <code>Y &sube; X</code>, then <code>X &rarr; Y</code>.</li>
+  <li><strong>Augmentation:</strong> If <code>X &rarr; Y</code>, then <code>XZ &rarr; YZ</code> for any attribute set <code>Z</code>.</li>
+  <li><strong>Transitivity:</strong> If <code>X &rarr; Y</code> and <code>Y &rarr; Z</code>, then <code>X &rarr; Z</code>.</li>
+  </ol>
+</li>
+<li><strong>Three Essential Derived Shortcuts (Prove cleanly from Armstrong's 3 Axioms!):</strong>
+  <ul>
+  <li><strong>Union:</strong> If <code>X &rarr; Y</code> and <code>X &rarr; Z</code>, then <code>X &rarr; YZ</code>. <em>(Proof: Augment <code>X&rarr;Y</code> with <code>X</code> to get <code>X&rarr;XY</code>; augment <code>X&rarr;Z</code> with <code>Y</code> to get <code>XY&rarr;YZ</code>; apply Transitivity!)</em></li>
+  <li><strong>Decomposition:</strong> If <code>X &rarr; YZ</code>, then <code>X &rarr; Y</code> and <code>X &rarr; Z</code>. <em>(Proof: Reflexivity gives <code>YZ&rarr;Y</code>; Transitivity gives <code>X&rarr;Y</code>!)</em></li>
+  <li><strong>Pseudo-transitivity:</strong> If <code>X &rarr; Y</code> and <code>WY &rarr; Z</code>, then <code>WX &rarr; Z</code>. <em>(Proof: Augment <code>X&rarr;Y</code> with <code>W</code> &rarr; <code>WX&rarr;WY</code>; apply Transitivity with <code>WY&rarr;Z</code>!)</em></li>
+  </ul>
+</li>
+</ul>
+
+<h3 id="attribute-closure-and-candidate-keys">Attribute Closure (<code>X<sup>+</sup></code>) &amp; Systematic Candidate Key Algorithm<a class="heading-anchor" href="#attribute-closure-and-candidate-keys" aria-label="Link to section">#</a></h3>
+<p>Computing the full exponential FD closure <code>F<sup>+</sup></code> is unnecessary! Instead, compute the <strong>Attribute Closure <code>X<sup>+</sup></code></strong> in <code>O(|F| &times; |R|)</code> linear passes: initialize <code>result = X</code>, and repeatedly scan every FD <code>A &rarr; B</code> in <code>F</code>—whenever <code>A &sube; result</code>, add <code>B</code> to <code>result</code> until a full scan adds nothing new. <strong><code>X</code> is a Super Key iff <code>X<sup>+</sup> == R</code>!</strong></p>
+<div class="worked-card"><h4 id="worked-proof-1-finding-all-candidate-keys-via-lmr-essential-classification">Worked Proof 1: Finding ALL Candidate Keys via L/M/R Essential Classification<a class="heading-anchor" href="#worked-proof-1-finding-all-candidate-keys-via-lmr-essential-classification" aria-label="Link to section">#</a></h4><p>Given relation <code>R(A, B, C, D)</code> and FDs <code>F = { AB &rarr; C, C &rarr; D, D &rarr; A }</code>:</p>
+<ol class="step-list">
+<li><strong>Classify Attributes by Appearance in FDs:</strong>
+  <ul>
+  <li><strong>L-only (Absent from ALL RHSs):</strong> <code>B</code> NEVER appears on any right-hand side! Thus <strong><code>B</code> MUST belong to every Candidate Key</strong> (no other attribute can ever determine <code>B</code>!).</li>
+  <li><strong>M (Both LHS &amp; RHS):</strong> <code>A, C, D</code> appear on both sides (possible candidate-key participants).</li>
+  <li><strong>R-only (Never on LHS):</strong> None here (if any existed, they could never determine anything and would never belong to any minimal key).</li>
+  </ul>
+</li>
+<li><strong>Test Essential Core Alone:</strong> <code>(B)<sup>+</sup> = {B} &ne; R</code>. So <code>B</code> alone is not a key—expand <code>B</code> with one M-attribute at a time!</li>
+<li><strong>Check 2-Attribute Expansions:</strong>
+  <ul>
+  <li><code>(AB)<sup>+</sup></code>: start <code>{A, B}</code> &rarr; <code>AB&rarr;C</code> adds <code>C</code> &rarr; <code>C&rarr;D</code> adds <code>D</code> &rArr; <code>{A, B, C, D} = R</code>! <strong>Candidate Key #1: <code>AB</code></strong>.</li>
+  <li><code>(BC)<sup>+</sup></code>: start <code>{B, C}</code> &rarr; <code>C&rarr;D</code> adds <code>D</code> &rarr; <code>D&rarr;A</code> adds <code>A</code> &rArr; <code>{A, B, C, D} = R</code>! <strong>Candidate Key #2: <code>BC</code></strong>.</li>
+  <li><code>(BD)<sup>+</sup></code>: start <code>{B, D}</code> &rarr; <code>D&rarr;A</code> adds <code>A</code> &rarr; <code>AB&rarr;C</code> adds <code>C</code> &rArr; <code>{A, B, C, D} = R</code>! <strong>Candidate Key #3: <code>BD</code></strong>.</li>
+  </ul>
+</li>
+<li><strong>Stop Growing Supersets:</strong> Since no 1-attribute set is a key and every 3-attribute set containing <code>B</code> is a strict superset of <code>AB</code>, <code>BC</code>, or <code>BD</code>, we have found <strong>ALL 3 Candidate Keys: <code>{AB, BC, BD}</code></strong>! (Prime attributes = <code>{A, B, C, D}</code>; Non-prime = <code>&empty;</code>.)</li>
+</ol></div><div class="worked-card"><h4 id="worked-proof-2-computing-canonical-minimal-cover-step-by-step">Worked Proof 2: Computing Canonical (Minimal) Cover Step-by-Step<a class="heading-anchor" href="#worked-proof-2-computing-canonical-minimal-cover-step-by-step" aria-label="Link to section">#</a></h4><p>Find the Minimal Cover <code>F<sub>c</sub></code> for <code>F = { A &rarr; BC, B &rarr; C, A &rarr; B, AB &rarr; C, AC &rarr; D }</code>:</p>
+<ol class="step-list">
+<li><strong>Step 1 — Decompose RHS to Singleton Attributes:</strong><br>
+<code>F<sub>1</sub> = { A &rarr; B, A &rarr; C, B &rarr; C, A &rarr; B, AB &rarr; C, AC &rarr; D }</code> (drop duplicate <code>A &rarr; B</code>).</li>
+<li><strong>Step 2 — Remove Extraneous Attributes on LHS:</strong> For any multi-attribute LHS <code>XY &rarr; Z</code>, test if <code>X</code> is extraneous by checking if <code>Z &isin; (Y)<sup>+</sup></code> (or vice versa):
+  <ul>
+  <li>In <code>AB &rarr; C</code>: check <code>(B)<sup>+</sup></code> under <code>F<sub>1</sub></code> &rarr; <code>B &rarr; C</code> gives <code>C &isin; (B)<sup>+</sup></code>! So <code>A</code> is extraneous &rArr; replace <code>AB &rarr; C</code> with <code>B &rarr; C</code> (duplicate, merged!).</li>
+  <li>In <code>AC &rarr; D</code>: check <code>(A)<sup>+</sup></code> under remaining FDs &rarr; <code>A&rarr;B, A&rarr;C</code> gives <code>C &isin; (A)<sup>+</sup></code>! So <code>C</code> is extraneous on LHS! Replace <code>AC &rarr; D</code> with <code>A &rarr; D</code>!</li>
+  </ul>
+  Now <code>F<sub>2</sub> = { A &rarr; B, A &rarr; C, B &rarr; C, A &rarr; D }</code>.</li>
+<li><strong>Step 3 — Remove Redundant FDs:</strong> For each FD <code>X &rarr; Y</code>, temporarily delete it and check if <code>Y &isin; (X)<sup>+</sup></code> using ONLY the other remaining FDs:
+  <ul>
+  <li>Drop <code>A &rarr; C</code> temporarily: remaining <code>{A &rarr; B, B &rarr; C, A &rarr; D}</code> gives <code>(A)<sup>+</sup> = {A, B, C, D}</code>, which STILL contains <code>C</code>! Delete <code>A &rarr; C</code>!</li>
+  <li>Test remaining <code>A &rarr; B</code> (dropping it leaves <code>(A)<sup>+</sup> = {A, D}</code>, missing <code>B</code> &rarr; keep!), <code>B &rarr; C</code> (keep!), <code>A &rarr; D</code> (keep!).</li>
+  </ul>
+  <strong>Final Minimal (Canonical) Cover:</strong> <code>F<sub>c</sub> = { A &rarr; B, B &rarr; C, A &rarr; D }</code>!</li>
+</ol></div><h3 id="topic-interview-questions-deep-dive-answers">Topic Interview Questions &amp; Deep-Dive Answers<a class="heading-anchor" href="#topic-interview-questions-deep-dive-answers" aria-label="Link to section">#</a></h3><details class="qa-card"><summary id="qa-dbms10-1"><span><span class="qa-tag">Conceptual</span>Why is an attribute absent from EVERY right-hand side (RHS) of FDs guaranteed to appear in EVERY Candidate Key?</span></summary><div class="qa-card-body"><p>Because no FD can derive that attribute from any other columns! Using Armstrong's Axioms, the only way an attribute <code>B</code> enters the closure <code>K<sup>+</sup></code> if <code>B</code> never appears on any RHS is via Reflexivity—meaning <code>B</code> must already be inside the starting set <code>K</code> itself.</p></div></details><details class="qa-card"><summary id="qa-dbms10-2"><span><span class="qa-tag qa-tag-trap">Follow-up</span>Is the Canonical (Minimal) Cover of a set of FDs always unique?</span></summary><div class="qa-card-body"><p><strong>No!</strong> While every minimal cover is equivalent (generates the exact same <code>F<sup>+</sup></code>), the specific FDs surviving Step 3 depend on the order in which you test and eliminate redundant dependencies. For example, <code>{A &rarr; B, B &rarr; A, A &rarr; C, B &rarr; C}</code> can yield either <code>{A &rarr; B, B &rarr; A, A &rarr; C}</code> or <code>{A &rarr; B, B &rarr; A, B &rarr; C}</code>!</p></div></details><details class="qa-card"><summary id="qa-dbms10-3"><span><span class="qa-tag qa-tag-trap">Trap</span>Can an FD <code>X &rarr; Y</code> tell us whether <code>Y &rarr; X</code> also holds?</span></summary><div class="qa-card-body"><p><strong>Never!</strong> Functional dependencies are strictly directional (many-to-one). For example, <code>emp_id &rarr; dept_id</code> holds because each employee belongs to one department, whereas <code>dept_id &rarr; emp_id</code> is false because one department employs hundreds of staff.</p></div></details><details class="qa-card"><summary id="qa-dbms10-4"><span><span class="qa-tag qa-tag-scenario">Scenario</span>How do you test in polynomial time whether an FD <code>X &rarr; Y</code> is implied by a set of FDs <code>F</code> without generating all of <code>F<sup>+</sup></code>?</span></summary><div class="qa-card-body"><p>Simply run the linear Attribute Closure algorithm on <code>X</code> using <code>F</code> to compute <code>X<sup>+</sup></code>, then check whether <code>Y &sube; X<sup>+</sup></code>! Because Armstrong's Axioms are sound and complete, <code>X &rarr; Y &isin; F<sup>+</sup></code> if and only if <code>Y &sube; X<sup>+</sup></code>.</p></div></details><div class="quick-revision-box"><h4 id="quick-revision-notes-key-takeaways">📝 Quick Revision Notes &amp; Key Takeaways<a class="heading-anchor" href="#quick-revision-notes-key-takeaways" aria-label="Link to section">#</a></h4><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem">Fast Memory Checklist:</p><ul style="margin:0 0 12px"><li>Trivial FD: Y ⊆ X; Completely Non-Trivial: X ∩ Y = ∅.</li><li>Armstrong's Axioms: Reflexivity, Augmentation, Transitivity (+ Union, Decomposition, Pseudo-transitivity).</li><li>Candidate Key Trick: Classify L-only (essential in ALL keys), M (combine to test closures), R-only (omit from keys).</li><li>Minimal Cover Steps: (1) Singleton RHS &rarr; (2) Remove extraneous LHS attrs &rarr; (3) Drop redundant FDs.</li></ul><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem;color:var(--success)">Critical Interview Takeaways:</p><ul style="margin:0"><li>Always test <code>X+ = R</code> to verify a Super Key, and verify no proper subset gives <code>R</code> to confirm minimal Candidate Key.</li><li>Canonical covers are not always unique—order of redundancy checks can keep different equivalent edges.</li></ul></div>
+<section class="topic-mcq-section" id="mcqs-topic-dbms-10" data-mcq-topic="dbms-10" data-mcq-title="10. Functional Dependencies &amp; Candidate Keys"></section>
+
+<hr>
+<h2 id="dbms-11-normalization" class="topic-banner">11. Normalization (1NF to 5NF), Mathematical Proofs &amp; Denormalization<a class="heading-anchor" href="#dbms-11-normalization" aria-label="Link to section">#</a></h2>
+<div class="topic-prereq-bar"><p><strong>Why It Matters:</strong> Poorly normalized schemas duplicate attributes across rows, creating silent data corruption when one copy updates and others do not. Conversely, blind over-normalization across 12 tables tanks read latency—requiring strategic denormalization.<br><strong>How It Works:</strong> Decomposes bloated tables along Functional, Multi-Valued, and Join Dependencies while proving Lossless Joins and Dependency Preservation.<br><strong>When Applied:</strong> OLTP transactional schema design vs read-heavy OLAP / social feed caching.</p><div class="topic-prereq-list"><span class="prereq-pill">Prereq: 10. Functional Dependencies &amp; Candidate Keys</span></div></div>
+<h3 id="anomalies-explained">Why Normalize? Insertion, Update &amp; Deletion Anomalies<a class="heading-anchor" href="#anomalies-explained" aria-label="Link to section">#</a></h3>
+<p>Suppose we cram students and departments into one unnormalized table <code>StudentDept(student_id, student_name, dept_id, dept_name, dept_head)</code> with PK <code>student_id</code>:</p>
+<ul class="def-list">
+<li><strong>Data Redundancy &amp; Inconsistency:</strong> If 5,000 Computer Science students share <code>dept_head = 'Dr. Rao'</code>, that string repeats 5,000 times—and if only 4,999 rows get updated when Dr. Rao retires, the database contradicts itself!</li>
+<li><strong>Insertion Anomaly:</strong> You cannot insert a brand-new <code>Quantum Engineering</code> department until at least one student enrolls (because <code>student_id</code> is the Primary Key and cannot be <code>NULL</code>!).</li>
+<li><strong>Update Anomaly:</strong> Changing <code>dept_head</code> requires updating thousands of student rows instead of a single row in <code>Departments</code>.</li>
+<li><strong>Deletion Anomaly:</strong> If the last student in <code>BioTech</code> graduates and their row is deleted, every trace of <code>BioTech</code> and its department head vanishes completely!</li>
+</ul>
+<figure class="visual-figure"><img src="../assets/diagrams/dbms/07-normalization-1nf-to-bcnf.svg" alt="Diagram 5.1 — Normalization Hierarchy (1NF -&gt; 2NF -&gt; 3NF -&gt; BCNF), Lossless Joins &amp; Trade-offs" loading="lazy"><figcaption>Diagram 5.1 — Normalization Hierarchy (1NF -&gt; 2NF -&gt; 3NF -&gt; BCNF), Lossless Joins &amp; Trade-offs</figcaption></figure>
+<h3 id="normal-forms-1nf-to-5nf">All Normal Forms (1NF &rarr; 2NF &rarr; 3NF &rarr; BCNF &rarr; 4NF &rarr; 5NF)<a class="heading-anchor" href="#normal-forms-1nf-to-5nf" aria-label="Link to section">#</a></h3>
+<p>Recall: An attribute belonging to <em>any</em> Candidate Key is a <strong>Prime Attribute</strong>; all others are <strong>Non-Prime</strong>.</p>
+<div class="table-wrap"><table><thead><tr><th>Normal Form</th><th>Formal Mathematical Rule</th><th>Concrete Violation &amp; Clean Decomposition</th></tr></thead><tbody><tr><td><strong>1NF</strong></td><td>All column domains atomic (scalar); no repeating groups/arrays; unique rows.</td><td><strong>Bad:</strong> <code>Users(id, phones='111,222')</code>.<br><strong>Fix:</strong> <code>Users(id)</code> + <code>UserPhones(user_id, phone)</code>.</td></tr><tr><td><strong>2NF</strong></td><td>1NF + No <strong>Partial Dependency</strong> (no non-prime attr depends on a <em>proper subset</em> of any Candidate Key).</td><td><strong>Bad:</strong> <code>OrderItems(order_id, prod_id, prod_title, qty)</code> where <code>prod_id &rarr; prod_title</code>.<br><strong>Fix:</strong> Move <code>prod_title</code> to <code>Products(prod_id, prod_title)</code>!</td></tr><tr><td><strong>3NF</strong></td><td>2NF + For every non-trivial FD <code>X &rarr; Y</code>, either <strong><code>X</code> is a Super Key</strong> OR <strong><code>Y</code> is Prime</strong> (eliminates non-key transitive chains).</td><td><strong>Bad:</strong> <code>Emp(id, zip, city)</code> where <code>id &rarr; zip &rarr; city</code>.<br><strong>Fix:</strong> <code>Emp(id, zip)</code> + <code>ZipCodes(zip, city)</code>!</td></tr><tr><td><strong>BCNF</strong></td><td>For EVERY non-trivial FD <code>X &rarr; Y</code>, <strong><code>X</code> MUST be a Super Key</strong> (drops the 3NF prime-RHS exception!).</td><td><strong>Bad:</strong> <code>Teaches(student, course, prof)</code> with <code>(student,course)&rarr;prof</code> &amp; <code>prof&rarr;course</code>.<br><strong>Fix:</strong> <code>ProfCourse(prof, course)</code> + <code>StudentProf(student, prof)</code>.</td></tr><tr><td><strong>4NF</strong></td><td>BCNF + No non-trivial <strong>Multi-Valued Dependency (<code>X &rarr;&rarr; Y</code>)</strong> unless <code>X</code> is a Super Key.</td><td><strong>Bad:</strong> <code>CourseInfo(course, prof, book)</code> where profs &amp; books are independent lists causing Cartesian rows.<br><strong>Fix:</strong> Split <code>CourseProf(course, prof)</code> + <code>CourseBook(course, book)</code>!</td></tr><tr><td><strong>5NF (PJNF)</strong></td><td>Eliminates subtle 3-way cyclic <strong>Join Dependencies</strong> where a table can only be reconstructed cleanly by joining 3+ projections.</td><td><strong>Fix:</strong> Decompose cyclic <code>(Agent, Company, Product)</code> business-rule table into 3 pairwise tables when rule is <code>AC &cap; AP &cap; CP</code>.</td></tr></tbody></table></div><div class="worked-card"><h4 id="worked-mathematical-proofs-lossless-join-test-dependency-preservation-3nf-vs-bcnf">Worked Mathematical Proofs: Lossless-Join Test, Dependency Preservation & 3NF vs. BCNF<a class="heading-anchor" href="#worked-mathematical-proofs-lossless-join-test-dependency-preservation-3nf-vs-bcnf" aria-label="Link to section">#</a></h4><ol class="step-list">
+<li><strong>Lossless-Join Decomposition Test:</strong> Splitting relation <code>R</code> into <code>R<sub>1</sub></code> and <code>R<sub>2</sub></code> is <strong>Lossless</strong> iff their intersection is a Super Key of at least one fragment:<br>
+<code>(R<sub>1</sub> &cap; R<sub>2</sub>) &rarr; R<sub>1</sub></code> &nbsp;<strong>OR</strong>&nbsp; <code>(R<sub>1</sub> &cap; R<sub>2</sub>) &rarr; R<sub>2</sub></code>.<br>
+<em>Counterexample (Lossy Join!):</em> Suppose <code>R(emp, dept, city) = {(Alice, Eng, NYC), (Bob, Sales, NYC)}</code> with <code>emp &rarr; dept, city</code>. If you mistakenly split into <code>R<sub>1</sub>(emp, city)</code> and <code>R<sub>2</sub>(city, dept)</code>, the intersection is <code>{city}</code>—which is NOT a key of either table! Computing <code>R<sub>1</sub> &#10781; R<sub>2</sub></code> fabricates bogus rows <code>(Alice, Sales, NYC)</code> and <code>(Bob, Eng, NYC)</code>!</li>
+<li><strong>3NF vs. BCNF Real Paradox:</strong> Consider <code>Enrollment(student, subject, instructor)</code> with rules: (a) Each student+subject has 1 instructor: <code>(student, subject) &rarr; instructor</code>, and (b) Each instructor teaches ONLY 1 subject: <code>instructor &rarr; subject</code>.<br>
+&bull; Candidate Keys: <code>(student, subject)</code> and <code>(student, instructor)</code> &rArr; ALL 3 columns are <strong>Prime</strong>!<br>
+&bull; Is it in <strong>3NF</strong>? Yes! Because in <code>instructor &rarr; subject</code>, the RHS <code>subject</code> is Prime!<br>
+&bull; Yet it STILL has an anomaly: you can't record that Prof. Mehta teaches Physics until a student enrolls!<br>
+&bull; Splitting to <strong>BCNF</strong> yields <code>R<sub>1</sub>(instructor, subject)</code> and <code>R<sub>2</sub>(student, instructor)</code>. It is <strong>Lossless</strong> (<code>R<sub>1</sub> &cap; R<sub>2</sub> = instructor &rarr; R<sub>1</sub></code>), eliminates the anomaly, <em>yet loses FD preservation</em> for <code>(student, subject) &rarr; instructor</code> (requiring a cross-table trigger/join to prevent a student taking the same subject under two instructors!).</li>
+<li><strong>Golden Theorem:</strong> Every schema ALWAYS has a <strong>3NF decomposition that is BOTH Lossless AND Dependency-Preserving</strong>. Every schema ALWAYS has a <strong>Lossless BCNF decomposition</strong>, though occasionally it cannot preserve every dependency simultaneously!</li>
+</ol></div>
+<h3 id="strategic-denormalization">Strategic Denormalization (When Breaking Rules Boosts Scale)<a class="heading-anchor" href="#strategic-denormalization" aria-label="Link to section">#</a></h3>
+<p>In high-QPS feeds, e-commerce order histories, and OLAP warehouses, joining 6 normalized tables on every page load cripples P99 latency. <strong>Denormalization</strong> deliberately stores controlled redundant columns or pre-computed aggregates (e.g., <code>Posts.like_count</code>, <code>OrderItems.unit_price_snapshot</code>, <code>Orders.user_name_cached</code>) to serve reads from a single table/index scan.</p>
+<div class="pros-cons-grid"><div class="pros-box"><h4 id="when-each-strategy-fits">✓ When Each Strategy Fits<a class="heading-anchor" href="#when-each-strategy-fits" aria-label="Link to section">#</a></h4><ul><li><strong>Normalization (3NF/BCNF):</strong> Eliminates update anomalies, minimizes storage bloat, simplifies write integrity, and shines for OLTP systems of record.</li><li><strong>Denormalization:</strong> Eliminates costly multi-table JOINs on hot read paths, keeps historical snapshots immutable, and accelerates BI dashboards.</li></ul></div><div class="cons-box"><h4 id="failure-modes-risks">✗ Failure Modes &amp; Risks<a class="heading-anchor" href="#failure-modes-risks" aria-label="Link to section">#</a></h4><ul><li><strong>Over-Normalization:</strong> Forces 5-way JOINs for simple UI cards; hurts cache locality and sharded queries.</li><li><strong>Naive Denormalization:</strong> Slows writes, increases disk usage, and creates stale duplicate bugs unless synchronized carefully via same-transaction updates, triggers, Materialized Views, or CDC!</li></ul></div></div><h3 id="topic-interview-questions-deep-dive-answers-2">Topic Interview Questions &amp; Deep-Dive Answers<a class="heading-anchor" href="#topic-interview-questions-deep-dive-answers-2" aria-label="Link to section">#</a></h3><details class="qa-card"><summary id="qa-dbms11-1"><span><span class="qa-tag">Conceptual</span>State the exact difference between 3NF and BCNF, and give a real schema that is in 3NF yet violates BCNF.</span></summary><div class="qa-card-body"><p>A table is in <strong>3NF</strong> if for every non-trivial FD <code>X &rarr; Y</code>, either <code>X</code> is a Super Key OR <code>Y</code> is a Prime attribute. <strong>BCNF</strong> removes that second exception—requiring EVERY determinant <code>X</code> to be a Super Key. Example: <code>StudentSubjectInstructor(student, subject, instructor)</code> where <code>(student, subject) &rarr; instructor</code> and <code>instructor &rarr; subject</code>. Since <code>subject</code> is part of Candidate Key <code>(student, subject)</code>, it passes 3NF—yet violates BCNF because <code>instructor</code> is not a Super Key.</p></div></details><details class="qa-card"><summary id="qa-dbms11-2"><span><span class="qa-tag qa-tag-trap">Trap</span>If a table is in 2NF and has ONLY ONE Candidate Key consisting of a single column, can it still violate 3NF or BCNF?</span></summary><div class="qa-card-body"><p>It can still violate <strong>3NF</strong> (and BCNF) if it has a transitive dependency among non-prime columns: e.g., <code>Users(id PK, zip, city)</code> has a single-column PK <code>id</code> (automatically 2NF since no partial key exists!), yet <code>zip &rarr; city</code> violates both 3NF and BCNF! Conversely, if a table is in 3NF and has NO overlapping composite Candidate Keys, it is already in BCNF.</p></div></details><details class="qa-card"><summary id="qa-dbms11-3"><span><span class="qa-tag qa-tag-scenario">Scenario</span>On an Instagram feed, joining <code>Posts</code>, <code>Users</code>, and <code>COUNT(*) FROM Likes</code> for 20 posts per refresh hits 40,000 QPS and melts the DB. How do you denormalize safely?</span></summary><div class="qa-card-body"><p>Add denormalized columns <code>like_count</code> and <code>comment_count</code> directly onto <code>Posts</code> (or maintain them in Redis write-behind / Kafka consumers), updating them atomically in the same transaction or asynchronously via CDC/batch reconciliation so feed rendering reads only <code>Posts</code> + <code>Users</code> without scanning millions of <code>Likes</code> rows! Keep normalized <code>Likes(user_id, post_id)</code> as the source of truth so counts can always be recomputed.</p></div></details><details class="qa-card"><summary id="qa-dbms11-4"><span><span class="qa-tag qa-tag-trap">Follow-up</span>How do you mathematically verify Dependency Preservation for a decomposition <code>R -> (R1, R2)</code>?</span></summary><div class="qa-card-body"><p>Collect all original FDs whose attributes fall entirely within <code>R1</code> (call it <code>F1</code>) and within <code>R2</code> (call it <code>F2</code>). You do NOT need every single FD to appear verbatim inside one table—just verify that for every original FD <code>X &rarr; Y &isin; F</code>, computing the closure <code>X<sup>+</sup></code> using ONLY <code>(F1 &cup; F2)</code> still derives <code>Y</code>!</p></div></details><div class="quick-revision-box"><h4 id="quick-revision-notes-key-takeaways-2">📝 Quick Revision Notes &amp; Key Takeaways<a class="heading-anchor" href="#quick-revision-notes-key-takeaways-2" aria-label="Link to section">#</a></h4><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem">Fast Memory Checklist:</p><ul style="margin:0 0 12px"><li>1NF = atomic values; 2NF = no partial FD on composite key; 3NF = no transitive FD (X is SK or Y is prime); BCNF = every determinant X is SK; 4NF = no MVD; 5NF = no join dependency.</li><li>Lossless Join iff <code>(R1 ∩ R2) -> R1</code> OR <code>(R1 ∩ R2) -> R2</code>.</li><li>3NF ALWAYS achieves Lossless + Dependency Preservation; BCNF achieves Lossless, may lose Dependency Preservation.</li><li>Denormalize only on measured hot read bottlenecks, keeping a normalized source of truth.</li></ul><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem;color:var(--success)">Critical Interview Takeaways:</p><ul style="margin:0"><li>Any relation with 2 attributes (<code>R(A, B)</code>) is ALWAYS in BCNF!</li><li>Any relation in BCNF with no multi-valued attributes is automatically 3NF, 2NF, and 1NF.</li></ul></div>
+<section class="topic-mcq-section" id="mcqs-topic-dbms-11" data-mcq-topic="dbms-11" data-mcq-title="11. Normalization Forms &amp; Decompositions"></section>
+
+      </article>
+      <nav class="pager-nav">
+        <a class="pager-card prev" href="./04-sql-window-functions-and-problems.html"><span class="pager-label">&larr; Previous</span><span class="pager-title">4. Window Functions &amp; 20 SQL Qs</span></a>
+        <a class="pager-card next" href="./06-transactions-acid-concurrency.html"><span class="pager-label">Next &rarr;</span><span class="pager-title">6. ACID, Isolation &amp; MVCC</span></a>
+      </nav>
+    </main>
+    <aside class="toc-rail">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-list">
+        <li class="toc-h2"><a href="#dbms-10-functional-dependencies">10. Functional Dependencies, Attribute Closure &amp; Canonical (Minimal) Cover</a></li>
+<li class="toc-h3"><a href="#fd-fundamentals-and-armstrong-axioms">Functional Dependencies &amp; Armstrong&#x27;s Axioms</a></li>
+<li class="toc-h3"><a href="#attribute-closure-and-candidate-keys">Attribute Closure (X+) &amp; Systematic Candidate Key Algorithm</a></li>
+<li class="toc-h3"><a href="#topic-interview-questions-deep-dive-answers">Topic Interview Questions &amp; Deep-Dive Answers</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-dbms-10">📝 Practice MCQs (10)</a></li>
+<li class="toc-h2"><a href="#dbms-11-normalization">11. Normalization (1NF to 5NF), Mathematical Proofs &amp; Denormalization</a></li>
+<li class="toc-h3"><a href="#anomalies-explained">Why Normalize? Insertion, Update &amp; Deletion Anomalies</a></li>
+<li class="toc-h3"><a href="#normal-forms-1nf-to-5nf">All Normal Forms (1NF → 2NF → 3NF → BCNF → 4NF → 5NF)</a></li>
+<li class="toc-h3"><a href="#strategic-denormalization">Strategic Denormalization (When Breaking Rules Boosts Scale)</a></li>
+<li class="toc-h3"><a href="#topic-interview-questions-deep-dive-answers-2">Topic Interview Questions &amp; Deep-Dive Answers</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-dbms-11">📝 Practice MCQs (11)</a></li>
+      </ul>
+    </aside>
+  </div>
+  <script src="../assets/search-index.js"></script>
+  <script src="../assets/data/mcqs-dbms.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

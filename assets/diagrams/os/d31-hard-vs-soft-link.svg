@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 195" width="100%" style="max-width:820px;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="820" height="195" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  
+    <text x="410" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Hard Link (ln) vs. Symbolic / Soft Link (ln -s)</text>
+    <rect x="26" y="46" width="370" height="130" rx="10" fill="#f0fdf4" stroke="#16a34a"/>
+    <text x="211" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="#166534">Hard Link (Same Inode #42, nlink=2)</text>
+    <rect x="44" y="84" width="106" height="32" rx="6" fill="#fff" stroke="#16a34a"/><text x="97" y="104" text-anchor="middle" font-size="11" font-weight="700">"a.txt"</text>
+    <rect x="44" y="128" width="106" height="32" rx="6" fill="#fff" stroke="#16a34a"/><text x="97" y="148" text-anchor="middle" font-size="11" font-weight="700">"b.txt"</text>
+    <rect x="190" y="102" width="90" height="44" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="235" y="128" text-anchor="middle" font-size="11" font-weight="700">Inode #42</text>
+    <rect x="305" y="102" width="75" height="44" rx="6" fill="#0d9488"/><text x="342" y="128" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Data</text>
+    <line x1="150" y1="100" x2="186" y2="118" stroke="#16a34a" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+    <line x1="150" y1="144" x2="186" y2="130" stroke="#16a34a" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+    <line x1="280" y1="124" x2="301" y2="124" stroke="#0d9488" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+
+    <rect x="424" y="46" width="370" height="130" rx="10" fill="#eef2ff" stroke="#4f46e5"/>
+    <text x="609" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="#3730a3">Symbolic Link (Own Inode #99 → Path String)</text>
+    <rect x="442" y="84" width="90" height="32" rx="6" fill="#fff" stroke="#4f46e5"/><text x="487" y="104" text-anchor="middle" font-size="11" font-weight="700">"a.txt"</text>
+    <rect x="442" y="128" width="90" height="32" rx="6" fill="#fff" stroke="#d97706"/><text x="487" y="148" text-anchor="middle" font-size="11" font-weight="700">"s.txt"</text>
+    <rect x="572" y="80" width="90" height="36" rx="6" fill="#e0e7ff" stroke="#4f46e5"/><text x="617" y="102" text-anchor="middle" font-size="11" font-weight="700">Inode #42</text>
+    <rect x="572" y="126" width="90" height="36" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="617" y="148" text-anchor="middle" font-size="10.5" font-weight="700">Inode #99</text>
+    <rect x="692" y="80" width="84" height="36" rx="6" fill="#4f46e5"/><text x="734" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Data</text>
+    <line x1="532" y1="100" x2="568" y2="98" stroke="#4f46e5" stroke-width="1.8" marker-end="url(#arr)"/>
+    <line x1="532" y1="144" x2="568" y2="144" stroke="#d97706" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+    <path d="M 617 126 Q 550 112 532 104" fill="none" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr-slate)"/>
+    <line x1="662" y1="98" x2="688" y2="98" stroke="#4f46e5" stroke-width="1.8" marker-end="url(#arr)"/>
+    
+</svg>

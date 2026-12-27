@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phase 2: Processes and Threads | Operating Systems | SDE Mastery Book</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-root-prefix="../" data-subject="os">
+  <div id="read-progress"></div>
+<header class="topbar">
+  <div class="topbar-left">
+    <button id='menu-toggle' class='icon-btn menu-toggle' type='button'>☰ Menu</button>
+    <a class="brand" href="../index.html">
+      <span class="brand-badge">CS</span>
+      <span>SDE Mastery Book</span>
+    </a>
+    <nav class="topbar-nav">
+      <a class="nav-pill " href="../index.html">All 7 Subjects</a>
+      <a class="nav-pill " href="../os/index.html">OS Index</a>
+      <a class="nav-pill " href="../practice.html?subject=os">Practice Bank</a>
+      <a class="nav-pill hide-mobile " href="../diagrams.html?subject=os">Visual Diagrams</a>
+      <a class="nav-pill hide-mobile " href="../revision.html">Revision Hub</a>
+    </nav>
+  </div>
+  <div class="topbar-controls">
+    <button id="search-open-btn" class="icon-btn" type="button" title="Quick Search Across All 7 Subjects (Ctrl+K or /)">Search (/)</button>
+    <button id="font-dec" class="icon-btn" type="button" title="Decrease font size">A-</button>
+    <button id="font-inc" class="icon-btn" type="button" title="Increase font size">A+</button>
+    <button id="theme-toggle" class="icon-btn" type="button" title="Switch color mode">☀ Light</button>
+    <button id="focus-toggle" class="icon-btn" type="button" title="Toggle focus reading mode (F)">Focus (F)</button>
+  </div>
+</header>
+<div id="search-modal-backdrop" class="search-modal-backdrop">
+  <div class="search-modal">
+    <div class="search-modal-head">
+      <span>🔎</span>
+      <input id="search-modal-input" class="search-modal-input" type="text" placeholder="Search any topic across OS, CN, DBMS, OOP, LLD, HLD, DSA... (Esc to close)">
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</div>
+  <div class="study-shell">
+    <aside id="sidebar" class="sidebar">
+  <div class="sidebar-section-title">Switch Subject</div>
+  <div class="subject-switcher-pills"><a class="subj-chip active" href="../os/index.html" title="Operating Systems">OS</a><a class="subj-chip " href="../cn/index.html" title="Computer Networks">CN</a><a class="subj-chip " href="../dbms/index.html" title="Database Management Systems">DBMS</a><a class="subj-chip " href="../oop/index.html" title="Object-Oriented Programming">OOP</a><a class="subj-chip " href="../lld/index.html" title="Low-Level Design">LLD</a><a class="subj-chip " href="../hld/index.html" title="High-Level System Design">HLD</a><a class="subj-chip " href="../dsa/index.html" title="Data Structures &amp; Algorithms">DSA</a></div>
+  <div class="sidebar-section-title">OS Navigation</div>
+  <a class="sidebar-link" href="../index.html"><span>📚 All 7 Subjects Home</span></a>
+  <a class="sidebar-link" href="./index.html"><span>📖 OS Subject &amp; Topic Index</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=os#mcqs-section"><span>📝 OS MCQs</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=os#interview-section"><span>💬 OS Interview Qs</span></a>
+  <a class="sidebar-link" href="../diagrams.html?subject=os"><span>🎨 OS Visual Diagrams</span></a>
+  <div class="sidebar-section-title">Chapters (1–19)</div>
+  <a class="sidebar-link " href="./01-os-fundamentals.html"><span>1. OS Fundamentals</span><span class="done-dot" data-phase-dot="os:1"></span></a><a class="sidebar-link active" href="./02-processes-and-threads.html"><span>2. Processes &amp; Threads</span><span class="done-dot" data-phase-dot="os:2"></span></a><a class="sidebar-link " href="./03-cpu-scheduling.html"><span>3. CPU Scheduling</span><span class="done-dot" data-phase-dot="os:3"></span></a><a class="sidebar-link " href="./04-process-synchronization.html"><span>4. Synchronization</span><span class="done-dot" data-phase-dot="os:4"></span></a><a class="sidebar-link " href="./05-deadlocks.html"><span>5. Deadlocks</span><span class="done-dot" data-phase-dot="os:5"></span></a><a class="sidebar-link " href="./06-memory-management.html"><span>6. Memory Management</span><span class="done-dot" data-phase-dot="os:6"></span></a><a class="sidebar-link " href="./07-virtual-memory.html"><span>7. Virtual Memory</span><span class="done-dot" data-phase-dot="os:7"></span></a><a class="sidebar-link " href="./08-file-systems.html"><span>8. File Systems</span><span class="done-dot" data-phase-dot="os:8"></span></a><a class="sidebar-link " href="./09-disk-scheduling.html"><span>9. Disk &amp; RAID</span><span class="done-dot" data-phase-dot="os:9"></span></a><a class="sidebar-link " href="./10-ipc.html"><span>10. IPC</span><span class="done-dot" data-phase-dot="os:10"></span></a><a class="sidebar-link " href="./11-system-calls-and-interrupts.html"><span>11. Syscalls &amp; Interrupts</span><span class="done-dot" data-phase-dot="os:11"></span></a><a class="sidebar-link " href="./12-io-management.html"><span>12. I/O Management</span><span class="done-dot" data-phase-dot="os:12"></span></a><a class="sidebar-link " href="./13-protection-and-security.html"><span>13. Protection &amp; Security</span><span class="done-dot" data-phase-dot="os:13"></span></a><a class="sidebar-link " href="./14-linux-fundamentals.html"><span>14. Linux Fundamentals</span><span class="done-dot" data-phase-dot="os:14"></span></a><a class="sidebar-link " href="./15-advanced-os-concepts.html"><span>15. Advanced OS</span><span class="done-dot" data-phase-dot="os:15"></span></a><a class="sidebar-link " href="./16-os-comparisons.html"><span>16. All 40 Comparisons</span><span class="done-dot" data-phase-dot="os:16"></span></a><a class="sidebar-link " href="./17-interview-practice-and-scenarios.html"><span>17. Practice &amp; Scenarios</span><span class="done-dot" data-phase-dot="os:17"></span></a><a class="sidebar-link " href="./18-study-plan-and-roadmap.html"><span>18. 21-Day Study Plan</span><span class="done-dot" data-phase-dot="os:18"></span></a><a class="sidebar-link " href="./19-extra-topics-and-formulas.html"><span>19. Extra Topics &amp; Formulas</span><span class="done-dot" data-phase-dot="os:19"></span></a>
+</aside>
+    <main class="doc-main">
+      <div class="doc-header-bar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <a class="nav-pill" href="./index.html">&larr; OS Index</a>
+          <span class="badge badge-vhigh">Priority: Very High</span>
+          <a class="nav-pill" href="../practice.html?subject=os&amp;phase=os:2#mcqs-section">Practice Ch.2 Qs &rarr;</a>
+        </div>
+        <button type="button" class="phase-complete-btn" data-toggle-phase="os:2">○ Mark Completed</button>
+      </div>
+      <article class="doc-content">
+        <h1 id="phase-2-processes-and-threads">Phase 2: Processes and Threads</h1>
+<p><strong>Priority:</strong> Very High — Do not skip this phase.   <strong>Core Goal:</strong> Master how the OS represents, schedules, switches, forks, and terminates processes and threads—the single most frequently tested foundation in SDE OS interviews.</p>
+<hr>
+<h2 id="4-processes" class="topic-banner">4. Processes<a class="heading-anchor" href="#4-processes" aria-label="Link to section">#</a></h2>
+<h3 id="what-is-a-process-and-program-vs-process">What is a Process and Program vs. Process<a class="heading-anchor" href="#what-is-a-process-and-program-vs-process" aria-label="Link to section">#</a></h3>
+<p>A <strong>process</strong> is a <strong>program in execution</strong> along with its complete runtime execution environment.</p>
+<div class="table-wrap"><table><thead><tr><th>Dimension</th><th>Program</th><th>Process</th></tr></thead><tbody><tr><td><strong>Nature</strong></td><td>Passive entity (static file on disk, e.g., ELF binary)</td><td>Active entity (dynamic execution instance in RAM/CPU)</td></tr>
+<tr><td><strong>Lifespan</strong></td><td>Permanent on disk until deleted</td><td>Temporary; exists from launch until termination</td></tr>
+<tr><td><strong>Resources</strong></td><td>Occupies disk storage only</td><td>Allocates RAM, CPU time, file descriptors, locks, network sockets</td></tr>
+<tr><td><strong>Identity</strong></td><td>Identified by file path</td><td>Identified by a unique <strong>PID</strong> and tracked by a <strong>PCB</strong></td></tr>
+<tr><td><strong>Multiplicity</strong></td><td>One executable file on disk</td><td>Many processes can run concurrently from the same program</td></tr></tbody></table></div>
+<hr>
+<h3 id="process-memory-layout">Process Memory Layout<a class="heading-anchor" href="#process-memory-layout" aria-label="Link to section">#</a></h3>
+<p>When the OS loads a process into virtual memory, it structures the user-space address layout into distinct regions:</p>
+<figure class="visual-figure"><img src="../assets/diagrams/os/02-process-memory-layout.svg" alt="Diagram 2.1 — Process Virtual Memory Layout &amp; Thread Shared vs. Private State" loading="lazy"><figcaption>Diagram 2.1 — Process Virtual Memory Layout &amp; Thread Shared vs. Private State</figcaption></figure>
+<hr>
+<h3 id="process-states-and-state-transition-diagram">Process States and State Transition Diagram<a class="heading-anchor" href="#process-states-and-state-transition-diagram" aria-label="Link to section">#</a></h3>
+<h4 id="the-five-core-process-states">The Five Core Process States<a class="heading-anchor" href="#the-five-core-process-states" aria-label="Link to section">#</a></h4>
+<ol class="step-list">
+<li><strong>New:</strong> The process is being created (allocating PID, PCB, initial address space). Not yet admitted to the ready pool.</li>
+<li><strong>Ready:</strong> The process is loaded in main memory, holds all needed resources except the CPU, and sits in the <strong>Ready Queue</strong> waiting for scheduler dispatch.</li>
+<li><strong>Running:</strong> Instructions are actively executing on a CPU core.</li>
+<li><strong>Waiting / Blocked:</strong> The process cannot proceed until an external event occurs (disk I/O completion, network packet arrival, mutex/semaphore unlock, <code>sleep()</code>).</li>
+<li><strong>Terminated:</strong> Execution finished (<code>exit()</code> or fatal signal), but its PCB remains briefly so the parent can collect its exit code.</li>
+</ol>
+<figure class="visual-figure"><img src="../assets/diagrams/os/02-process-states.svg" alt="Diagram 2.2 — 7-State Process Lifecycle &amp; Swapping Transitions" loading="lazy"><figcaption>Diagram 2.2 — 7-State Process Lifecycle &amp; Swapping Transitions</figcaption></figure>
+<h4 id="seven-state-model-adding-swapping--suspension">Seven-State Model (Adding Swapping / Suspension)<a class="heading-anchor" href="#seven-state-model-adding-swapping--suspension" aria-label="Link to section">#</a></h4>
+<p>When physical RAM gets tight, the <strong>medium-term scheduler</strong> swaps blocked or ready processes out to disk (swap space):</p>
+<ul class="def-list">
+<li><strong>Suspended Blocked (Waiting-Suspended):</strong> Process is swapped to disk <em>and</em> still waiting for an event. When the event finishes, it moves to <strong>Suspended Ready</strong>.</li>
+<li><strong>Suspended Ready (Ready-Suspended):</strong> Process is swapped to disk, ready to run logically, waiting to be swapped back into RAM into <strong>Ready</strong>.</li>
+</ul>
+<hr>
+<h3 id="process-control-block-pcb">Process Control Block (PCB)<a class="heading-anchor" href="#process-control-block-pcb" aria-label="Link to section">#</a></h3>
+<p>The <strong>PCB</strong> (called <code>struct task_struct</code> in Linux) is the kernel data structure representing a single process. Every process has exactly one PCB stored in kernel space.</p>
+<p><strong>Key Fields Inside a PCB:</strong></p>
+<ol class="step-list">
+<li><strong>Process Identification:</strong> PID, Parent PID (PPID), UID/GID.</li>
+<li><strong>Process State:</strong> New, Ready, Running, Blocked, Zombie, Stopped.</li>
+<li><strong>Program Counter (PC / RIP):</strong> Address of the next instruction to execute when resumed.</li>
+<li><strong>CPU Registers:</strong> Saved accumulator, general-purpose registers, stack pointer (<code>RSP</code>), condition flags (<code>RFLAGS</code>) when not currently running.</li>
+<li><strong>CPU Scheduling Info:</strong> Priority, nice value, scheduling policy (<code>SCHED_NORMAL</code>, <code>SCHED_FIFO</code>), CPU burst stats, pointers to scheduling queues.</li>
+<li><strong>Memory-Management Info:</strong> Pointer to page table base (<code>CR3</code> / <code>mm_struct</code>), virtual memory area (<code>VMA</code>) descriptors, segment limits.</li>
+<li><strong>Accounting Info:</strong> User/kernel CPU time consumed, time limits, start time, page fault counts.</li>
+<li><strong>I/O &amp; File Status Info:</strong> List of allocated devices, <strong>File Descriptor Table</strong> (pointers to open files, pipes, sockets), pending signals &amp; signal masks.</li>
+</ol>
+<hr>
+<h3 id="process-id-pid-and-process-hierarchy">Process ID (PID) and Process Hierarchy<a class="heading-anchor" href="#process-id-pid-and-process-hierarchy" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li>Every process gets a unique non-negative integer <strong>PID</strong>.</li>
+<li><strong>Special PIDs in Unix/Linux:</strong><ul>
+<li><strong>PID 0 (<code>swapper</code> / <code>idle</code>):</strong> Kernel idle task running when no user/kernel task is runnable.</li>
+<li><strong>PID 1 (<code>init</code> / <code>systemd</code>):</strong> First user-space process started by the kernel; ancestor of all user processes and adopter of orphans.</li>
+</ul></li>
+<li><strong>Process Tree:</strong> Processes form a strict tree via parent-child relationships (<code>PPID</code> points to the parent that called <code>fork()</code>). Viewable via <code>pstree</code>.</li>
+</ul>
+<hr>
+<h3 id="process-creation-and-termination">Process Creation and Termination<a class="heading-anchor" href="#process-creation-and-termination" aria-label="Link to section">#</a></h3>
+<p><strong>Creation:</strong></p>
+<ul class="def-list">
+<li>A parent process creates a child process (<code>fork()</code> / <code>clone()</code> in Unix; <code>CreateProcess()</code> in Windows).</li>
+<li><strong>Resource Sharing Options:</strong> Parent and child share all resources, share a subset (via Copy-on-Write / inherited open FDs), or share none.</li>
+<li><strong>Execution Options:</strong> Parent continues concurrently with child, or parent calls <code>wait()</code> until child finishes.</li>
+<li><strong>Address Space Options:</strong> Child is a duplicate of parent (<code>fork()</code>), or child loads a brand-new program image (<code>exec()</code>).</li>
+</ul>
+<p><strong>Termination Reasons:</strong></p>
+<ol class="step-list">
+<li><strong>Normal exit (voluntary):</strong> Returns from <code>main()</code> or calls <code>exit(0)</code>.</li>
+<li><strong>Error exit (voluntary):</strong> Program detects invalid input/missing file and calls <code>exit(1)</code>.</li>
+<li><strong>Fatal error (involuntary):</strong> CPU exception / kernel signal such as division by zero (<code>SIGFPE</code>), invalid memory access (<code>SIGSEGV</code>), illegal instruction (<code>SIGILL</code>).</li>
+<li><strong>Killed by another process (involuntary):</strong> Parent or admin sends <code>SIGKILL</code> / <code>SIGTERM</code> via <code>kill()</code>.</li>
+</ol>
+<p><em>(Cascading termination: On some OSes like VMS, killing a parent kills all children; on Unix/Linux, children survive as orphans adopted by PID 1 unless sent a signal to their process group.)</em></p>
+<hr>
+<h3 id="context-switching-and-its-overhead">Context Switching and Its Overhead<a class="heading-anchor" href="#context-switching-and-its-overhead" aria-label="Link to section">#</a></h3>
+<p>A <strong>context switch</strong> is the procedure where the OS saves the full CPU execution state of the currently running process (<span class="math-inline">P<sub>0</sub></span>) into its PCB, selects the next process (<span class="math-inline">P<sub>1</sub></span>), and loads <span class="math-inline">P<sub>1</sub></span>&#x27;s saved state from its PCB onto the CPU.</p>
+<p><strong>Step-by-Step Context Switch Flow:</strong></p>
+<ol class="step-list">
+<li>Trigger occurs (timer interrupt, blocking syscall like <code>read()</code>, or higher-priority wakeup).</li>
+<li>CPU transitions to Kernel Mode and saves hardware state on <span class="math-inline">P<sub>0</sub></span>&#x27;s kernel stack.</li>
+<li>Kernel saves remaining CPU registers, PC, and stack pointer into <span class="math-inline">P<sub>0</sub></span>&#x27;s PCB and moves <span class="math-inline">P<sub>0</sub></span> to Ready or Waiting queue.</li>
+<li>Scheduler chooses next runnable process <span class="math-inline">P<sub>1</sub></span> from Ready queue.</li>
+<li>Kernel switches the <strong>memory address space</strong> (loads <span class="math-inline">P<sub>1</sub></span>&#x27;s page table root into <code>CR3</code>).</li>
+<li>Kernel restores <span class="math-inline">P<sub>1</sub></span>&#x27;s registers and stack pointer from <span class="math-inline">P<sub>1</sub></span>&#x27;s PCB and switches back to User Mode at <span class="math-inline">P<sub>1</sub></span>&#x27;s saved PC.</li>
+</ol>
+<p><strong>Why Context Switching Has High Overhead (Pure Overhead — Zero Useful User Work!):</strong></p>
+<ol class="step-list">
+<li><strong>Direct Overhead:</strong> Saving/restoring dozens of general, floating-point/SIMD registers (AVX-512), and running scheduler code (typically a few microseconds).</li>
+<li><strong>Indirect Overhead (Often Much Larger!):</strong><ul>
+<li><strong>TLB Coldness / Flush:</strong> Switching address spaces invalidates TLB entries (mitigated partially by ASIDs/PCIDs), causing slower page walks right after switching.</li>
+<li><strong>CPU Cache Pollution:</strong> <span class="math-inline">P<sub>1</sub></span> evicts <span class="math-inline">P<sub>0</sub></span>&#x27;s hot L1/L2/L3 cache lines and suffers cold cache misses initially.</li>
+<li><strong>Branch Predictor &amp; Pipeline Flush:</strong> CPU pipeline stalls and branch history resets.</li>
+</ul></li>
+</ol>
+<hr>
+<h3 id="process-scheduling-queues">Process Scheduling Queues<a class="heading-anchor" href="#process-scheduling-queues" aria-label="Link to section">#</a></h3>
+<p>As a process moves through its lifecycle, the OS places its PCB in linked lists/trees called scheduling queues:</p>
+<ol class="step-list">
+<li><strong>Job Queue (Submission):</strong> Holds all processes residing in the system (waiting to be admitted to memory in batch/swap systems).</li>
+<li><strong>Ready Queue:</strong> Holds all processes currently in main memory that are <strong>ready and waiting to execute</strong> on a CPU core.</li>
+<li><strong>Waiting / Device Queues:</strong> One queue per I/O device or synchronization primitive (disk queue, mutex wait queue, socket queue) holding processes blocked waiting on that specific event.</li>
+</ol>
+<hr>
+<h3 id="long-term-short-term-and-medium-term-schedulers">Long-Term, Short-Term, and Medium-Term Schedulers<a class="heading-anchor" href="#long-term-short-term-and-medium-term-schedulers" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Scheduler</th><th>Alternative Name</th><th>Frequency</th><th>Core Role</th><th>Controls</th></tr></thead><tbody><tr><td><strong>Long-Term</strong></td><td>Job Scheduler</td><td>Minutes / seconds (infrequent)</td><td>Admits processes from disk/New queue into RAM/Ready queue</td><td><strong>Degree of multiprogramming</strong> (and CPU vs I/O-bound mix)</td></tr>
+<tr><td><strong>Short-Term</strong></td><td>CPU Scheduler</td><td>Milliseconds (very frequent!)</td><td>Selects which Ready process gets the CPU core next</td><td><strong>CPU utilization &amp; response time</strong> (must be super fast!)</td></tr>
+<tr><td><strong>Medium-Term</strong></td><td>Swapper</td><td>Seconds</td><td>Temporarily swaps processes out to disk (Suspended) and back into RAM</td><td><strong>Memory pressure &amp; thrashing control</strong></td></tr></tbody></table></div>
+<blockquote class="callout-tip"><span class="callout-label">💡 Key Insight</span><p><strong>Note:</strong> Modern general-purpose desktop/server OSes (like Linux) generally do not have a classic batch Long-Term Scheduler; new programs are admitted immediately unless system limits (<code>RLIMIT_NPROC</code>) are hit.</p></blockquote>
+<hr>
+<h3 id="dispatcher">Dispatcher<a class="heading-anchor" href="#dispatcher" aria-label="Link to section">#</a></h3>
+<p>The <strong>dispatcher</strong> is the low-level kernel module that actually gives control of the CPU core to the process selected by the short-term scheduler. Its tasks are:</p>
+<ol class="step-list">
+<li>Performing the context switch (saving old PCB, loading new PCB).</li>
+<li>Switching the CPU from Kernel Mode back to User Mode.</li>
+<li>Jumping to the proper instruction location (PC) in the user program to restart execution.</li>
+</ol>
+<p><strong>Dispatch Latency:</strong> The exact time elapsed between stopping one process and starting another on the CPU.</p>
+<hr>
+<h3 id="cpu-bound-vs-io-bound-processes">CPU-Bound vs. I/O-Bound Processes<a class="heading-anchor" href="#cpu-bound-vs-io-bound-processes" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>CPU-Bound Process:</strong> Spends most of its time performing heavy computation with long CPU bursts and infrequent I/O waits (e.g., video encoding, matrix multiplication, ML training, prime factorization).</li>
+<li><strong>I/O-Bound Process:</strong> Spends most of its time waiting for disk, network, or user input, executing very short CPU bursts in between (e.g., web servers, text editors, database query handlers, shells).</li>
+</ul>
+<p><strong>Why the OS cares:</strong> A healthy mix keeps both the CPU and I/O controllers busy simultaneously. Furthermore, schedulers boost priority for <strong>I/O-bound processes</strong> so they respond interactively immediately after I/O finishes and quickly issue their next I/O request.</p>
+<hr>
+<h3 id="orphan-processes-and-zombie-processes">Orphan Processes and Zombie Processes<a class="heading-anchor" href="#orphan-processes-and-zombie-processes" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Concept</th><th>Definition</th><th>Process State</th><th>Resource Impact</th><th>How Resolved / Prevented</th></tr></thead><tbody><tr><td><strong>Orphan Process</strong></td><td>A <strong>running</strong> child process whose parent terminated before the child finished</td><td><code>R</code> / <code>S</code> (Normal active states)</td><td>No leak by itself; runs normally</td><td>Kernel immediately <strong>reparents</strong> the orphan to <strong>PID 1 (<code>init</code>/<code>systemd</code>)</strong> (or nearest subreaper), which will reap it upon exit</td></tr>
+<tr><td><strong>Zombie Process</strong></td><td>A <strong>terminated</strong> child process whose PCB/PID entry remains in the process table because its parent has not yet called <code>wait()</code>/<code>waitpid()</code></td><td><code>Z</code> (Defunct)</td><td>Uses <strong>zero RAM/CPU</strong>, <em>but occupies a PID slot &amp; PCB entry</em>; thousands of zombies can exhaust system PIDs!</td><td>Parent calls <code>wait()</code>/<code>waitpid()</code> (often inside a <code>SIGCHLD</code> handler); or if parent dies, PID 1 adopts and reaps the zombie</td></tr></tbody></table></div>
+<blockquote class="callout-warn"><span class="callout-label">⚠ Watch Out / Trap</span><p><strong>Interview Trick Question:</strong> <em>&quot;Can you kill a zombie process using <code>kill -9 &lt;zombie_pid&gt;</code>?&quot;</em>   <strong>Answer:</strong> <strong>No!</strong> A zombie is already dead — it cannot receive or respond to signals. To eliminate a zombie, the <strong>parent</strong> must read its exit status with <code>wait()</code>, or you must kill the <strong>parent</strong> so <code>PID 1</code> adopts and reaps it.</p></blockquote>
+<hr>
+<h3 id="fork-exec-and-wait-in-unix-and-linux">fork, exec, and wait in Unix and Linux<a class="heading-anchor" href="#fork-exec-and-wait-in-unix-and-linux" aria-label="Link to section">#</a></h3>
+<p>Unix separates process creation from loading a new executable into two orthogonal system calls:</p>
+<ol class="step-list">
+<li><strong><code>fork()</code>:</strong><ul>
+<li>Creates a new child process that is an almost exact clone of the calling parent (same memory contents via Copy-on-Write, open file descriptors, environment, current working directory).</li>
+<li><strong>Called once, returns TWICE:</strong><ul>
+<li>Returns <strong><code>0</code></strong> inside the newly created <strong>child</strong> process.</li>
+<li>Returns the <strong>child&#x27;s positive PID</strong> inside the <strong>parent</strong> process.</li>
+<li>Returns <strong><code>-1</code></strong> on failure (no child created).</li>
+</ul></li>
+</ul></li>
+<li><strong><code>exec()</code> family (<code>execl</code>, <code>execv</code>, <code>execle</code>, <code>execve</code>, <code>execlp</code>, <code>execvp</code>):</strong><ul>
+<li><strong>Does NOT create a new process!</strong> Keeps the same PID and open file descriptors (unless marked <code>FD_CLOEXEC</code>), but <strong>completely wipes and replaces</strong> the current process&#x27;s Text, Data, BSS, Heap, and Stack with a new program binary loaded from disk.</li>
+<li>Only returns (<code>-1</code>) if loading the executable fails!</li>
+</ul></li>
+<li><strong><code>wait(&amp;status)</code> / <code>waitpid(pid, &amp;status, options)</code>:</strong><ul>
+<li>Blocks the parent until a child terminates (or changes state), retrieves the child&#x27;s exit code/signal info, and removes the child&#x27;s zombie entry from the process table.</li>
+</ul></li>
+</ol>
+<div class="code-wrap"><div class="code-toolbar"><span>C</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-prep">#include &lt;stdio.h&gt;</span>
+<span class="tok-prep">#include &lt;stdlib.h&gt;</span>
+<span class="tok-prep">#include &lt;unistd.h&gt;</span>
+<span class="tok-prep">#include &lt;sys/wait.h&gt;</span>
+
+<span class="tok-type">int</span> main(<span class="tok-type">void</span>) {
+    <span class="tok-type">pid_t</span> pid = fork();
+
+    <span class="tok-kw">if</span> (pid &lt; <span class="tok-num">0</span>) {
+        perror(<span class="tok-str">&quot;fork failed&quot;</span>);
+        exit(<span class="tok-num">1</span>);
+    } <span class="tok-kw">else</span> <span class="tok-kw">if</span> (pid == <span class="tok-num">0</span>) {
+        <span class="tok-cmt">// Child process: replace address space with `ls -l`</span>
+        printf(<span class="tok-str">&quot;Child (PID=%d, PPID=%d) running exec...\n&quot;</span>, getpid(), getppid());
+        <span class="tok-type">char</span> *args[] = {<span class="tok-str">&quot;ls&quot;</span>, <span class="tok-str">&quot;-l&quot;</span>, <span class="tok-kw">NULL</span>};
+        execvp(<span class="tok-str">&quot;ls&quot;</span>, args);
+        perror(<span class="tok-str">&quot;execvp failed&quot;</span>); <span class="tok-cmt">// Reached only if exec fails</span>
+        _exit(<span class="tok-num">127</span>);
+    } <span class="tok-kw">else</span> {
+        <span class="tok-cmt">// Parent process: wait for child to finish and reap zombie</span>
+        <span class="tok-type">int</span> status;
+        waitpid(pid, &amp;status, <span class="tok-num">0</span>);
+        <span class="tok-kw">if</span> (WIFEXITED(status)) {
+            printf(<span class="tok-str">&quot;Parent: child %d exited with code %d\n&quot;</span>, pid, WEXITSTATUS(status));
+        }
+    }
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></div>
+<hr>
+<h3 id="copy-on-write-cow">Copy-on-Write (COW)<a class="heading-anchor" href="#copy-on-write-cow" aria-label="Link to section">#</a></h3>
+<p><strong>Problem:</strong> Historically, <code>fork()</code> copied the parent&#x27;s entire physical memory (potentially gigabytes!) for the child — only for the child to call <code>exec()</code> milliseconds later and throw all of it away!</p>
+<p><strong>How Copy-on-Write Solves This:</strong></p>
+<ol class="step-list">
+<li>On <code>fork()</code>, the kernel <strong>duplicates only the page table</strong> (not the physical data pages!).</li>
+<li>Both parent and child page tables point to the <strong>same physical frames</strong>.</li>
+<li>The kernel marks all writable shared pages in <strong>both</strong> page tables as <strong>Read-Only</strong> (and sets a software COW flag).</li>
+<li>As long as both processes only read memory (or child immediately calls <code>exec()</code>), <strong>zero physical memory is copied</strong>.</li>
+<li>The moment <strong>either</strong> parent or child attempts to <strong>write</strong> to a shared COW page, the MMU triggers a <strong>Protection Page Fault</strong>.</li>
+<li>The kernel&#x27;s fault handler sees the COW flag, allocates one new physical frame, copies the 4 KB page into it, updates the writing process&#x27;s PTE to point to the new frame with <strong>Read-Write</strong> permissions, decrements the old page&#x27;s reference count, and restarts the write instruction cleanly.</li>
+</ol>
+<hr>
+<h3 id="process-termination-and-exit-status">Process Termination and Exit Status<a class="heading-anchor" href="#process-termination-and-exit-status" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong><code>exit(code)</code> (C library) vs. <code>_exit(code)</code> (Syscall):</strong><ul>
+<li><code>exit()</code> flushes user-space <code>stdio</code> buffers (e.g., <code>printf</code> output sitting in buffers), runs <code>atexit()</code> handlers, and then invokes <code>_exit()</code>.</li>
+<li><code>_exit()</code> immediately terminates the process in the kernel without flushing user-space <code>stdio</code> buffers (critical inside a <code>fork()</code> child if <code>exec()</code> fails, to avoid flushing the parent&#x27;s buffered output twice!).</li>
+</ul></li>
+<li><strong>Exit Code Convention:</strong> 8-bit unsigned value (<code>0–255</code>), where <code>0</code> signals success and non-zero (<code>1–255</code>) signals an error.</li>
+<li><strong>Inspecting Exit Status in Parent:</strong><ul>
+<li><code>WIFEXITED(status)</code> → true if child exited normally; extract code with <code>WEXITSTATUS(status)</code>.</li>
+<li><code>WIFSIGNALED(status)</code> → true if killed by an uncaught signal; extract signal number with <code>WTERMSIG(status)</code>.</li>
+</ul></li>
+</ul>
+<section class="topic-mcq-section" id="mcqs-topic-4" data-mcq-topic="os-4" data-mcq-title="4. Processes"></section>
+
+<hr>
+<h2 id="5-threads" class="topic-banner">5. Threads<a class="heading-anchor" href="#5-threads" aria-label="Link to section">#</a></h2>
+<figure class="visual-figure"><img src="../assets/illustrations/illust-concurrency.jpg" alt="Visual Concept — Concurrent Thread Streams Coordinated Through Synchronization Gates" loading="lazy"><figcaption>Visual Concept — Concurrent Thread Streams Coordinated Through Synchronization Gates</figcaption></figure>
+<h3 id="what-is-a-thread-and-why-threads-are-needed">What is a Thread and Why Threads Are Needed<a class="heading-anchor" href="#what-is-a-thread-and-why-threads-are-needed" aria-label="Link to section">#</a></h3>
+<p>A <strong>thread</strong> (or lightweight process) is the <strong>smallest unit of CPU execution</strong> within a process. Every process begins with at least one thread (the main thread) and can spawn multiple concurrent threads inside its own address space.</p>
+<p><strong>Why Threads Are Needed:</strong></p>
+<ul>
+<li>Traditional processes are heavy to create (<code>fork()</code> copies page tables, file descriptor tables) and expensive to communicate across (requires kernel-mediated IPC like pipes or sockets).</li>
+<li>Modern applications need to do multiple things at once on shared state (e.g., a web browser rendering UI, downloading images, and running JavaScript simultaneously; or a web server handling 1,000 requests on a shared in-memory cache).</li>
+</ul>
+<hr>
+<h3 id="benefits-and-challenges-of-multithreading">Benefits and Challenges of Multithreading<a class="heading-anchor" href="#benefits-and-challenges-of-multithreading" aria-label="Link to section">#</a></h3>
+<p><strong>Four Classic Benefits:</strong></p>
+<ol class="step-list">
+<li><strong>Responsiveness:</strong> A slow blocking operation (disk download, DB query) runs in a background thread while the UI thread stays responsive.</li>
+<li><strong>Resource Sharing:</strong> Threads automatically share code, heap, global variables, and open file descriptors—no extra IPC boilerplate needed.</li>
+<li><strong>Economy:</strong> Creating a thread and context-switching between threads of the <em>same</em> process is drastically cheaper (same page table, no TLB flush!) than creating/switching separate processes.</li>
+<li><strong>Scalability:</strong> Multiple threads of a single application can run truly simultaneously across multiple CPU cores.</li>
+</ol>
+<p><strong>Key Challenges:</strong></p>
+<ol class="step-list">
+<li><strong>Race Conditions &amp; Data Corruption:</strong> Shared writable heap/globals require careful synchronization (locks, atomics).</li>
+<li><strong>Deadlocks &amp; Livelocks:</strong> Improper lock ordering freezes threads permanently.</li>
+<li><strong>Fault Blast Radius:</strong> An uncaught segfault or memory corruption in one thread crashes the <strong>entire process</strong> and kills every sibling thread.</li>
+<li><strong>Harder Debugging &amp; Testing:</strong> Non-deterministic timing bugs (Heisenbugs) are hard to reproduce.</li>
+<li><strong>Performance Pitfalls:</strong> Lock contention, false sharing across CPU cache lines, and thread-creation overhead.</li>
+</ol>
+<hr>
+<h3 id="process-vs-thread-comparison">Process vs. Thread Comparison<a class="heading-anchor" href="#process-vs-thread-comparison" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Feature</th><th>Process</th><th>Thread</th></tr></thead><tbody><tr><td><strong>Basic Concept</strong></td><td>Independent execution unit with its own full environment</td><td>Execution unit inside a process</td></tr>
+<tr><td><strong>Address Space</strong></td><td>Separate virtual address space (isolated page table)</td><td>Shares the parent process&#x27;s virtual address space</td></tr>
+<tr><td><strong>Shared Memory Segments</strong></td><td>Isolated unless explicit shared memory IPC is mapped</td><td>Shares <strong>Text (code), Data/BSS (globals), Heap, and Open FDs</strong></td></tr>
+<tr><td><strong>Private Components</strong></td><td>Everything (own heap, globals, stack, registers, PC)</td><td>Own <strong>Thread ID, Program Counter (PC), CPU Registers, Stack, State, TLS</strong></td></tr>
+<tr><td><strong>Communication</strong></td><td>Requires IPC (pipes, sockets, message queues, shm)</td><td>Direct read/write via shared heap/globals (must synchronize!)</td></tr>
+<tr><td><strong>Creation Overhead</strong></td><td>High (new PCB, page table copy, FD table copy)</td><td>Low (allocate stack + TCB; no new address space)</td></tr>
+<tr><td><strong>Context Switch Cost</strong></td><td>Higher (requires switching page tables / TLB impact)</td><td>Lower (same address space / <code>CR3</code> unchanged!)</td></tr>
+<tr><td><strong>Failure Isolation</strong></td><td>High (one process crashing rarely hurts others)</td><td>Low (one crashing thread kills the entire process)</td></tr></tbody></table></div>
+<figure class="visual-figure"><img src="../assets/diagrams/os/d07-single-vs-multithread.svg" alt="Diagram 2.3 — Single-Threaded vs. Multithreaded Process Resources" loading="lazy"><figcaption>Diagram 2.3 — Single-Threaded vs. Multithreaded Process Resources</figcaption></figure>
+<hr>
+<h3 id="thread-control-block-tcb-and-thread-states">Thread Control Block (TCB) and Thread States<a class="heading-anchor" href="#thread-control-block-tcb-and-thread-states" aria-label="Link to section">#</a></h3>
+<p>Each thread maintains a <strong>TCB</strong> containing strictly per-thread execution metadata:</p>
+<ul class="def-list">
+<li><strong>Thread ID (TID)</strong></li>
+<li><strong>Program Counter (PC)</strong></li>
+<li><strong>CPU Register Set &amp; Stack Pointer</strong> (pointing to that thread&#x27;s own private stack!)</li>
+<li><strong>Thread State</strong> (New, Ready/Runnable, Running, Blocked/Waiting, Terminated)</li>
+<li><strong>Scheduling Priority &amp; CPU Affinity</strong></li>
+<li><strong>Pointer to Parent PCB</strong> (to access shared process address space and file descriptors)</li>
+</ul>
+<p><strong>Thread States:</strong> Match the 5-state lifecycle (New → Ready → Running ↔ Blocked → Terminated). Note that in a One-to-One threading model, when one thread blocks on I/O, <strong>only that thread enters Blocked</strong> — sibling threads keep running!</p>
+<hr>
+<h3 id="user-level-threads-vs-kernel-level-threads">User-Level Threads vs. Kernel-Level Threads<a class="heading-anchor" href="#user-level-threads-vs-kernel-level-threads" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Feature</th><th>User-Level Threads (ULT)</th><th>Kernel-Level Threads (KLT)</th></tr></thead><tbody><tr><td><strong>Managed By</strong></td><td>User-space runtime/library (e.g., old green threads, Go goroutines M:N runtime, <code>pthreads</code> early implementations)</td><td>OS Kernel directly (<code>clone()</code> in Linux, Windows threads)</td></tr>
+<tr><td><strong>Kernel Awareness</strong></td><td>Kernel sees only ONE single-threaded process</td><td>Kernel tracks and schedules every thread individually</td></tr>
+<tr><td><strong>Switch Overhead</strong></td><td>Very fast (pure user-space register swap, no syscall)</td><td>Higher (requires Kernel Mode transition)</td></tr>
+<tr><td><strong>Blocking System Call</strong></td><td><strong>Huge downside:</strong> If one ULT makes a blocking syscall, the <strong>entire process blocks</strong> (unless async I/O / upcalls used)</td><td>Only the calling thread blocks; other KLTs keep running</td></tr>
+<tr><td><strong>Multicore Parallelism</strong></td><td><strong>Cannot</strong> run across multiple CPU cores if strictly N:1</td><td>True parallel execution across multiple cores</td></tr>
+<tr><td><strong>Scheduling Flexibility</strong></td><td>Custom app-specific scheduling policies</td><td>Controlled by OS kernel scheduler</td></tr></tbody></table></div>
+<hr>
+<h3 id="threading-models">Threading Models<a class="heading-anchor" href="#threading-models" aria-label="Link to section">#</a></h3>
+<ol class="step-list">
+<li><strong>Many-to-One (<span class="math-inline">N:1</span>):</strong><ul>
+<li>Many user threads mapped onto <strong>1 kernel thread</strong>.</li>
+<li><em>Pros:</em> Very fast user-space switching; works on OSes without kernel thread support.</li>
+<li><em>Cons:</em> One blocking syscall blocks all threads; cannot utilize multiple CPU cores. (Example: GNU Portable Threads, older Python/Ruby green threads.)</li>
+</ul></li>
+<li><strong>One-to-One (<span class="math-inline">1:1</span>):</strong><ul>
+<li>Each user thread maps to a dedicated <strong>kernel thread</strong>.</li>
+<li><em>Pros:</em> True multicore parallelism; blocking syscall only suspends that single thread.</li>
+<li><em>Cons:</em> Kernel overhead on creation/destruction limits maximum thread count (thousands, not millions).</li>
+<li><em>Examples:</em> <strong>Linux (NPTL <code>pthreads</code>), Windows threads, Java (modern OS-backed threads)</strong>.</li>
+</ul></li>
+<li><strong>Many-to-Many (<span class="math-inline">M:N</span>) (and Two-Level Model):</strong><ul>
+<li>Multiplexes <span class="math-inline">M</span> user threads onto a pool of <span class="math-inline">N</span> (<span class="math-inline">N &le; M</span>) kernel threads; Two-Level allows binding specific critical user threads 1:1 while multiplexing others.</li>
+<li><em>Pros:</em> Combines lightweight massive concurrency (millions of tasks) with true multicore execution without kernel exhaustion.</li>
+<li><em>Examples:</em> <strong>Go runtime (goroutines on OS threads)</strong>, Erlang BEAM, Java Virtual Threads (Project Loom).</li>
+</ul></li>
+</ol>
+<figure class="visual-figure"><img src="../assets/diagrams/os/d08-threading-models.svg" alt="Diagram 2.4 — Many-to-One, One-to-One, and Many-to-Many Threading Models" loading="lazy"><figcaption>Diagram 2.4 — Many-to-One, One-to-One, and Many-to-Many Threading Models</figcaption></figure>
+<hr>
+<h3 id="multithreading-vs-multiprocessing">Multithreading vs. Multiprocessing<a class="heading-anchor" href="#multithreading-vs-multiprocessing" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Multithreading:</strong> Multiple threads execute concurrently inside a <strong>single process</strong> sharing memory. Lower creation/switch cost, fast shared-memory communication, fragile isolation, ideal for shared-state concurrency and I/O multiplexing.</li>
+<li><strong>Multiprocessing:</strong> Multiple independent <strong>processes</strong> execute with isolated memory spaces. Higher overhead, requires explicit IPC, strong fault isolation (e.g., Chrome runs each browser tab as a separate process so one tab crash doesn&#x27;t kill the browser; Python uses <code>multiprocessing</code> to bypass the Global Interpreter Lock — GIL!).</li>
+</ul>
+<hr>
+<h3 id="concurrency-vs-parallelism">Concurrency vs. Parallelism<a class="heading-anchor" href="#concurrency-vs-parallelism" aria-label="Link to section">#</a></h3>
+<blockquote class="callout-tip"><span class="callout-label">💡 Key Insight</span><p><em>&quot;Concurrency is about dealing with lots of things at once. Parallelism is about doing lots of things at once.&quot;</em> — Rob Pike</p></blockquote>
+<ul class="def-list">
+<li><strong>Concurrency (Structure):</strong> Multiple tasks make progress over overlapping time intervals by interleaving (time-slicing) or coordinating. Possible even on a <strong>single CPU core</strong> via rapid context switching!</li>
+<li><strong>Parallelism (Execution):</strong> Multiple tasks execute <strong>literally at the exact same physical instant</strong> on multiple CPU cores or vector units.</li>
+</ul>
+<figure class="visual-figure"><img src="../assets/diagrams/os/d09-concurrency-vs-parallelism.svg" alt="Diagram 2.5 — Concurrency on 1 Core vs. Parallelism on 2 Cores" loading="lazy"><figcaption>Diagram 2.5 — Concurrency on 1 Core vs. Parallelism on 2 Cores</figcaption></figure>
+<p><em>Note: A system can be concurrent without being parallel (1 core multitasking), parallel without being concurrent (SIMD data-parallel array processing), both (multithreaded web server on 8 cores), or neither.</em></p>
+<hr>
+<h3 id="multicore-programming-and-amdahls-law">Multicore Programming and Amdahl&#x27;s Law<a class="heading-anchor" href="#multicore-programming-and-amdahls-law" aria-label="Link to section">#</a></h3>
+<p>Two primary parallel decomposition styles:</p>
+<ol class="step-list">
+<li><strong>Data Parallelism:</strong> Distributes subsets of the <strong>same data</strong> across multiple cores performing the <strong>same operation</strong> (e.g., summing halves of an array on 2 cores).</li>
+<li><strong>Task Parallelism:</strong> Distributes <strong>distinct tasks/threads</strong> across cores operating on the same or different data.</li>
+</ol>
+<p><strong>Amdahl&#x27;s Law:</strong> Identifies the maximum theoretical speedup when adding <span class="math-inline">N</span> cores if a fraction <span class="math-inline">S</span> of the workload is strictly serial (sequential / lock-serialized):</p>
+<div class="math-block"><span style="font-family:var(--font-sans);font-style:normal">Speedup</span> &le; <span class="frac"><span class="num">1</span><span class="den">S + <span class="frac"><span class="num">1 - S</span><span class="den">N</span></span></span></span></div>
+<p><em>Example:</em> If <span class="math-inline">25%</span> (<span class="math-inline">S = 0.25</span>) of an application is serial, even with infinite cores (<span class="math-inline">N &rarr; &infin;</span>), speedup can <strong>never exceed <span class="math-inline"><span class="frac"><span class="num">1</span><span class="den">0.25</span></span> = 4&times;</span></strong>! This is why minimizing critical-section lock contention matters enormously.</p>
+<hr>
+<h3 id="thread-creation-termination-and-thread-pools">Thread Creation, Termination, and Thread Pools<a class="heading-anchor" href="#thread-creation-termination-and-thread-pools" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Creation &amp; Lifecycle (<code>pthread_create</code>, <code>std::thread</code>):</strong> Allocates thread stack (commonly 1–8 MB virtual with a guard page), initializes TLS and TCB, registers entry function.</li>
+<li><strong>Joining vs Detaching:</strong><ul>
+<li><code>pthread_join()</code>: Blocks caller until target thread exits and reclaims its resources (prevents thread zombies).</li>
+<li><code>pthread_detach()</code>: Kernel automatically frees resources on exit; cannot be joined.</li>
+</ul></li>
+<li><strong>Thread Pools:</strong><ul>
+<li>Creating/destroying threads on every incoming request wastes CPU cycles and risks <strong>thread explosion</strong> (exhausting RAM/PIDs under load spikes).</li>
+<li>A <strong>Thread Pool</strong> pre-creates <span class="math-inline">W</span> worker threads waiting on a thread-safe <strong>task queue</strong>. Incoming requests push tasks into the queue; idle workers pull and execute them.</li>
+<li><strong>Sizing Rule of Thumb (for <span class="math-inline">N<sub><span style="font-family:var(--font-sans);font-style:normal">cores</span></sub></span>):</strong><ul>
+<li><em>CPU-bound tasks:</em> <span class="math-inline">&approx; N<sub><span style="font-family:var(--font-sans);font-style:normal">cores</span></sub></span> or <span class="math-inline">N<sub><span style="font-family:var(--font-sans);font-style:normal">cores</span></sub> + 1</span> (more threads only add context-switch overhead!).</li>
+<li><em>I/O-bound tasks:</em> <span class="math-inline">N<sub><span style="font-family:var(--font-sans);font-style:normal">cores</span></sub> &times; (1 + <span class="frac"><span class="num"><span style="font-family:var(--font-sans);font-style:normal">Wait Time</span></span><span class="den"><span style="font-family:var(--font-sans);font-style:normal">Compute Time</span></span></span>)</span> (often <span class="math-inline">2&times;</span> to much higher, or better yet, async event loops).</li>
+</ul></li>
+</ul></li>
+</ul>
+<hr>
+<h3 id="thread-safety-and-thread-local-storage-tls">Thread Safety and Thread-Local Storage (TLS)<a class="heading-anchor" href="#thread-safety-and-thread-local-storage-tls" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Thread Safety:</strong> A function or data structure is <strong>thread-safe</strong> if it produces strictly correct results when invoked concurrently by multiple threads without requiring external locking by the caller.<ul>
+<li><em>Approaches:</em> Mutual exclusion (mutexes/locks), Lock-free atomic operations (<code>std::atomic</code>), Immutability (read-only data needs no locks), Thread confinement (never share data across threads).</li>
+<li><em>Thread-Safe vs. Reentrant:</em> A <strong>reentrant</strong> function holds no static/global mutable state and can safely be interrupted mid-execution and entered again (even by a signal handler or recursion). Every reentrant function using only local variables is thread-safe, <strong>but a thread-safe function using a non-recursive mutex is NOT reentrant</strong> (if re-entered in a signal handler on the same thread, it deadlocks!).</li>
+</ul></li>
+<li><strong>Thread-Local Storage (TLS):</strong> Variables declared thread-local (<code>thread_local</code> in C++, <code>__thread</code> in GCC, <code>ThreadLocal</code> in Java) look global in syntax, <strong>but every thread gets its own isolated physical copy</strong>. Useful for <code>errno</code>, per-thread RNG seeds, or per-thread memory allocators (avoiding locks!). Implemented efficiently on x86-64 using dedicated <code>%fs</code> / <code>%gs</code> segment registers pointing to each thread&#x27;s TLS block.</li>
+</ul>
+<section class="topic-mcq-section" id="mcqs-topic-5" data-mcq-topic="os-5" data-mcq-title="5. Threads"></section>
+
+<hr>
+<h2 id="phase-2-interview-questions-and-model-answers" class="qa-banner-h2">Phase 2 Interview Questions and Model Answers<a class="heading-anchor" href="#phase-2-interview-questions-and-model-answers" aria-label="Link to section">#</a></h2>
+<details class="qa-card" open><summary id="1-what-is-the-difference-between-a-process-and-a-thread">1. What is the difference between a process and a thread?</summary><div class="qa-card-body">
+<p>A process is an independent program in execution with its own isolated virtual address space, PCB, heap, global variables, and open file descriptors. A thread is a lighter execution unit inside a process: multiple threads in the same process <strong>share</strong> the address space, code, data, heap, and file descriptors, while each keeps its own <strong>program counter, CPU registers, and private stack</strong>. Processes communicate via IPC and have stronger fault isolation; threads communicate directly via shared memory and switch much faster.</p>
+</div></details>
+<details class="qa-card" open><summary id="2-what-happens-during-a-context-switch">2. What happens during a context switch?</summary><div class="qa-card-body">
+<p>When switching from Process A to Process B: (1) An interrupt or syscall traps into Kernel Mode; (2) The OS saves A&#x27;s registers, PC, and stack pointer into A&#x27;s PCB and moves A to Ready or Blocked; (3) The scheduler picks B from the Ready queue; (4) The OS loads B&#x27;s page table base register (e.g., <code>CR3</code>), restores B&#x27;s saved registers and stack pointer from B&#x27;s PCB, and transitions back to User Mode at B&#x27;s PC. Besides direct register saving, indirect costs include cold CPU caches and TLB misses.</p>
+</div></details>
+<details class="qa-card" open><summary id="3-what-is-the-difference-between-concurrency-and-parallelism">3. What is the difference between concurrency and parallelism?</summary><div class="qa-card-body">
+<p><strong>Concurrency</strong> means managing and interleaving multiple tasks so they all make progress over overlapping time periods—possible even on a single core via time slicing. <strong>Parallelism</strong> means physically executing multiple tasks at the exact same instant using multiple CPU cores or hardware execution units.</p>
+</div></details>
+<details class="qa-card" open><summary id="4-what-are-zombie-and-orphan-processes">4. What are zombie and orphan processes?</summary><div class="qa-card-body">
+<p>An <strong>orphan process</strong> is a running child whose parent exited first; the kernel immediately reparents it to <code>PID 1</code> (<code>init</code>/<code>systemd</code>), which eventually cleans it up. A <strong>zombie process</strong> (<code>Z</code>) is a child that has already finished executing, but whose PID and exit status remain in the process table because its parent hasn&#x27;t called <code>wait()</code>/<code>waitpid()</code>. Zombies consume no CPU or RAM, only a process-table entry; you cannot kill them with <code>kill -9</code> because they are already dead—the parent must reap them (or exit).</p>
+</div></details>
+<details class="qa-card" open><summary id="5-what-happens-when-fork-is-called">5. What happens when <code>fork()</code> is called?</summary><div class="qa-card-body">
+<p>The OS creates a child process as a clone of the parent: assigns a new PID, duplicates the PCB and file-descriptor references, and copies the parent&#x27;s page table using <strong>Copy-on-Write</strong> so both share physical pages marked read-only. Then <code>fork()</code> returns <strong>twice</strong>: <code>0</code> to the child and the child&#x27;s PID to the parent.</p>
+</div></details>
+<details class="qa-card" open><summary id="6-what-is-copy-on-write">6. What is Copy-on-Write?</summary><div class="qa-card-body">
+<p>Copy-on-Write (COW) is a virtual memory optimization used by <code>fork()</code> (and snapshots). Instead of eagerly copying gigabytes of parent RAM, parent and child share the same physical pages marked <strong>read-only</strong>. If either process tries to write to a shared page, a hardware page fault occurs; only then does the kernel allocate a new physical frame, copy the 4 KB page, grant write permission, and resume. This makes <code>fork()</code> followed by <code>exec()</code> nearly instantaneous.</p>
+</div></details>
+<details class="qa-card" open><summary id="7-why-are-threads-considered-lightweight">7. Why are threads considered lightweight?</summary><div class="qa-card-body">
+<p>Threads require no new virtual address space, page table allocation, or file-descriptor table duplication during creation. Context switching between two threads of the same process keeps the same <code>CR3</code> (page table base), avoiding address-space swaps and TLB flushes, and typically only swaps CPU registers, stack pointers, and PC.</p>
+</div></details>
+<details class="qa-card" open><summary id="8-can-multiple-threads-execute-simultaneously">8. Can multiple threads execute simultaneously?</summary><div class="qa-card-body">
+<p><strong>Yes</strong>, if the machine has multiple CPU cores (or SMT/Hyper-Threading) <strong>and</strong> the OS uses kernel-level threads (<code>1:1</code> or <code>M:N</code> models). On a single core, threads only run concurrently via rapid time-slicing. In languages with a Global Interpreter Lock (like standard CPython for CPU-bound Python bytecode), only one thread executes Python bytecode at a time even on multicore machines, though threads still run concurrently during blocking I/O or C extensions that release the GIL.</p>
+</div></details>
+<details class="qa-card" open><summary id="9-what-happens-if-one-thread-crashes">9. What happens if one thread crashes?</summary><div class="qa-card-body">
+<p>Because all threads share one virtual address space and process identity, an unhandled fatal error in one thread (such as a segmentation fault <code>SIGSEGV</code>, unhandled abort, or heap corruption) triggers a process-wide signal that <strong>terminates the entire process and every other thread inside it</strong>.</p>
+</div></details>
+<details class="qa-card" open><summary id="10-when-would-you-use-multiple-processes-instead-of-multiple-threads">10. When would you use multiple processes instead of multiple threads?</summary><div class="qa-card-body">
+<p>Use <strong>multiple processes</strong> when:</p>
+<ol class="step-list">
+<li><strong>Strong fault or security isolation is mandatory</strong> (e.g., Chrome browser tabs, sandboxed untrusted plugins, Nginx worker processes, PostgreSQL connections).</li>
+<li><strong>Bypassing runtime global locks</strong> like Python&#x27;s GIL for CPU-bound parallelism.</li>
+<li><strong>Different privileges or independent crash-restart boundaries</strong> are needed per component.</li>
+</ol>
+<p>Use <strong>threads</strong> when tasks tightly share huge in-memory data structures, require ultra-low-latency communication, or have high creation/switching frequency.</p>
+</div></details>
+      </article>
+      <nav class="pager-nav">
+        <a class="pager-card prev" href="./01-os-fundamentals.html"><span class="pager-label">&larr; Previous</span><span class="pager-title">1. OS Fundamentals</span></a>
+        <a class="pager-card next" href="./03-cpu-scheduling.html"><span class="pager-label">Next &rarr;</span><span class="pager-title">3. CPU Scheduling</span></a>
+      </nav>
+    </main>
+    <aside class="toc-rail">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-list">
+        <li class="toc-h2"><a href="#4-processes">4. Processes</a></li>
+<li class="toc-h3"><a href="#what-is-a-process-and-program-vs-process">What is a Process and Program vs. Process</a></li>
+<li class="toc-h3"><a href="#process-memory-layout">Process Memory Layout</a></li>
+<li class="toc-h3"><a href="#process-states-and-state-transition-diagram">Process States and State Transition Diagram</a></li>
+<li class="toc-h3"><a href="#process-control-block-pcb">Process Control Block (PCB)</a></li>
+<li class="toc-h3"><a href="#process-id-pid-and-process-hierarchy">Process ID (PID) and Process Hierarchy</a></li>
+<li class="toc-h3"><a href="#process-creation-and-termination">Process Creation and Termination</a></li>
+<li class="toc-h3"><a href="#context-switching-and-its-overhead">Context Switching and Its Overhead</a></li>
+<li class="toc-h3"><a href="#process-scheduling-queues">Process Scheduling Queues</a></li>
+<li class="toc-h3"><a href="#long-term-short-term-and-medium-term-schedulers">Long-Term, Short-Term, and Medium-Term Schedulers</a></li>
+<li class="toc-h3"><a href="#dispatcher">Dispatcher</a></li>
+<li class="toc-h3"><a href="#cpu-bound-vs-io-bound-processes">CPU-Bound vs. I/O-Bound Processes</a></li>
+<li class="toc-h3"><a href="#orphan-processes-and-zombie-processes">Orphan Processes and Zombie Processes</a></li>
+<li class="toc-h3"><a href="#fork-exec-and-wait-in-unix-and-linux">fork, exec, and wait in Unix and Linux</a></li>
+<li class="toc-h3"><a href="#copy-on-write-cow">Copy-on-Write (COW)</a></li>
+<li class="toc-h3"><a href="#process-termination-and-exit-status">Process Termination and Exit Status</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-4">📝 Practice MCQs (4)</a></li>
+<li class="toc-h2"><a href="#5-threads">5. Threads</a></li>
+<li class="toc-h3"><a href="#what-is-a-thread-and-why-threads-are-needed">What is a Thread and Why Threads Are Needed</a></li>
+<li class="toc-h3"><a href="#benefits-and-challenges-of-multithreading">Benefits and Challenges of Multithreading</a></li>
+<li class="toc-h3"><a href="#process-vs-thread-comparison">Process vs. Thread Comparison</a></li>
+<li class="toc-h3"><a href="#thread-control-block-tcb-and-thread-states">Thread Control Block (TCB) and Thread States</a></li>
+<li class="toc-h3"><a href="#user-level-threads-vs-kernel-level-threads">User-Level Threads vs. Kernel-Level Threads</a></li>
+<li class="toc-h3"><a href="#threading-models">Threading Models</a></li>
+<li class="toc-h3"><a href="#multithreading-vs-multiprocessing">Multithreading vs. Multiprocessing</a></li>
+<li class="toc-h3"><a href="#concurrency-vs-parallelism">Concurrency vs. Parallelism</a></li>
+<li class="toc-h3"><a href="#multicore-programming-and-amdahls-law">Multicore Programming and Amdahl&#x27;s Law</a></li>
+<li class="toc-h3"><a href="#thread-creation-termination-and-thread-pools">Thread Creation, Termination, and Thread Pools</a></li>
+<li class="toc-h3"><a href="#thread-safety-and-thread-local-storage-tls">Thread Safety and Thread-Local Storage (TLS)</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-5">📝 Practice MCQs (5)</a></li>
+<li class="toc-h2"><a href="#phase-2-interview-questions-and-model-answers">Phase 2 Interview Questions and Model Answers</a></li>
+      </ul>
+    </aside>
+  </div>
+  <script src="../assets/search-index.js"></script>
+  <script src="../assets/data/mcqs-os.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

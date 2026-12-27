@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 365" width="100%" style="max-width:860px;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="860" height="365" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="430" y="28" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0f172a">TCP 3-Way Handshake &amp; 4-Way Termination State Machine</text>
+  <rect x="20" y="48" width="395" height="300" rx="12" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.8"/>
+<text x="217" y="72" text-anchor="middle" font-size="12.5" font-weight="700" fill="#115e59">TCP 3-Way Handshake (Connection Setup)</text>
+<rect x="45" y="88" width="100" height="30" rx="9" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+  <text x="95.0" y="105.2" text-anchor="middle" font-size="12" font-weight="700" fill="#3730a3">Client</text>
+<rect x="285" y="88" width="100" height="30" rx="9" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="335.0" y="105.2" text-anchor="middle" font-size="12" font-weight="700" fill="#115e59">Server</text>
+<line x1="95" y1="118" x2="95" y2="335" stroke="#94a3b8" stroke-dasharray="4,3"/>
+<line x1="335" y1="118" x2="335" y2="335" stroke="#94a3b8" stroke-dasharray="4,3"/>
+<line x1="97" y1="145" x2="331" y2="168" stroke="#4f46e5" stroke-width="2" marker-end="url(#arr)"/>
+<text x="215" y="140" text-anchor="middle" font-size="10.5" font-weight="700" fill="#3730a3">1. SYN (seq = x)  [SYN_SENT]</text>
+<line x1="333" y1="200" x2="99" y2="224" stroke="#0d9488" stroke-width="2" marker-end="url(#arr-teal)"/>
+<text x="215" y="195" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">2. SYN-ACK (seq = y, ack = x+1)</text>
+<line x1="97" y1="255" x2="331" y2="278" stroke="#16a34a" stroke-width="2" marker-end="url(#arr-green)"/>
+<text x="215" y="250" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">3. ACK (ack = y+1)  [ESTABLISHED]</text>
+<text x="215" y="320" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">Synchronizes sequence numbers in BOTH directions!</text>
+<rect x="440" y="48" width="400" height="300" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+<text x="640" y="72" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400e">TCP 4-Way Termination (Full-Duplex Close)</text>
+<rect x="465" y="88" width="100" height="30" rx="9" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+  <text x="515.0" y="105.2" text-anchor="middle" font-size="12" font-weight="700" fill="#3730a3">Active Close</text>
+<rect x="715" y="88" width="100" height="30" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="765.0" y="105.2" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">Passive Close</text>
+<line x1="515" y1="118" x2="515" y2="335" stroke="#94a3b8" stroke-dasharray="4,3"/>
+<line x1="765" y1="118" x2="765" y2="335" stroke="#94a3b8" stroke-dasharray="4,3"/>
+<line x1="517" y1="138" x2="761" y2="155" stroke="#d97706" stroke-width="2" marker-end="url(#arr-amber)"/>
+<text x="640" y="133" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">1. FIN (Client stops sending)</text>
+<line x1="763" y1="178" x2="519" y2="195" stroke="#64748b" stroke-width="2" marker-end="url(#arr-slate)"/>
+<text x="640" y="173" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">2. ACK  [Server in CLOSE_WAIT]</text>
+<line x1="763" y1="224" x2="519" y2="242" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-red)"/>
+<text x="640" y="219" text-anchor="middle" font-size="10" font-weight="700" fill="#991b1b">3. FIN (Server finishes sending)</text>
+<line x1="517" y1="265" x2="761" y2="282" stroke="#16a34a" stroke-width="2" marker-end="url(#arr-green)"/>
+<text x="640" y="260" text-anchor="middle" font-size="10" font-weight="700" fill="#166534">4. ACK -&gt; Client waits TIME_WAIT (2*MSL)</text>
+<text x="640" y="320" text-anchor="middle" font-size="9.8" font-weight="700" fill="#475569">TIME_WAIT ensures final ACK arrives &amp; stale packets expire</text>
+</svg>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 360" width="100%" style="max-width:860px;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="860" height="360" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="430" y="28" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0f172a">DHCP DORA Assignment &amp; NAT/PAT Port Translation</text>
+  <rect x="25" y="50" width="390" height="290" rx="12" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+<text x="220" y="74" text-anchor="middle" font-size="13" font-weight="700" fill="#3730a3">DHCP DORA (Dynamic IP Lease)</text>
+<rect x="45" y="92" width="110" height="34" rx="9" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+  <text x="100.0" y="111.2" text-anchor="middle" font-size="12" font-weight="700" fill="#075985">Client (0.0.0.0)</text>
+<rect x="285" y="92" width="110" height="34" rx="9" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="340.0" y="111.2" text-anchor="middle" font-size="12" font-weight="700" fill="#115e59">DHCP Server</text>
+<line x1="100" y1="126" x2="100" y2="322" stroke="#94a3b8" stroke-dasharray="4,3"/>
+<line x1="340" y1="126" x2="340" y2="322" stroke="#94a3b8" stroke-dasharray="4,3"/>
+<line x1="102" y1="152" x2="336" y2="164" stroke="#d97706" stroke-width="2" marker-end="url(#arr-amber)"/>
+<text x="220" y="147" text-anchor="middle" font-size="10" font-weight="700" fill="#d97706">1. DISCOVER (Broadcast): Need IP!</text>
+<line x1="338" y1="196" x2="104" y2="208" stroke="#0d9488" stroke-width="2" marker-end="url(#arr-teal)"/>
+<text x="220" y="191" text-anchor="middle" font-size="10" font-weight="700" fill="#0d9488">2. OFFER: Try 192.168.1.42?</text>
+<line x1="102" y1="240" x2="336" y2="252" stroke="#4f46e5" stroke-width="2" marker-end="url(#arr)"/>
+<text x="220" y="235" text-anchor="middle" font-size="10" font-weight="700" fill="#4f46e5">3. REQUEST: Accept 192.168.1.42</text>
+<line x1="338" y1="284" x2="104" y2="296" stroke="#16a34a" stroke-width="2" marker-end="url(#arr-green)"/>
+<text x="220" y="279" text-anchor="middle" font-size="10" font-weight="700" fill="#16a34a">4. ACK: Lease + Mask + GW + DNS</text>
+<rect x="435" y="50" width="400" height="290" rx="12" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.8"/>
+<text x="635" y="74" text-anchor="middle" font-size="13" font-weight="700" fill="#115e59">PAT (Port Address Translation / NAPT)</text>
+<rect x="455" y="100" width="120" height="45" rx="9" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+  <text x="515.0" y="115.4" text-anchor="middle" font-size="10.5" font-weight="700" fill="#075985">Laptop A</text>
+  <text x="515.0" y="131.9" text-anchor="middle" font-size="9.5" fill="#334155">192.168.1.10:5100</text>
+<rect x="455" y="165" width="120" height="45" rx="9" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+  <text x="515.0" y="180.4" text-anchor="middle" font-size="10.5" font-weight="700" fill="#075985">Phone B</text>
+  <text x="515.0" y="196.9" text-anchor="middle" font-size="9.5" fill="#334155">192.168.1.11:5100</text>
+<rect x="615" y="122" width="195" height="75" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="712.5" y="145.7" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">NAT Router (203.0.113.5)</text>
+  <text x="712.5" y="162.2" text-anchor="middle" font-size="9.5" fill="#334155">10:5100 &lt;-&gt; 203.0.113.5:40001</text>
+  <text x="712.5" y="175.7" text-anchor="middle" font-size="9.5" fill="#334155">11:5100 &lt;-&gt; 203.0.113.5:40002</text>
+<line x1="575" y1="122" x2="611" y2="145" stroke="#4f46e5" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="575" y1="187" x2="611" y2="170" stroke="#4f46e5" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="455" y="240" width="355" height="80" rx="9" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="632.5" y="259.6" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">Why NAT/PAT Saved IPv4</text>
+  <text x="632.5" y="276.6" text-anchor="middle" font-size="9.5" fill="#334155">Allows thousands of private LAN devices to share 1 public IP!</text>
+  <text x="632.5" y="290.1" text-anchor="middle" font-size="9.5" fill="#334155">Router tracks private IP:Port &lt;-&gt; mapped public Port in translation table.</text>
+  <text x="632.5" y="303.6" text-anchor="middle" font-size="9.5" fill="#334155">ICMP echo (ping) &amp; traceroute TTL=1..N bypass ports via ICMP ID.</text>
+</svg>

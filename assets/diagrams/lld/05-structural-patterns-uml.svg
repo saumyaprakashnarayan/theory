@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 355" width="100%" style="max-width:860px;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="860" height="355" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="430" y="28" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0f172a">All 7 Structural Design Patterns: Class &amp; Object Composition</text>
+  <rect x="25" y="54" width="190" height="145" rx="9" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+  <text x="120.0" y="106.6" text-anchor="middle" font-size="11.5" font-weight="700" fill="#075985">Adapter</text>
+  <text x="120.0" y="124.1" text-anchor="middle" font-size="9.3" fill="#334155">Target &lt;- Adapter -&gt; Adaptee</text>
+  <text x="120.0" y="137.4" text-anchor="middle" font-size="9.3" fill="#334155">Converts incompatible interface</text>
+  <text x="120.0" y="150.7" text-anchor="middle" font-size="9.3" fill="#334155">(3rd-party Stripe SDK -&gt; Pay)</text>
+<rect x="232" y="54" width="195" height="145" rx="9" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+  <text x="329.5" y="106.6" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3730a3">Decorator (Wrapper)</text>
+  <text x="329.5" y="124.1" text-anchor="middle" font-size="9.3" fill="#334155">Pizza &lt;- Base &lt;- Cheese &lt;- Olive</text>
+  <text x="329.5" y="137.4" text-anchor="middle" font-size="9.3" fill="#334155">Adds runtime behaviors dynamically</text>
+  <text x="329.5" y="150.7" text-anchor="middle" font-size="9.3" fill="#334155">without subclass explosion!</text>
+<rect x="444" y="54" width="190" height="145" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="539.0" y="106.6" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">Proxy</text>
+  <text x="539.0" y="124.1" text-anchor="middle" font-size="9.3" fill="#334155">Client -&gt; Proxy -&gt; RealObj</text>
+  <text x="539.0" y="137.4" text-anchor="middle" font-size="9.3" fill="#334155">Controls access: Caching,</text>
+  <text x="539.0" y="150.7" text-anchor="middle" font-size="9.3" fill="#334155">Lazy Load, Auth, Rate Limit</text>
+<rect x="651" y="54" width="185" height="145" rx="9" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="743.5" y="106.6" text-anchor="middle" font-size="11.5" font-weight="700" fill="#115e59">Facade</text>
+  <text x="743.5" y="124.1" text-anchor="middle" font-size="9.3" fill="#334155">One clean API hiding</text>
+  <text x="743.5" y="137.4" text-anchor="middle" font-size="9.3" fill="#334155">complex subsystem calls</text>
+  <text x="743.5" y="150.7" text-anchor="middle" font-size="9.3" fill="#334155">(OrderFacade)</text>
+<rect x="25" y="218" width="255" height="118" rx="9" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="152.5" y="256.6" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">Composite (Tree Hierarchy)</text>
+  <text x="152.5" y="273.6" text-anchor="middle" font-size="9.5" fill="#334155">File &amp; Folder both implement Node!</text>
+  <text x="152.5" y="287.1" text-anchor="middle" font-size="9.5" fill="#334155">Uniform getSize() recursively</text>
+  <text x="152.5" y="300.6" text-anchor="middle" font-size="9.5" fill="#334155">across leaves &amp; branches</text>
+<rect x="302" y="218" width="255" height="118" rx="9" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.8"/>
+  <text x="429.5" y="256.6" text-anchor="middle" font-size="11" font-weight="700" fill="#6b21a8">Bridge (M x N Decoupling)</text>
+  <text x="429.5" y="273.6" text-anchor="middle" font-size="9.5" fill="#334155">Splits Abstraction (Shape) from</text>
+  <text x="429.5" y="287.1" text-anchor="middle" font-size="9.5" fill="#334155">Implementation (Renderer: SVG/GL)</text>
+  <text x="429.5" y="300.6" text-anchor="middle" font-size="9.5" fill="#334155">Avoids M*N subclass explosion</text>
+<rect x="580" y="218" width="255" height="118" rx="9" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+  <text x="707.5" y="256.6" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">Flyweight (RAM Optimization)</text>
+  <text x="707.5" y="273.6" text-anchor="middle" font-size="9.5" fill="#334155">Shares immutable Intrinsic state</text>
+  <text x="707.5" y="287.1" text-anchor="middle" font-size="9.5" fill="#334155">(TreeType mesh/color) across</text>
+  <text x="707.5" y="300.6" text-anchor="middle" font-size="9.5" fill="#334155">1M Extrinsic (x,y) tree instances</text>
+</svg>

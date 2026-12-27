@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 260" width="100%" style="max-width:860px;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="860" height="260" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="430" y="28" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0f172a">O(1) LFU Cache Internals: Dual HashMap + Per-Frequency Doubly Linked Lists</text>
+  <rect x="25" y="62" width="230" height="174" rx="9" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+  <text x="140.0" y="114.2" text-anchor="middle" font-size="12" font-weight="700" fill="#075985">keyMap&lt;K, Node&gt;</text>
+  <text x="140.0" y="132.2" text-anchor="middle" font-size="10" fill="#334155">key A -&gt; Node(A, f=2)</text>
+  <text x="140.0" y="146.2" text-anchor="middle" font-size="10" fill="#334155">key B -&gt; Node(B, f=1)</text>
+  <text x="140.0" y="160.2" text-anchor="middle" font-size="10" fill="#334155">key C -&gt; Node(C, f=1)</text>
+  <text x="140.0" y="174.2" text-anchor="middle" font-size="10" fill="#334155"></text>
+  <text x="140.0" y="188.2" text-anchor="middle" font-size="10" fill="#334155">minFreq = 1</text><line x1="255" y1="150" x2="315" y2="150" stroke="#4f46e5" stroke-width="2" marker-end="url(#arr)"/><rect x="315" y="62" width="520" height="174" rx="9" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="575.0" y="107.2" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">freqBuckets: Map&lt;Freq, DoublyLinkedList&gt;</text>
+  <text x="575.0" y="125.2" text-anchor="middle" font-size="10" fill="#334155">Freq 1 DLL: [Head] &lt;-&gt; [C (MRU)] &lt;-&gt; [B (LRU)] &lt;-&gt; [Tail]</text>
+  <text x="575.0" y="139.2" text-anchor="middle" font-size="10" fill="#334155">Freq 2 DLL: [Head] &lt;-&gt; [A] &lt;-&gt; [Tail]</text>
+  <text x="575.0" y="153.2" text-anchor="middle" font-size="10" fill="#334155"></text>
+  <text x="575.0" y="167.2" text-anchor="middle" font-size="10" fill="#334155">On get(B): unlink B from Freq 1 -&gt; promote to Freq 2.</text>
+  <text x="575.0" y="181.2" text-anchor="middle" font-size="10" fill="#334155">If Freq 1 becomes empty &amp; was minFreq -&gt; minFreq++!</text>
+  <text x="575.0" y="195.2" text-anchor="middle" font-size="10" fill="#334155">On Evict: remove Tail.prev inside freqBuckets[minFreq] in O(1)!</text>
+</svg>

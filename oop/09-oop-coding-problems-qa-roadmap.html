@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 9: Practical OOP Coding, Top 30 Interview Q&amp;As &amp; 7-Day Plan | Object-Oriented Programming | SDE Mastery Book</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-root-prefix="../" data-subject="oop">
+  <div id="read-progress"></div>
+<header class="topbar">
+  <div class="topbar-left">
+    <button id='menu-toggle' class='icon-btn menu-toggle' type='button'>☰ Menu</button>
+    <a class="brand" href="../index.html">
+      <span class="brand-badge">CS</span>
+      <span>SDE Mastery Book</span>
+    </a>
+    <nav class="topbar-nav">
+      <a class="nav-pill " href="../index.html">All 7 Subjects</a>
+      <a class="nav-pill " href="../oop/index.html">OOP Index</a>
+      <a class="nav-pill " href="../practice.html?subject=oop">Practice Bank</a>
+      <a class="nav-pill hide-mobile " href="../diagrams.html?subject=oop">Visual Diagrams</a>
+      <a class="nav-pill hide-mobile " href="../revision.html">Revision Hub</a>
+    </nav>
+  </div>
+  <div class="topbar-controls">
+    <button id="search-open-btn" class="icon-btn" type="button" title="Quick Search Across All 7 Subjects (Ctrl+K or /)">Search (/)</button>
+    <button id="font-dec" class="icon-btn" type="button" title="Decrease font size">A-</button>
+    <button id="font-inc" class="icon-btn" type="button" title="Increase font size">A+</button>
+    <button id="theme-toggle" class="icon-btn" type="button" title="Switch color mode">☀ Light</button>
+    <button id="focus-toggle" class="icon-btn" type="button" title="Toggle focus reading mode (F)">Focus (F)</button>
+  </div>
+</header>
+<div id="search-modal-backdrop" class="search-modal-backdrop">
+  <div class="search-modal">
+    <div class="search-modal-head">
+      <span>🔎</span>
+      <input id="search-modal-input" class="search-modal-input" type="text" placeholder="Search any topic across OS, CN, DBMS, OOP, LLD, HLD, DSA... (Esc to close)">
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</div>
+  <div class="study-shell">
+    <aside id="sidebar" class="sidebar">
+  <div class="sidebar-section-title">Switch Subject</div>
+  <div class="subject-switcher-pills"><a class="subj-chip " href="../os/index.html" title="Operating Systems">OS</a><a class="subj-chip " href="../cn/index.html" title="Computer Networks">CN</a><a class="subj-chip " href="../dbms/index.html" title="Database Management Systems">DBMS</a><a class="subj-chip active" href="../oop/index.html" title="Object-Oriented Programming">OOP</a><a class="subj-chip " href="../lld/index.html" title="Low-Level Design">LLD</a><a class="subj-chip " href="../hld/index.html" title="High-Level System Design">HLD</a><a class="subj-chip " href="../dsa/index.html" title="Data Structures &amp; Algorithms">DSA</a></div>
+  <div class="sidebar-section-title">OOP Navigation</div>
+  <a class="sidebar-link" href="../index.html"><span>📚 All 7 Subjects Home</span></a>
+  <a class="sidebar-link" href="./index.html"><span>📖 OOP Subject &amp; Topic Index</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=oop#mcqs-section"><span>📝 OOP MCQs</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=oop#interview-section"><span>💬 OOP Interview Qs</span></a>
+  <a class="sidebar-link" href="../diagrams.html?subject=oop"><span>🎨 OOP Visual Diagrams</span></a>
+  <div class="sidebar-section-title">Chapters (1–9)</div>
+  <a class="sidebar-link " href="./01-oop-paradigms-classes-objects.html"><span>1. Paradigms, Classes &amp; Objects</span><span class="done-dot" data-phase-dot="oop:1"></span></a><a class="sidebar-link " href="./02-four-pillars-encapsulation-abstraction.html"><span>2. Encapsulation &amp; Abstraction</span><span class="done-dot" data-phase-dot="oop:2"></span></a><a class="sidebar-link " href="./03-four-pillars-inheritance-polymorphism.html"><span>3. Inheritance &amp; Polymorphism</span><span class="done-dot" data-phase-dot="oop:3"></span></a><a class="sidebar-link " href="./04-constructors-modifiers-keywords.html"><span>4. Constructors &amp; Keywords</span><span class="done-dot" data-phase-dot="oop:4"></span></a><a class="sidebar-link " href="./05-class-relationships-and-object-class.html"><span>5. Relationships &amp; Object Class</span><span class="done-dot" data-phase-dot="oop:5"></span></a><a class="sidebar-link " href="./06-memory-gc-and-immutability.html"><span>6. Memory, GC &amp; Immutability</span><span class="done-dot" data-phase-dot="oop:6"></span></a><a class="sidebar-link " href="./07-solid-coupling-and-design-patterns.html"><span>7. SOLID, Coupling &amp; Patterns</span><span class="done-dot" data-phase-dot="oop:7"></span></a><a class="sidebar-link " href="./08-exceptions-generics-collections-serialization.html"><span>8. Exceptions, Generics &amp; Collections</span><span class="done-dot" data-phase-dot="oop:8"></span></a><a class="sidebar-link active" href="./09-oop-coding-problems-qa-roadmap.html"><span>9. Coding, 30 Q&amp;As &amp; 7-Day Plan</span><span class="done-dot" data-phase-dot="oop:9"></span></a>
+</aside>
+    <main class="doc-main">
+      <div class="doc-header-bar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <a class="nav-pill" href="./index.html">&larr; OOP Index</a>
+          <span class="badge badge-vhigh">Priority: P0 — Must Know</span>
+          <a class="nav-pill" href="../practice.html?subject=oop&amp;phase=oop:9#mcqs-section">Practice Ch.9 Qs &rarr;</a>
+        </div>
+        <button type="button" class="phase-complete-btn" data-toggle-phase="oop:9">○ Mark Completed</button>
+      </div>
+      <article class="doc-content">
+        <h1 id="chapter-9-practical-oop-coding-top-30-interview-qas-7-day-plan">Chapter 9: Practical OOP Coding, Top 30 Interview Q&amp;As &amp; 7-Day Plan</h1>
+<p><strong>Priority:</strong> P0 — Must Know &nbsp;&bull;&nbsp; <strong>Core Goal:</strong> Bridge OOP theory into clean Java code and ace rapid-fire verbal OOP interviews.</p>
+<hr>
+<h2 id="oop-15-practical-coding-problems" class="topic-banner">15 Practical OOP Java Coding Problems &amp; Showcase Implementations<a class="heading-anchor" href="#oop-15-practical-coding-problems" aria-label="Link to section">#</a></h2>
+<div class="topic-prereq-bar"><p><strong>Why this matters:</strong> Knowing definitions isn't enough—machine-coding and first-round SDE interviews ask you to translate requirements into clean classes, interfaces, and patterns in 25–45 minutes. <strong>How to use this chapter:</strong> Practice all 15 problems below in Java before moving into multi-class LLD systems.</p><div class="topic-prereq-list"><span class="prereq-pill">Prereq: 2. Encapsulation</span><span class="prereq-pill">Prereq: 3. Interfaces</span><span class="prereq-pill">Prereq: 12. SOLID</span><span class="prereq-pill">Prereq: 13. Design Patterns</span></div></div>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Problem</th><th>Primary OOP Concepts &amp; Pattern Tested</th><th>Key Design Highlight</th></tr></thead><tbody><tr><td>1</td><td>Bank Account System</td><td>Encapsulation, Validation, Immutable Ledger</td><td>Private balance, deposit/withdraw guards, unmodifiable ledger</td></tr><tr><td>2</td><td>Employee Management</td><td>Classes, Constructors, <code>static</code> ID counter</td><td>Payroll hierarchy + salary bounds</td></tr><tr><td>3</td><td>Shape Area Calculator</td><td>Abstraction, Runtime Polymorphism</td><td><code>interface Shape { double area(); }</code> across Circle/Rect</td></tr><tr><td>4</td><td>Vehicle Management</td><td>Inheritance, <code>super()</code>, Method Overriding</td><td>Template <code>startTrip()</code> + concrete Vehicle types</td></tr><tr><td>5</td><td>Payment Gateway</td><td>Interfaces, Loose Coupling, DIP + Strategy</td><td><code>PaymentMethod</code> implemented by Card/UPI</td></tr><tr><td>6</td><td>Library Management</td><td>Aggregation, Composition, Search</td><td><code>Library ◇&rarr; Book</code>, <code>Member</code>, <code>Loan</code></td></tr><tr><td>7</td><td>Parking Lot</td><td>Full OOP + SOLID + Factory + Strategy</td><td>See <a href='../lld/07-beginner-lld-case-studies.html'>LLD Ch. 7</a></td></tr><tr><td>8</td><td>ATM System</td><td>Encapsulation, Abstraction, State / Chain</td><td>Card auth + PIN + Cash dispenser chain</td></tr><tr><td>9</td><td>Notification System</td><td>Interfaces, Strategy / Observer</td><td>Email / SMS / Push channels</td></tr><tr><td>10</td><td>Food Ordering System</td><td>Composition, Pricing Rules</td><td><code>Order ◆&rarr; OrderItem</code>s</td></tr><tr><td>11</td><td>Shopping Cart</td><td>Interfaces, Polymorphism, Discount Strategy</td><td><code>Cart</code> + Coupon rules</td></tr><tr><td>12</td><td>Logger System</td><td>Thread-Safe Singleton (Enum / DCL)</td><td>Single shared log writer</td></tr><tr><td>13</td><td>Salary Calculator</td><td>Strategy Pattern (OCP)</td><td>Salaried / Hourly / Contractor strategies</td></tr><tr><td>14</td><td>File System</td><td>Composite Pattern + Recursion</td><td>Uniform <code>FSNode.getSize()</code> on File/Folder</td></tr><tr><td>15</td><td>Elevator System</td><td>State Pattern + Scheduling</td><td>Idle / MovingUp / MovingDown states</td></tr></tbody></table></div>
+<div class="worked-card"><h4 id="worked-practical-oop-showcase">Showcase Implementations: File System (Composite) + Elevator (State) + Payment Gateway (DIP)<a class="heading-anchor" href="#worked-practical-oop-showcase" aria-label="Link to section">#</a></h4><div class="code-wrap"><div class="code-toolbar"><span>JAVA</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-kw">import</span> java.util.*;
+
+<span class="tok-cmt">// A. File System using Composite Pattern (#14)</span>
+<span class="tok-kw">interface</span> FSNode {
+    <span class="tok-type">String</span> name();
+    <span class="tok-type">long</span> sizeBytes();
+}
+
+<span class="tok-kw">final</span> <span class="tok-kw">class</span> FileLeaf <span class="tok-kw">implements</span> FSNode {
+    <span class="tok-kw">private</span> <span class="tok-kw">final</span> <span class="tok-type">String</span> name;
+    <span class="tok-kw">private</span> <span class="tok-kw">final</span> <span class="tok-type">long</span> size;
+    FileLeaf(<span class="tok-type">String</span> name, <span class="tok-type">long</span> size) { <span class="tok-kw">this</span>.name = name; <span class="tok-kw">this</span>.size = size; }
+    <span class="tok-kw">public</span> <span class="tok-type">String</span> name() { <span class="tok-kw">return</span> name; }
+    <span class="tok-kw">public</span> <span class="tok-type">long</span> sizeBytes() { <span class="tok-kw">return</span> size; }
+}
+
+<span class="tok-kw">final</span> <span class="tok-kw">class</span> DirectoryComposite <span class="tok-kw">implements</span> FSNode {
+    <span class="tok-kw">private</span> <span class="tok-kw">final</span> <span class="tok-type">String</span> name;
+    <span class="tok-kw">private</span> <span class="tok-kw">final</span> <span class="tok-type">List</span>&lt;FSNode&gt; children = <span class="tok-kw">new</span> <span class="tok-type">ArrayList</span>&lt;&gt;();
+    DirectoryComposite(<span class="tok-type">String</span> name) { <span class="tok-kw">this</span>.name = name; }
+    <span class="tok-kw">public</span> <span class="tok-kw">void</span> add(FSNode node) { children.add(node); }
+    <span class="tok-kw">public</span> <span class="tok-type">String</span> name() { <span class="tok-kw">return</span> name; }
+    <span class="tok-kw">public</span> <span class="tok-type">long</span> sizeBytes() {
+        <span class="tok-type">long</span> total = <span class="tok-num">0</span>;
+        <span class="tok-kw">for</span> (FSNode child : children) total += child.sizeBytes(); <span class="tok-cmt">// Recursive polymorphism!</span>
+        <span class="tok-kw">return</span> total;
+    }
+}
+
+<span class="tok-cmt">// B. Elevator Controller using State Pattern (#15)</span>
+<span class="tok-kw">interface</span> ElevatorState { <span class="tok-kw">void</span> handleStep(Elevator ctx); }
+
+<span class="tok-kw">class</span> IdleState <span class="tok-kw">implements</span> ElevatorState {
+    <span class="tok-kw">public</span> <span class="tok-kw">void</span> handleStep(Elevator ctx) {
+        <span class="tok-kw">if</span> (ctx.getTargetFloor() &gt; ctx.getCurrentFloor()) {
+            ctx.setState(<span class="tok-kw">new</span> MovingUpState());
+        }
+    }
+}
+<span class="tok-kw">class</span> MovingUpState <span class="tok-kw">implements</span> ElevatorState {
+    <span class="tok-kw">public</span> <span class="tok-kw">void</span> handleStep(Elevator ctx) {
+        ctx.stepUp();
+        <span class="tok-kw">if</span> (ctx.getCurrentFloor() == ctx.getTargetFloor()) ctx.setState(<span class="tok-kw">new</span> IdleState());
+    }
+}
+<span class="tok-kw">class</span> Elevator {
+    <span class="tok-kw">private</span> <span class="tok-type">int</span> currentFloor = <span class="tok-num">0</span>, targetFloor = <span class="tok-num">0</span>;
+    <span class="tok-kw">private</span> ElevatorState state = <span class="tok-kw">new</span> IdleState();
+    <span class="tok-kw">void</span> requestFloor(<span class="tok-type">int</span> floor) { <span class="tok-kw">this</span>.targetFloor = floor; }
+    <span class="tok-kw">void</span> step() { state.handleStep(<span class="tok-kw">this</span>); }
+    <span class="tok-kw">void</span> stepUp() { currentFloor++; }
+    <span class="tok-type">int</span> getCurrentFloor() { <span class="tok-kw">return</span> currentFloor; }
+    <span class="tok-type">int</span> getTargetFloor() { <span class="tok-kw">return</span> targetFloor; }
+    <span class="tok-kw">void</span> setState(ElevatorState s) { <span class="tok-kw">this</span>.state = s; }
+}
+
+<span class="tok-cmt">// C. Payment Gateway using DIP + Strategy (#5)</span>
+<span class="tok-kw">interface</span> PaymentMethod { <span class="tok-type">boolean</span> pay(<span class="tok-type">double</span> amount); }
+<span class="tok-kw">class</span> UpiPayment <span class="tok-kw">implements</span> PaymentMethod {
+    <span class="tok-kw">private</span> <span class="tok-kw">final</span> <span class="tok-type">String</span> vpa;
+    UpiPayment(<span class="tok-type">String</span> vpa) { <span class="tok-kw">this</span>.vpa = vpa; }
+    <span class="tok-kw">public</span> <span class="tok-type">boolean</span> pay(<span class="tok-type">double</span> amount) { <span class="tok-kw">return</span> amount &gt; <span class="tok-num">0</span> &amp;&amp; vpa.contains(<span class="tok-str">&quot;@&quot;</span>); }
+}
+<span class="tok-kw">class</span> CheckoutService {
+    <span class="tok-kw">private</span> <span class="tok-kw">final</span> PaymentMethod gateway; <span class="tok-cmt">// Depends on abstraction, injected via ctor!</span>
+    CheckoutService(PaymentMethod gateway) { <span class="tok-kw">this</span>.gateway = gateway; }
+    <span class="tok-type">boolean</span> checkout(<span class="tok-type">double</span> amt) { <span class="tok-kw">return</span> gateway.pay(amt); }
+}</code></pre></div></div>
+<h2 id="oop-top-30-interview-questions" class="qa-banner-h2">Top 30 OOP Interview Questions &amp; Model Answers<a class="heading-anchor" href="#oop-top-30-interview-questions" aria-label="Link to section">#</a></h2>
+<p>Every question from <code>oop.txt</code> Section 15 organized across Basic (1–10), Intermediate (11–20), and Advanced (21–30). Practice answering each out loud in 45–60 seconds before expanding the model answer.</p>
+<details class="qa-card" open><summary id="oop-iq-1">1. [Basic] What is OOP, and why do we prefer it over Procedural Programming for large systems?</summary><div class="qa-card-body"><p>OOP models software as self-contained <strong>Objects</strong> bundling state (fields) and behavior (methods) behind access-controlled interfaces. Unlike procedural code where functions freely mutate shared global structs, OOP protects invariants via <strong>Encapsulation</strong>, decouples modules via <strong>Abstraction</strong>, and scales extensibly via <strong>Polymorphism</strong>.</p></div></details>
+<details class="qa-card" open><summary id="oop-iq-2">2. [Basic] Summarize all Four Pillars of OOP in one crisp sentence each.</summary><div class="qa-card-body"><p><strong>Encapsulation:</strong> Bundle data + methods and guard internal fields behind validated APIs. <strong>Abstraction:</strong> Hide low-level complexity behind clean contracts (Interfaces/Abstract Classes). <strong>Inheritance:</strong> Reuse and specialize parent contracts via strict IS-A hierarchies. <strong>Polymorphism:</strong> Allow one method or interface name to take multiple forms at compile-time or runtime.</p></div></details>
+<details class="qa-card" open><summary id="oop-iq-3">3. [Basic] Distinguish Class vs. Object vs. Object Reference in JVM memory.</summary><div class="qa-card-body"><p>A <strong>Class</strong> is a compile-time blueprint loaded once into Metaspace; an <strong>Object</strong> is a live runtime instance allocated on the shared Heap (with a 12–16 byte header + instance fields); a <strong>Reference</strong> is a Stack variable holding the Heap memory address of an object.</p></div></details>
+<details class="qa-card" open><summary id="oop-iq-4">4. [Basic] Compare Encapsulation vs. Abstraction cleanly.</summary><div class="qa-card-body"><p><strong>Encapsulation</strong> protects internal representation ('HOW data is guarded via <code>private</code> + validation methods'). <strong>Abstraction</strong> simplifies external usage ('WHAT service is exposed behind an <code>interface</code>/<code>abstract class</code>').</p></div></details>
+<details class="qa-card" open><summary id="oop-iq-5">5. [Basic] How do Inheritance and Polymorphism work together?</summary><div class="qa-card-body"><p><strong>Inheritance</strong> establishes a parent-child subtype hierarchy (<code>Dog IS-A Animal</code>), while <strong>Polymorphism</strong> lets callers write generic code against the parent type (<code>Animal a</code>) and dispatch dynamically at runtime to each subclass's overridden behavior via the Heap object's vtable.</p></div></details>
+<details class="qa-card" open><summary id="oop-iq-6">6. [Basic] What is a Constructor, and how does it differ from a Method?</summary><div class="qa-card-body"><p>A constructor shares the exact class name, has <strong>zero return type</strong> (not even <code>void</code>), runs automatically once per <code>new</code> allocation to initialize invariants, cannot be <code>static</code>/<code>abstract</code>/<code>final</code>, and is never inherited or overridden.</p></div></details>
+<details class="qa-card" open><summary id="oop-iq-7">7. [Basic] What is Method Overloading, and can you overload solely by return type?</summary><div class="qa-card-body"><p>Method Overloading defines multiple methods in the same scope with the same name and <strong>different parameter lists</strong> (type, count, or order), resolved at compile time. You <strong>cannot</strong> overload solely by return type because callers may ignore return values (<code>compute();</code>), leaving calls ambiguous.</p></div></details>
+<details class="qa-card" open><summary id="oop-iq-8">8. [Basic] What is Method Overriding, and what rules govern it in Java?</summary><div class="qa-card-body"><p>Method Overriding redefines an inherited instance method with the exact same name and parameter list in a subclass (resolved at runtime via Heap object). It allows equal or narrower <em>covariant</em> return types, cannot narrow access visibility, and cannot broaden checked exceptions.</p></div></details>
+<details class="qa-card" open><summary id="oop-iq-9">9. [Basic] What is the difference between <code>static</code> and non-static methods?</summary><div class="qa-card-body"><p><code>static</code> methods belong to the Class (Metaspace), lack a <code>this</code> pointer, cannot directly access instance fields, and bind at compile time (redefining them causes <em>Method Hiding</em>). Non-static instance methods run on a specific Heap object (<code>this</code>) and dispatch dynamically via vtable.</p></div></details>
+<details class="qa-card" open><summary id="oop-iq-10">10. [Basic] List all four Java Access Modifiers and their visibility scopes.</summary><div class="qa-card-body"><p><strong><code>private</code>:</strong> Same class only. <strong>Default (package-private):</strong> Same class + same package. <strong><code>protected</code>:</strong> Same class + same package + subclasses in other packages (via subclass reference only!). <strong><code>public</code>:</strong> Visible everywhere.</p></div></details>
+<details class="qa-card" open><summary id="oop-iq-11">11. [Intermediate] Abstract Class vs. Interface (including Java 8/9+ updates)?</summary><div class="qa-card-body"><p>An <strong>Abstract Class</strong> supports single inheritance, constructors, mutable instance fields, and concrete + abstract methods for tightly related IS-A families. An <strong>Interface</strong> supports multiple implementation, zero mutable instance state (constants are <code>public static final</code>), <code>abstract</code> methods plus Java 8 <code>default</code>/<code>static</code> and Java 9 <code>private</code> helper methods.</p></div></details>
+<details class="qa-card" open><summary id="oop-iq-12">12. [Intermediate] Explain IS-A vs. HAS-A relationships with clear examples.</summary><div class="qa-card-body"><p><strong>IS-A (Inheritance):</strong> Tight compile-time subtyping (<code>CheckingAccount IS-A BankAccount</code>). <strong>HAS-A (Aggregation/Composition):</strong> Containment via object fields (<code>Car HAS-A Engine</code>, <code>Library HAS-A Books</code>)—more flexible and preferred unless strict behavioral subtyping applies.</p></div></details>
+<details class="qa-card" open><summary id="oop-iq-13">13. [Intermediate] Contrast Association vs. Aggregation vs. Composition.</summary><div class="qa-card-body"><p><strong>Association:</strong> General peer link (<code>Doctor &harr; Patient</code>). <strong>Aggregation (◇):</strong> Weak HAS-A where parts survive independently of the whole (<code>University ◇&rarr; Student</code>). <strong>Composition (◆):</strong> Strong HAS-A where parts are owned exclusively and die with the whole (<code>House ◆&rarr; Room</code>).</p></div></details>
+<details class="qa-card" open><summary id="oop-iq-14">14. [Intermediate] Compare Overloading vs. Overriding vs. Method Hiding.</summary><div class="qa-card-body"><p><strong>Overloading:</strong> Compile-time binding, same name + differing parameters. <strong>Overriding:</strong> Runtime vtable dispatch, exact signature on instance method in subclass. <strong>Method Hiding:</strong> Compile-time binding when subclass redefines a <code>static</code> method (resolved by reference type, not Heap object!).</p></div></details>
+<details class="qa-card" open><summary id="oop-iq-15">15. [Intermediate] Shallow Copy vs. Deep Copy, and why prefer a Copy Constructor over <code>Object.clone()</code>?</summary><div class="qa-card-body"><p><strong>Shallow Copy</strong> duplicates top-level pointers, causing original and clone to share nested mutable objects. <strong>Deep Copy</strong> duplicates nested mutable objects recursively. A <strong>Copy Constructor</strong> (<code>User(User other)</code>) avoids <code>Cloneable</code>'s checked exceptions, handles <code>final</code> fields cleanly, and is type-safe.</p></div></details>
+<details class="qa-card" open><summary id="oop-iq-16">16. [Intermediate] Compare Stack vs. Heap vs. Metaspace in JVM memory.</summary><div class="qa-card-body"><p><strong>Stack:</strong> Thread-private LIFO call frames holding local primitives and object references (<code>StackOverflowError</code>). <strong>Heap:</strong> Thread-shared object instances &amp; String Pool managed by GC (<code>OutOfMemoryError</code>). <strong>Metaspace:</strong> Native OS memory holding loaded class metadata, bytecode, vtables, and statics.</p></div></details>
+<details class="qa-card" open><summary id="oop-iq-17">17. [Intermediate] How does Dynamic Method Dispatch work internally in JVM?</summary><div class="qa-card-body"><p>Every Heap object carries a header with a <strong>Klass Pointer</strong> to its runtime class in Metaspace. When <code>invokevirtual</code> runs on <code>Animal a = new Dog(); a.speak();</code>, JVM follows <code>a</code>'s Klass Pointer into <code>Dog</code>'s <strong>vtable</strong> and jumps in <code>O(1)</code> to <code>Dog.speak()</code> regardless of reference type.</p></div></details>
+<details class="qa-card" open><summary id="oop-iq-18">18. [Intermediate] Why doesn't Java support multiple inheritance through classes?</summary><div class="qa-card-body"><p>To eliminate the <strong>Diamond Problem</strong> (conflicting duplicated parent state and ambiguous overridden methods), simplify object memory layouts, and keep single-parent <code>super()</code> constructor chaining deterministic—while still enabling multiple capability inheritance safely via interfaces.</p></div></details>
+<details class="qa-card" open><summary id="oop-iq-19">19. [Intermediate] What is the Diamond Problem, and how do C++ and Java handle it?</summary><div class="qa-card-body"><p>If <code>B</code> and <code>C</code> inherit <code>A</code> and override <code>run()</code>, <code>D</code> inheriting both faces ambiguity over state and dispatch. <strong>C++</strong> solves it via <code>virtual public Base</code> + explicit override/scope qualification (and requires <code>virtual ~Base()</code>). <strong>Java</strong> restricts classes to single inheritance and resolves interface <code>default</code> collisions via Class-wins &rarr; Sub-interface-wins &rarr; Explicit <code>Interface.super.m()</code>.</p></div></details>
+<details class="qa-card" open><summary id="oop-iq-20">20. [Intermediate] Compare <code>==</code> vs. <code>equals()</code>, including String literals vs. <code>new String()</code>.</summary><div class="qa-card-body"><p><code>==</code> compares primitive values or whether two references point to the exact same Heap address. <code>equals()</code> tests logical equality when overridden. <code>"hi" == "hi"</code> is <code>true</code> (String Pool sharing), whereas <code>new String("hi") == "hi"</code> is <code>false</code> (separate Heap allocation) while <code>.equals()</code> is <code>true</code>.</p></div></details>
+<details class="qa-card" open><summary id="oop-iq-21">21. [Advanced] Explain all five SOLID principles succinctly with violations.</summary><div class="qa-card-body"><p><strong>SRP:</strong> One reason to change (don't mix tax + SQL + PDF in <code>Invoice</code>). <strong>OCP:</strong> Extend via new classes, not editing <code>if/else</code>. <strong>LSP:</strong> Subtypes honor parent contracts (avoid <code>Square extends Rectangle</code>). <strong>ISP:</strong> Prefer small client-specific interfaces. <strong>DIP:</strong> Depend on abstractions rather than concretions.</p></div></details>
+<details class="qa-card" open><summary id="oop-iq-22">22. [Advanced] What is Dependency Injection (DI), and why prefer Constructor Injection?</summary><div class="qa-card-body"><p><strong>Dependency Injection</strong> supplies a class's external collaborators from outside (constructor/setter) instead of hardcoding <code>new ConcreteDep()</code> inside. <strong>Constructor Injection</strong> allows <code>private final</code> fields (immutability + thread safety), enforces required collaborators at compile time, and simplifies mocking in unit tests.</p></div></details>
+<details class="qa-card" open><summary id="oop-iq-23">23. [Advanced] Contrast Dependency Inversion (DIP) vs. Dependency Injection (DI).</summary><div class="qa-card-body"><p><strong>DIP</strong> is the high-level architectural principle that high-level policies and low-level details should both depend on abstractions (interfaces). <strong>DI</strong> is the specific wiring pattern (passing concrete implementations into constructors/containers) used to realize DIP.</p></div></details>
+<details class="qa-card" open><summary id="oop-iq-24">24. [Advanced] What is Loose Coupling, and how do Interfaces + DI achieve it?</summary><div class="qa-card-body"><p>Loose coupling means modules interact solely through minimal abstract contracts without knowing concrete implementation details. Injecting a <code>PaymentGateway</code> interface into <code>CheckoutService</code> lets you swap Stripe, Razorpay, or a test stub without touching <code>CheckoutService</code>.</p></div></details>
+<details class="qa-card" open><summary id="oop-iq-25">25. [Advanced] What is High Cohesion, and why pair Low Coupling with High Cohesion?</summary><div class="qa-card-body"><p>High cohesion keeps closely related data and operations tightly focused inside one single-purpose class. Together, <strong>High Cohesion + Low Coupling</strong> ensure changes stay localized inside one small class without cascading breakages across unrelated modules.</p></div></details>
+<details class="qa-card" open><summary id="oop-iq-26">26. [Advanced] How do you design a genuinely Immutable Class in Java?</summary><div class="qa-card-body"><p>1. Declare class <code>final</code>. 2. Declare all fields <code>private final</code>. 3. Expose zero setters. 4. Perform <strong>defensive copying</strong> of mutable inputs inside the constructor (<code>List.copyOf</code>, <code>new Date(d.getTime())</code>) AND return fresh copies/unmodifiable views from getters.</p></div></details>
+<details class="qa-card" open><summary id="oop-iq-27">27. [Advanced] Explain Singleton thread-safety options (DCL <code>volatile</code> vs. Bill Pugh vs. Enum).</summary><div class="qa-card-body"><p>Naive lazy Singleton races under concurrency. <strong>Double-Checked Locking</strong> requires <code>private static volatile</code> to forbid JIT instruction reordering from publishing a half-built object. <strong>Bill Pugh static holder</strong> uses lazy class-init guarantees. <strong><code>enum</code> Singleton</strong> is simplest and immune to both Reflection and Serialization attacks!</p></div></details>
+<details class="qa-card" open><summary id="oop-iq-28">28. [Advanced] Compare Factory Method vs. Strategy Pattern.</summary><div class="qa-card-body"><p><strong>Factory Method</strong> is a <em>Creational</em> pattern encapsulating which concrete subtype gets instantiated (<code>createPayment("UPI")</code>). <strong>Strategy</strong> is a <em>Behavioral</em> pattern encapsulating interchangeable runtime algorithms injected into a context (<code>checkout.setPricing(new VipPricing())</code>).</p></div></details>
+<details class="qa-card" open><summary id="oop-iq-29">29. [Advanced] How does Java 8+ <code>HashMap</code> use <code>hashCode()</code>, <code>equals()</code>, and Treeification?</summary><div class="qa-card-body"><p><code>HashMap</code> computes perturbed <code>hashCode()</code> to jump to bucket <code>(n - 1) &amp; hash</code>, then uses <code>==</code> + <code>equals()</code> across collided nodes. When a bucket exceeds <strong>8 entries</strong> AND capacity is <strong>&gt;= 64</strong>, Java 8 converts that linked bucket into an <code>O(log N)</code> Red-Black Tree (below 64, it doubles table capacity instead).</p></div></details>
+<details class="qa-card" open><summary id="oop-iq-30">30. [Advanced] Composition vs. Inheritance: which should you prefer and why?</summary><div class="qa-card-body"><p><strong>Prefer Composition over Inheritance</strong> unless true Liskov behavioral IS-A specialization applies. Composition relies purely on public interfaces, prevents Fragile Base Class regressions when parent methods self-call, avoids combinatorial subclass explosion, and lets behaviors swap dynamically at runtime.</p></div></details>
+<h2 id="oop-priority-and-7day-plan" class="topic-banner">SDE Priority Matrix, 7-Day OOP Study Plan &amp; 6-Step Mastery Protocol<a class="heading-anchor" href="#oop-priority-and-7day-plan" aria-label="Link to section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Priority</th><th>Topics</th><th>Interview Importance</th></tr></thead><tbody><tr><td><strong>P0</strong></td><td>Four Pillars of OOP (Encapsulation, Abstraction, Inheritance, Polymorphism)</td><td>Must know cold</td></tr><tr><td><strong>P0</strong></td><td>Class, Object, JVM Memory, ClassLoader &amp; Constructors</td><td>Must know cold</td></tr><tr><td><strong>P0</strong></td><td>Overloading vs. Overriding, Method Hiding &amp; Vtable Dispatch</td><td>Must know cold</td></tr><tr><td><strong>P0</strong></td><td>Abstract Class vs. Interface &amp; Diamond Problem (Java vs. C++)</td><td>Must know cold</td></tr><tr><td><strong>P0</strong></td><td>Access Modifiers (cross-pkg <code>protected</code>) &amp; Keywords (<code>static</code>/<code>final</code>/<code>volatile</code>)</td><td>Must know cold</td></tr><tr><td><strong>P1</strong></td><td>Association, Aggregation, Composition &amp; Composition over Inheritance</td><td>Very High (LLD bridge)</td></tr><tr><td><strong>P1</strong></td><td>SOLID Principles, Coupling &amp; Cohesion</td><td>Very High (LLD bridge)</td></tr><tr><td><strong>P1</strong></td><td>Object Class, <code>equals()</code>/<code>hashCode()</code>, HashMap Treeification &amp; Deep Copy</td><td>Very High</td></tr><tr><td><strong>P1</strong></td><td>Stack/Heap/Metaspace, GC Roots/G1/ZGC &amp; Defensive Immutability</td><td>Very High</td></tr><tr><td><strong>P1</strong></td><td>Core Design Patterns (Singleton, Factory, Builder, Strategy, Observer, Decorator)</td><td>Very High</td></tr><tr><td><strong>P2</strong></td><td>Exceptions, Generics Type Erasure / PECS, Collections Internals &amp; <code>record</code>/<code>sealed</code></td><td>Medium–High Differentiator</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Day</th><th>Focused Topics &amp; Daily Coding Drill</th></tr></thead><tbody><tr><td><strong>Day 1 (P0)</strong></td><td>Paradigms, Classes, Objects, ClassLoader, Pass-by-Value &amp; Constructors (+ trace Initialization Order)</td></tr><tr><td><strong>Day 2 (P0)</strong></td><td>Encapsulation, Abstraction &amp; Inheritance (+ write BankAccount &amp; Diamond interface code)</td></tr><tr><td><strong>Day 3 (P0)</strong></td><td>Polymorphism, Overloading vs Overriding, Vtable Dispatch &amp; Abstract Class vs Interface</td></tr><tr><td><strong>Day 4 (P0–P1)</strong></td><td>Access Modifiers, <code>static</code>/<code>final</code>/<code>volatile</code>, <code>Object</code> class &amp; <code>equals/hashCode</code></td></tr><tr><td><strong>Day 5 (P1)</strong></td><td>Association, Aggregation, Composition, JVM Memory/GC &amp; Defensive Immutability (+ Deep Copy Constructor)</td></tr><tr><td><strong>Day 6 (P1)</strong></td><td>Coupling, Cohesion &amp; Refactoring all 5 SOLID violations into clean Java</td></tr><tr><td><strong>Day 7 (P1–P2)</strong></td><td>Core Design Patterns, Generics/Collections/<code>record</code> + Implement 3 Practical OOP Problems (Composite FS, Elevator State, Payment Gateway)</td></tr></tbody></table></div>
+<blockquote class="callout-tip"><span class="callout-label">6-Step Preparation Protocol &amp; Product-Company Expectations</span><p>For every topic, practice: <strong>(1) Definition &rarr; (2) Why we need it &rarr; (3) How it works internally (JVM/C++) &rarr; (4) Clean Java code &rarr; (5) Real-world example &rarr; (6) Verbal interview explanation</strong>. Remember: <strong>OOP</strong> teaches you how to structure code cleanly with objects and classes, while <strong>LLD</strong> teaches you how to compose those concepts into extensible multi-module systems (Parking Lot, Library, Payment Gateway).</p></blockquote>
+      </article>
+      <nav class="pager-nav">
+        <a class="pager-card prev" href="./08-exceptions-generics-collections-serialization.html"><span class="pager-label">&larr; Previous</span><span class="pager-title">8. Exceptions, Generics &amp; Collections</span></a>
+        <div></div>
+      </nav>
+    </main>
+    <aside class="toc-rail">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-list">
+        <li class="toc-h2"><a href="#oop-15-practical-coding-problems">15 Practical OOP Java Coding Problems &amp; Showcase Implementations</a></li>
+<li class="toc-h2"><a href="#oop-top-30-interview-questions">Top 30 OOP Interview Questions &amp; Model Answers</a></li>
+<li class="toc-h2"><a href="#oop-priority-and-7day-plan">SDE Priority Matrix, 7-Day OOP Study Plan &amp; 6-Step Mastery Protocol</a></li>
+      </ul>
+    </aside>
+  </div>
+  <script src="../assets/search-index.js"></script>
+  <script src="../assets/data/mcqs-oop.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

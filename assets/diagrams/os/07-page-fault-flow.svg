@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 340" width="100%" style="max-width:860px;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="860" height="340" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="430" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Page Fault Handling (8 Steps) &amp; Thrashing Collapse Curve</text>
+  <!-- Left: Page Fault Flow -->
+  <rect x="24" y="48" width="440" height="270" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="244" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Demand Paging: What Happens on Valid = 0?</text>
+  <g font-size="10.5" font-weight="600">
+    <rect x="42" y="88" width="180" height="36" rx="6" fill="#e0e7ff" stroke="#4f46e5"/><text x="132" y="110" text-anchor="middle" fill="#3730a3">1. MMU sees Valid=0 → Trap</text>
+    <rect x="255" y="88" width="192" height="36" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="351" y="110" text-anchor="middle" fill="#92400e">2. Kernel checks VMA (Else SIGSEGV!)</text>
+    <rect x="42" y="142" width="180" height="36" rx="6" fill="#ccfbf1" stroke="#0d9488"/><text x="132" y="164" text-anchor="middle" fill="#115e59">3. Pick free/victim frame (Dirty?)</text>
+    <rect x="255" y="142" width="192" height="36" rx="6" fill="#e0e7ff" stroke="#4f46e5"/><text x="351" y="164" text-anchor="middle" fill="#3730a3">4. DMA Read Disk → RAM Frame</text>
+    <rect x="42" y="196" width="180" height="36" rx="6" fill="#f1f5f9" stroke="#64748b"/><text x="132" y="218" text-anchor="middle" fill="#334155">5. Process Blocks; CPU switches</text>
+    <rect x="255" y="196" width="192" height="36" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="351" y="218" text-anchor="middle" fill="#166534">6. IRQ Done → Set PTE Valid=1</text>
+    <rect x="96" y="254" width="295" height="42" rx="8" fill="#0f172a"/><text x="243" y="279" text-anchor="middle" fill="#f8fafc">7-8. Ready Queue → Restart Faulting Instruction!</text>
+  </g>
+  <line x1="222" y1="106" x2="251" y2="106" stroke="#4f46e5" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="351" y1="124" x2="155" y2="140" stroke="#4f46e5" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="222" y1="160" x2="251" y2="160" stroke="#0d9488" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+  <line x1="351" y1="178" x2="155" y2="194" stroke="#4f46e5" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="222" y1="214" x2="251" y2="214" stroke="#0d9488" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+  <line x1="351" y1="232" x2="280" y2="251" stroke="#4f46e5" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- Right: Thrashing Curve -->
+  <rect x="484" y="48" width="352" height="270" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="660" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">CPU Utilization vs. Multiprogramming</text>
+  <line x1="530" y1="265" x2="810" y2="265" stroke="#334155" stroke-width="2" marker-end="url(#arr-slate)"/>
+  <line x1="530" y1="265" x2="530" y2="92" stroke="#334155" stroke-width="2" marker-end="url(#arr-slate)"/>
+  <text x="670" y="286" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Degree of Multiprogramming →</text>
+  <text x="512" y="180" text-anchor="middle" font-size="11" font-weight="600" fill="#334155" transform="rotate(-90 512 180)">CPU Utilization</text>
+  <!-- Curve rising then collapsing -->
+  <path d="M 535 256 Q 630 110 685 112 Q 715 112 735 252" fill="none" stroke="#4f46e5" stroke-width="3.5"/>
+  <!-- Thrashing Danger Zone -->
+  <rect x="690" y="102" width="110" height="156" fill="#dc2626" fill-opacity="0.1" stroke="#dc2626" stroke-dasharray="4,3"/>
+  <text x="745" y="124" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626">THRASHING!</text>
+  <text x="745" y="142" text-anchor="middle" font-size="9.5" fill="#991b1b">Sum WSS &gt; RAM</text>
+  <text x="745" y="158" text-anchor="middle" font-size="9.5" fill="#991b1b">Continuous swap</text>
+  <text x="615" y="128" font-size="10.5" font-weight="700" fill="#16a34a">Optimal Peak</text>
+
+</svg>

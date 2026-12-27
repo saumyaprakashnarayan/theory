@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 12: Database Design Principles &amp; 10 Real-World Schemas | Database Management Systems | SDE Mastery Book</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-root-prefix="../" data-subject="dbms">
+  <div id="read-progress"></div>
+<header class="topbar">
+  <div class="topbar-left">
+    <button id='menu-toggle' class='icon-btn menu-toggle' type='button'>☰ Menu</button>
+    <a class="brand" href="../index.html">
+      <span class="brand-badge">CS</span>
+      <span>SDE Mastery Book</span>
+    </a>
+    <nav class="topbar-nav">
+      <a class="nav-pill " href="../index.html">All 7 Subjects</a>
+      <a class="nav-pill " href="../dbms/index.html">DBMS Index</a>
+      <a class="nav-pill " href="../practice.html?subject=dbms">Practice Bank</a>
+      <a class="nav-pill hide-mobile " href="../diagrams.html?subject=dbms">Visual Diagrams</a>
+      <a class="nav-pill hide-mobile " href="../revision.html">Revision Hub</a>
+    </nav>
+  </div>
+  <div class="topbar-controls">
+    <button id="search-open-btn" class="icon-btn" type="button" title="Quick Search Across All 7 Subjects (Ctrl+K or /)">Search (/)</button>
+    <button id="font-dec" class="icon-btn" type="button" title="Decrease font size">A-</button>
+    <button id="font-inc" class="icon-btn" type="button" title="Increase font size">A+</button>
+    <button id="theme-toggle" class="icon-btn" type="button" title="Switch color mode">☀ Light</button>
+    <button id="focus-toggle" class="icon-btn" type="button" title="Toggle focus reading mode (F)">Focus (F)</button>
+  </div>
+</header>
+<div id="search-modal-backdrop" class="search-modal-backdrop">
+  <div class="search-modal">
+    <div class="search-modal-head">
+      <span>🔎</span>
+      <input id="search-modal-input" class="search-modal-input" type="text" placeholder="Search any topic across OS, CN, DBMS, OOP, LLD, HLD, DSA... (Esc to close)">
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</div>
+  <div class="study-shell">
+    <aside id="sidebar" class="sidebar">
+  <div class="sidebar-section-title">Switch Subject</div>
+  <div class="subject-switcher-pills"><a class="subj-chip " href="../os/index.html" title="Operating Systems">OS</a><a class="subj-chip " href="../cn/index.html" title="Computer Networks">CN</a><a class="subj-chip active" href="../dbms/index.html" title="Database Management Systems">DBMS</a><a class="subj-chip " href="../oop/index.html" title="Object-Oriented Programming">OOP</a><a class="subj-chip " href="../lld/index.html" title="Low-Level Design">LLD</a><a class="subj-chip " href="../hld/index.html" title="High-Level System Design">HLD</a><a class="subj-chip " href="../dsa/index.html" title="Data Structures &amp; Algorithms">DSA</a></div>
+  <div class="sidebar-section-title">DBMS Navigation</div>
+  <a class="sidebar-link" href="../index.html"><span>📚 All 7 Subjects Home</span></a>
+  <a class="sidebar-link" href="./index.html"><span>📖 DBMS Subject &amp; Topic Index</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=dbms#mcqs-section"><span>📝 DBMS MCQs</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=dbms#interview-section"><span>💬 DBMS Interview Qs</span></a>
+  <a class="sidebar-link" href="../diagrams.html?subject=dbms"><span>🎨 DBMS Visual Diagrams</span></a>
+  <div class="sidebar-section-title">Chapters (1–12)</div>
+  <a class="sidebar-link " href="./01-dbms-fundamentals-and-er.html"><span>1. Fundamentals &amp; ER Model</span><span class="done-dot" data-phase-dot="dbms:1"></span></a><a class="sidebar-link " href="./02-relational-model-and-keys.html"><span>2. Relational Model &amp; Keys</span><span class="done-dot" data-phase-dot="dbms:2"></span></a><a class="sidebar-link " href="./03-sql-fundamentals-joins-subqueries.html"><span>3. SQL Clauses, Joins &amp; Subqueries</span><span class="done-dot" data-phase-dot="dbms:3"></span></a><a class="sidebar-link " href="./04-sql-window-functions-and-problems.html"><span>4. Window Functions &amp; 20 SQL Qs</span><span class="done-dot" data-phase-dot="dbms:4"></span></a><a class="sidebar-link " href="./05-functional-dependencies-normalization.html"><span>5. FDs &amp; Normalization</span><span class="done-dot" data-phase-dot="dbms:5"></span></a><a class="sidebar-link " href="./06-transactions-acid-concurrency.html"><span>6. ACID, Isolation &amp; MVCC</span><span class="done-dot" data-phase-dot="dbms:6"></span></a><a class="sidebar-link " href="./07-indexing-b-trees-hashing.html"><span>7. Indexing, B+ Trees &amp; Hashing</span><span class="done-dot" data-phase-dot="dbms:7"></span></a><a class="sidebar-link " href="./08-storage-query-optimization-recovery.html"><span>8. Storage, Optimizer &amp; WAL</span><span class="done-dot" data-phase-dot="dbms:8"></span></a><a class="sidebar-link active" href="./09-database-design-case-studies.html"><span>9. 10 DB Schema Case Studies</span><span class="done-dot" data-phase-dot="dbms:9"></span></a><a class="sidebar-link " href="./10-nosql-cap-distributed-db.html"><span>10. NoSQL, CAP &amp; Sharding</span><span class="done-dot" data-phase-dot="dbms:10"></span></a><a class="sidebar-link " href="./11-views-triggers-backend-db.html"><span>11. Views, Triggers &amp; Backend DB</span><span class="done-dot" data-phase-dot="dbms:11"></span></a><a class="sidebar-link " href="./12-dbms-comparisons-and-roadmap.html"><span>12. 33 Comparisons &amp; Study Plan</span><span class="done-dot" data-phase-dot="dbms:12"></span></a>
+</aside>
+    <main class="doc-main">
+      <div class="doc-header-bar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <a class="nav-pill" href="./index.html">&larr; DBMS Index</a>
+          <span class="badge badge-high">Priority: High</span>
+          <a class="nav-pill" href="../practice.html?subject=dbms&amp;phase=dbms:9#mcqs-section">Practice Ch.9 Qs &rarr;</a>
+        </div>
+        <button type="button" class="phase-complete-btn" data-toggle-phase="dbms:9">○ Mark Completed</button>
+      </div>
+      <article class="doc-content">
+        <h1 id="chapter-12-database-design-principles-10-real-world-schemas">Chapter 12: Database Design Principles &amp; 10 Real-World Schemas</h1>
+<p><strong>Priority:</strong> High &nbsp;&bull;&nbsp; <strong>Core Goal:</strong> Confidently design normalized, high-performance relational schemas, constraints, and indexes for any product domain in an interview.</p>
+<hr>
+
+<h2 id="dbms-20-database-design-and-10-schemas" class="topic-banner">20. Practical Schema Design Methodology &amp; All 10 System Schemas<a class="heading-anchor" href="#dbms-20-database-design-and-10-schemas" aria-label="Link to section">#</a></h2>
+<div class="topic-prereq-bar"><p><strong>Why It Matters:</strong> Interviews routinely ask 'Design the database schema for BookMyShow / Instagram / Banking / E-Commerce.' Strong candidates don't just list table names—they specify exact PK/FK types, financial precision, double-booking unique constraints, soft-delete traps, and hot-path indexes.<br><strong>How It Works:</strong> Progress systematically from Conceptual entities &rarr; Logical normalized tables &rarr; Physical types, indexes, and concurrency guards.<br><strong>When Applied:</strong> Machine coding rounds, HLD/LLD data-model steps, and backend architecture reviews.</p><div class="topic-prereq-list"><span class="prereq-pill">Prereq: Ch 1: ER Mapping</span><span class="prereq-pill">Prereq: Ch 5: Normalization</span><span class="prereq-pill">Prereq: Ch 8: Composite &amp; Partial Indexes</span></div></div>
+<h3 id="three-phase-design-and-patterns">Conceptual, Logical &amp; Physical Design Rules + Anti-Pattern Traps<a class="heading-anchor" href="#three-phase-design-and-patterns" aria-label="Link to section">#</a></h3>
+<ol class="step-list">
+<li><strong>Conceptual Design:</strong> Identify core domain Entities, Cardinalities (1:1, 1:N, M:N), Weak Entities, and Ownership rules before touching SQL syntax.</li>
+<li><strong>Logical Design:</strong> Normalize cleanly to 3NF/BCNF, introduce M:N Junction/Associative tables, enforce Foreign Keys and <code>CHECK</code> invariants, and verify zero update anomalies.</li>
+<li><strong>Physical Design:</strong> Pick exact column types, composite/partial indexes aligned to query patterns, range partitions for time-series tables, and intentional denormalization only on measured bottlenecks.</li>
+</ol>
+
+<ul class="def-list">
+<li><strong>Data Type Rules:</strong> Store money strictly as <strong><code>BIGINT</code> minor units (cents/paise)</strong> or <strong><code>DECIMAL(12,2)</code></strong>—NEVER <code>FLOAT</code>/<code>DOUBLE</code> (binary rounding corrupts ledgers!). Store timestamps in UTC via <strong><code>TIMESTAMPTZ</code></strong>. Prefer <strong><code>BIGSERIAL</code> / <code>UUIDv7</code></strong> PKs.</li>
+<li><strong>Modeling Hierarchies &amp; Trees (Categories, Comments):</strong>
+  <ul>
+  <li><em>Adjacency List</em> (<code>parent_id FK</code>): Simplest writes; requires <code>WITH RECURSIVE</code> to fetch subtrees.</li>
+  <li><em>Materialized Path</em> (<code>path = '/1/5/12/'</code>): Fast subtree prefix <code>LIKE '/1/5/%'</code>; harder subtree moves.</li>
+  <li><em>Closure Table</em> (<code>Ancestors(ancestor_id, descendant_id, depth)</code>): Ultra-fast <code>O(1)</code> subtree reads &amp; safe moves at <code>O(depth)</code> write cost!</li>
+  </ul>
+</li>
+<li><strong>Handling NULLs &amp; Polymorphism:</strong> Never dump 40 sparse subtype columns into one bloated table or rely on brittle EAV (<code>entity_id, key, val</code>) tables when typed columns or JSONB/CTI fit cleanly.</li>
+<li><strong>Soft Delete (<code>deleted_at</code>) Trap:</strong> If a table has <code>UNIQUE(email)</code> AND Soft Delete, a deleted user blocks re-registering with that same email! Fix using a <strong>Partial Unique Index</strong>: <code>CREATE UNIQUE INDEX uq_active_email ON Users(email) WHERE deleted_at IS NULL;</code>!</li>
+</ul>
+
+<h3 id="all-10-database-design-problems">Complete Blueprints for All 10 Classic Database Design Questions<a class="heading-anchor" href="#all-10-database-design-problems" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>System</th><th>Core Normalized Tables, Keys &amp; Critical Constraints</th><th>Key Indexes &amp; Concurrency / Design Highlight</th></tr></thead><tbody><tr><td><strong>1</strong></td><td><strong>Library Management</strong></td><td><code>Books(isbn PK, title, pub_year)</code>, <code>Authors</code>, <code>BookAuthors(isbn, author_id PK)</code>, <code>BookCopies(copy_id PK, isbn FK, rack, status)</code>, <code>Members(id PK)</code>, <code>Loans(id PK, copy_id FK, member_id FK, due_at, returned_at)</code>, <code>Fines</code>.</td><td>Partial unique index <code>ON Loans(copy_id) WHERE returned_at IS NULL</code> prevents lending the same physical copy twice! Separates title catalog from physical copies.</td></tr><tr><td><strong>2</strong></td><td><strong>Student Management</strong></td><td><code>Departments(id PK)</code>, <code>Instructors(id PK, dept_id FK)</code>, <code>Students(id PK, dept_id FK)</code>, <code>Courses(id PK, dept_id FK, credits CHECK &gt; 0)</code>, <code>CourseOfferings(id PK, course_id FK, term)</code>, <code>Enrollments(student_id, offering_id PK, grade)</code>.</td><td>Composite PK <code>(student_id, offering_id)</code> blocks duplicate enrollment; index <code>Enrollments(offering_id)</code> supports class-roster lookups.</td></tr><tr><td><strong>3</strong></td><td><strong>E-Commerce Platform</strong></td><td><code>Users(id PK)</code>, <code>Products(id PK, stock_qty CHECK &gt;= 0, price_cents)</code>, <code>Orders(id PK, user_id FK, status, total_cents, idempotency_key UNIQUE)</code>, <code>OrderItems(order_id, product_id PK, unit_price_snapshot, qty)</code>, <code>Payments</code>.</td><td><strong>Snapshot <code>unit_price_snapshot</code></strong> preserves historical receipts when catalog prices change! Atomic <code>stock_qty &gt;= :qty</code> update stops overselling.</td></tr><tr><td><strong>4</strong></td><td><strong>Banking System</strong></td><td><code>Customers</code>, <code>Accounts(id PK, cust_id FK, currency, balance_cents CHECK &gt;= 0)</code>, <code>Transfers(id PK, idempotency_key UNIQUE, status)</code>, <code>LedgerEntries(id PK, tx_id, account_id FK, delta_cents, balance_after, created_at)</code>.</td><td><strong>Immutable double-entry ledger</strong> (sum of debits + credits = 0 per <code>tx_id</code>). Canonical lock ordering (<code>ORDER BY id ASC FOR UPDATE</code>) stops transfer deadlocks!</td></tr><tr><td><strong>5</strong></td><td><strong>Food Delivery App</strong></td><td><code>Users</code>, <code>Addresses(id, user_id, lat, lng)</code>, <code>Restaurants(id, lat, lng, is_open)</code>, <code>MenuItems(id, rest_id FK, price_cents)</code>, <code>Drivers(id, lat, lng, is_available)</code>, <code>Orders(id, user_id, rest_id, driver_id, status)</code>, <code>OrderItems</code>.</td><td>Geospatial index (PostGIS GIST / Geohash) on <code>Restaurants</code> &amp; <code>Drivers</code>; composite index <code>Orders(user_id, created_at DESC)</code> for order history.</td></tr><tr><td><strong>6</strong></td><td><strong>Instagram-Like Social App</strong></td><td><code>Users(id PK, handle UNIQUE)</code>, <code>Posts(id PK, user_id FK, media_url, caption, like_count, created_at)</code>, <code>Follows(follower_id, followee_id PK)</code>, <code>Likes(user_id, post_id PK)</code>, <code>Comments(id PK, post_id FK, parent_id FK)</code>.</td><td>Composite PK <code>Follows(follower_id, followee_id)</code> + reverse index <code>(followee_id)</code>! Index <code>Posts(user_id, created_at DESC)</code>; denormalized <code>like_count</code> for fast feeds.</td></tr><tr><td><strong>7</strong></td><td><strong>Hospital Management</strong></td><td><code>Departments</code>, <code>Patients</code>, <code>Doctors(id, dept_id)</code>, <code>DoctorSchedules(doc_id, weekday, start_t, end_t)</code>, <code>Appointments(id PK, doc_id, patient_id, slot_start, status)</code>, <code>Prescriptions</code>, <code>Bills</code>.</td><td>Partial unique index <code>ON Appointments(doc_id, slot_start) WHERE status IN ('BOOKED','COMPLETED')</code> prevents double-booking a doctor at the exact same slot!</td></tr><tr><td><strong>8</strong></td><td><strong>Ticket Booking (BookMyShow)</strong></td><td><code>Movies</code>, <code>Theaters</code>, <code>Screens</code>, <code>Seats(id, screen_id, row_lbl, seat_no)</code>, <code>Shows(id, movie_id, screen_id, start_ts)</code>, <code>ShowSeats(show_id, seat_id PK, status, lock_expires_at, booking_id FK, version)</code>, <code>Bookings</code>.</td><td>Composite PK <code>ShowSeats(show_id, seat_id)</code> + partial index <code>(show_id) WHERE status='AVAILABLE'</code> + optimistic <code>version</code> / pessimistic lock during checkout!</td></tr><tr><td><strong>9</strong></td><td><strong>Employee &amp; Payroll</strong></td><td><code>Departments(id, head_id FK)</code>, <code>Employees(id PK, dept_id FK, manager_id FK, hire_date)</code>, <code>SalaryHistory(emp_id, effective_from PK, base_cents)</code>, <code>Attendance(emp_id, work_date PK, status)</code>, <code>Payslips(id, emp_id, pay_month)</code>.</td><td>Separate <code>SalaryHistory</code> &amp; <code>Payslips</code> preserves historical salary revisions without mutating past paychecks. Index <code>(dept_id, manager_id)</code>.</td></tr><tr><td><strong>10</strong></td><td><strong>Online Learning (LMS)</strong></td><td><code>Users</code>, <code>Courses(id, instructor_id FK)</code>, <code>Modules(id, course_id FK, seq_order)</code>, <code>Lessons(id, module_id FK, video_url, seq_order)</code>, <code>Enrollments(user_id, course_id PK)</code>, <code>LessonProgress(user_id, lesson_id PK, completed_at)</code>.</td><td>Composite PK <code>(user_id, lesson_id)</code> ensures idempotent lesson completion toggles; unique <code>(course_id, seq_order)</code> orders syllabus cleanly.</td></tr></tbody></table></div><div class="worked-card"><h4 id="production-ddl-showcase-banking-double-entry-ledger-bookmyshow-seat-locking">Production DDL Showcase: Banking Double-Entry Ledger &amp; BookMyShow Seat Locking<a class="heading-anchor" href="#production-ddl-showcase-banking-double-entry-ledger-bookmyshow-seat-locking" aria-label="Link to section">#</a></h4><div class="code-wrap"><div class="code-toolbar"><span>SQL</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-cmt">-- 4. Banking Double-Entry Immutable Ledger + Non-Negative Balance Guard</span>
+<span class="tok-kw">CREATE</span> <span class="tok-kw">TABLE</span> Accounts (
+  id            BIGSERIAL <span class="tok-kw">PRIMARY</span> <span class="tok-kw">KEY</span>,
+  customer_id   <span class="tok-type">BIGINT</span> <span class="tok-kw">NOT</span> <span class="tok-kw">NULL</span>,
+  currency      CHAR(<span class="tok-num">3</span>) <span class="tok-kw">NOT</span> <span class="tok-kw">NULL</span> <span class="tok-kw">DEFAULT</span> <span class="tok-str">&#x27;USD&#x27;</span>,
+  balance_cents <span class="tok-type">BIGINT</span> <span class="tok-kw">NOT</span> <span class="tok-kw">NULL</span> <span class="tok-kw">DEFAULT</span> <span class="tok-num">0</span> <span class="tok-kw">CHECK</span> (balance_cents &gt;= <span class="tok-num">0</span>)
+);
+
+<span class="tok-kw">CREATE</span> <span class="tok-kw">TABLE</span> LedgerEntries (
+  id            BIGSERIAL <span class="tok-kw">PRIMARY</span> <span class="tok-kw">KEY</span>,
+  tx_id         UUID <span class="tok-kw">NOT</span> <span class="tok-kw">NULL</span>,
+  account_id    <span class="tok-type">BIGINT</span> <span class="tok-kw">NOT</span> <span class="tok-kw">NULL</span> <span class="tok-kw">REFERENCES</span> Accounts(id),
+  delta_cents   <span class="tok-type">BIGINT</span> <span class="tok-kw">NOT</span> <span class="tok-kw">NULL</span> <span class="tok-kw">CHECK</span> (delta_cents &lt;&gt; <span class="tok-num">0</span>), <span class="tok-cmt">-- +Credit / -Debit</span>
+  balance_after <span class="tok-type">BIGINT</span> <span class="tok-kw">NOT</span> <span class="tok-kw">NULL</span>,
+  created_at    TIMESTAMPTZ <span class="tok-kw">NOT</span> <span class="tok-kw">NULL</span> <span class="tok-kw">DEFAULT</span> now()
+);
+<span class="tok-kw">CREATE</span> <span class="tok-kw">INDEX</span> idx_ledger_acct_time <span class="tok-kw">ON</span> LedgerEntries(account_id, created_at <span class="tok-kw">DESC</span>);
+
+<span class="tok-cmt">-- 8. Ticket Booking ShowSeats with Optimistic Version + Partial Available Index</span>
+<span class="tok-kw">CREATE</span> <span class="tok-kw">TABLE</span> ShowSeats (
+  show_id         <span class="tok-type">BIGINT</span> <span class="tok-kw">NOT</span> <span class="tok-kw">NULL</span> <span class="tok-kw">REFERENCES</span> Shows(id),
+  seat_id         <span class="tok-type">BIGINT</span> <span class="tok-kw">NOT</span> <span class="tok-kw">NULL</span> <span class="tok-kw">REFERENCES</span> Seats(id),
+  status          <span class="tok-type">VARCHAR</span>(<span class="tok-num">16</span>) <span class="tok-kw">NOT</span> <span class="tok-kw">NULL</span> <span class="tok-kw">CHECK</span> (status <span class="tok-kw">IN</span> (<span class="tok-str">&#x27;AVAILABLE&#x27;</span>,<span class="tok-str">&#x27;HELD&#x27;</span>,<span class="tok-str">&#x27;BOOKED&#x27;</span>)),
+  booking_id      <span class="tok-type">BIGINT</span> <span class="tok-kw">REFERENCES</span> Bookings(id),
+  lock_expires_at TIMESTAMPTZ,
+  version         <span class="tok-type">INT</span> <span class="tok-kw">NOT</span> <span class="tok-kw">NULL</span> <span class="tok-kw">DEFAULT</span> <span class="tok-num">0</span>,
+  <span class="tok-kw">PRIMARY</span> <span class="tok-kw">KEY</span> (show_id, seat_id)
+);
+<span class="tok-kw">CREATE</span> <span class="tok-kw">INDEX</span> idx_show_seats_avail <span class="tok-kw">ON</span> ShowSeats(show_id) <span class="tok-kw">WHERE</span> status = <span class="tok-str">&#x27;AVAILABLE&#x27;</span>;</code></pre></div></div><div class="pros-cons-grid"><div class="pros-box"><h4 id="soft-delete-benefits">✓ Soft Delete Benefits<a class="heading-anchor" href="#soft-delete-benefits" aria-label="Link to section">#</a></h4><ul><li><strong>Soft Delete (<code>deleted_at</code>):</strong> Instant undo, preserves audit trails &amp; historical FK integrity on Invoices/Orders.</li><li><strong>Surrogate + Partial Unique Indexes:</strong> Lets active records enforce uniqueness while keeping deleted history intact.</li></ul></div><div class="cons-box"><h4 id="soft-delete-traps">✗ Soft Delete Traps<a class="heading-anchor" href="#soft-delete-traps" aria-label="Link to section">#</a></h4><ul><li><strong>Soft Delete Traps:</strong> Every single query must remember <code>WHERE deleted_at IS NULL</code>; standard <code>UNIQUE(email)</code> breaks unless converted to a partial unique index; bloated dead rows slow scans over years unless archived!</li></ul></div></div><h3 id="topic-interview-questions-deep-dive-answers">Topic Interview Questions &amp; Deep-Dive Answers<a class="heading-anchor" href="#topic-interview-questions-deep-dive-answers" aria-label="Link to section">#</a></h3><details class="qa-card"><summary id="qa-dbms20-1"><span><span class="qa-tag qa-tag-scenario">Scenario</span>In a Ticket Booking system (BookMyShow), two users click seat <code>G12</code> at the exact same millisecond. How does your schema guarantee zero double-booking?</span></summary><div class="qa-card-body"><p>In <code>ShowSeats(show_id, seat_id PK, status, lock_expires_at, version)</code>, wrap checkout in a transaction running:<br><code>UPDATE ShowSeats SET status = 'HELD', lock_expires_at = now() + interval '10 min', version = version + 1 WHERE show_id = $1 AND seat_id = $2 AND (status = 'AVAILABLE' OR (status = 'HELD' AND lock_expires_at &lt; now())) RETURNING *;</code><br>PostgreSQL takes an exclusive row lock atomically on that <code>(show_id, seat_id)</code> row—strictly ONE caller gets 1 row updated; the loser gets 0 rows and sees 'Seat already taken'!</p></div></details><details class="qa-card"><summary id="qa-dbms20-2"><span><span class="qa-tag qa-tag-company">Company</span>In an E-Commerce schema, why is <code>OrderItems.unit_price_cents</code> stored separately even though <code>Products.price_cents</code> already exists—doesn't that violate 3NF?</span></summary><div class="qa-card-body"><p>No—it is NOT a 3NF violation! Because <code>unit_price_at_purchase</code> is functionally determined by <code>order_id</code> (the price at the exact historical checkout timestamp), NOT by current <code>product_id</code>! If you omitted it and joined <code>Products.price_cents</code>, raising a laptop's price next month would rewrite every past customer invoice!</p></div></details><details class="qa-card"><summary id="qa-dbms20-3"><span><span class="qa-tag qa-tag-trap">Trap</span>Why should a Banking database NEVER store balances using <code>DOUBLE</code> / <code>FLOAT</code>, and why keep an append-only <code>LedgerEntries</code> table alongside <code>Accounts.balance_cents</code>?</span></summary><div class="qa-card-body"><p>IEEE-754 binary floats cannot represent base-10 decimals like <code>0.10 + 0.20 = 0.30000000000000004</code>, creating reconciliation drift—always use <code>BIGINT</code> minor units (cents/paise) or exact <code>DECIMAL(18,4)</code>. Keeping an immutable <code>LedgerEntries</code> table gives a cryptographic/auditable double-entry trail where every transfer creates <code>-amount</code> + <code>+amount</code> summing to 0, while <code>Accounts.balance_cents</code> caches fast O(1) current-balance reads!</p></div></details><details class="qa-card"><summary id="qa-dbms20-4"><span><span class="qa-tag qa-tag-trap">Follow-up</span>You implemented Soft Delete (<code>deleted_at</code>) on <code>Users(email UNIQUE)</code>, and now deleted users cannot sign up again with their old email. Fix it cleanly.</span></summary><div class="qa-card-body"><p>Drop the unconditional <code>UNIQUE(email)</code> constraint and replace it with a <strong>Partial Unique Index</strong>: <code>CREATE UNIQUE INDEX uq_users_active_email ON Users(LOWER(email)) WHERE deleted_at IS NULL;</code>. Multiple historical soft-deleted accounts can keep their old records cleanly, while at most ONE active account can own that email!</p></div></details><div class="quick-revision-box"><h4 id="quick-revision-notes-key-takeaways">📝 Quick Revision Notes &amp; Key Takeaways<a class="heading-anchor" href="#quick-revision-notes-key-takeaways" aria-label="Link to section">#</a></h4><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem">Fast Memory Checklist:</p><ul style="margin:0 0 12px"><li>Design steps: Conceptual (ER) &rarr; Logical (3NF/BCNF, M:N Junctions) &rarr; Physical (BIGINT cents, TIMESTAMPTZ, Partial/Composite Indexes).</li><li>Capture historical prices/snapshots (<code>OrderItems.unit_price_snapshot</code>)—it is historical truth, not redundant denormalization!</li><li>Model trees via Adjacency List (<code>WITH RECURSIVE</code>), Materialized Path, or Closure Table.</li><li>Always pair Soft Delete (<code>deleted_at</code>) with Partial Unique Indexes (<code>WHERE deleted_at IS NULL</code>).</li></ul><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem;color:var(--success)">Critical Interview Takeaways:</p><ul style="margin:0"><li>Never use FLOAT/DOUBLE for currency; use BIGINT cents or DECIMAL.</li><li>Use Partial Unique Indexes (<code>WHERE status = 'BOOKED'</code>) to enforce scheduling/booking invariants inside the DB itself!</li></ul></div>
+<section class="topic-mcq-section" id="mcqs-topic-dbms-20" data-mcq-topic="dbms-20" data-mcq-title="20. Practical Database Schema Design"></section>
+
+      </article>
+      <nav class="pager-nav">
+        <a class="pager-card prev" href="./08-storage-query-optimization-recovery.html"><span class="pager-label">&larr; Previous</span><span class="pager-title">8. Storage, Optimizer &amp; WAL</span></a>
+        <a class="pager-card next" href="./10-nosql-cap-distributed-db.html"><span class="pager-label">Next &rarr;</span><span class="pager-title">10. NoSQL, CAP &amp; Sharding</span></a>
+      </nav>
+    </main>
+    <aside class="toc-rail">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-list">
+        <li class="toc-h2"><a href="#dbms-20-database-design-and-10-schemas">20. Practical Schema Design Methodology &amp; All 10 System Schemas</a></li>
+<li class="toc-h3"><a href="#three-phase-design-and-patterns">Conceptual, Logical &amp; Physical Design Rules + Anti-Pattern Traps</a></li>
+<li class="toc-h3"><a href="#all-10-database-design-problems">Complete Blueprints for All 10 Classic Database Design Questions</a></li>
+<li class="toc-h3"><a href="#topic-interview-questions-deep-dive-answers">Topic Interview Questions &amp; Deep-Dive Answers</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-dbms-20">📝 Practice MCQs (20)</a></li>
+      </ul>
+    </aside>
+  </div>
+  <script src="../assets/search-index.js"></script>
+  <script src="../assets/data/mcqs-dbms.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

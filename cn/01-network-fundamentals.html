@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit 1: Network Fundamentals, Topologies &amp; OSI/TCP-IP Models | Computer Networks | SDE Mastery Book</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-root-prefix="../" data-subject="cn">
+  <div id="read-progress"></div>
+<header class="topbar">
+  <div class="topbar-left">
+    <button id='menu-toggle' class='icon-btn menu-toggle' type='button'>☰ Menu</button>
+    <a class="brand" href="../index.html">
+      <span class="brand-badge">CS</span>
+      <span>SDE Mastery Book</span>
+    </a>
+    <nav class="topbar-nav">
+      <a class="nav-pill " href="../index.html">All 7 Subjects</a>
+      <a class="nav-pill " href="../cn/index.html">CN Index</a>
+      <a class="nav-pill " href="../practice.html?subject=cn">Practice Bank</a>
+      <a class="nav-pill hide-mobile " href="../diagrams.html?subject=cn">Visual Diagrams</a>
+      <a class="nav-pill hide-mobile " href="../revision.html">Revision Hub</a>
+    </nav>
+  </div>
+  <div class="topbar-controls">
+    <button id="search-open-btn" class="icon-btn" type="button" title="Quick Search Across All 7 Subjects (Ctrl+K or /)">Search (/)</button>
+    <button id="font-dec" class="icon-btn" type="button" title="Decrease font size">A-</button>
+    <button id="font-inc" class="icon-btn" type="button" title="Increase font size">A+</button>
+    <button id="theme-toggle" class="icon-btn" type="button" title="Switch color mode">☀ Light</button>
+    <button id="focus-toggle" class="icon-btn" type="button" title="Toggle focus reading mode (F)">Focus (F)</button>
+  </div>
+</header>
+<div id="search-modal-backdrop" class="search-modal-backdrop">
+  <div class="search-modal">
+    <div class="search-modal-head">
+      <span>🔎</span>
+      <input id="search-modal-input" class="search-modal-input" type="text" placeholder="Search any topic across OS, CN, DBMS, OOP, LLD, HLD, DSA... (Esc to close)">
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</div>
+  <div class="study-shell">
+    <aside id="sidebar" class="sidebar">
+  <div class="sidebar-section-title">Switch Subject</div>
+  <div class="subject-switcher-pills"><a class="subj-chip " href="../os/index.html" title="Operating Systems">OS</a><a class="subj-chip active" href="../cn/index.html" title="Computer Networks">CN</a><a class="subj-chip " href="../dbms/index.html" title="Database Management Systems">DBMS</a><a class="subj-chip " href="../oop/index.html" title="Object-Oriented Programming">OOP</a><a class="subj-chip " href="../lld/index.html" title="Low-Level Design">LLD</a><a class="subj-chip " href="../hld/index.html" title="High-Level System Design">HLD</a><a class="subj-chip " href="../dsa/index.html" title="Data Structures &amp; Algorithms">DSA</a></div>
+  <div class="sidebar-section-title">CN Navigation</div>
+  <a class="sidebar-link" href="../index.html"><span>📚 All 7 Subjects Home</span></a>
+  <a class="sidebar-link" href="./index.html"><span>📖 CN Subject &amp; Topic Index</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=cn#mcqs-section"><span>📝 CN MCQs</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=cn#interview-section"><span>💬 CN Interview Qs</span></a>
+  <a class="sidebar-link" href="../diagrams.html?subject=cn"><span>🎨 CN Visual Diagrams</span></a>
+  <div class="sidebar-section-title">Chapters (1–10)</div>
+  <a class="sidebar-link active" href="./01-network-fundamentals.html"><span>1. Fundamentals &amp; OSI/TCP-IP</span><span class="done-dot" data-phase-dot="cn:1"></span></a><a class="sidebar-link " href="./02-physical-and-data-link.html"><span>2. Physical &amp; Data Link Layer</span><span class="done-dot" data-phase-dot="cn:2"></span></a><a class="sidebar-link " href="./03-network-layer-ip-subnetting.html"><span>3. IP Addressing &amp; Subnetting</span><span class="done-dot" data-phase-dot="cn:3"></span></a><a class="sidebar-link " href="./04-network-protocols-and-routing.html"><span>4. DHCP, NAT, ICMP &amp; Routing</span><span class="done-dot" data-phase-dot="cn:4"></span></a><a class="sidebar-link " href="./05-transport-layer-tcp-udp.html"><span>5. TCP, UDP &amp; Congestion Control</span><span class="done-dot" data-phase-dot="cn:5"></span></a><a class="sidebar-link " href="./06-application-layer-http-dns.html"><span>6. HTTP, HTTPS/TLS &amp; DNS</span><span class="done-dot" data-phase-dot="cn:6"></span></a><a class="sidebar-link " href="./07-network-security.html"><span>7. Network Security &amp; Attacks</span><span class="done-dot" data-phase-dot="cn:7"></span></a><a class="sidebar-link " href="./08-practical-web-networking.html"><span>8. Web, Sockets &amp; Distributed Net</span><span class="done-dot" data-phase-dot="cn:8"></span></a><a class="sidebar-link " href="./09-cn-troubleshooting-and-qa.html"><span>9. Troubleshooting &amp; 45 Q&amp;As</span><span class="done-dot" data-phase-dot="cn:9"></span></a><a class="sidebar-link " href="./10-cn-comparisons-and-roadmap.html"><span>10. Revision &amp; 10-Day Plan</span><span class="done-dot" data-phase-dot="cn:10"></span></a>
+</aside>
+    <main class="doc-main">
+      <div class="doc-header-bar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <a class="nav-pill" href="./index.html">&larr; CN Index</a>
+          <span class="badge badge-vhigh">Priority: Very High</span>
+          <a class="nav-pill" href="../practice.html?subject=cn&amp;phase=cn:1#mcqs-section">Practice Ch.1 Qs &rarr;</a>
+        </div>
+        <button type="button" class="phase-complete-btn" data-toggle-phase="cn:1">○ Mark Completed</button>
+      </div>
+      <article class="doc-content">
+        <h1 id="unit-1-network-fundamentals-topologies-ositcp-ip-models">Unit 1: Network Fundamentals, Topologies &amp; OSI/TCP-IP Models</h1>
+<p><strong>Priority:</strong> Very High &nbsp;&bull;&nbsp; <strong>Core Goal:</strong> Build a rock-solid mental model of network metrics, topologies, and how data travels step-by-step through layered protocol stacks.</p>
+<hr>
+
+<figure class="visual-figure"><img src="../assets/illustrations/hero-cn-internet.jpg" alt="Visual Concept — End-to-End Internet Architecture: Clients, DNS, Routers, Security Gateways &amp; Server Clusters" loading="lazy"><figcaption>Visual Concept — End-to-End Internet Architecture: Clients, DNS, Routers, Security Gateways &amp; Server Clusters</figcaption></figure>
+<h2 id="1-introduction-to-computer-networks" class="topic-banner">1. Introduction to Computer Networks<a class="heading-anchor" href="#1-introduction-to-computer-networks" aria-label="Link to section">#</a></h2>
+
+<div class="topic-prereq-bar"><p><strong>Why it exists:</strong> Standalone machines cannot share compute, databases, or real-time state across physical distances. <strong>How it works:</strong> Devices exchange framed bits across physical media governed by formal rules (protocols) and forwarding hardware. <strong>When it matters:</strong> Every distributed system trade-off—from API tail latency to data center fabric design—boils down to bandwidth, latency, jitter, and topology.</p><div class="topic-prereq-list"><span class="prereq-pill">Prereq: Binary &amp; Bytes (Bits/sec vs Bytes/sec)</span><span class="prereq-pill">Prereq: OS Processes &amp; I/O Basics</span></div></div>
+
+<blockquote class="callout-analogy"><span class="callout-label">💡 Real-World Analogy — The International Postal System</span><p>Think of a computer network like the international postal service. Your letter (<strong>Application Data</strong>) goes inside an envelope with apartment/street numbers (<strong>Transport Ports &amp; Network IP</strong>), gets sorted into regional mailbags at local post offices (<strong>Data Link MAC &amp; Switches</strong>), rides trucks and cargo planes (<strong>Physical Cables &amp; Routers</strong>), and gets unwrapped layer-by-layer at the destination.</p></blockquote>
+
+<h3 id="what-is-a-computer-network-and-components">What is a Computer Network &amp; Its 5 Components<a class="heading-anchor" href="#what-is-a-computer-network-and-components" aria-label="Link to section">#</a></h3>
+<p>A <strong>computer network</strong> is an interconnection of two or more autonomous computing devices capable of exchanging data and sharing resources over wired or wireless media using standardized communication rules called <strong>protocols</strong>.</p>
+<ul class="def-list">
+<li><strong>Why We Need Computer Networks:</strong> Resource sharing (shared printers, GPU clusters, centralized databases), instant communication (HTTP APIs, VoIP, video streaming), high availability via multi-node replication, and horizontal scalability beyond one machine's CPU/RAM ceiling.</li>
+<li><strong>Advantages vs. Disadvantages:</strong> Enables global real-time collaboration, centralized backups, load distribution, and fault tolerance—at the cost of infrastructure complexity, operational maintenance, larger security attack surfaces (eavesdropping, MITM, DDoS), and partial failure modes (network partitions, packet loss).</li>
+</ul>
+<p>Every network communication channel requires <strong>five fundamental components</strong>:</p>
+<ol class="step-list">
+<li><strong>Sender:</strong> The initiating endpoint generating and pushing payload bytes into its OS socket buffer (browser, mobile app, microservice, IoT sensor).</li>
+<li><strong>Receiver:</strong> The destination endpoint reading bytes off its NIC ring buffer into user space (web server, Redis cache, database).</li>
+<li><strong>Transmission Medium:</strong> The physical substrate carrying energy—twisted-pair copper (electrical voltages), optical fiber (laser light pulses), or air/vacuum (radio waves).</li>
+<li><strong>Protocol:</strong> A strict formal contract defining message syntax (header bit offsets), semantics (what flags mean), timing (timeouts/ACK pacing), and error recovery (TCP, UDP, HTTP, DNS). Without matching protocols, two connected computers exchange meaningless noise.</li>
+<li><strong>Network Devices:</strong> Intermediate and endpoint hardware moving signals across hops—NICs (Network Interface Cards doing DMA), Hubs/Repeaters (L1), Switches (L2), Routers (L3), Access Points, and Firewalls.</li>
+</ol>
+
+<h3 id="types-of-networks-and-architectures">Types of Networks &amp; Communication Architectures<a class="heading-anchor" href="#types-of-networks-and-architectures" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Type</th><th>Geographical Scope</th><th>Typical Technologies, Speed &amp; Use Cases</th></tr></thead><tbody><tr><td><strong>PAN</strong> (Personal Area Network)</td><td>~1–10 meters (around one user)</td><td>Bluetooth LE, Zigbee, NFC, USB tethering; ultra-low power, short range</td></tr><tr><td><strong>LAN</strong> (Local Area Network)</td><td>Single room, home, office, or campus (~10m–1km)</td><td>Switched Gigabit/10G Ethernet (802.3), Wi-Fi (802.11); privately owned, sub-millisecond RTT</td></tr><tr><td><strong>MAN</strong> (Metropolitan Area Network)</td><td>Across a city (~5–50 km)</td><td>Metro Ethernet fiber rings, municipal wireless, regional ISP backhaul</td></tr><tr><td><strong>WAN</strong> (Wide Area Network)</td><td>Countries &amp; continents (100+ km)</td><td>Global Internet, submarine fiber cables, MPLS backbones, multi-region AWS VPC peering</td></tr></tbody></table></div>
+<ul class="def-list">
+<li><strong>Client-Server Architecture:</strong> Dedicated always-on <strong>servers</strong> listen on well-known ports and serve stateful or stateless requests from transient <strong>clients</strong>. Centralized security, authentication, backups, and consistent state—but requires Load Balancers and replication to prevent the central server from becoming a single point of failure (SPOF) or bottleneck.</li>
+<li><strong>Peer-to-Peer (P2P) Architecture:</strong> Symmetric overlay where every node (<em>peer</em>) acts simultaneously as both client and server, pooling upload bandwidth and storage without a central bottleneck (e.g., BitTorrent swarming, WebRTC direct media, IPFS, blockchain gossip). Scales gracefully under massive fan-out, but suffers harder NAT traversal, churn, and security moderation.</li>
+</ul>
+
+<div class="pros-cons-grid"><div class="pros-box"><h4 id="client-server-vs-p2p-strengths">✓ Client-Server vs. P2P Strengths<a class="heading-anchor" href="#client-server-vs-p2p-strengths" aria-label="Link to section">#</a></h4><ul><li><strong>Client-Server:</strong> Simple centralized auth/RBAC, ACID data consistency, easy monitoring &amp; debugging, works cleanly behind client NATs.</li><li><strong>P2P:</strong> Zero single bottleneck (aggregate bandwidth grows with user count!), resilient against single-node takedown, lowers server egress bills.</li></ul></div><div class="cons-box"><h4 id="architectural-trade-offs">✗ Architectural Trade-Offs<a class="heading-anchor" href="#architectural-trade-offs" aria-label="Link to section">#</a></h4><ul><li><strong>Client-Server:</strong> Central server/LB infrastructure costs &amp; egress bandwidth spike with users; requires active redundancy against SPOF.</li><li><strong>P2P:</strong> NAT/firewall traversal requires STUN/TURN relays, peer churn breaks availability, harder content validation &amp; Sybil attack defense.</li></ul></div></div>
+
+<h3 id="network-topologies">Network Topologies<a class="heading-anchor" href="#network-topologies" aria-label="Link to section">#</a></h3>
+<figure class="visual-figure"><img src="../assets/diagrams/cn/01-network-topologies.svg" alt="Diagram 1.1 — Network Topologies (Star, Mesh, Bus, Ring, Tree), Network Types &amp; Key Metrics" loading="lazy"><figcaption>Diagram 1.1 — Network Topologies (Star, Mesh, Bus, Ring, Tree), Network Types &amp; Key Metrics</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th>Topology</th><th>Wiring &amp; Link Count</th><th>Operational Mechanics &amp; Fault Tolerance</th><th>Modern Real-World Usage</th></tr></thead><tbody><tr><td><strong>Bus</strong></td><td>All nodes tap 1 shared coax backbone + terminators</td><td>Half-duplex shared medium; heavy collisions; single backbone break kills entire LAN.</td><td>Legacy Ethernet (10BASE2), automotive CAN bus</td></tr><tr><td><strong>Star</strong></td><td><code>N</code> leaf links into 1 central Switch/Hub</td><td>Easy fault isolation &amp; hot-plugging; zero leaf-to-leaf disruption; central switch is SPOF.</td><td>Dominates 99% of home &amp; office LANs</td></tr><tr><td><strong>Ring</strong></td><td><code>N</code> links forming closed loop (<code>A&rarr;B&rarr;C&rarr;A</code>)</td><td>Predictable token-passing access; unidirectional ring dies on 1 cut (dual-ring heals).</td><td>SONET/SDH telecom fiber rings, Token Ring (legacy)</td></tr><tr><td><strong>Full Mesh</strong></td><td><code>N(N-1)/2</code> point-to-point links</td><td>Survives multiple simultaneous link cuts; zero central bottleneck; quadratic <code>O(N^2)</code> cable explosion.</td><td>Core WAN ISP backbones, small HA storage clusters</td></tr><tr><td><strong>Tree / Leaf-Spine</strong></td><td>Hierarchical Star-of-Stars / Clos fabric</td><td>Scales horizontally across racks/floors with predictable hop counts &amp; ECMP load sharing.</td><td>Cloud data centers (AWS/Google leaf-spine fabrics)</td></tr></tbody></table></div>
+
+<h3 id="bandwidth-throughput-latency-jitter-packet-loss">Bandwidth, Throughput, Latency Breakdown, BDP, Jitter &amp; Packet Loss<a class="heading-anchor" href="#bandwidth-throughput-latency-jitter-packet-loss" aria-label="Link to section">#</a></h3>
+<div class="complexity-row"><span class="metric-pill">Total Delay = T_proc + T_queue + T_trans + T_prop</span><span class="metric-pill">T_trans = PacketSize / Bandwidth</span><span class="metric-pill">T_prop = Distance / SignalSpeed</span><span class="metric-pill">BDP = Bandwidth × RTT</span></div>
+<ul class="def-list">
+<li><strong>Bandwidth (Channel Capacity):</strong> The theoretical maximum bit rate a link can push (<code>bps</code>, <code>Mbps</code>, <code>Gbps</code>). Think of it as the <em>number of lanes on a highway</em>—a wider pipe puts bits onto the wire faster.</li>
+<li><strong>Throughput (Effective Goodput):</strong> The actual observed rate of useful application bytes delivered end-to-end. Always <code>&le; Bandwidth</code> because of L2–L4 headers, TCP Slow Start, wireless interference, packet drops, and bottleneck links along the path.</li>
+<li><strong>Latency (Delay) &amp; Its 4 Components:</strong> Time taken for a packet to travel source &rarr; destination (measured in <code>ms</code>; round-trip is <strong>RTT</strong>). Think of it as <em>highway distance + speed limit</em>:
+  <ol>
+  <li><strong>Processing Delay (<code>T_proc</code>):</strong> Microseconds a router takes to parse headers, verify checksums, and look up the forwarding table.</li>
+  <li><strong>Queueing (Queuing) Delay (<code>T_queue</code>):</strong> Variable milliseconds waiting in a router's egress buffer behind other packets during congestion bursts (primary source of jitter!).</li>
+  <li><strong>Transmission Delay (<code>T_trans = L / R</code>):</strong> Time to push all <code>L</code> bits of the packet onto the wire at bandwidth <code>R</code>.</li>
+  <li><strong>Propagation Delay (<code>T_prop = d / s</code>):</strong> Physics limit—time for light/electricity to cross distance <code>d</code> at speed <code>s</code> (~<code>2 &times; 10^8 m/s</code> in fiber, ~2/3 speed of light in vacuum!).</li>
+  </ol>
+</li>
+<li><strong>Bandwidth-Delay Product (<code>BDP = Bandwidth &times; RTT</code>):</strong> Total unacknowledged bits needed "in flight" simultaneously to keep a network pipe 100% full! Under-sized TCP buffers on high-BDP links starve throughput regardless of how fast your fiber is.</li>
+<li><strong>Jitter:</strong> Statistical variance in consecutive packet arrival delays (<code>mdev</code> in <code>ping</code>). Voice/video calls smooth jitter using a <em>jitter buffer</em> (trading ~20–50ms extra delay for glitch-free playback).</li>
+<li><strong>Packet Loss:</strong> Percentage of transmitted packets never reaching the destination—caused mainly by router buffer overflow (tail drop), wireless interference, or bit corruption. Triggers TCP retransmissions and halving of congestion window!</li>
+</ul>
+
+<div class="worked-card"><h4 id="worked-example-calculating-transmission-delay-propagation-delay-bdp">Worked Example: Calculating Transmission Delay, Propagation Delay &amp; BDP<a class="heading-anchor" href="#worked-example-calculating-transmission-delay-propagation-delay-bdp" aria-label="Link to section">#</a></h4>
+<p><strong>Scenario:</strong> Send a <code>1,500-byte</code> (<code>12,000 bits</code>) packet across a <code>4,000 km</code> transcontinental <code>1 Gbps</code> (<code>10^9 bps</code>) fiber link (<code>s = 2 &times; 10^8 m/s</code>).</p>
+<ol class="step-list">
+<li><strong>Transmission Delay (<code>T_trans</code>):</strong> <code>12,000 bits / 10^9 bps = 0.000012 s = <strong>12 &mu;s</strong></code> (0.012 ms).</li>
+<li><strong>Propagation Delay (<code>T_prop</code>):</strong> <code>4,000,000 m / (2 &times; 10^8 m/s) = 0.020 s = <strong>20 ms</strong></code> one-way (<strong>40 ms RTT</strong>!).</li>
+<li><strong>Key Insight:</strong> Notice <code>T_prop</code> (20 ms) is <strong>1,666&times; larger</strong> than <code>T_trans</code> (0.012 ms)! Upgrading from 1 Gbps to 10 Gbps only shrinks <code>T_trans</code> from 12 &mu;s to 1.2 &mu;s—the 40 ms RTT speed-of-light wall barely budges!</li>
+<li><strong>Bandwidth-Delay Product (<code>BDP</code>):</strong> <code>10^9 bps &times; 0.040 s = 40,000,000 bits = <strong>5 MB</strong></code>. A TCP connection with only a classic 64 KB window can push at most <code>64 KB / 0.04 s = 1.6 MB/s</code> (~12.8 Mbps)—wasting 98.7% of your 1 Gbps fiber!</li>
+</ol>
+</div>
+
+<div class="code-wrap"><div class="code-toolbar"><span>BASH</span><button type="button" class="copy-btn">Copy</button></div><pre><code>$ ping -c <span class="tok-num">5</span> <span class="tok-num">10.20</span>.<span class="tok-num">30.40</span>
+<span class="tok-num">64</span> bytes from <span class="tok-num">10.20</span>.<span class="tok-num">30.40</span>: icmp_seq=<span class="tok-num">1</span> ttl=<span class="tok-num">56</span> time=<span class="tok-num">18.2</span> ms
+<span class="tok-num">64</span> bytes from <span class="tok-num">10.20</span>.<span class="tok-num">30.40</span>: icmp_seq=<span class="tok-num">2</span> ttl=<span class="tok-num">56</span> time=<span class="tok-num">24.9</span> ms
+<span class="tok-num">64</span> bytes from <span class="tok-num">10.20</span>.<span class="tok-num">30.40</span>: icmp_seq=<span class="tok-num">3</span> ttl=<span class="tok-num">56</span> time=<span class="tok-num">17.8</span> ms
+<span class="tok-num">64</span> bytes from <span class="tok-num">10.20</span>.<span class="tok-num">30.40</span>: icmp_seq=<span class="tok-num">4</span> ttl=<span class="tok-num">56</span> time=<span class="tok-num">31.4</span> ms
+<span class="tok-cmt">--- 10.20.30.40 ping statistics ---</span>
+<span class="tok-num">5</span> packets transmitted, <span class="tok-num">5</span> received, <span class="tok-num">0</span>% packet loss
+rtt min/avg/max/mdev = <span class="tok-num">17.8</span>/<span class="tok-num">23.1</span>/<span class="tok-num">31.4</span>/<span class="tok-num">5.6</span> ms   <span class="tok-cmt"># mdev = Jitter (5.6 ms)!</span>
+
+$ iperf3 -c <span class="tok-num">10.20</span>.<span class="tok-num">30.40</span> -t <span class="tok-num">5</span>
+[ ID] Interval           Transfer     Bitrate         Retr
+[  <span class="tok-num">5</span>]   <span class="tok-num">0.00</span>-<span class="tok-num">5.00</span>   sec   <span class="tok-num">542</span> MBytes   <span class="tok-num">910</span> Mbits/sec    <span class="tok-num">3</span>
+<span class="tok-cmt"># Link Bandwidth = 1,000 Mbps (1 Gbps), Actual Throughput = 910 Mbps (~91% efficiency).</span></code></pre></div>
+
+<blockquote class="callout-warn"><span class="callout-label">⚠ Common Misconceptions — Bandwidth vs. Latency</span><ul><li><strong>Misconception:</strong> "Buying a 1 Gbps fiber plan will cut my gaming ping from 80 ms to 8 ms." <strong>Truth:</strong> Ping is dominated by physical propagation distance and routing hops (<code>T_prop</code> + <code>T_queue</code>), not pipe width—unless your old link was completely saturated!</li><li><strong>Misconception:</strong> "High bandwidth means low latency." <strong>Truth:</strong> A cargo truck carrying 10 TB of NVMe drives down a highway delivers colossal bandwidth (~Gbps–Tbps) with horrible latency (hours)!</li></ul></blockquote>
+
+<details class="qa-card"><summary id="cn-qa-1-1"><span><span class="qa-tag">Conceptual</span>What is the difference between Bandwidth, Throughput, Latency, and Jitter?</span></summary><div class="qa-card-body"><p><strong>Bandwidth</strong> is the ceiling capacity of the link (bits/sec). <strong>Throughput</strong> is the real achieved delivery rate after headers, packet loss, and protocol overhead. <strong>Latency</strong> is the travel delay from source to destination (sum of processing, queueing, transmission, and propagation delays). <strong>Jitter</strong> is the variation in latency across packets—critical for real-time audio/video decoders.</p></div></details>
+<details class="qa-card"><summary id="cn-qa-1-2"><span><span class="qa-tag qa-tag-scenario">Scenario</span>An API service upgraded its NIC from 1 Gbps to 10 Gbps, yet a single user clicking Checkout (which makes 40 sequential 2 KB microservice RPCs over 10 ms RTT) barely got faster. Why?</span></summary><div class="qa-card-body"><p>Each 2 KB payload takes only ~1.6 &mu;s to transmit at 10 Gbps vs 16 &mu;s at 1 Gbps—negligible compared to <strong>40 &times; 10 ms = 400 ms</strong> of round-trip propagation latency! The bottleneck is <strong>chattiness &amp; latency</strong>, not bandwidth. Fix it via request batching, parallel fan-out, GraphQL/gRPC aggregation, or co-locating services.</p></div></details>
+<details class="qa-card"><summary id="cn-qa-1-3"><span><span class="qa-tag qa-tag-trap">Tricky Follow-up</span>How can a single 10 Gbps link achieve less than 50 Mbps of TCP throughput across a 100 ms cross-ocean path?</span></summary><div class="qa-card-body"><p>Due to the <strong>Bandwidth-Delay Product (BDP)</strong> limit! <code>10 Gbps &times; 0.1 s = 125 MB</code> must stay unacknowledged in flight to saturate the pipe. If TCP Window Scaling is disabled (capping <code>rwnd</code> at 64 KB) or even modest 0.5% packet loss keeps <code>cwnd</code> tiny, the sender spends 99% of every 100 ms RTT sitting idle waiting for ACKs.</p></div></details>
+<details class="qa-card"><summary id="cn-qa-1-4"><span><span class="qa-tag qa-tag-company">Product Company</span>Why do hyperscalers (AWS/Meta) build data centers using Tree/Clos (Leaf-Spine) topologies instead of Full Mesh or Star?</span></summary><div class="qa-card-body"><p>A single giant Star switch cannot hold 100,000 ports; a Full Mesh across 10,000 servers needs ~50 million cables! A <strong>Leaf-Spine Clos tree</strong> connects Top-of-Rack Leaf switches to multiple Spine switches with equal hop count (2–3 hops max), linear horizontal port scaling, and multipath ECMP redundancy.</p></div></details>
+
+<div class="quick-revision-box"><h4 id="quick-revision-notes-key-takeaways">📝 Quick Revision Notes &amp; Key Takeaways<a class="heading-anchor" href="#quick-revision-notes-key-takeaways" aria-label="Link to section">#</a></h4><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem">Fast Memory Checklist:</p><ul style="margin:0 0 12px"><li>5 Network Components: Sender, Receiver, Medium, Protocol, Devices.</li><li>Topologies: Star dominates LANs; Full Mesh = <code>N(N-1)/2</code> links; Clos Leaf-Spine dominates cloud DCs.</li><li>4 Delays: Processing + Queueing (causes jitter) + Transmission (<code>L/R</code>) + Propagation (<code>d/s</code>).</li><li>BDP = <code>Bandwidth &times; RTT</code> determines how big your TCP window must be to fill the pipe.</li></ul><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem;color:var(--success)">Critical Interview Takeaways:</p><ul style="margin:0"><li>Latency dominates chatty small RPCs; Bandwidth dominates bulk streaming.</li><li>Throughput is always bounded by the slowest bottleneck link and protocol window limits.</li></ul></div>
+
+<section class="topic-mcq-section" id="mcqs-topic-cn-1" data-mcq-topic="cn-1" data-mcq-title="1. Introduction to Computer Networks"></section>
+
+<hr>
+<h2 id="2-network-models" class="topic-banner">2. Network Models: OSI (7 Layers) &amp; TCP/IP (4 Layers)<a class="heading-anchor" href="#2-network-models" aria-label="Link to section">#</a></h2>
+
+<div class="topic-prereq-bar"><p><strong>Why it exists:</strong> Building monolithic software where every web app directly handles copper voltage timing and Wi-Fi collisions would be unmaintainable. <strong>How it works:</strong> Layering applies Separation of Concerns—each layer solves one focused abstraction and exposes a clean API to the layer above. <strong>When it matters:</strong> Knowing exactly which layer owns MACs, IPs, ports, encryption, and HTTP headers lets you pinpoint bugs and design L4 vs L7 load balancers effortlessly.</p><div class="topic-prereq-list"><span class="prereq-pill">Prereq: 1. Network Components &amp; Protocols</span></div></div>
+
+<p><strong>Why Layered Architecture?</strong> Modularity lets hardware engineers invent Wi-Fi 7 or 400G optical fiber (Layers 1–2) without changing a single line of TCP (Layer 4) or Chrome/Nginx (Layer 7). Conversely, HTTP/3 can evolve at the Application/Transport boundary while riding untouched across existing IPv4/IPv6 routers!</p>
+
+<figure class="visual-figure"><img src="../assets/diagrams/cn/02-osi-vs-tcpip.svg" alt="Diagram 1.2 — OSI 7-Layer Reference Model vs. TCP/IP 4-Layer Architecture, PDUs &amp; Devices" loading="lazy"><figcaption>Diagram 1.2 — OSI 7-Layer Reference Model vs. TCP/IP 4-Layer Architecture, PDUs &amp; Devices</figcaption></figure>
+
+<h3 id="osi-model-7-layers">The 7 Layers of the OSI Model (With Real OS &amp; Hardware Mapping)<a class="heading-anchor" href="#osi-model-7-layers" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Layer</th><th>Name</th><th>PDU</th><th>Core Functions, Devices &amp; Where It Runs</th></tr></thead><tbody><tr><td><strong>7</strong></td><td>Application</td><td>Data</td><td>App-level APIs, routing paths, semantics (User Space: Browser, Nginx, curl)</td><td>HTTP, HTTPS, DNS, FTP, SMTP, SSH, gRPC</td></tr><tr><td><strong>6</strong></td><td>Presentation</td><td>Data</td><td>Encoding (UTF-8, Protobuf, JSON), TLS cryptographic transform, Gzip/Brotli compression</td><td>TLS/SSL, JPEG, MIME, XDR</td></tr><tr><td><strong>5</strong></td><td>Session</td><td>Data</td><td>Logical session setup, checkpoints, keep-alive dialog tokens &amp; RPC session state</td><td>RPC sessions, NetBIOS, TLS session IDs</td></tr><tr><td><strong>4</strong></td><td>Transport</td><td>Segment / Datagram</td><td>Process-to-process multiplexing (16-bit Ports), reliability, flow &amp; congestion control (<strong>OS Kernel</strong>)</td><td>TCP, UDP, QUIC (user-space on UDP)</td></tr><tr><td><strong>3</strong></td><td>Network</td><td>Packet</td><td>Logical IP addressing, TTL, fragmentation &amp; global cross-subnet routing (<strong>Routers, L3 Switches</strong>)</td><td>IPv4, IPv6, ICMP, OSPF, BGP, NAT, IPsec</td></tr><tr><td><strong>2</strong></td><td>Data Link</td><td>Frame</td><td>Hop-by-hop delivery on same LAN via 48-bit MAC, framing, CRC-32 check (<strong>Switches, Bridges, NIC Driver</strong>)</td><td>Ethernet (802.3), Wi-Fi (802.11), ARP, PPP</td></tr><tr><td><strong>1</strong></td><td>Physical</td><td>Bits</td><td>Line coding, modulation of voltages, laser pulses, or RF waves (<strong>Hubs, Repeaters, Cables, PHY chip</strong>)</td><td>Cat6, Fiber, RS-232, RF Antennas</td></tr></tbody></table></div>
+<p><em>Classic Memory Mnemonic (Layer 1 &rarr; 7):</em> <strong>P</strong>lease <strong>D</strong>o <strong>N</strong>ot <strong>T</strong>hrow <strong>S</strong>ausage <strong>P</strong>izza <strong>A</strong>way.</p>
+
+<h3 id="encapsulation-and-decapsulation">Encapsulation, Decapsulation &amp; Hop-by-Hop Forwarding<a class="heading-anchor" href="#encapsulation-and-decapsulation" aria-label="Link to section">#</a></h3>
+<figure class="visual-figure"><img src="../assets/diagrams/cn/03-encapsulation-flow.svg" alt="Diagram 1.3 — Data Encapsulation (Sender) &amp; Decapsulation (Receiver) Across Layers" loading="lazy"><figcaption>Diagram 1.3 — Data Encapsulation (Sender) &amp; Decapsulation (Receiver) Across Layers</figcaption></figure>
+<ol class="step-list">
+<li><strong>Application Layer (L7–L5):</strong> Your app serializes an HTTP request (say, 120 bytes of ASCII/JSON) and passes it to the kernel via <code>send()</code>.</li>
+<li><strong>Transport Layer (L4):</strong> Kernel prepends a <strong>20-byte TCP header</strong> (Source Port <code>52100</code>, Dest Port <code>443</code>, Seq, Ack, Window, Checksum), forming a <strong>140-byte TCP Segment</strong>.</li>
+<li><strong>Network Layer (L3):</strong> Kernel looks up the routing table, prepends a <strong>20-byte IPv4 header</strong> (Src IP, Dst IP, <code>TTL=64</code>, <code>Protocol=6</code>), forming a <strong>160-byte IP Packet</strong>.</li>
+<li><strong>Data Link Layer (L2):</strong> Kernel checks ARP for the next hop's MAC (Default Gateway if off-subnet!), prepends a <strong>14-byte Ethernet header</strong> (Dst MAC, Src MAC, <code>EtherType=0x0800</code>) and appends a <strong>4-byte CRC-32 FCS trailer</strong>, creating a <strong>178-byte Frame</strong>.</li>
+<li><strong>Physical Layer (L1):</strong> NIC adds 8-byte Preamble/SFD + 12-byte Inter-Frame Gap and clocks raw electrical/optical symbols onto the wire.</li>
+<li><strong>Intermediate Hop Behavior (Crucial!):</strong> An <strong>L2 Switch</strong> reads ONLY the outer Ethernet MAC header to pick the egress port—leaving L2/L3 untouched. An <strong>L3 Router</strong> strips the incoming L2 frame completely, inspects the L3 Dst IP via Longest Prefix Match, decrements <code>TTL</code> by 1, recomputes IP header checksum, and wraps the IP packet in a <strong>brand-new L2 Ethernet frame</strong> using its own Src MAC and the Next-Hop Router's Dst MAC!</li>
+<li><strong>Decapsulation (Receiver Bottom &rarr; Up):</strong> NIC checks CRC-32; kernel verifies Dst IP and strips IP header; TCP verifies checksum, ACKs sequence bytes, reorders stream, strips TCP header, and wakes the web server waiting on <code>recv()</code>!</li>
+</ol>
+
+<h3 id="tcpip-model-and-osi-comparison">TCP/IP Model &amp; Comparison with OSI<a class="heading-anchor" href="#tcpip-model-and-osi-comparison" aria-label="Link to section">#</a></h3>
+<p>While ISO designed the 7-layer OSI model on paper first, the actual Internet evolved from ARPANET around the practical <strong>TCP/IP Protocol Suite</strong> (4 layers, or 5 layers when splitting Physical &amp; Data Link):</p>
+<div class="table-wrap"><table><thead><tr><th>Dimension</th><th>OSI Model (7 Layers)</th><th>TCP/IP Model (4 Layers)</th></tr></thead><tbody><tr><td><strong>Layer Count</strong></td><td>7 strict layers (L1–L7)</td><td>4 layers: Network Access (L1+L2), Internet (L3), Transport (L4), Application (L5+L6+L7)</td></tr><tr><td><strong>History &amp; Design</strong></td><td>Committee reference model designed before protocols existed (top-down)</td><td>Working protocols (TCP, IP, HTTP, DNS) built first; model abstracted afterward (bottom-up)</td></tr><tr><td><strong>Session &amp; Presentation</strong></td><td>Dedicated separate Layers 5 and 6</td><td>Handled inside Application protocols (HTTP cookies, TLS, JSON/Protobuf)</td></tr><tr><td><strong>Strictness</strong></td><td>Rigid layer boundaries; discouraged cross-layer peeking</td><td>Pragmatic: TCP/UDP checksums peek at IP pseudo-header; QUIC integrates TLS 1.3 + transport</td></tr></tbody></table></div>
+
+<div class="worked-card"><h4 id="worked-example-wire-overhead-header-mutations-across-2-hops">Worked Example: Wire Overhead &amp; Header Mutations Across 2 Hops<a class="heading-anchor" href="#worked-example-wire-overhead-header-mutations-across-2-hops" aria-label="Link to section">#</a></h4>
+<p>Suppose Laptop (<code>192.168.1.10</code>, MAC <code>AA:AA</code>) sends a <strong>100-byte</strong> HTTP payload via Home Switch &rarr; Home Router (<code>192.168.1.1</code>, LAN MAC <code>BB:BB</code> / WAN MAC <code>CC:CC</code>) to Web Server (<code>93.184.216.34</code>, MAC <code>DD:DD</code>):</p>
+<ul class="def-list">
+<li><strong>Efficiency Calculation:</strong> Useful data = <code>100 B</code>. Protocol wrappers = <code>20B TCP + 20B IP + 14B Eth Hdr + 4B FCS = 58 B</code>. Total L2 Frame = <code>158 B</code> &rarr; Header Efficiency = <code>100 / 158 = <strong>63.3%</strong></code> (compare 1460B MSS packet: <code>1460 / 1518 = <strong>96.2%</strong></code>!).</li>
+<li><strong>Hop 1 (Laptop &rarr; Switch &rarr; Router):</strong> Frame has <code>SrcMAC=AA:AA, DstMAC=BB:BB</code>, <code>SrcIP=192.168.1.10, DstIP=93.184.216.34, TTL=64</code>. Switch forwards by <code>BB:BB</code> unchanged.</li>
+<li><strong>Hop 2 (Router &rarr; Next ISP Hop):</strong> Router strips L2 frame, decrements <code>TTL=63</code> (and applies NAT on SrcIP if private!), then sends a fresh L2 frame with <code>SrcMAC=CC:CC, DstMAC=ISP_MAC</code>!</li>
+</ul>
+</div>
+
+<div class="pros-cons-grid"><div class="pros-box"><h4 id="benefits-of-layered-architecture">✓ Benefits of Layered Architecture<a class="heading-anchor" href="#benefits-of-layered-architecture" aria-label="Link to section">#</a></h4><ul><li><strong>Interoperability &amp; Modularity:</strong> Any browser talks to any web server regardless of Wi-Fi, 5G, or Ethernet underneath.</li><li><strong>Troubleshooting Isolation:</strong> Lets SREs isolate faults cleanly (<code>ping</code> tests L3, <code>ip neigh</code> checks L2, <code>curl</code> tests L7).</li></ul></div><div class="cons-box"><h4 id="costs-real-world-friction">✗ Costs &amp; Real-World Friction<a class="heading-anchor" href="#costs-real-world-friction" aria-label="Link to section">#</a></h4><ul><li><strong>Header Overhead &amp; Duplication:</strong> Small 1-byte Telnet/SSH payloads pay 40–58+ bytes of L2–L4 headers (~98% overhead!).</li><li><strong>Cross-Layer Reality Leaks:</strong> TLS sits awkwardly between L4 and L7; TCP/UDP checksums must read IP addresses across the L3/L4 boundary.</li></ul></div></div>
+
+<blockquote class="callout-warn"><span class="callout-label">⚠ Common Misconceptions — OSI &amp; TCP/IP</span><ul><li><strong>Misconception:</strong> "Routers change the Source and Destination IP addresses at every hop." <strong>Truth:</strong> Without NAT, end-to-end Source and Destination IPs stay identical across 20 continents; ONLY the Layer-2 Source/Destination <strong>MAC addresses</strong> and IP <code>TTL</code> change at every router hop!</li><li><strong>Misconception:</strong> "HTTP/3 and TLS fit strictly inside one pure OSI box." <strong>Truth:</strong> OSI is a teaching mental map; modern protocols like QUIC (L4+L5+L6 over UDP) intentionally blend layers to cut handshake round-trips.</li></ul></blockquote>
+
+<details class="qa-card"><summary id="cn-qa-2-1"><span><span class="qa-tag">Conceptual</span>Trace Encapsulation and Decapsulation step-by-step and name every PDU.</span></summary><div class="qa-card-body"><p>On send: Application produces <strong>Data</strong> &rarr; Transport prepends TCP/UDP header making a <strong>Segment/Datagram</strong> &rarr; Network prepends IP header making a <strong>Packet</strong> &rarr; Data Link adds MAC header + CRC trailer making a <strong>Frame</strong> &rarr; Physical transmits raw <strong>Bits</strong>. On receive, each layer validates and strips its matching header/trailer bottom-up.</p></div></details>
+<details class="qa-card"><summary id="cn-qa-2-2"><span><span class="qa-tag qa-tag-scenario">Scenario</span>A packet passes through 1 Switch and 2 Routers on its way to a server. How many times are its MAC header vs. IP header rebuilt?</span></summary><div class="qa-card-body"><p>The <strong>L2 MAC header</strong> is rebuilt <strong>3 times</strong> (Laptop&rarr;Router1, Router1&rarr;Router2, Router2&rarr;Server; the Switch leaves the L2 header intact!). Meanwhile, the <strong>IP header</strong> keeps the original Src/Dst IPs across all hops (assuming no NAT), with only <code>TTL</code> decremented and IP header checksum updated at each of the 2 Routers.</p></div></details>
+<details class="qa-card"><summary id="cn-qa-2-3"><span><span class="qa-tag qa-tag-trap">Tricky Follow-up</span>Why did the Internet adopt TCP/IP instead of the ISO's official OSI protocol suite?</span></summary><div class="qa-card-body"><p>Timing, simplicity, and open implementation! TCP/IP was already battle-tested in ARPANET and shipped free inside BSD Unix in the 1980s, whereas the official OSI protocols were overly complex, slow to standardize by committee, and lacked widespread open-source code—though the OSI 7-layer <em>terminology</em> remained the universal teaching standard.</p></div></details>
+<details class="qa-card"><summary id="cn-qa-2-4"><span><span class="qa-tag qa-tag-company">Product Company</span>If you send an 1800-byte UDP payload over standard Ethernet (MTU 1500 bytes), what happens inside Layer 3/Layer 2?</span></summary><div class="qa-card-body"><p>Ethernet rejects frames whose IP packet exceeds <strong>1500 bytes MTU</strong>. In IPv4, if the <code>DF</code> (Don't Fragment) bit is 0, Layer 3 splits the packet into two IP fragments (~1500B and ~328B) using matching IP Identification + Fragment Offset so the destination IP layer reassembles them. In IPv6 (or IPv4 with <code>DF=1</code>), routers drop it and emit ICMP <em>Fragmentation Needed / Packet Too Big</em> for Path MTU Discovery!</p></div></details>
+
+<div class="quick-revision-box"><h4 id="quick-revision-notes-key-takeaways-2">📝 Quick Revision Notes &amp; Key Takeaways<a class="heading-anchor" href="#quick-revision-notes-key-takeaways-2" aria-label="Link to section">#</a></h4><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem">Fast Memory Checklist:</p><ul style="margin:0 0 12px"><li>OSI PDUs (7&rarr;1): Data (L7-5) &rarr; Segment (L4) &rarr; Packet (L3) &rarr; Frame (L2) &rarr; Bits (L1).</li><li>TCP/IP 4 Layers: Application (OSI 5-7), Transport (4), Internet (3), Network Access (1-2).</li><li>Devices: Hub = L1, Switch/Bridge = L2 (MAC), Router = L3 (IP), WAF/ALB = L7.</li></ul><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem;color:var(--success)">Critical Interview Takeaways:</p><ul style="margin:0"><li>Switches read MACs without altering packets; Routers rewrite L2 MAC frames and decrement TTL at every hop.</li><li>Standard Ethernet MTU = 1,500 bytes payload (yielding ~1,460B TCP MSS after 20B IP + 20B TCP).</li></ul></div>
+
+<section class="topic-mcq-section" id="mcqs-topic-cn-2" data-mcq-topic="cn-2" data-mcq-title="2. Network Models (OSI &amp; TCP/IP)"></section>
+
+      </article>
+      <nav class="pager-nav">
+        <div></div>
+        <a class="pager-card next" href="./02-physical-and-data-link.html"><span class="pager-label">Next &rarr;</span><span class="pager-title">2. Physical &amp; Data Link Layer</span></a>
+      </nav>
+    </main>
+    <aside class="toc-rail">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-list">
+        <li class="toc-h2"><a href="#1-introduction-to-computer-networks">1. Introduction to Computer Networks</a></li>
+<li class="toc-h3"><a href="#what-is-a-computer-network-and-components">What is a Computer Network &amp; Its 5 Components</a></li>
+<li class="toc-h3"><a href="#types-of-networks-and-architectures">Types of Networks &amp; Communication Architectures</a></li>
+<li class="toc-h3"><a href="#network-topologies">Network Topologies</a></li>
+<li class="toc-h3"><a href="#bandwidth-throughput-latency-jitter-packet-loss">Bandwidth, Throughput, Latency Breakdown, BDP, Jitter &amp; Packet Loss</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-cn-1">📝 Practice MCQs (1)</a></li>
+<li class="toc-h2"><a href="#2-network-models">2. Network Models: OSI (7 Layers) &amp; TCP/IP (4 Layers)</a></li>
+<li class="toc-h3"><a href="#osi-model-7-layers">The 7 Layers of the OSI Model (With Real OS &amp; Hardware Mapping)</a></li>
+<li class="toc-h3"><a href="#encapsulation-and-decapsulation">Encapsulation, Decapsulation &amp; Hop-by-Hop Forwarding</a></li>
+<li class="toc-h3"><a href="#tcpip-model-and-osi-comparison">TCP/IP Model &amp; Comparison with OSI</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-cn-2">📝 Practice MCQs (2)</a></li>
+      </ul>
+    </aside>
+  </div>
+  <script src="../assets/search-index.js"></script>
+  <script src="../assets/data/mcqs-cn.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

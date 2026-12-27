@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phase 1: Operating System Fundamentals | Operating Systems | SDE Mastery Book</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-root-prefix="../" data-subject="os">
+  <div id="read-progress"></div>
+<header class="topbar">
+  <div class="topbar-left">
+    <button id='menu-toggle' class='icon-btn menu-toggle' type='button'>☰ Menu</button>
+    <a class="brand" href="../index.html">
+      <span class="brand-badge">CS</span>
+      <span>SDE Mastery Book</span>
+    </a>
+    <nav class="topbar-nav">
+      <a class="nav-pill " href="../index.html">All 7 Subjects</a>
+      <a class="nav-pill " href="../os/index.html">OS Index</a>
+      <a class="nav-pill " href="../practice.html?subject=os">Practice Bank</a>
+      <a class="nav-pill hide-mobile " href="../diagrams.html?subject=os">Visual Diagrams</a>
+      <a class="nav-pill hide-mobile " href="../revision.html">Revision Hub</a>
+    </nav>
+  </div>
+  <div class="topbar-controls">
+    <button id="search-open-btn" class="icon-btn" type="button" title="Quick Search Across All 7 Subjects (Ctrl+K or /)">Search (/)</button>
+    <button id="font-dec" class="icon-btn" type="button" title="Decrease font size">A-</button>
+    <button id="font-inc" class="icon-btn" type="button" title="Increase font size">A+</button>
+    <button id="theme-toggle" class="icon-btn" type="button" title="Switch color mode">☀ Light</button>
+    <button id="focus-toggle" class="icon-btn" type="button" title="Toggle focus reading mode (F)">Focus (F)</button>
+  </div>
+</header>
+<div id="search-modal-backdrop" class="search-modal-backdrop">
+  <div class="search-modal">
+    <div class="search-modal-head">
+      <span>🔎</span>
+      <input id="search-modal-input" class="search-modal-input" type="text" placeholder="Search any topic across OS, CN, DBMS, OOP, LLD, HLD, DSA... (Esc to close)">
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</div>
+  <div class="study-shell">
+    <aside id="sidebar" class="sidebar">
+  <div class="sidebar-section-title">Switch Subject</div>
+  <div class="subject-switcher-pills"><a class="subj-chip active" href="../os/index.html" title="Operating Systems">OS</a><a class="subj-chip " href="../cn/index.html" title="Computer Networks">CN</a><a class="subj-chip " href="../dbms/index.html" title="Database Management Systems">DBMS</a><a class="subj-chip " href="../oop/index.html" title="Object-Oriented Programming">OOP</a><a class="subj-chip " href="../lld/index.html" title="Low-Level Design">LLD</a><a class="subj-chip " href="../hld/index.html" title="High-Level System Design">HLD</a><a class="subj-chip " href="../dsa/index.html" title="Data Structures &amp; Algorithms">DSA</a></div>
+  <div class="sidebar-section-title">OS Navigation</div>
+  <a class="sidebar-link" href="../index.html"><span>📚 All 7 Subjects Home</span></a>
+  <a class="sidebar-link" href="./index.html"><span>📖 OS Subject &amp; Topic Index</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=os#mcqs-section"><span>📝 OS MCQs</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=os#interview-section"><span>💬 OS Interview Qs</span></a>
+  <a class="sidebar-link" href="../diagrams.html?subject=os"><span>🎨 OS Visual Diagrams</span></a>
+  <div class="sidebar-section-title">Chapters (1–19)</div>
+  <a class="sidebar-link active" href="./01-os-fundamentals.html"><span>1. OS Fundamentals</span><span class="done-dot" data-phase-dot="os:1"></span></a><a class="sidebar-link " href="./02-processes-and-threads.html"><span>2. Processes &amp; Threads</span><span class="done-dot" data-phase-dot="os:2"></span></a><a class="sidebar-link " href="./03-cpu-scheduling.html"><span>3. CPU Scheduling</span><span class="done-dot" data-phase-dot="os:3"></span></a><a class="sidebar-link " href="./04-process-synchronization.html"><span>4. Synchronization</span><span class="done-dot" data-phase-dot="os:4"></span></a><a class="sidebar-link " href="./05-deadlocks.html"><span>5. Deadlocks</span><span class="done-dot" data-phase-dot="os:5"></span></a><a class="sidebar-link " href="./06-memory-management.html"><span>6. Memory Management</span><span class="done-dot" data-phase-dot="os:6"></span></a><a class="sidebar-link " href="./07-virtual-memory.html"><span>7. Virtual Memory</span><span class="done-dot" data-phase-dot="os:7"></span></a><a class="sidebar-link " href="./08-file-systems.html"><span>8. File Systems</span><span class="done-dot" data-phase-dot="os:8"></span></a><a class="sidebar-link " href="./09-disk-scheduling.html"><span>9. Disk &amp; RAID</span><span class="done-dot" data-phase-dot="os:9"></span></a><a class="sidebar-link " href="./10-ipc.html"><span>10. IPC</span><span class="done-dot" data-phase-dot="os:10"></span></a><a class="sidebar-link " href="./11-system-calls-and-interrupts.html"><span>11. Syscalls &amp; Interrupts</span><span class="done-dot" data-phase-dot="os:11"></span></a><a class="sidebar-link " href="./12-io-management.html"><span>12. I/O Management</span><span class="done-dot" data-phase-dot="os:12"></span></a><a class="sidebar-link " href="./13-protection-and-security.html"><span>13. Protection &amp; Security</span><span class="done-dot" data-phase-dot="os:13"></span></a><a class="sidebar-link " href="./14-linux-fundamentals.html"><span>14. Linux Fundamentals</span><span class="done-dot" data-phase-dot="os:14"></span></a><a class="sidebar-link " href="./15-advanced-os-concepts.html"><span>15. Advanced OS</span><span class="done-dot" data-phase-dot="os:15"></span></a><a class="sidebar-link " href="./16-os-comparisons.html"><span>16. All 40 Comparisons</span><span class="done-dot" data-phase-dot="os:16"></span></a><a class="sidebar-link " href="./17-interview-practice-and-scenarios.html"><span>17. Practice &amp; Scenarios</span><span class="done-dot" data-phase-dot="os:17"></span></a><a class="sidebar-link " href="./18-study-plan-and-roadmap.html"><span>18. 21-Day Study Plan</span><span class="done-dot" data-phase-dot="os:18"></span></a><a class="sidebar-link " href="./19-extra-topics-and-formulas.html"><span>19. Extra Topics &amp; Formulas</span><span class="done-dot" data-phase-dot="os:19"></span></a>
+</aside>
+    <main class="doc-main">
+      <div class="doc-header-bar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <a class="nav-pill" href="./index.html">&larr; OS Index</a>
+          <span class="badge badge-high">Priority: High</span>
+          <a class="nav-pill" href="../practice.html?subject=os&amp;phase=os:1#mcqs-section">Practice Ch.1 Qs &rarr;</a>
+        </div>
+        <button type="button" class="phase-complete-btn" data-toggle-phase="os:1">○ Mark Completed</button>
+      </div>
+      <article class="doc-content">
+        <h1 id="phase-1-operating-system-fundamentals">Phase 1: Operating System Fundamentals</h1>
+<p><strong>Priority:</strong> High   <strong>Core Goal:</strong> Understand what an Operating System actually does behind the scenes, how hardware enforces privilege separation between user applications and the kernel, how a machine boots from power-on to user space, and how different OS architectures make trade-offs between performance, modularity, and isolation.</p>
+<hr>
+<h2 id="1-introduction-to-operating-systems" class="topic-banner">1. Introduction to Operating Systems<a class="heading-anchor" href="#1-introduction-to-operating-systems" aria-label="Link to section">#</a></h2>
+<h3 id="what-is-an-operating-system-and-why-do-we-need-it">What is an Operating System and Why Do We Need It?<a class="heading-anchor" href="#what-is-an-operating-system-and-why-do-we-need-it" aria-label="Link to section">#</a></h3>
+<p>An <strong>Operating System (OS)</strong> is system software that sits between computer hardware and user applications. It manages hardware resources (CPU, memory, storage, I/O devices) and provides clean, safe abstractions so programs can execute reliably without needing to know the raw electrical or register-level details of every hardware device.</p>
+<figure class="visual-figure"><img src="../assets/diagrams/os/d01-os-stack.svg" alt="Diagram 1.1 — Operating System Layered Stack" loading="lazy"><figcaption>Diagram 1.1 — Operating System Layered Stack</figcaption></figure>
+<p><strong>Why do we need an OS?</strong></p>
+<ol class="step-list">
+<li><strong>Hardware Complexity Abstraction:</strong> Without an OS, every application would need custom code to talk directly to NVMe controllers, network cards, display buffers, and timers.</li>
+<li><strong>Multiplexing &amp; Resource Sharing:</strong> Dozens or thousands of programs share a handful of CPU cores and a finite amount of RAM simultaneously without corrupting one another.</li>
+<li><strong>Isolation &amp; Protection:</strong> One buggy or malicious program must not overwrite another program&#x27;s memory, monopolize the CPU forever, or format the disk.</li>
+<li><strong>Portability:</strong> Programs written against OS APIs (such as POSIX <code>open</code>/<code>read</code>/<code>write</code>) run on any hardware supported by that OS.</li>
+</ol>
+<hr>
+<h3 id="main-objectives-and-functions-of-an-os">Main Objectives and Functions of an OS<a class="heading-anchor" href="#main-objectives-and-functions-of-an-os" aria-label="Link to section">#</a></h3>
+<p><strong>Three Main Objectives:</strong></p>
+<ol class="step-list">
+<li><strong>Convenience:</strong> Makes the computer system easy to use for users and programmers through abstractions like files, processes, and sockets.</li>
+<li><strong>Efficiency:</strong> Maximizes utilization of CPU, memory, and I/O devices so expensive hardware does not sit idle.</li>
+<li><strong>Ability to Evolve:</strong> Designed cleanly (via drivers, modules, and layered APIs) to adopt new hardware and new features without breaking existing applications.</li>
+</ol>
+<p><strong>Core Functions of an OS:</strong></p>
+<ul class="def-list">
+<li><strong>Process Management:</strong> Creating, scheduling, pausing, synchronizing, and terminating processes and threads.</li>
+<li><strong>Memory Management:</strong> Tracking free and allocated RAM, mapping virtual addresses to physical frames, and handling swapping/demand paging.</li>
+<li><strong>File-System Management:</strong> Organizing raw disk blocks into files and directories, handling permissions, metadata, and crash consistency.</li>
+<li><strong>Device &amp; I/O Management:</strong> Buffering, caching, spooling, and providing uniform interfaces through device drivers.</li>
+<li><strong>Security &amp; Protection:</strong> Authentication, authorization, user/group permissions, and process isolation.</li>
+<li><strong>Inter-Process Communication (IPC) &amp; Networking:</strong> Enabling local and networked processes to exchange data safely.</li>
+<li><strong>Error Detection &amp; Resource Accounting:</strong> Detecting hardware/software faults (page faults, invalid instructions, parity errors) and tracking CPU/memory usage.</li>
+</ul>
+<hr>
+<h3 id="components-of-an-operating-system">Components of an Operating System<a class="heading-anchor" href="#components-of-an-operating-system" aria-label="Link to section">#</a></h3>
+<p>An OS distribution includes more than just the kernel:</p>
+<ol class="step-list">
+<li><strong>The Kernel:</strong> The core program running continuously in privileged mode (Ring 0) that manages CPU, memory, and hardware directly.</li>
+<li><strong>System Libraries (e.g., <code>glibc</code>, <code>musl</code>, Win32 API):</strong> User-space libraries that wrap raw system calls into standard programming interfaces like <code>printf()</code> or <code>malloc()</code>.</li>
+<li><strong>Shell / Command Interpreter &amp; GUI:</strong> The user-facing interface (<code>bash</code>, <code>zsh</code>, GNOME, Explorer) that reads commands and spawns processes.</li>
+<li><strong>System Utilities / Daemons:</strong> Background services (<code>systemd</code>, <code>sshd</code>, <code>cron</code>) and tools (<code>ls</code>, <code>ps</code>, <code>mount</code>) that configure and inspect the OS.</li>
+<li><strong>Device Drivers:</strong> Specialized code translating generic OS requests into hardware-specific commands for disks, GPUs, keyboards, and NICs.</li>
+</ol>
+<hr>
+<h3 id="os-as-a-resource-manager-and-hardware-application-interface">OS as a Resource Manager and Hardware-Application Interface<a class="heading-anchor" href="#os-as-a-resource-manager-and-hardware-application-interface" aria-label="Link to section">#</a></h3>
+<p>These represent the <strong>two classic perspectives</strong> of an OS:</p>
+<ol class="step-list">
+<li><strong>Top-Down View (Extended Machine / Interface):</strong> To an application programmer, the OS acts as an <strong>abstract virtual machine</strong>. Instead of raw disk sectors, the OS gives you <code>files</code> and <code>directories</code>; instead of raw CPU cores and interrupts, it gives you <code>processes</code> and <code>threads</code>; instead of raw physical RAM chips, it gives each process its own private <code>virtual address space</code>.</li>
+<li><strong>Bottom-Up View (Resource Manager / Control Program):</strong> To the hardware, the OS is an impartial <strong>arbitrator and allocator</strong>. It multiplexes resources in two ways:<ul>
+<li><strong>Time Multiplexing:</strong> Different programs take turns using a resource (e.g., CPU scheduling slices, printer spooling).</li>
+<li><strong>Space Multiplexing:</strong> Different programs simultaneously hold different parts of a resource (e.g., physical RAM pages, disk blocks).</li>
+</ul></li>
+</ol>
+<hr>
+<h3 id="the-kernel-and-its-functions">The Kernel and Its Functions<a class="heading-anchor" href="#the-kernel-and-its-functions" aria-label="Link to section">#</a></h3>
+<p>The <strong>kernel</strong> is the central, permanently resident core of the operating system loaded at boot time. While utilities, shells, and GUI desktops can be replaced, the kernel directly controls the hardware.</p>
+<p><strong>Primary Kernel Responsibilities:</strong></p>
+<ul class="def-list">
+<li><strong>CPU Scheduling &amp; Context Switching:</strong> Deciding which thread runs on each core and saving/restoring CPU registers.</li>
+<li><strong>Virtual Memory &amp; MMU Control:</strong> Maintaining page tables, handling page faults, and allocating physical frames.</li>
+<li><strong>System Call Dispatching:</strong> Receiving trapped requests from user applications, validating arguments, and performing privileged work.</li>
+<li><strong>Interrupt &amp; Trap Handling:</strong> Responding immediately to hardware signals (timer ticks, disk completion, keyboard input).</li>
+<li><strong>Synchronization &amp; IPC:</strong> Providing locks, semaphores, signals, pipes, and sockets.</li>
+<li><strong>Hardware Access via Drivers:</strong> Interacting safely with I/O controllers and buses.</li>
+</ul>
+<hr>
+<h3 id="user-mode-vs-kernel-mode">User Mode vs. Kernel Mode<a class="heading-anchor" href="#user-mode-vs-kernel-mode" aria-label="Link to section">#</a></h3>
+<figure class="visual-figure"><img src="../assets/diagrams/os/01-os-rings-boot.svg" alt="Figure 1.1 — CPU Protection Rings (Ring 3 vs. Ring 0) and Power-On Boot Sequence" loading="lazy"><figcaption>Figure 1.1 — CPU Protection Rings (Ring 3 vs. Ring 0) and Power-On Boot Sequence</figcaption></figure>
+<p>Modern CPUs enforce at least two hardware execution modes via a <strong>mode bit</strong> in a status register (on x86: Ring 0 = Kernel Mode, Ring 3 = User Mode; on ARM: EL1 = Kernel, EL0 = User).</p>
+<div class="table-wrap"><table><thead><tr><th>Dimension</th><th>User Mode</th><th>Kernel Mode</th></tr></thead><tbody><tr><td><strong>Privilege Level</strong></td><td>Restricted (unprivileged, Ring 3)</td><td>Full hardware access (privileged, Ring 0)</td></tr>
+<tr><td><strong>Instruction Set</strong></td><td>Non-privileged instructions only</td><td>All instructions (including privileged ones)</td></tr>
+<tr><td><strong>Memory Access</strong></td><td>Own virtual address space only</td><td>Entire physical memory and all kernel data structures</td></tr>
+<tr><td><strong>Impact of a Crash</strong></td><td>Only that process crashes (e.g., <code>SIGSEGV</code>)</td><td>System-wide crash (Kernel Panic / BSOD)</td></tr>
+<tr><td><strong>Who Runs Here?</strong></td><td>User apps (browsers, compilers, databases)</td><td>OS kernel, core kernel modules, device drivers</td></tr>
+<tr><td><strong>Entry Mechanism</strong></td><td>Boot transition or return from syscall/interrupt</td><td>System calls, hardware interrupts, CPU exceptions</td></tr></tbody></table></div>
+<p><strong>Why it matters:</strong> Without dual-mode execution, a single buggy C program with a bad pointer could overwrite the OS scheduler or read another user&#x27;s password from memory.</p>
+<hr>
+<h3 id="privileged-vs-non-privileged-instructions">Privileged vs. Non-Privileged Instructions<a class="heading-anchor" href="#privileged-vs-non-privileged-instructions" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Non-Privileged Instructions:</strong> Safe computational and control instructions that can only affect the current process&#x27;s own registers and user-accessible memory.<ul>
+<li>Examples: <code>ADD</code>, <code>SUB</code>, <code>MUL</code>, <code>MOV</code> (to user registers/memory), <code>JMP</code>, <code>CMP</code>, <code>CALL</code>.</li>
+</ul></li>
+<li><strong>Privileged Instructions:</strong> Instructions that modify hardware state, interrupt tables, memory mappings, or direct I/O ports. If executed in User Mode, the CPU hardware <strong>refuses to run them</strong> and immediately triggers a <strong>Protection Fault / Trap</strong> into the OS kernel (which usually terminates the offending process).<ul>
+<li>Examples:<ul>
+<li><code>HLT</code> (halt the CPU)</li>
+<li><code>CLI</code> / <code>STI</code> (disable/enable hardware interrupts)</li>
+<li><code>IN</code> / <code>OUT</code> (raw port I/O)</li>
+<li>Modifying the page-table base register (<code>CR3</code> on x86) or mode bit</li>
+<li>Loading the Interrupt Descriptor Table (<code>LIDT</code>)</li>
+<li>Context-switching hardware state or resetting timers</li>
+</ul></li>
+</ul></li>
+</ul>
+<hr>
+<h3 id="user-space-vs-kernel-space">User Space vs. Kernel Space<a class="heading-anchor" href="#user-space-vs-kernel-space" aria-label="Link to section">#</a></h3>
+<p>Virtual memory is partitioned into two distinct regions:</p>
+<figure class="visual-figure"><img src="../assets/diagrams/os/d02-user-kernel-space.svg" alt="Diagram 1.2 — 64-Bit Virtual Address Space: Kernel Space vs. User Space" loading="lazy"><figcaption>Diagram 1.2 — 64-Bit Virtual Address Space: Kernel Space vs. User Space</figcaption></figure>
+<ul class="def-list">
+<li><strong>User Space:</strong> Private to each process. Every process sees its own virtual addresses (<code>0x0</code> up to the split) mapped to isolated physical frames. Process A cannot see Process B&#x27;s user space.</li>
+<li><strong>Kernel Space:</strong> Mapped into the upper portion of every process&#x27;s virtual address space, <strong>but protected by the page table&#x27;s Supervisor/User bit</strong>. When a user-mode process runs, it cannot read or write kernel pages. When a system call or interrupt switches the CPU to Kernel Mode, the kernel can access both kernel space and the current process&#x27;s user space without changing the root page table (though mitigations like <strong>KPTI</strong> — Kernel Page-Table Isolation — separate parts of this mapping to prevent Meltdown-style attacks).</li>
+<li><strong>Classic 32-bit Split:</strong> On 32-bit Linux (4 GB address space), typically <strong>3 GB User Space</strong> (<code>0x00000000</code>–<code>0xBFFFFFFF</code>) and <strong>1 GB Kernel Space</strong> (<code>0xC0000000</code>–<code>0xFFFFFFFF</code>).</li>
+</ul>
+<hr>
+<h3 id="the-booting-process">The Booting Process<a class="heading-anchor" href="#the-booting-process" aria-label="Link to section">#</a></h3>
+<p><strong>Booting</strong> is the sequence that transforms an uninitialized computer into a running operating system:</p>
+<ol class="step-list">
+<li><strong>Power-On &amp; Reset Vector:</strong> Power stabilizes; the CPU resets its registers and sets the Instruction Pointer to a hardcoded physical address pointing to non-volatile firmware on the motherboard (ROM/SPI Flash).</li>
+<li><strong>Firmware Initialization (POST):</strong> BIOS or UEFI runs <strong>Power-On Self-Test</strong> (checks CPU, initializes memory controller/RAM, enumerates PCIe/SATA/NVMe devices).</li>
+<li><strong>Boot Device Discovery:</strong> Firmware scans configured boot devices (NVMe SSD, SATA drive, USB, PXE network) according to the boot order.</li>
+<li><strong>Bootloader Execution:</strong><ul>
+<li>Firmware loads the <strong>Bootloader</strong> (e.g., GRUB2, Windows Boot Manager, systemd-boot).</li>
+<li>The bootloader reads its configuration, optionally presents a boot menu, and locates the kernel image (e.g., <code>/boot/vmlinuz</code>) and initial RAM disk (<code>initramfs</code>/<code>initrd</code>).</li>
+</ul></li>
+<li><strong>Kernel Loading &amp; Setup:</strong><ul>
+<li>The kernel is loaded into RAM and decompressed.</li>
+<li>Control jumps to kernel entry (<code>start_kernel()</code> in Linux).</li>
+<li>The kernel switches the CPU to full protected/long mode with virtual memory paging enabled, initializes interrupt tables (IDT), memory allocators, the scheduler, and core drivers.</li>
+</ul></li>
+<li><strong><code>initramfs</code> &amp; Mounting Root FS:</strong><ul>
+<li>The kernel mounts a temporary in-memory root filesystem (<code>initramfs</code>) containing storage/filesystem drivers needed to find and decrypt/mount the real root disk (<code>/</code>).</li>
+</ul></li>
+<li><strong>User Space Initialization (PID 1):</strong><ul>
+<li>The kernel switches root to the real disk and starts the <strong>first user-space process (<code>PID 1</code>)</strong> — <code>/sbin/init</code> (<code>systemd</code> on modern Linux).</li>
+<li><code>systemd</code> launches system services, mounts filesystems in <code>/etc/fstab</code>, starts networking, and launches the login prompt or display manager.</li>
+</ul></li>
+</ol>
+<hr>
+<h3 id="bios-vs-uefi">BIOS vs. UEFI<a class="heading-anchor" href="#bios-vs-uefi" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Feature</th><th>Legacy BIOS</th><th>UEFI (Unified Extensible Firmware Interface)</th></tr></thead><tbody><tr><td><strong>CPU Mode</strong></td><td>Runs in 16-bit Real Mode (1 MB addressable limit)</td><td>Runs in 32-bit or 64-bit Protected/Long Mode</td></tr>
+<tr><td><strong>Partition Table</strong></td><td><strong>MBR</strong> (Master Boot Record)</td><td><strong>GPT</strong> (GUID Partition Table)</td></tr>
+<tr><td><strong>Max Boot Disk Size</strong></td><td><strong>2 TB</strong> (32-bit LBA sectors)</td><td><strong>9.4 ZB</strong> (64-bit LBA sectors)</td></tr>
+<tr><td><strong>Partitions</strong></td><td>Max 4 primary partitions (or 3 + extended)</td><td>Up to <strong>128+ partitions</strong> natively</td></tr>
+<tr><td><strong>Boot Storage</strong></td><td>Hidden 512-byte boot sector (MBR)</td><td>Dedicated FAT32 <strong>EFI System Partition (ESP)</strong> storing <code>.efi</code> binaries</td></tr>
+<tr><td><strong>Security</strong></td><td>None natively</td><td><strong>Secure Boot</strong> (cryptographic signature verification of bootloader/kernel)</td></tr>
+<tr><td><strong>Speed &amp; Features</strong></td><td>Text-only, sequential device init (slower)</td><td>Graphical UI, mouse, network stack, parallel initialization (faster)</td></tr></tbody></table></div>
+<hr>
+<h3 id="bootstrap-loader">Bootstrap Loader<a class="heading-anchor" href="#bootstrap-loader" aria-label="Link to section">#</a></h3>
+<p>A <strong>bootstrap loader (bootloader)</strong> is a small specialized program whose sole job is to load the much larger operating system kernel from storage into memory and start executing it.</p>
+<p><strong>Why a multi-stage loader (in Legacy BIOS)?</strong></p>
+<ul class="def-list">
+<li>An MBR sector is only <strong>512 bytes</strong> total (446 bytes of boot code + 64 bytes partition table + 2 bytes magic signature <code>0x55AA</code>). You cannot fit filesystem drivers (ext4, NTFS, Btrfs) into 446 bytes!</li>
+<li><strong>Stage 1 (MBR):</strong> Loads Stage 1.5 or Stage 2 from raw disk sectors.</li>
+<li><strong>Stage 1.5 (core.img in GRUB):</strong> Understands filesystems so it can read <code>/boot/grub/</code>.</li>
+<li><strong>Stage 2 (GRUB2 / Boot Manager):</strong> Displays menu, passes kernel command-line parameters (e.g., <code>root=/dev/nvme0n1p2</code>), loads <code>vmlinuz</code> + <code>initramfs</code> into RAM, and transfers control to the kernel.</li>
+<li><strong>In UEFI:</strong> The firmware itself understands FAT32 and loads <code>.efi</code> executables directly from <code>/boot/efi/EFI/...</code> without needing a 446-byte hack.</li>
+</ul>
+<hr>
+<h3 id="interrupts-traps-and-the-interrupt-handling-mechanism">Interrupts, Traps, and the Interrupt Handling Mechanism<a class="heading-anchor" href="#interrupts-traps-and-the-interrupt-handling-mechanism" aria-label="Link to section">#</a></h3>
+<p>An OS is <strong>interrupt-driven</strong> — once booted, the kernel only runs when triggered by an interrupt, exception, or system call.</p>
+<ul class="def-list">
+<li><strong>Hardware Interrupt:</strong> Asynchronous signal sent by external hardware (timer chip, keyboard, disk controller, NIC) to notify the CPU that an event occurred.</li>
+<li><strong>Trap (Software Interrupt / Intentional Exception):</strong> Synchronous event intentionally triggered by a running program — most commonly to invoke a <strong>system call</strong> (<code>syscall</code>, <code>int 0x80</code>) or hit a debugger breakpoint (<code>int 3</code>).</li>
+<li><strong>Fault / Exception:</strong> Synchronous error detected by the CPU while executing an instruction (divide by zero, page fault, illegal instruction).</li>
+</ul>
+<p><em>(See <a href="./11-system-calls-and-interrupts.html">Phase 11: System Calls and Interrupts</a> for deep internals.)</em></p>
+<p><strong>Interrupt Handling Mechanism (Step-by-Step):</strong></p>
+<ol class="step-list">
+<li>Device asserts an interrupt request line (IRQ) or CPU hits a trap/exception.</li>
+<li>CPU finishes the current instruction (for interrupts) or aborts/pauses the faulting instruction.</li>
+<li>Hardware switches from User Mode to <strong>Kernel Mode</strong> and swaps to the <strong>kernel stack</strong>.</li>
+<li>CPU automatically pushes critical registers onto the kernel stack: <strong>Program Counter (RIP/PC)</strong>, <strong>Processor Status Word (FLAGS)</strong>, and stack pointer (<code>RSP</code>).</li>
+<li>CPU uses the interrupt number to index the <strong>Interrupt Vector Table / Interrupt Descriptor Table (IDT)</strong> and jumps to the corresponding <strong>Interrupt Service Routine (ISR)</strong>.</li>
+<li>ISR saves remaining general-purpose registers, handles the event (e.g., reads keyboard scancode, marks disk I/O complete, or triggers scheduler on timer tick).</li>
+<li>OS restores registers and executes <code>IRET</code> / <code>SYSRET</code>, atomically restoring PC, FLAGS, and User Mode so the interrupted process resumes seamlessly.</li>
+</ol>
+<section class="topic-mcq-section" id="mcqs-topic-1" data-mcq-topic="os-1" data-mcq-title="1. Introduction to Operating Systems"></section>
+
+<hr>
+<h2 id="2-types-of-operating-systems" class="topic-banner">2. Types of Operating Systems<a class="heading-anchor" href="#2-types-of-operating-systems" aria-label="Link to section">#</a></h2>
+<h3 id="batch-operating-system">Batch Operating System<a class="heading-anchor" href="#batch-operating-system" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Concept:</strong> Early mainframes had no direct user interaction. Users submitted jobs (programs + data + control cards) on punched cards or tape to an operator, who grouped similar jobs into <strong>batches</strong> (e.g., all Fortran jobs together) and ran them sequentially.</li>
+<li><strong>Optimization:</strong> <strong>Spooling</strong> (Simultaneous Peripheral Operations On-Line) used disks as buffers so slow card readers/printers did not stall the CPU.</li>
+<li><strong>Pros:</strong> High hardware utilization for repetitive offline tasks; minimal setup overhead per batch.</li>
+<li><strong>Cons:</strong> Zero interactivity (cannot debug live); long turnaround time; CPU still sits idle whenever the current single job waits for tape/disk I/O.</li>
+</ul>
+<hr>
+<h3 id="multiprogramming-operating-system">Multiprogramming Operating System<a class="heading-anchor" href="#multiprogramming-operating-system" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Concept:</strong> Multiple jobs are loaded into main memory simultaneously. When the currently running job blocks for I/O (e.g., waiting for disk), the OS <strong>switches the CPU to another ready job in memory</strong> rather than leaving the CPU idle.</li>
+<li><strong>Primary Goal:</strong> Maximize <strong>CPU utilization</strong>.</li>
+<li><strong>Key Requirement:</strong> Memory management and protection (so multiple jobs stay isolated in RAM) plus CPU scheduling.</li>
+<li><strong>Limitation:</strong> Non-interactive in its pure form — a CPU-heavy job can hog the CPU until it voluntarily performs I/O or finishes.</li>
+</ul>
+<hr>
+<h3 id="multitasking-operating-system">Multitasking Operating System<a class="heading-anchor" href="#multitasking-operating-system" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Concept:</strong> A logical extension of multiprogramming using <strong>preemptive time slicing</strong>. The OS switches between jobs so rapidly (every few milliseconds via timer interrupts) that a user can interact with multiple running programs simultaneously (editing code while compiling and playing music).</li>
+<li><strong>Primary Goal:</strong> Minimize <strong>response time</strong> and ensure responsiveness across concurrent tasks.</li>
+<li><strong>Note:</strong> In modern terminology, &quot;multitasking&quot; and &quot;time-sharing&quot; overlap heavily; multitasking emphasizes one user running multiple tasks concurrently, whereas time-sharing historically emphasized multiple users sharing one mainframe.</li>
+</ul>
+<hr>
+<h3 id="multiprocessing-operating-system">Multiprocessing Operating System<a class="heading-anchor" href="#multiprocessing-operating-system" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Concept:</strong> An OS running on a machine with <strong>two or more CPUs or CPU cores</strong> sharing memory and peripherals, executing multiple instruction streams <strong>in true hardware parallelism</strong>.</li>
+<li><strong>Types:</strong><ul>
+<li><strong>Symmetric Multiprocessing (SMP):</strong> Every processor core is an equal peer running the same kernel code and sharing one ready queue (or per-core balanced queues). Used by Linux, Windows, macOS.</li>
+<li><strong>Asymmetric Multiprocessing (AMP):</strong> One master CPU schedules work and handles OS/I/O while worker CPUs execute assigned tasks.</li>
+</ul></li>
+<li><strong>Pros:</strong> Higher throughput (not strictly linear due to synchronization/bus contention) and fault tolerance if one core fails.</li>
+</ul>
+<hr>
+<h3 id="time-sharing-operating-system">Time-Sharing Operating System<a class="heading-anchor" href="#time-sharing-operating-system" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Concept:</strong> Allocates fixed tiny <strong>time slices (quanta)</strong> of CPU time to multiple interactive users/sessions in rapid rotation (e.g., Round Robin). Each user perceives they have a dedicated computer.</li>
+<li><strong>Primary Goal:</strong> Fair interactive response time across many concurrent users.</li>
+<li><strong>Requirements:</strong> Preemptive timer interrupts, virtual memory/swapping (to handle more users than physical RAM allows), strict user protection and file security.</li>
+</ul>
+<hr>
+<h3 id="real-time-operating-system-rtos">Real-Time Operating System (RTOS)<a class="heading-anchor" href="#real-time-operating-system-rtos" aria-label="Link to section">#</a></h3>
+<p>An OS where <strong>correctness depends not only on the logical result of computation, but also on the physical time at which the result is produced</strong>.</p>
+<ul class="def-list">
+<li><strong>Hard Real-Time OS:</strong> Missing a deadline is a <strong>total system failure</strong> (catastrophic). Requires bounded, deterministic worst-case latency (WCET), no unpredictable disk paging, and specialized scheduling.<ul>
+<li>Examples: Airbag deployment controllers, pacemakers, avionics flight control, anti-lock braking systems (ABS).</li>
+<li>Real-world RTOS: VxWorks, QNX, FreeRTOS, RTEMS.</li>
+</ul></li>
+<li><strong>Soft Real-Time OS:</strong> Missing an occasional deadline degrades quality of service (QoS) but is tolerable — the system does not fail catastrophically.<ul>
+<li>Examples: Live video/audio streaming, VoIP, gaming engines, high-frequency telemetry display.</li>
+</ul></li>
+<li><strong>Key Metric:</strong> <strong>Determinism</strong> and <strong>bounded jitter</strong> (not necessarily maximum average throughput!).</li>
+</ul>
+<hr>
+<h3 id="distributed-vs-network-operating-systems">Distributed vs. Network Operating Systems<a class="heading-anchor" href="#distributed-vs-network-operating-systems" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Feature</th><th>Distributed Operating System (DOS)</th><th>Network Operating System (NOS)</th></tr></thead><tbody><tr><td><strong>Architecture</strong></td><td>Tightly coupled software layer across independent nodes</td><td>Loosely coupled independent OSes connected over a network</td></tr>
+<tr><td><strong>User View</strong></td><td><strong>Single System Image (SSI):</strong> Looks like one unified computer</td><td>Users explicitly log into or address remote servers (<code>\\server\share</code>, <code>ssh</code>)</td></tr>
+<tr><td><strong>Resource Management</strong></td><td>Global OS schedules tasks, migrates processes, and manages distributed memory transparently</td><td>Each node runs its own local scheduler and filesystem; shares files/printers explicitly</td></tr>
+<tr><td><strong>Transparency</strong></td><td>High location, migration, and replication transparency</td><td>Low transparency (users know where files/services live)</td></tr>
+<tr><td><strong>Fault Tolerance</strong></td><td>High if designed for replication and failover</td><td>Node failure only isolates that node&#x27;s services</td></tr>
+<tr><td><strong>Examples</strong></td><td>Amoeba, Plan 9, cloud cluster orchestrators (conceptually)</td><td>Windows Server, Linux NFS/Samba servers</td></tr></tbody></table></div>
+<hr>
+<h3 id="embedded-operating-system">Embedded Operating System<a class="heading-anchor" href="#embedded-operating-system" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Concept:</strong> Compact, specialized OS built to run on dedicated devices with constrained CPU, RAM, storage, and power budgets (smartwatches, routers, washing machines, IoT sensors, automotive ECUs).</li>
+<li><strong>Characteristics:</strong> Small memory footprint, often runs directly from ROM/Flash (XIP — Execute In Place), power-aware sleep states, watchdog timers, deterministic behavior, often lacks a traditional user shell or dynamic application store.</li>
+<li><strong>Examples:</strong> Embedded Linux, FreeRTOS, Zephyr, Android Things, VxWorks.</li>
+</ul>
+<hr>
+<h3 id="single-user-vs-multi-user-operating-systems">Single-User vs. Multi-User Operating Systems<a class="heading-anchor" href="#single-user-vs-multi-user-operating-systems" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Single-User OS:</strong> Designed for one human operator at a time.<ul>
+<li><em>Single-user, single-tasking:</em> Early MS-DOS, simple embedded controllers (one foreground app runs at a time).</li>
+<li><em>Single-user, multitasking:</em> Classic personal desktop setups where one user runs dozens of apps concurrently.</li>
+</ul></li>
+<li><strong>Multi-User OS:</strong> Allows multiple distinct user accounts to share the same system simultaneously or sequentially (via SSH, terminals, remote desktops) with <strong>strict security isolation, home directories, per-user permissions, and CPU/disk quotas</strong>.<ul>
+<li>Examples: Linux, Unix, macOS, Windows Server.</li>
+</ul></li>
+</ul>
+<section class="topic-mcq-section" id="mcqs-topic-2" data-mcq-topic="os-2" data-mcq-title="2. Types of Operating Systems"></section>
+
+<hr>
+<h2 id="3-os-architectures" class="topic-banner">3. OS Architectures<a class="heading-anchor" href="#3-os-architectures" aria-label="Link to section">#</a></h2>
+<h3 id="monolithic-kernel">Monolithic Kernel<a class="heading-anchor" href="#monolithic-kernel" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Design:</strong> All core OS services — CPU scheduler, virtual memory manager, file systems, networking stack, and device drivers — reside inside <strong>one single binary running in Kernel Mode (Ring 0)</strong> sharing a single address space.</li>
+<li><strong>Communication:</strong> Subsystems interact directly via fast <strong>C function calls</strong> (nanoseconds).</li>
+<li><strong>Advantages:</strong><ul>
+<li>Maximum runtime performance and lowest IPC/syscall overhead.</li>
+<li>Direct pointer and buffer sharing between subsystems (e.g., VFS directly calling Page Cache and block drivers).</li>
+</ul></li>
+<li><strong>Disadvantages:</strong><ul>
+<li>Large Trusted Computing Base (TCB): millions of lines of privileged code.</li>
+<li><strong>Poor fault isolation:</strong> A null-pointer dereference or bug in a third-party GPU or Wi-Fi driver crashes the entire OS (Kernel Panic / BSOD).</li>
+<li>Harder to maintain and update cleanly without rebooting (mitigated somewhat by loadable modules).</li>
+</ul></li>
+<li><strong>Examples:</strong> Traditional Unix, <strong>Linux</strong> (monolithic + modular), FreeBSD.</li>
+</ul>
+<hr>
+<h3 id="microkernel">Microkernel<a class="heading-anchor" href="#microkernel" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Design:</strong> Shrinks the kernel to the bare minimum mechanisms that <strong>cannot</strong> run in user space:<ol>
+<li>Inter-Process Communication (IPC)</li>
+<li>Basic thread/CPU scheduling</li>
+<li>Low-level address-space/memory mapping &amp; interrupt routing</li>
+</ol></li>
+<li>Everything else — <strong>file systems, network stacks, device drivers, GUI servers</strong> — runs as ordinary isolated <strong>user-space processes</strong> (servers).</li>
+<li><strong>Communication:</strong> Applications communicate with the file server or driver server via <strong>message passing (IPC)</strong> routed through the microkernel.</li>
+<li><strong>Advantages:</strong><ul>
+<li><strong>Exceptional Fault Isolation &amp; Security:</strong> If the filesystem server or network driver crashes, only that user-space server restarts — the kernel stays alive!</li>
+<li>Tiny TCB (seL4 is ~10,000 lines of code and formally verified mathematically).</li>
+<li>Easy to extend, test, and port across architectures.</li>
+</ul></li>
+<li><strong>Disadvantages:</strong><ul>
+<li><strong>Performance Overhead:</strong> A single file read may require multiple context switches and user-kernel-user transitions instead of a direct function call.</li>
+</ul></li>
+<li><strong>Examples:</strong> Mach, <strong>QNX</strong> (automotive/medical RTOS), <strong>seL4</strong>, L4, Minix 3, GNU Hurd.</li>
+</ul>
+<hr>
+<h3 id="hybrid-kernel">Hybrid Kernel<a class="heading-anchor" href="#hybrid-kernel" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Design:</strong> Attempts to capture the <strong>best of both worlds</strong>: keeps performance-critical subsystems (memory manager, scheduler, core drivers, sometimes FS/network) in kernel space like a monolithic kernel, while structurally separating subsystems using message-passing abstractions or pushing non-critical services (GUI rendering, subsystems) to user space.</li>
+<li><strong>Examples:</strong><ul>
+<li><strong>Windows NT kernel</strong> (NTOSKRNL runs executives, I/O, VM in kernel space, while environment subsystems &amp; printing/UI portions operate modularly).</li>
+<li><strong>macOS / iOS (XNU)</strong> (combines Mach microkernel IPC/scheduling layer + BSD monolithic POSIX/networking/VFS layer in the same kernel address space!).</li>
+</ul></li>
+</ul>
+<hr>
+<h3 id="modular-kernel">Modular Kernel<a class="heading-anchor" href="#modular-kernel" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Design:</strong> Modern evolution of the monolithic kernel (used in <strong>Linux</strong> via <strong>Loadable Kernel Modules — LKMs</strong>). The core kernel boots minimal, and additional drivers, filesystems (<code>ext4.ko</code>), or network protocols are dynamically loaded into or unloaded from kernel space at runtime (<code>modprobe</code>, <code>insmod</code>, <code>rmmod</code>).</li>
+<li><strong>Key Distinction:</strong> Unlike a microkernel, loaded modules still execute inside <strong>Kernel Mode (Ring 0)</strong> with full privilege — modularity improves <strong>code organization, memory footprint, and dynamic loading</strong>, NOT hardware fault isolation.</li>
+</ul>
+<hr>
+<h3 id="layered-operating-system">Layered Operating System<a class="heading-anchor" href="#layered-operating-system" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Design:</strong> Organizes the OS into a strict hierarchy of concentric layers (<span class="math-inline">0, 1, 2, &hellip;, N</span>), where Layer <span class="math-inline">i</span> may ONLY invoke functions exposed by Layer <span class="math-inline">i-1</span> below it.<ul>
+<li>Example (<strong>THE OS</strong> by Dijkstra): Layer 0 = Hardware → Layer 1 = Memory/Drum → Layer 2 = Operator Console → Layer 3 = I/O Management → Layer 4 = User Programs.</li>
+</ul></li>
+<li><strong>Advantages:</strong> Clean modularity, clear abstraction boundaries, easier incremental debugging and verification.</li>
+<li><strong>Disadvantages:</strong><ul>
+<li><strong>Strict ordering is hard in practice:</strong> File systems need memory management (swap/cache), while virtual memory needs the file system to read backing files — creating circular dependencies!</li>
+<li><strong>Performance tax:</strong> Requests crossing multiple layers pay repeated interface/validation overhead.</li>
+</ul></li>
+</ul>
+<hr>
+<h3 id="monolithic-vs-microkernel-vs-hybrid-comparison">Monolithic vs. Microkernel vs. Hybrid Comparison<a class="heading-anchor" href="#monolithic-vs-microkernel-vs-hybrid-comparison" aria-label="Link to section">#</a></h3>
+<figure class="visual-figure"><img src="../assets/diagrams/os/d03-kernel-architectures.svg" alt="Diagram 1.3 — Monolithic vs. Microkernel vs. Hybrid Kernel Architectures" loading="lazy"><figcaption>Diagram 1.3 — Monolithic vs. Microkernel vs. Hybrid Kernel Architectures</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th>Dimension</th><th>Monolithic Kernel</th><th>Microkernel</th><th>Hybrid Kernel</th></tr></thead><tbody><tr><td><strong>Code in Kernel Mode</strong></td><td>Everything (IPC, VFS, Drivers, Net, VM)</td><td>Only IPC, basic scheduling, low-level VM</td><td>Core OS + performance-critical drivers</td></tr>
+<tr><td><strong>Subsystem Communication</strong></td><td>Direct function calls (fast)</td><td>Message passing / IPC (overhead)</td><td>Direct calls inside kernel + IPC for servers</td></tr>
+<tr><td><strong>Performance</strong></td><td>Highest</td><td>Lower due to context switches</td><td>High (near monolithic)</td></tr>
+<tr><td><strong>Fault Isolation</strong></td><td>Low (driver bug crashes OS)</td><td>High (driver crash stays in user space)</td><td>Moderate</td></tr>
+<tr><td><strong>Kernel Size / TCB</strong></td><td>Very large</td><td>Very small</td><td>Large</td></tr>
+<tr><td><strong>Examples</strong></td><td>Linux, FreeBSD</td><td>QNX, L4, seL4, Minix 3</td><td>Windows NT, macOS (XNU)</td></tr></tbody></table></div>
+<hr>
+<h3 id="virtual-machines-and-hypervisors">Virtual Machines and Hypervisors<a class="heading-anchor" href="#virtual-machines-and-hypervisors" aria-label="Link to section">#</a></h3>
+<p>A <strong>Virtual Machine (VM)</strong> is a software-defined emulation of a complete physical computer system (virtual CPU, virtual RAM, virtual disk, virtual NIC) that runs an unmodified <strong>Guest OS</strong>.</p>
+<p>A <strong>Hypervisor</strong> (Virtual Machine Monitor — <strong>VMM</strong>) is the software/firmware layer that creates, isolates, schedules, and multiplexes hardware resources among multiple VMs.</p>
+<p><strong>How CPU Virtualization Works:</strong></p>
+<ul>
+<li>Originally, x86 was difficult to virtualize purely via trap-and-emulate because some sensitive instructions failed silently in Ring 3 instead of trapping.</li>
+<li>Modern CPUs provide <strong>Hardware-Assisted Virtualization</strong> (<strong>Intel VT-x</strong>, <strong>AMD-V</strong>): introduces a separate execution mode (<strong>VMX Root</strong> for hypervisor vs <strong>VMX Non-Root</strong> for Guest OS). The Guest OS runs in its own Ring 0 inside VMX Non-Root, while privileged hardware operations trigger a <strong>VM Exit</strong> to the hypervisor!</li>
+</ul>
+<hr>
+<h3 id="type-1-vs-type-2-hypervisors">Type 1 vs. Type 2 Hypervisors<a class="heading-anchor" href="#type-1-vs-type-2-hypervisors" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Feature</th><th>Type 1 (Bare-Metal Hypervisor)</th><th>Type 2 (Hosted Hypervisor)</th></tr></thead><tbody><tr><td><strong>Installation Layer</strong></td><td>Runs directly on physical hardware</td><td>Runs as an application on top of a Host OS</td></tr>
+<tr><td><strong>Architecture</strong></td><td><code>Hardware → Hypervisor → Guest OS</code></td><td><code>Hardware → Host OS → Hypervisor → Guest OS</code></td></tr>
+<tr><td><strong>Performance &amp; Overhead</strong></td><td>Near-native; direct hardware scheduling</td><td>Higher overhead (goes through Host OS)</td></tr>
+<tr><td><strong>Isolation &amp; Security</strong></td><td>Strongest; small dedicated footprint</td><td>Depends on Host OS security</td></tr>
+<tr><td><strong>Use Cases</strong></td><td>Cloud data centers, enterprise servers</td><td>Developer testing, desktop VMs</td></tr>
+<tr><td><strong>Examples</strong></td><td>VMware ESXi, Microsoft Hyper-V, Xen, <strong>Linux KVM</strong>*</td><td>VirtualBox, VMware Workstation, Parallels</td></tr></tbody></table></div>
+<blockquote class="callout-tip"><span class="callout-label">💡 Key Insight</span><p><strong>\*Interview Nuance on KVM:</strong> Linux KVM turns the Linux kernel itself into a bare-metal Type 1 hypervisor (kernel module accessing VT-x/AMD-V directly with QEMU managing device emulation in user space), even though the host also runs Linux processes. Mentioning this impresses systems interviewers!</p></blockquote>
+<hr>
+<h3 id="virtualization-vs-containerization">Virtualization vs. Containerization<a class="heading-anchor" href="#virtualization-vs-containerization" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Aspect</th><th>Virtual Machines (Hypervisor Virtualization)</th><th>Containers (OS-Level Virtualization)</th></tr></thead><tbody><tr><td><strong>What is Virtualized?</strong></td><td><strong>Entire hardware stack</strong> (virtual BIOS, CPU, RAM, NIC)</td><td><strong>Operating System user space</strong> (processes &amp; rootfs)</td></tr>
+<tr><td><strong>OS Kernel</strong></td><td>Every VM runs its <strong>own full Guest OS kernel</strong></td><td>All containers <strong>share the single Host OS kernel</strong></td></tr>
+<tr><td><strong>Boot Time</strong></td><td>Seconds to minutes (full OS boot)</td><td>Milliseconds to ~1 second (just starting a process!)</td></tr>
+<tr><td><strong>Disk &amp; RAM Footprint</strong></td><td>Gigabytes (full OS image + dedicated RAM)</td><td>Megabytes (shared read-only layers + app binaries)</td></tr>
+<tr><td><strong>Isolation Strength</strong></td><td>Stronger (hardware/hypervisor boundary; can run Windows on Linux)</td><td>Weaker (process/kernel boundary; Linux containers need a Linux kernel)</td></tr>
+<tr><td><strong>Use Cases</strong></td><td>Multi-tenant untrusted cloud VMs, mixed OSes</td><td>Microservices, CI/CD, dense cloud-native scaling</td></tr></tbody></table></div>
+<figure class="visual-figure"><img src="../assets/diagrams/os/d04-vms-vs-containers.svg" alt="Diagram 1.4 — Type 1 Virtual Machines vs. Docker Containers" loading="lazy"><figcaption>Diagram 1.4 — Type 1 Virtual Machines vs. Docker Containers</figcaption></figure>
+<hr>
+<h3 id="docker-and-os-isolation-basics">Docker and OS Isolation Basics<a class="heading-anchor" href="#docker-and-os-isolation-basics" aria-label="Link to section">#</a></h3>
+<p>Docker does <strong>not</strong> invent magic virtualization hardware — a Linux container is simply an <strong>ordinary Linux process</strong> isolated by three core Linux kernel features:</p>
+<ol class="step-list">
+<li><strong>Namespaces (Visibility Isolation — &quot;What can you see?&quot;):</strong><ul>
+<li><code>pid</code>: Container sees its own process tree starting at PID 1.</li>
+<li><code>net</code>: Own network interfaces, IP address, routing table, and ports.</li>
+<li><code>mnt</code>: Own isolated filesystem mount tree.</li>
+<li><code>uts</code>: Own hostname.</li>
+<li><code>ipc</code>: Isolated System V IPC and POSIX message queues.</li>
+<li><code>user</code>: Maps container root (<code>UID 0</code>) to an unprivileged UID on the host.</li>
+</ul></li>
+<li><strong>Control Groups / <code>cgroups</code> (Resource Metering — &quot;How much can you use?&quot;):</strong><ul>
+<li>Limits and accounts for CPU shares/quotas, physical memory limits (preventing one container from OOM-ing the whole host), disk I/O bandwidth, and max PIDs.</li>
+</ul></li>
+<li><strong>Union Filesystems (e.g., OverlayFS):</strong><ul>
+<li>Stacks read-only image layers cleanly with a thin writable copy-on-write top layer, enabling instant container creation and massive disk savings.</li>
+</ul></li>
+</ol>
+<p><em>(See <a href="./15-advanced-os-concepts.html#35-virtualization-and-containers">Topic 35: Virtualization and Containers</a> for deeper internals.)</em></p>
+<section class="topic-mcq-section" id="mcqs-topic-3" data-mcq-topic="os-3" data-mcq-title="3. OS Architectures"></section>
+
+<hr>
+<h2 id="phase-1-interview-questions-and-model-answers" class="qa-banner-h2">Phase 1 Interview Questions and Model Answers<a class="heading-anchor" href="#phase-1-interview-questions-and-model-answers" aria-label="Link to section">#</a></h2>
+<details class="qa-card" open><summary id="1-what-is-an-operating-system">1. What is an operating system?</summary><div class="qa-card-body">
+<p>An operating system is the foundational system software that sits between user applications and computer hardware. It performs two primary roles: (1) <strong>Resource Manager</strong>, multiplexing hardware resources (CPU, RAM, disk, I/O) fairly and safely across competing programs, and (2) <strong>Extended Machine</strong>, abstracting complex physical hardware into simple, portable abstractions like processes, virtual memory, files, and sockets.</p>
+</div></details>
+<details class="qa-card" open><summary id="2-what-happens-when-you-turn-on-your-computer">2. What happens when you turn on your computer?</summary><div class="qa-card-body">
+<ol class="step-list">
+<li>Power stabilizes and the CPU begins executing firmware (BIOS or UEFI) from motherboard ROM at the reset vector.</li>
+<li>Firmware executes <strong>POST</strong> (Power-On Self-Test), initializes RAM and buses, and finds the configured boot device.</li>
+<li>Firmware loads the <strong>bootloader</strong> (e.g., GRUB2 from MBR or <code>.efi</code> binary from the EFI System Partition).</li>
+<li>The bootloader loads the compressed <strong>OS kernel</strong> and <strong><code>initramfs</code></strong> into RAM and transfers execution to the kernel.</li>
+<li>The kernel initializes CPU modes, virtual memory paging, interrupt tables (IDT), scheduler, and hardware drivers, then mounts the real root filesystem.</li>
+<li>Finally, the kernel spawns <strong><code>PID 1</code> (<code>init</code>/<code>systemd</code>)</strong> in user space, which starts background services and presents the login/desktop environment.</li>
+</ol>
+</div></details>
+<details class="qa-card" open><summary id="3-what-is-the-difference-between-a-kernel-and-an-operating-system">3. What is the difference between a kernel and an operating system?</summary><div class="qa-card-body">
+<p>The <strong>kernel</strong> is the core privileged program that runs continuously in Ring 0 and directly manages the CPU, RAM, system calls, interrupts, and hardware devices. The <strong>operating system</strong> is the complete software package: the kernel <strong>plus</strong> system libraries (<code>glibc</code>), shells (<code>bash</code>), system daemons (<code>systemd</code>), GUI environments, package managers, and command-line utilities (<code>ls</code>, <code>cp</code>). In short: <code>OS = Kernel + User-space system software</code>.</p>
+</div></details>
+<details class="qa-card" open><summary id="4-what-is-the-difference-between-user-mode-and-kernel-mode">4. What is the difference between user mode and kernel mode?</summary><div class="qa-card-body">
+<p><strong>User mode</strong> (Ring 3) is a restricted CPU execution mode where application code runs; processes can only execute non-privileged instructions and access their own isolated virtual memory. <strong>Kernel mode</strong> (Ring 0) is the unrestricted hardware mode where the kernel executes; it can run privileged instructions (halt CPU, disable interrupts, update page tables, access hardware ports) and read/write all system memory. Hardware enforces this mode via a CPU mode bit so user bugs cannot corrupt the machine.</p>
+</div></details>
+<details class="qa-card" open><summary id="5-what-happens-when-an-application-requests-a-privileged-operation">5. What happens when an application requests a privileged operation?</summary><div class="qa-card-body">
+<p>If an application needs a privileged service legitimately (such as reading a file or allocating memory), it invokes a <strong>system call</strong> (via a <code>syscall</code>/trap instruction). The CPU atomically switches from user mode to kernel mode, jumps to the kernel&#x27;s trap handler via the IDT, validates the user&#x27;s parameters and permissions, executes the operation inside the kernel, and returns to user mode. Conversely, if a user program tries to execute a raw privileged instruction directly (like <code>HLT</code> or modifying <code>CR3</code>), the CPU hardware traps an exception (General Protection Fault) into the kernel, which terminates the process (e.g., <code>SIGSEGV</code> or <code>SIGILL</code>).</p>
+</div></details>
+<details class="qa-card" open><summary id="6-what-is-the-difference-between-a-monolithic-kernel-and-a-microkernel">6. What is the difference between a monolithic kernel and a microkernel?</summary><div class="qa-card-body">
+<p>In a <strong>monolithic kernel</strong> (e.g., Linux), all major OS services—scheduler, memory manager, VFS, network stack, and drivers—run together in one shared Ring 0 address space and communicate via fast direct function calls. In a <strong>microkernel</strong> (e.g., QNX, seL4), only minimal primitives (IPC, basic scheduling, low-level memory mapping) run in Ring 0, while file systems, drivers, and networking run as separate user-space servers communicating via message passing. Monolithic kernels offer higher throughput and lower syscall overhead; microkernels offer dramatically better fault isolation and a tiny Trusted Computing Base.</p>
+</div></details>
+<details class="qa-card" open><summary id="7-what-is-the-difference-between-a-process-and-a-program">7. What is the difference between a process and a program?</summary><div class="qa-card-body">
+<p>A <strong>program</strong> is a passive, static file stored on disk containing compiled machine instructions and initialized data (e.g., an ELF executable <code>/usr/bin/python3</code>). A <strong>process</strong> is an active, dynamic instance of a program loaded into memory and executing—it possesses its own virtual address space (Text, Data, Heap, Stack), Program Counter, CPU registers, open file descriptors, PID, and a Process Control Block (PCB) tracked by the OS. Multiple independent processes can run from the exact same program file simultaneously.</p>
+</div></details>
+      </article>
+      <nav class="pager-nav">
+        <div></div>
+        <a class="pager-card next" href="./02-processes-and-threads.html"><span class="pager-label">Next &rarr;</span><span class="pager-title">2. Processes &amp; Threads</span></a>
+      </nav>
+    </main>
+    <aside class="toc-rail">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-list">
+        <li class="toc-h2"><a href="#1-introduction-to-operating-systems">1. Introduction to Operating Systems</a></li>
+<li class="toc-h3"><a href="#what-is-an-operating-system-and-why-do-we-need-it">What is an Operating System and Why Do We Need It?</a></li>
+<li class="toc-h3"><a href="#main-objectives-and-functions-of-an-os">Main Objectives and Functions of an OS</a></li>
+<li class="toc-h3"><a href="#components-of-an-operating-system">Components of an Operating System</a></li>
+<li class="toc-h3"><a href="#os-as-a-resource-manager-and-hardware-application-interface">OS as a Resource Manager and Hardware-Application Interface</a></li>
+<li class="toc-h3"><a href="#the-kernel-and-its-functions">The Kernel and Its Functions</a></li>
+<li class="toc-h3"><a href="#user-mode-vs-kernel-mode">User Mode vs. Kernel Mode</a></li>
+<li class="toc-h3"><a href="#privileged-vs-non-privileged-instructions">Privileged vs. Non-Privileged Instructions</a></li>
+<li class="toc-h3"><a href="#user-space-vs-kernel-space">User Space vs. Kernel Space</a></li>
+<li class="toc-h3"><a href="#the-booting-process">The Booting Process</a></li>
+<li class="toc-h3"><a href="#bios-vs-uefi">BIOS vs. UEFI</a></li>
+<li class="toc-h3"><a href="#bootstrap-loader">Bootstrap Loader</a></li>
+<li class="toc-h3"><a href="#interrupts-traps-and-the-interrupt-handling-mechanism">Interrupts, Traps, and the Interrupt Handling Mechanism</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-1">📝 Practice MCQs (1)</a></li>
+<li class="toc-h2"><a href="#2-types-of-operating-systems">2. Types of Operating Systems</a></li>
+<li class="toc-h3"><a href="#batch-operating-system">Batch Operating System</a></li>
+<li class="toc-h3"><a href="#multiprogramming-operating-system">Multiprogramming Operating System</a></li>
+<li class="toc-h3"><a href="#multitasking-operating-system">Multitasking Operating System</a></li>
+<li class="toc-h3"><a href="#multiprocessing-operating-system">Multiprocessing Operating System</a></li>
+<li class="toc-h3"><a href="#time-sharing-operating-system">Time-Sharing Operating System</a></li>
+<li class="toc-h3"><a href="#real-time-operating-system-rtos">Real-Time Operating System (RTOS)</a></li>
+<li class="toc-h3"><a href="#distributed-vs-network-operating-systems">Distributed vs. Network Operating Systems</a></li>
+<li class="toc-h3"><a href="#embedded-operating-system">Embedded Operating System</a></li>
+<li class="toc-h3"><a href="#single-user-vs-multi-user-operating-systems">Single-User vs. Multi-User Operating Systems</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-2">📝 Practice MCQs (2)</a></li>
+<li class="toc-h2"><a href="#3-os-architectures">3. OS Architectures</a></li>
+<li class="toc-h3"><a href="#monolithic-kernel">Monolithic Kernel</a></li>
+<li class="toc-h3"><a href="#microkernel">Microkernel</a></li>
+<li class="toc-h3"><a href="#hybrid-kernel">Hybrid Kernel</a></li>
+<li class="toc-h3"><a href="#modular-kernel">Modular Kernel</a></li>
+<li class="toc-h3"><a href="#layered-operating-system">Layered Operating System</a></li>
+<li class="toc-h3"><a href="#monolithic-vs-microkernel-vs-hybrid-comparison">Monolithic vs. Microkernel vs. Hybrid Comparison</a></li>
+<li class="toc-h3"><a href="#virtual-machines-and-hypervisors">Virtual Machines and Hypervisors</a></li>
+<li class="toc-h3"><a href="#type-1-vs-type-2-hypervisors">Type 1 vs. Type 2 Hypervisors</a></li>
+<li class="toc-h3"><a href="#virtualization-vs-containerization">Virtualization vs. Containerization</a></li>
+<li class="toc-h3"><a href="#docker-and-os-isolation-basics">Docker and OS Isolation Basics</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-3">📝 Practice MCQs (3)</a></li>
+<li class="toc-h2"><a href="#phase-1-interview-questions-and-model-answers">Phase 1 Interview Questions and Model Answers</a></li>
+      </ul>
+    </aside>
+  </div>
+  <script src="../assets/search-index.js"></script>
+  <script src="../assets/data/mcqs-os.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

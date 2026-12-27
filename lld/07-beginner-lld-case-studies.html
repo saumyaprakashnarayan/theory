@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 7: Classic Beginner LLD Case Studies (All 8 Worked Designs) | Low-Level Design | SDE Mastery Book</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-root-prefix="../" data-subject="lld">
+  <div id="read-progress"></div>
+<header class="topbar">
+  <div class="topbar-left">
+    <button id='menu-toggle' class='icon-btn menu-toggle' type='button'>☰ Menu</button>
+    <a class="brand" href="../index.html">
+      <span class="brand-badge">CS</span>
+      <span>SDE Mastery Book</span>
+    </a>
+    <nav class="topbar-nav">
+      <a class="nav-pill " href="../index.html">All 7 Subjects</a>
+      <a class="nav-pill " href="../lld/index.html">LLD Index</a>
+      <a class="nav-pill " href="../practice.html?subject=lld">Practice Bank</a>
+      <a class="nav-pill hide-mobile " href="../diagrams.html?subject=lld">Visual Diagrams</a>
+      <a class="nav-pill hide-mobile " href="../revision.html">Revision Hub</a>
+    </nav>
+  </div>
+  <div class="topbar-controls">
+    <button id="search-open-btn" class="icon-btn" type="button" title="Quick Search Across All 7 Subjects (Ctrl+K or /)">Search (/)</button>
+    <button id="font-dec" class="icon-btn" type="button" title="Decrease font size">A-</button>
+    <button id="font-inc" class="icon-btn" type="button" title="Increase font size">A+</button>
+    <button id="theme-toggle" class="icon-btn" type="button" title="Switch color mode">☀ Light</button>
+    <button id="focus-toggle" class="icon-btn" type="button" title="Toggle focus reading mode (F)">Focus (F)</button>
+  </div>
+</header>
+<div id="search-modal-backdrop" class="search-modal-backdrop">
+  <div class="search-modal">
+    <div class="search-modal-head">
+      <span>🔎</span>
+      <input id="search-modal-input" class="search-modal-input" type="text" placeholder="Search any topic across OS, CN, DBMS, OOP, LLD, HLD, DSA... (Esc to close)">
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</div>
+  <div class="study-shell">
+    <aside id="sidebar" class="sidebar">
+  <div class="sidebar-section-title">Switch Subject</div>
+  <div class="subject-switcher-pills"><a class="subj-chip " href="../os/index.html" title="Operating Systems">OS</a><a class="subj-chip " href="../cn/index.html" title="Computer Networks">CN</a><a class="subj-chip " href="../dbms/index.html" title="Database Management Systems">DBMS</a><a class="subj-chip " href="../oop/index.html" title="Object-Oriented Programming">OOP</a><a class="subj-chip active" href="../lld/index.html" title="Low-Level Design">LLD</a><a class="subj-chip " href="../hld/index.html" title="High-Level System Design">HLD</a><a class="subj-chip " href="../dsa/index.html" title="Data Structures &amp; Algorithms">DSA</a></div>
+  <div class="sidebar-section-title">LLD Navigation</div>
+  <a class="sidebar-link" href="../index.html"><span>📚 All 7 Subjects Home</span></a>
+  <a class="sidebar-link" href="./index.html"><span>📖 LLD Subject &amp; Topic Index</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=lld#mcqs-section"><span>📝 LLD MCQs</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=lld#interview-section"><span>💬 LLD Interview Qs</span></a>
+  <a class="sidebar-link" href="../diagrams.html?subject=lld"><span>🎨 LLD Visual Diagrams</span></a>
+  <div class="sidebar-section-title">Chapters (1–10)</div>
+  <a class="sidebar-link " href="./01-oop-for-lld-and-solid.html"><span>1. OOP Foundations &amp; SOLID</span><span class="done-dot" data-phase-dot="lld:1"></span></a><a class="sidebar-link " href="./02-uml-diagrams-and-modeling.html"><span>2. UML Diagrams &amp; Modeling</span><span class="done-dot" data-phase-dot="lld:2"></span></a><a class="sidebar-link " href="./03-creational-design-patterns.html"><span>3. Creational Design Patterns</span><span class="done-dot" data-phase-dot="lld:3"></span></a><a class="sidebar-link " href="./04-structural-design-patterns.html"><span>4. Structural Design Patterns</span><span class="done-dot" data-phase-dot="lld:4"></span></a><a class="sidebar-link " href="./05-behavioral-design-patterns.html"><span>5. Behavioral Design Patterns</span><span class="done-dot" data-phase-dot="lld:5"></span></a><a class="sidebar-link " href="./06-java-collections-and-concurrency-for-lld.html"><span>6. Java Collections &amp; Concurrency</span><span class="done-dot" data-phase-dot="lld:6"></span></a><a class="sidebar-link active" href="./07-beginner-lld-case-studies.html"><span>7. Beginner LLD Case Studies (8)</span><span class="done-dot" data-phase-dot="lld:7"></span></a><a class="sidebar-link " href="./08-intermediate-lld-case-studies.html"><span>8. Intermediate LLD Case Studies (10)</span><span class="done-dot" data-phase-dot="lld:8"></span></a><a class="sidebar-link " href="./09-advanced-lld-case-studies.html"><span>9. Advanced LLD Systems (12)</span><span class="done-dot" data-phase-dot="lld:9"></span></a><a class="sidebar-link " href="./10-architecture-testing-and-roadmap.html"><span>10. Architecture, Testing &amp; Roadmap</span><span class="done-dot" data-phase-dot="lld:10"></span></a>
+</aside>
+    <main class="doc-main">
+      <div class="doc-header-bar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <a class="nav-pill" href="./index.html">&larr; LLD Index</a>
+          <span class="badge badge-vhigh">Priority: P0 — Must Know</span>
+          <a class="nav-pill" href="../practice.html?subject=lld&amp;phase=lld:7#mcqs-section">Practice Ch.7 Qs &rarr;</a>
+        </div>
+        <button type="button" class="phase-complete-btn" data-toggle-phase="lld:7">○ Mark Completed</button>
+      </div>
+      <article class="doc-content">
+        <h1 id="chapter-7-classic-beginner-lld-case-studies-all-8-worked-designs">Chapter 7: Classic Beginner LLD Case Studies (All 8 Worked Designs)</h1>
+<p><strong>Priority:</strong> P0 — Must Know &nbsp;&bull;&nbsp; <strong>Core Goal:</strong> Design and code clean entities, enums, strategies, and state machines for every foundational SDE-1 machine coding interview prompt.</p>
+<hr>
+<h2 id="lld-13-parking-library-games" class="topic-banner">13. Parking Lot, Library Management, Tic-Tac-Toe (O(1) Win) &amp; Snake &amp; Ladder<a class="heading-anchor" href="#lld-13-parking-library-games" aria-label="Link to section">#</a></h2><div class="topic-prereq-bar"><p><strong>Why this matters:</strong> Parking Lot, Library, Tic-Tac-Toe, and Snake &amp; Ladder are the four highest-frequency SDE-1 screening problems—testing whether you can translate real-world rules into clean entities, enums, Strategy interfaces, and <code>O(1)</code> invariants without spaghetti code. <strong>How it works:</strong> Separate immutable domain descriptors from mutable allocations (<code>Book</code> vs <code>BookItem</code>), swap policies via Strategy (<code>SpotAllocationStrategy</code>, <code>PricingStrategy</code>), and optimize hot checks (<code>O(1)</code> Tic-Tac-Toe row/col sums, per-gate Min-Heap spots). <strong>When to apply:</strong> Start every problem by clarifying NFRs (multi-gate concurrency, <code>N&times;N</code> extensibility) before coding models + services.</p><div class="topic-prereq-list"><span class="prereq-pill">Prereq: 2. SOLID Principles</span><span class="prereq-pill">Prereq: 6. Factory & Builder</span><span class="prereq-pill">Prereq: 9. Strategy Pattern</span></div></div><figure class="visual-figure"><img src="../assets/diagrams/lld/09-case-parking-lot-uml.svg" alt="Diagram 7.1 — Parking Lot Class Design: Multi-Floor Spots, Gates, Ticket, Allocation &amp; Pricing Strategies" loading="lazy"><figcaption>Diagram 7.1 — Parking Lot Class Design: Multi-Floor Spots, Gates, Ticket, Allocation &amp; Pricing Strategies</figcaption></figure><div class="complexity-row"><span class="metric-pill">Parking Spot Find: O(log S) Min-Heap</span><span class="metric-pill">Tic-Tac-Toe Win Check: O(1)</span><span class="metric-pill">Snake & Ladder: Deque Turn Queue</span></div><h3 id="lld-13-parking-lot">13.1 Parking Lot System (Multi-Floor, Multi-Gate, Nearest-Spot + Pricing Strategy)<a class="heading-anchor" href="#lld-13-parking-lot" aria-label="Link to section">#</a></h3><ul class="def-list"><li><strong>Requirements:</strong> Multiple floors; spot types (<code>BIKE, COMPACT, LARGE, ELECTRIC</code>); multiple entry/exit gates operating concurrently; hourly/flat/EV pricing; fast nearest-spot allocation.</li><li><strong>Core Entities &amp; Patterns:</strong> <code>ParkingLot</code> (orchestrator) &rarr; <code>ParkingFloor</code> &rarr; <code>ParkingSpot</code> (<code>synchronized tryPark()</code>), <code>Vehicle</code>, <code>ParkingTicket</code>, <code>EntryGate</code>/<code>ExitGate</code>. Use <strong>Strategy</strong> for <code>SpotAllocationStrategy</code> (each Entry Gate holds a <code>PriorityQueue&lt;ParkingSpot&gt;</code> sorted by distance to that gate, popping candidates until <code>tryPark()</code> succeeds atomically!) and <code>PricingStrategy</code> (<code>HourlyPricing</code>, <code>WeekendSurgePricing</code>)!</li></ul><h3 id="lld-13-library-mgmt">13.2 Library Management System (Catalog vs. Physical Copies + Waitlist Observer)<a class="heading-anchor" href="#lld-13-library-mgmt" aria-label="Link to section">#</a></h3><ul class="def-list"><li><strong>Key Insight — Separate <code>Book</code> from <code>BookItem</code>:</strong> One ISBN <code>Book</code> ("Clean Code") can have 10 physical copies (<code>BookItem</code> with unique <code>barcode</code>, <code>rackLocation</code>, <code>BookStatus</code>: <code>AVAILABLE, LOANED, RESERVED</code>).</li><li><strong>Patterns &amp; Rules:</strong> <code>LibraryService</code> enforces member max-checkout limit (e.g., 5 books, 14 days), <strong>Strategy</strong> <code>SearchStrategy</code> (<code>ByTitle</code>, <code>ByAuthor</code>, <code>ByIsbn</code>), <strong>Strategy</strong> <code>FineStrategy</code> (<code>$1/day</code>), and <strong>Observer / FIFO Queue</strong> <code>ReservationWaitlist</code> so returning a reserved <code>BookItem</code> transitions it to <code>RESERVED</code> and notifies the next waiting member immediately!</li></ul><h3 id="lld-13-tictactoe">13.3 Extensible <code>N &times; N</code> Tic-Tac-Toe (<code>O(1)</code> Win Detection + Bot Strategy)<a class="heading-anchor" href="#lld-13-tictactoe" aria-label="Link to section">#</a></h3><ul class="def-list"><li><strong>Core Entities:</strong> <code>Board(size N)</code>, <code>PieceType(X, O, ...)</code>, <code>Player(name, piece, MoveStrategy)</code> (Human CLI vs AI Bot), <code>GameController</code>.</li><li><strong>Algorithmic Key — <code>O(1)</code> Win Check:</strong> Maintain per-player counters <code>rows[N]</code>, <code>cols[N]</code>, <code>diag</code>, <code>antiDiag</code> (or <code>+1</code>/<code>-1</code> for 2 players; <code>int[numPlayers][N]</code> for multi-player N-in-a-row!). Increment on <code>placeMove(r, c)</code> and check <code>count == N</code> in constant <strong>O(1)</strong> time! Track <code>totalMoves == N * N</code> for Draw and push moves onto a <code>Command</code> stack for Undo!</li></ul><h3 id="lld-13-snake-ladder">13.4 Snake &amp; Ladder (Unified <code>Jump</code> + Configurable Dice + Turn Queue)<a class="heading-anchor" href="#lld-13-snake-ladder" aria-label="Link to section">#</a></h3><ul class="def-list"><li><strong>Clean Entity Model:</strong> Do NOT subclass Cell into SnakeCell and LadderCell! Attach one unified <code>Jump(int start, int end)</code> inside a <code>Map&lt;Integer, Integer&gt; jumps</code> on <code>Board</code> (<code>start &gt; end</code> = Snake, <code>start &lt; end</code> = Ladder)—and validate during board setup that no cycle (<code>A &rarr; B &rarr; A</code>) exists!</li><li><strong>Game Loop:</strong> Configurable <code>Dice(count, faces)</code> + <code>Deque&lt;Player&gt; turnQueue</code>. Pop player, roll, check <code>nextPos &lt;= boardSize</code> (otherwise stay put), loop <code>while (jumps.containsKey(pos)) pos = jumps.get(pos);</code> to resolve chained jumps cleanly, grant extra turn on rolling <code>6</code> (with 3-consecutive-6 forfeit rule if requested!), or declare winner when <code>pos == N*N</code>!</li></ul><div class="worked-card"><h4 id="worked-beginner-pack-1">Worked Java Code: Multi-Gate Parking Lot + O(1) Tic-Tac-Toe + Library BookItem + Snake &amp; Ladder<a class="heading-anchor" href="#worked-beginner-pack-1" aria-label="Link to section">#</a></h4><div class="code-wrap"><div class="code-toolbar"><span>JAVA</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-kw">import</span> java.time.Duration;
+<span class="tok-kw">import</span> java.time.Instant;
+<span class="tok-kw">import</span> java.util.*;
+<span class="tok-kw">import</span> java.util.concurrent.PriorityBlockingQueue;
+
+<span class="tok-cmt">// === 1. PARKING LOT CORE (Nearest-Gate Min-Heap + Atomic Spot Lock + Strategy Pricing) ===</span>
+<span class="tok-kw">enum</span> VehicleType { BIKE, CAR, TRUCK }
+
+<span class="tok-kw">record</span> Vehicle(<span class="tok-type">String</span> plate, VehicleType type) {}
+
+<span class="tok-kw">class</span> ParkingSpot {
+    <span class="tok-kw">final</span> <span class="tok-type">String</span> id;
+    <span class="tok-kw">final</span> VehicleType supported;
+    <span class="tok-kw">private</span> Vehicle current;
+
+    ParkingSpot(<span class="tok-type">String</span> id, VehicleType supported) {
+        <span class="tok-kw">this</span>.id = id; <span class="tok-kw">this</span>.supported = supported;
+    }
+    <span class="tok-kw">public</span> <span class="tok-kw">synchronized</span> <span class="tok-type">boolean</span> tryPark(Vehicle v) { <span class="tok-cmt">// Atomic per-spot guard!</span>
+        <span class="tok-kw">if</span> (current != null || v.type() != supported) <span class="tok-kw">return</span> false;
+        <span class="tok-kw">this</span>.current = v;
+        <span class="tok-kw">return</span> true;
+    }
+    <span class="tok-kw">public</span> <span class="tok-kw">synchronized</span> <span class="tok-kw">void</span> vacate() { <span class="tok-kw">this</span>.current = null; }
+    <span class="tok-kw">public</span> <span class="tok-kw">synchronized</span> <span class="tok-type">boolean</span> isFree() { <span class="tok-kw">return</span> current == null; }
+}
+
+<span class="tok-kw">interface</span> PricingStrategy { <span class="tok-type">double</span> computeFee(Duration duration, VehicleType type); }
+
+<span class="tok-kw">class</span> HourlyPricing <span class="tok-kw">implements</span> PricingStrategy {
+    <span class="tok-kw">public</span> <span class="tok-type">double</span> computeFee(Duration dur, VehicleType t) {
+        <span class="tok-type">long</span> hrs = Math.max(<span class="tok-num">1</span>, (dur.toMinutes() + <span class="tok-num">59</span>) / <span class="tok-num">60</span>);
+        <span class="tok-type">double</span> rate = <span class="tok-kw">switch</span> (t) { <span class="tok-kw">case</span> BIKE -&gt; <span class="tok-num">20.0</span>; <span class="tok-kw">case</span> CAR -&gt; <span class="tok-num">50.0</span>; <span class="tok-kw">case</span> TRUCK -&gt; <span class="tok-num">100.0</span>; };
+        <span class="tok-kw">return</span> hrs * rate;
+    }
+}
+
+<span class="tok-kw">class</span> NearestGateAllocator {
+    <span class="tok-kw">private</span> <span class="tok-kw">final</span> <span class="tok-type">Map</span>&lt;VehicleType, PriorityBlockingQueue&lt;ParkingSpot&gt;&gt; freeByType = <span class="tok-kw">new</span> EnumMap&lt;&gt;(VehicleType.<span class="tok-kw">class</span>);
+    NearestGateAllocator(<span class="tok-type">Map</span>&lt;<span class="tok-type">String</span>, <span class="tok-type">Integer</span>&gt; distFromGate, <span class="tok-type">List</span>&lt;ParkingSpot&gt; spots) {
+        <span class="tok-kw">for</span> (VehicleType vt : VehicleType.values()) {
+            freeByType.put(vt, <span class="tok-kw">new</span> PriorityBlockingQueue&lt;&gt;(<span class="tok-num">16</span>, Comparator.comparingInt(s -&gt; distFromGate.getOrDefault(s.id, <span class="tok-num">999</span>))));
+        }
+        <span class="tok-kw">for</span> (ParkingSpot s : spots) freeByType.get(s.supported).offer(s);
+    }
+    <span class="tok-kw">public</span> ParkingSpot allocate(Vehicle v) {
+        PriorityBlockingQueue&lt;ParkingSpot&gt; pq = freeByType.get(v.type());
+        <span class="tok-kw">while</span> (!pq.isEmpty()) {
+            ParkingSpot candidate = pq.poll();
+            <span class="tok-kw">if</span> (candidate.tryPark(v)) <span class="tok-kw">return</span> candidate; <span class="tok-cmt">// Won race against other gates!</span>
+        }
+        <span class="tok-kw">throw</span> <span class="tok-kw">new</span> IllegalStateException(<span class="tok-str">&quot;Parking full for &quot;</span> + v.type());
+    }
+    <span class="tok-kw">public</span> <span class="tok-kw">void</span> release(ParkingSpot spot) {
+        spot.vacate();
+        freeByType.get(spot.supported).offer(spot);
+    }
+}
+
+<span class="tok-cmt">// === 2. O(1) N x N TIC-TAC-TOE WIN DETECTOR ===</span>
+<span class="tok-kw">class</span> TicTacToeBoard {
+    <span class="tok-kw">private</span> <span class="tok-kw">final</span> <span class="tok-type">int</span> n;
+    <span class="tok-kw">private</span> <span class="tok-kw">final</span> <span class="tok-type">int</span>[][] grid;
+    <span class="tok-kw">private</span> <span class="tok-kw">final</span> <span class="tok-type">int</span>[] rows, cols;
+    <span class="tok-kw">private</span> <span class="tok-type">int</span> diag = <span class="tok-num">0</span>, antiDiag = <span class="tok-num">0</span>, moves = <span class="tok-num">0</span>;
+
+    TicTacToeBoard(<span class="tok-type">int</span> n) {
+        <span class="tok-kw">this</span>.n = n; <span class="tok-kw">this</span>.grid = <span class="tok-kw">new</span> <span class="tok-type">int</span>[n][n];
+        <span class="tok-kw">this</span>.rows = <span class="tok-kw">new</span> <span class="tok-type">int</span>[n]; <span class="tok-kw">this</span>.cols = <span class="tok-kw">new</span> <span class="tok-type">int</span>[n];
+    }
+    <span class="tok-cmt">// playerVal is +1 for X, -1 for O. Returns +1/-1 if winner, 0 otherwise!</span>
+    <span class="tok-kw">public</span> <span class="tok-type">int</span> move(<span class="tok-type">int</span> r, <span class="tok-type">int</span> c, <span class="tok-type">int</span> playerVal) {
+        <span class="tok-kw">if</span> (r &lt; <span class="tok-num">0</span> || c &lt; <span class="tok-num">0</span> || r &gt;= n || c &gt;= n || grid[r][c] != <span class="tok-num">0</span>)
+            <span class="tok-kw">throw</span> <span class="tok-kw">new</span> IllegalArgumentException(<span class="tok-str">&quot;Invalid cell&quot;</span>);
+        grid[r][c] = playerVal;
+        moves++;
+        rows[r] += playerVal;
+        cols[c] += playerVal;
+        <span class="tok-kw">if</span> (r == c) diag += playerVal;
+        <span class="tok-kw">if</span> (r + c == n - <span class="tok-num">1</span>) antiDiag += playerVal;
+
+        <span class="tok-kw">if</span> (Math.abs(rows[r]) == n || Math.abs(cols[c]) == n
+            || Math.abs(diag) == n || Math.abs(antiDiag) == n) {
+            <span class="tok-kw">return</span> playerVal;
+        }
+        <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+    }
+    <span class="tok-kw">public</span> <span class="tok-type">boolean</span> isDraw() { <span class="tok-kw">return</span> moves == n * n; }
+}
+
+<span class="tok-cmt">// === 3. SNAKE &amp; LADDER JUMP BOARD + LIBRARY SEPARATE COPY ===</span>
+<span class="tok-kw">class</span> SnakeLadderBoard {
+    <span class="tok-kw">private</span> <span class="tok-kw">final</span> <span class="tok-type">int</span> target;
+    <span class="tok-kw">private</span> <span class="tok-kw">final</span> <span class="tok-type">Map</span>&lt;<span class="tok-type">Integer</span>, <span class="tok-type">Integer</span>&gt; jumps; <span class="tok-cmt">// start -&gt; end (snake or ladder)</span>
+    SnakeLadderBoard(<span class="tok-type">int</span> size, <span class="tok-type">Map</span>&lt;<span class="tok-type">Integer</span>, <span class="tok-type">Integer</span>&gt; jumps) {
+        <span class="tok-kw">this</span>.target = size * size;
+        <span class="tok-kw">this</span>.jumps = <span class="tok-type">Map</span>.copyOf(jumps);
+    }
+    <span class="tok-kw">public</span> <span class="tok-type">int</span> nextPosition(<span class="tok-type">int</span> current, <span class="tok-type">int</span> roll) {
+        <span class="tok-type">int</span> next = current + roll;
+        <span class="tok-kw">if</span> (next &gt; target) <span class="tok-kw">return</span> current;
+        <span class="tok-kw">while</span> (jumps.containsKey(next)) next = jumps.get(next); <span class="tok-cmt">// Chain jump safe</span>
+        <span class="tok-kw">return</span> next;
+    }
+}
+
+<span class="tok-kw">class</span> BookCatalog { <span class="tok-kw">final</span> <span class="tok-type">String</span> isbn, title; BookCatalog(<span class="tok-type">String</span> i, <span class="tok-type">String</span> t) { isbn=i; title=t; } }
+<span class="tok-kw">class</span> BookItem {
+    <span class="tok-kw">final</span> <span class="tok-type">String</span> barcode; <span class="tok-kw">final</span> BookCatalog catalog; <span class="tok-type">boolean</span> loaned = false;
+    <span class="tok-kw">final</span> <span class="tok-type">Queue</span>&lt;<span class="tok-type">String</span>&gt; waitlist = <span class="tok-kw">new</span> <span class="tok-type">ArrayDeque</span>&lt;&gt;();
+    BookItem(<span class="tok-type">String</span> b, BookCatalog c) { barcode=b; catalog=c; }
+}</code></pre></div></div><div class="table-wrap"><table><thead><tr><th>Problem</th><th>Key Entities</th><th>Primary Design Patterns</th><th>Signature Interview Optimization / Edge Case</th></tr></thead><tbody><tr><td><strong>Parking Lot</strong></td><td>Lot, Floor, Spot, Vehicle, Ticket, Gate</td><td>Strategy (Alloc + Pricing), Factory</td><td>Per-gate Min-Heap + atomic <code>spot.tryPark()</code></td></tr><tr><td><strong>Library Mgmt</strong></td><td>Book, BookItem, Rack, Member, Loan</td><td>Observer (Waitlist), Strategy (Search/Fine)</td><td>Separate ISBN <code>Book</code> from physical <code>BookItem</code> barcode!</td></tr><tr><td><strong>Tic-Tac-Toe</strong></td><td>Board, Player, Piece, MoveCommand</td><td>Strategy (Bot AI), Command (Undo)</td><td><code>O(1)</code> row/col/diag counters instead of <code>O(N)</code> scan</td></tr><tr><td><strong>Snake &amp; Ladder</strong></td><td>Board, Jump, Dice, Player, Game</td><td>Strategy (Dice/WinningRule)</td><td>Unified <code>Jump(start, end)</code> map + cycle check + <code>Deque</code> turns</td></tr></tbody></table></div><blockquote class="callout-warn"><span class="callout-label">Common Mistakes on Beginner Problems 1–4</span><ul><li><strong>Library Modeling Bug:</strong> Putting <code>isBorrowed</code> directly on <code>Book</code> fails immediately when the library owns 4 physical copies of <em>Design Patterns</em>—always split <code>Book</code> (catalog) from <code>BookItem</code> (barcode)!</li><li><strong>Parking Lot Spot Upgrade Question:</strong> Interviewers love asking <em>"Can a Motorcycle park in a Compact spot if Bike spots are full?"</em> Make <code>SpotType.canFit(VehicleType)</code> configurable or search secondary queues cleanly inside <code>SpotAllocationStrategy</code>!</li><li><strong>Tic-Tac-Toe Anti-Diagonal Bug:</strong> Secondary diagonal condition is <code>r + c == n - 1</code> (NOT <code>r - c</code>), and <code>Math.abs(...) == n</code> handles both players with a single <code>int</code> array!</li></ul></blockquote><h3 id="lld-13-interview-qa">Topic 13 Interview Questions<a class="heading-anchor" href="#lld-13-interview-qa" aria-label="Link to section">#</a></h3><details class="qa-card"><summary id="lld13-iq-1"><span><span class="qa-tag qa-tag-scenario">Scenario</span>Two cars enter Gate 1 and Gate 2 simultaneously in your Parking Lot when only 1 Compact Spot remains. How do you guarantee both gates don't print a ticket for the same spot?</span></summary><div class="qa-card-body"><p>Make spot reservation atomic at the <code>ParkingSpot</code> level (<code>synchronized boolean tryPark(Vehicle)</code> or <code>AtomicBoolean</code>). Gate 1 and Gate 2 may both peek/poll the same candidate from a shared or per-gate Min-Heap, yet only ONE thread wins <code>candidate.tryPark(v) == true</code>. The losing gate loops to poll the next free spot (or reports Lot Full) without issuing duplicate tickets—and remember to re-add vacated spots cleanly on exit!</p></div></details><details class="qa-card"><summary id="lld13-iq-2"><span><span class="qa-tag">Conceptual</span>In <code>N &times; N</code> Tic-Tac-Toe, what if there are <code>K</code> players instead of 2 (<code>X, O, #, $</code>)? Does the <code>+1 / -1</code> trick still work?</span></summary><div class="qa-card-body"><p>No! <code>+1 / -1</code> works only for 2 players. For <code>K</code> players, store <code>int[K][N]</code> for <code>rowCounts[playerIdx][r]</code> and <code>colCounts[playerIdx][c]</code> plus <code>int[K]</code> for <code>diag</code> and <code>antiDiag</code>. Time per move remains <strong>O(1)</strong> and space is <code>O(K * N)</code>, scaling cleanly to any board size and player count!</p></div></details><details class="qa-card"><summary id="lld13-iq-3"><span><span class="qa-tag qa-tag-trap">Follow-up Trap</span>In Snake &amp; Ladder, what happens if a user accidentally configures Snake <code>(50 -> 20)</code> and Ladder <code>(20 -> 50)</code>? How do you guard against infinite loops?</span></summary><div class="qa-card-body"><p>Validate board construction up front: ensure no square acts as both the start of a snake and a ladder, and run a <code>Set&lt;Integer&gt; visited</code> check during <code>nextPosition</code> (or graph cycle detection on setup) throwing <code>IllegalArgumentException("Cyclic jump detected")</code> before any game starts.</p></div></details><details class="qa-card"><summary id="lld13-iq-4"><span><span class="qa-tag qa-tag-company">Company / Advanced</span>In Library Management, when a reserved book is returned, how do you stop another walk-in member at the desk from grabbing it before the reserved user picks it up?</span></summary><div class="qa-card-body"><p>When <code>returnBook(item)</code> sees <code>!item.waitlist.isEmpty()</code>, do NOT set <code>status = AVAILABLE</code>! Set <code>status = RESERVED_FOR_PICKUP</code>, assign <code>reservedForMember = waitlist.poll()</code> with a 48-hour hold expiry timestamp, and trigger <code>NotificationObserver.notifyPickup(member)</code>.</p></div></details><div class="quick-revision-box"><h4 id="rev-lld-13">📝 Quick Revision Notes &amp; Key Takeaways<a class="heading-anchor" href="#rev-lld-13" aria-label="Link to section">#</a></h4><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem">Fast Memory Checklist:</p><ul style="margin:0 0 12px"><li><strong>Parking Lot:</strong> Strategy allocation (per-gate Min-Heap) + Strategy pricing + atomic <code>tryPark()</code>.</li><li><strong>Library:</strong> Separate <code>Book</code> (metadata) vs <code>BookItem</code> (barcode copy) + waitlist Observer.</li><li><strong>Tic-Tac-Toe:</strong> <code>O(1)</code> row/col/diag counters + Bot MoveStrategy.</li><li><strong>Snake &amp; Ladder:</strong> Unified <code>Jump</code> map + cycle validation + <code>Deque&lt;Player&gt;</code>.</li></ul><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem;color:var(--success)">Critical Interview Takeaways:</p><ul style="margin:0"><li>Always isolate pricing/allocation behind Strategy interfaces so live interview extensions (EV spots, surge fees) plug in cleanly.</li><li>Use <code>Duration</code> + integer rounding <code>(mins + 59) / 60</code> for clean parking hour billing.</li></ul></div><section class="topic-mcq-section" id="mcqs-topic-lld-13" data-mcq-topic="lld-13" data-mcq-title="13. Parking Lot, Library, Tic-Tac-Toe &amp; Snake &amp; Ladder"></section><hr><h2 id="lld-14-vending-elevator-atm-coffee" class="topic-banner">14. Vending Machine (State), Elevator (LOOK), ATM (CoR Rollback) &amp; Coffee Machine<a class="heading-anchor" href="#lld-14-vending-elevator-atm-coffee" aria-label="Link to section">#</a></h2><div class="topic-prereq-bar"><p><strong>Why this matters:</strong> Stateful hardware/workflow machines (Vending Machine, Elevator, ATM, Coffee Brewer) test your mastery of the <strong>State Pattern</strong>, <strong>Chain of Responsibility</strong>, scheduling algorithms (<code>LOOK</code> vs <code>FIFO</code>), and multi-item atomic inventory rollback. <strong>How it works:</strong> Each phase implements strict valid actions and guards transitions cleanly instead of brittle boolean flags (<code>hasInsertedCoin</code>, <code>isDispensing</code>). <strong>When to apply:</strong> Whenever an object has 3+ distinct operational phases with phase-specific validation rules.</p><div class="topic-prereq-list"><span class="prereq-pill">Prereq: 9. State Pattern</span><span class="prereq-pill">Prereq: 10. Chain of Responsibility</span><span class="prereq-pill">Prereq: 11. PriorityQueue</span></div></div><figure class="visual-figure"><img src="../assets/diagrams/lld/10-case-vending-elevator-uml.svg" alt="Diagram 7.2 — State Machine for Vending Machine &amp; Multi-Elevator LOOK Dispatcher Architecture" loading="lazy"><figcaption>Diagram 7.2 — State Machine for Vending Machine &amp; Multi-Elevator LOOK Dispatcher Architecture</figcaption></figure><div class="complexity-row"><span class="metric-pill">Vending / ATM: State Pattern</span><span class="metric-pill">Elevator: LOOK Min+Max Heaps O(log N)</span><span class="metric-pill">ATM Notes: CoR Dry-Run Rollback</span><span class="metric-pill">Coffee: Multi-Ingredient Atomic Lock</span></div><h3 id="lld-14-vending-machine">14.1 Vending Machine (Complete State Machine Classes)<a class="heading-anchor" href="#lld-14-vending-machine" aria-label="Link to section">#</a></h3><p>Never use nested <code>if (status == HAS_MONEY && !outOfStock ...)</code> inside <code>VendingMachine</code>! Model four crisp States implementing <code>VendingState</code>: <strong><code>IdleState</code></strong> (allows <code>insertCoin</code> &rarr; transitions to <code>HasMoneyState</code>; rejects <code>selectProduct</code>/<code>dispense</code>), <strong><code>HasMoneyState</code></strong> (accepts more coins, <code>cancelRefund</code>, or <code>selectProduct(code)</code> checking stock &amp; sufficient balance &rarr; transitions to <code>DispenseState</code>), and <strong><code>DispenseState</code></strong> (deducts shelf item, returns exact change, transitions back to <code>IdleState</code>!). Also verify change availability before committing!</p><h3 id="lld-14-elevator-system">14.2 Elevator System (<code>LOOK</code> Scheduling &amp; Multi-Car Dispatcher)<a class="heading-anchor" href="#lld-14-elevator-system" aria-label="Link to section">#</a></h3><ul class="def-list"><li><strong>Why <code>LOOK</code> beats naive FIFO:</strong> Naive FIFO forces an elevator going from Floor 1 &rarr; 10 to reverse down to Floor 2 and climb back to Floor 9! <strong>LOOK</strong> (disk-scheduling algorithm) maintains two heaps per <code>ElevatorCar</code>: a <strong>Min-Heap (<code>upStops</code>)</strong> for floors <code>&gt; currentFloor</code> and a <strong>Max-Heap (<code>downStops</code>)</strong> for floors <code>&lt; currentFloor</code>. It sweeps all upward stops up to the highest pending request, then reverses cleanly—never wasting trips to empty extreme top/bottom floors (unlike rigid <code>SCAN</code>).</li><li><strong>Hall vs. Cabin Requests:</strong> External hall calls <code>(floor, UP/DOWN)</code> enter <code>ElevatorDispatcher</code> (<strong>Strategy</strong>: <code>NearestSameDirectionStrategy</code>, <code>OddEvenZoneStrategy</code>) to select the optimal <code>ElevatorCar</code>; internal cabin buttons go directly to that car's stop heaps. Add <code>WeightSensor</code> overload check and <code>DoorState</code>!</li></ul><h3 id="lld-14-atm-and-coffee">14.3 ATM Machine (State + CoR Atomic Vault Rollback) &amp; Coffee Machine<a class="heading-anchor" href="#lld-14-atm-and-coffee" aria-label="Link to section">#</a></h3><ul class="def-list"><li><strong>ATM (<code>State</code> + <code>Chain of Responsibility</code>):</strong> <code>ATMState</code> guards card/PIN lifecycle (<code>Idle &rarr; CardInserted &rarr; PinVerified &rarr; Withdraw</code>). Cash withdrawal routes through a denomination chain (<code>2000 &rarr; 500 &rarr; 100</code> handlers). <strong>Crucial Safety Invariant:</strong> Run a dry-run <code>canDispense(remaining)</code> across the chain (or clone counts / roll back) BEFORE actually deducting vault notes or debiting the user's bank balance—so requesting <code>$350</code> when the smallest bill is <code>$100</code> rejects cleanly!</li><li><strong>Coffee Vending Machine (<code>Singleton</code> Inventory + <code>Recipe Factory</code> + <code>Decorator</code>):</strong> An Espresso needs <code>30ml water + 18g beans</code>; a Latte needs <code>30ml water + 18g beans + 150ml milk</code>. Hold one atomic lock on <code>IngredientInventory</code> across check-and-deduct so two concurrent nozzles never leave partial negative milk while brewing!</li></ul><div class="worked-card"><h4 id="worked-vending-atm">Worked Java Code: Full Vending Machine State Classes, LOOK Elevator &amp; Rollback-Safe ATM CoR<a class="heading-anchor" href="#worked-vending-atm" aria-label="Link to section">#</a></h4><div class="code-wrap"><div class="code-toolbar"><span>JAVA</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-kw">import</span> java.util.*;
+
+<span class="tok-cmt">// === 1. VENDING MACHINE: COMPLETE STATE PATTERN CLASSES ===</span>
+<span class="tok-kw">interface</span> VendingState {
+    <span class="tok-kw">void</span> insertCoin(VendingMachine vm, <span class="tok-type">int</span> cents);
+    <span class="tok-kw">void</span> selectProduct(VendingMachine vm, <span class="tok-type">String</span> code);
+    <span class="tok-kw">void</span> dispense(VendingMachine vm);
+    <span class="tok-type">int</span> refund(VendingMachine vm);
+}
+
+<span class="tok-kw">class</span> VendingMachine {
+    <span class="tok-kw">private</span> VendingState state = <span class="tok-kw">new</span> IdleState();
+    <span class="tok-kw">private</span> <span class="tok-type">int</span> insertedCents = <span class="tok-num">0</span>;
+    <span class="tok-kw">private</span> <span class="tok-type">String</span> selectedCode = null;
+    <span class="tok-kw">private</span> <span class="tok-kw">final</span> <span class="tok-type">Map</span>&lt;<span class="tok-type">String</span>, <span class="tok-type">Integer</span>&gt; prices = <span class="tok-kw">new</span> <span class="tok-type">HashMap</span>&lt;&gt;();
+    <span class="tok-kw">private</span> <span class="tok-kw">final</span> <span class="tok-type">Map</span>&lt;<span class="tok-type">String</span>, <span class="tok-type">Integer</span>&gt; stock = <span class="tok-kw">new</span> <span class="tok-type">HashMap</span>&lt;&gt;();
+
+    <span class="tok-kw">public</span> <span class="tok-kw">void</span> loadItem(<span class="tok-type">String</span> code, <span class="tok-type">int</span> priceCents, <span class="tok-type">int</span> qty) {
+        prices.put(code, priceCents); stock.put(code, qty);
+    }
+    <span class="tok-kw">public</span> <span class="tok-kw">void</span> insertCoin(<span class="tok-type">int</span> c) { state.insertCoin(<span class="tok-kw">this</span>, c); }
+    <span class="tok-kw">public</span> <span class="tok-kw">void</span> selectProduct(<span class="tok-type">String</span> code) { state.selectProduct(<span class="tok-kw">this</span>, code); }
+    <span class="tok-kw">public</span> <span class="tok-kw">void</span> dispense() { state.dispense(<span class="tok-kw">this</span>); }
+    <span class="tok-kw">public</span> <span class="tok-type">int</span> refund() { <span class="tok-kw">return</span> state.refund(<span class="tok-kw">this</span>); }
+
+    <span class="tok-kw">void</span> setState(VendingState s) { <span class="tok-kw">this</span>.state = s; }
+    <span class="tok-kw">void</span> addBalance(<span class="tok-type">int</span> c) { <span class="tok-kw">this</span>.insertedCents += c; }
+    <span class="tok-type">int</span> getBalance() { <span class="tok-kw">return</span> insertedCents; }
+    <span class="tok-kw">void</span> setSelectedCode(<span class="tok-type">String</span> code) { <span class="tok-kw">this</span>.selectedCode = code; }
+    <span class="tok-type">String</span> getSelectedCode() { <span class="tok-kw">return</span> selectedCode; }
+    <span class="tok-type">int</span> getPrice(<span class="tok-type">String</span> code) { <span class="tok-kw">return</span> prices.getOrDefault(code, -<span class="tok-num">1</span>); }
+    <span class="tok-type">int</span> getStock(<span class="tok-type">String</span> code) { <span class="tok-kw">return</span> stock.getOrDefault(code, <span class="tok-num">0</span>); }
+    <span class="tok-kw">void</span> decrementStock(<span class="tok-type">String</span> code) { stock.put(code, stock.get(code) - <span class="tok-num">1</span>); }
+    <span class="tok-type">int</span> drainBalance() { <span class="tok-type">int</span> b = insertedCents; insertedCents = <span class="tok-num">0</span>; selectedCode = null; <span class="tok-kw">return</span> b; }
+}
+
+<span class="tok-kw">class</span> IdleState <span class="tok-kw">implements</span> VendingState {
+    <span class="tok-kw">public</span> <span class="tok-kw">void</span> insertCoin(VendingMachine vm, <span class="tok-type">int</span> c) {
+        vm.addBalance(c);
+        vm.setState(<span class="tok-kw">new</span> HasMoneyState());
+    }
+    <span class="tok-kw">public</span> <span class="tok-kw">void</span> selectProduct(VendingMachine vm, <span class="tok-type">String</span> code) { <span class="tok-kw">throw</span> <span class="tok-kw">new</span> IllegalStateException(<span class="tok-str">&quot;Insert coin first!&quot;</span>); }
+    <span class="tok-kw">public</span> <span class="tok-kw">void</span> dispense(VendingMachine vm) { <span class="tok-kw">throw</span> <span class="tok-kw">new</span> IllegalStateException(<span class="tok-str">&quot;No coin/selection!&quot;</span>); }
+    <span class="tok-kw">public</span> <span class="tok-type">int</span> refund(VendingMachine vm) { <span class="tok-kw">return</span> <span class="tok-num">0</span>; }
+}
+
+<span class="tok-kw">class</span> HasMoneyState <span class="tok-kw">implements</span> VendingState {
+    <span class="tok-kw">public</span> <span class="tok-kw">void</span> insertCoin(VendingMachine vm, <span class="tok-type">int</span> c) { vm.addBalance(c); }
+    <span class="tok-kw">public</span> <span class="tok-kw">void</span> selectProduct(VendingMachine vm, <span class="tok-type">String</span> code) {
+        <span class="tok-kw">if</span> (vm.getStock(code) &lt;= <span class="tok-num">0</span>) <span class="tok-kw">throw</span> <span class="tok-kw">new</span> IllegalStateException(<span class="tok-str">&quot;Out of stock: &quot;</span> + code);
+        <span class="tok-type">int</span> price = vm.getPrice(code);
+        <span class="tok-kw">if</span> (price &lt; <span class="tok-num">0</span> || vm.getBalance() &lt; price) <span class="tok-kw">throw</span> <span class="tok-kw">new</span> IllegalStateException(<span class="tok-str">&quot;Insufficient balance!&quot;</span>);
+        vm.setSelectedCode(code);
+        vm.setState(<span class="tok-kw">new</span> DispenseState());
+        vm.dispense(); <span class="tok-cmt">// Auto-dispense cleanly</span>
+    }
+    <span class="tok-kw">public</span> <span class="tok-kw">void</span> dispense(VendingMachine vm) { <span class="tok-kw">throw</span> <span class="tok-kw">new</span> IllegalStateException(<span class="tok-str">&quot;Select product first!&quot;</span>); }
+    <span class="tok-kw">public</span> <span class="tok-type">int</span> refund(VendingMachine vm) {
+        <span class="tok-type">int</span> amt = vm.drainBalance();
+        vm.setState(<span class="tok-kw">new</span> IdleState());
+        <span class="tok-kw">return</span> amt;
+    }
+}
+
+<span class="tok-kw">class</span> DispenseState <span class="tok-kw">implements</span> VendingState {
+    <span class="tok-kw">public</span> <span class="tok-kw">void</span> insertCoin(VendingMachine vm, <span class="tok-type">int</span> c) { <span class="tok-kw">throw</span> <span class="tok-kw">new</span> IllegalStateException(<span class="tok-str">&quot;Dispensing in progress&quot;</span>); }
+    <span class="tok-kw">public</span> <span class="tok-kw">void</span> selectProduct(VendingMachine vm, <span class="tok-type">String</span> code) { <span class="tok-kw">throw</span> <span class="tok-kw">new</span> IllegalStateException(<span class="tok-str">&quot;Already dispensing&quot;</span>); }
+    <span class="tok-kw">public</span> <span class="tok-kw">void</span> dispense(VendingMachine vm) {
+        <span class="tok-type">String</span> code = vm.getSelectedCode();
+        <span class="tok-type">int</span> change = vm.drainBalance() - vm.getPrice(code);
+        vm.decrementStock(code);
+        System.out.println(<span class="tok-str">&quot;Dispensed &quot;</span> + code + <span class="tok-str">&quot; | Change: &quot;</span> + change + <span class="tok-str">&quot; cents&quot;</span>);
+        vm.setState(<span class="tok-kw">new</span> IdleState());
+    }
+    <span class="tok-kw">public</span> <span class="tok-type">int</span> refund(VendingMachine vm) { <span class="tok-kw">throw</span> <span class="tok-kw">new</span> IllegalStateException(<span class="tok-str">&quot;Cannot refund mid-dispense&quot;</span>); }
+}
+
+<span class="tok-cmt">// === 2. ATM CASH DISPENSER: CHAIN OF RESPONSIBILITY WITH ATOMIC ROLLBACK ===</span>
+<span class="tok-kw">class</span> CashDispenser {
+    <span class="tok-kw">private</span> <span class="tok-kw">final</span> <span class="tok-type">int</span> denom;
+    <span class="tok-kw">private</span> <span class="tok-type">int</span> noteCount;
+    <span class="tok-kw">private</span> CashDispenser next;
+
+    CashDispenser(<span class="tok-type">int</span> denom, <span class="tok-type">int</span> noteCount) { <span class="tok-kw">this</span>.denom = denom; <span class="tok-kw">this</span>.noteCount = noteCount; }
+    <span class="tok-kw">public</span> CashDispenser link(CashDispenser next) { <span class="tok-kw">this</span>.next = next; <span class="tok-kw">return</span> next; }
+
+    <span class="tok-kw">public</span> <span class="tok-kw">synchronized</span> <span class="tok-type">boolean</span> dispense(<span class="tok-type">int</span> amount, <span class="tok-type">Map</span>&lt;<span class="tok-type">Integer</span>, <span class="tok-type">Integer</span>&gt; dispensedOut) {
+        <span class="tok-type">int</span> use = Math.min(amount / denom, noteCount);
+        <span class="tok-type">int</span> rem = amount - (use * denom);
+        <span class="tok-kw">while</span> (use &gt;= <span class="tok-num">0</span>) {
+            rem = amount - (use * denom);
+            <span class="tok-kw">if</span> (rem == <span class="tok-num">0</span> || (next != null &amp;&amp; next.dispense(rem, dispensedOut))) {
+                noteCount -= use; <span class="tok-cmt">// Commit decrement ONLY after downstream succeeds!</span>
+                <span class="tok-kw">if</span> (use &gt; <span class="tok-num">0</span>) dispensedOut.put(denom, use);
+                <span class="tok-kw">return</span> true;
+            }
+            use<span class="tok-cmt">--; // Backtrack e.g. try fewer 500 notes if 200 notes needed!</span>
+        }
+        <span class="tok-kw">return</span> false;
+    }
+}</code></pre></div></div><div class="table-wrap"><table><thead><tr><th>System</th><th>Key States / Algorithms</th><th>Primary Design Patterns</th><th>Must-Cover Edge Case</th></tr></thead><tbody><tr><td><strong>Vending Machine</strong></td><td><code>Idle -> HasMoney -> Dispense</code></td><td>State Pattern + Shelf Inventory</td><td>Exact change availability check + mid-transaction refund</td></tr><tr><td><strong>Elevator System</strong></td><td><code>LOOK</code> (MinHeap Up + MaxHeap Down)</td><td>State (Moving/Idle) + Strategy (Dispatch)</td><td>Hall request direction matching + weight overload guard</td></tr><tr><td><strong>ATM Machine</strong></td><td><code>Idle -> Card -> Auth -> Withdraw</code></td><td>State + Chain of Responsibility</td><td>Backtracking/rollback when exact denomination combo fails (e.g. $600 with 500+200 notes!)</td></tr><tr><td><strong>Coffee Machine</strong></td><td>Idle / Brewing + Inventory Reserve</td><td>Singleton Inventory + Factory + Decorator</td><td>Atomic multi-ingredient deduction (<code>milk & water & beans</code>)</td></tr></tbody></table></div><blockquote class="callout-warn"><span class="callout-label">Common Trap — Greedy ATM CoR Failure (<code>$600</code> with <code>500</code> &amp;amp; <code>200</code> notes!)</span><p>Look closely at <code>CashDispenser.dispense()</code> above: suppose the ATM has 500, 200, and NO 100 notes, and a user asks for <code>$600</code>. A naive greedy CoR handler grabs <code>1 &times; $500</code>, leaves <code>$100</code>, fails at <code>$200</code>, and throws "Cannot dispense" even though <code>3 &times; $200 = $600</code> works! Including the <code>while (use &gt;= 0)</code> decrement fallback solves both backtracking AND atomic vault commitment cleanly.</p></blockquote><h3 id="lld-14-interview-qa">Topic 14 Interview Questions<a class="heading-anchor" href="#lld-14-interview-qa" aria-label="Link to section">#</a></h3><details class="qa-card"><summary id="lld14-iq-1"><span><span class="qa-tag">Conceptual</span>Why is the State Pattern vastly superior to an <code>enum VendingStatus</code> + <code>switch(status)</code> inside <code>VendingMachine</code>?</span></summary><div class="qa-card-body"><p>With <code>switch(status)</code>, adding a new state (<code>MaintenanceState</code> or <code>ConfirmingChangeState</code>) forces editing every single method (<code>insertCoin</code>, <code>selectProduct</code>, <code>dispense</code>, <code>refund</code>). With the <strong>State Pattern</strong>, each phase becomes a focused cohesive class enforcing strictly its own legal operations and transitions—satisfying SRP and OCP while keeping <code>VendingMachine</code> crystal clear.</p></div></details><details class="qa-card"><summary id="lld14-iq-2"><span><span class="qa-tag qa-tag-scenario">Scenario</span>In a 4-elevator office building, an elevator is at Floor 3 moving UP toward Floor 9, and someone at Floor 5 presses DOWN. Should the dispatcher assign that car immediately?</span></summary><div class="qa-card-body"><p>No—assign it to an idle car or a car already moving DOWN above Floor 5 first! If no better car exists, queue <code>(5, DOWN)</code> into that car's <code>downStops</code> Max-Heap so it finishes serving upward passengers to Floor 9 first, then reverses smoothly to pick up Floor 5 heading DOWN without confusing riders inside.</p></div></details><details class="qa-card"><summary id="lld14-iq-3"><span><span class="qa-tag qa-tag-trap">Follow-up Trap</span>In a Vending Machine, what if a user inserts <code>$2.00</code>, selects a <code>$1.50</code> soda, and the machine has <code>$0.00</code> in its change box?</span></summary><div class="qa-card-body"><p>Check whether <code>makeChange(balance - price)</code> succeeds <strong>before</strong> decrementing item stock or accepting the sale! If exact change cannot be returned from the internal coin inventory, reject the selection (or refund the inserted <code>$2.00</code> cleanly) and stay in <code>HasMoneyState</code>/<code>IdleState</code> without dispensing free goods or stranding change.</p></div></details><details class="qa-card"><summary id="lld14-iq-4"><span><span class="qa-tag qa-tag-company">Company / Advanced</span>In the Coffee Machine, how do you prevent Deadlocks if Latte locks <code>[Milk, Beans]</code> while Espresso locks <code>[Beans, Water]</code>?</span></summary><div class="qa-card-body"><p>Either acquire one coarse <code>InventoryLock</code> briefly during ingredient check-and-deduct (takes nanoseconds in RAM—brewing happens <em>after</em> releasing the lock!), or acquire ingredient locks in strict canonical alphabetical order (<code>Beans -> Milk -> Water</code>). Locking only during instantaneous deduction lets multiple spouts brew concurrently!</p></div></details><div class="quick-revision-box"><h4 id="rev-lld-14">📝 Quick Revision Notes &amp; Key Takeaways<a class="heading-anchor" href="#rev-lld-14" aria-label="Link to section">#</a></h4><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem">Fast Memory Checklist:</p><ul style="margin:0 0 12px"><li><strong>Vending Machine:</strong> <code>IdleState</code>, <code>HasMoneyState</code>, <code>DispenseState</code> + coin/stock validation.</li><li><strong>Elevator:</strong> External <code>Dispatcher</code> Strategy + per-car <code>LOOK</code> Min-Heap (<code>upStops</code>) &amp; Max-Heap (<code>downStops</code>).</li><li><strong>ATM:</strong> <code>ATMState</code> + <code>CashDispenser</code> CoR with backtracking + atomic vault commit.</li><li><strong>Coffee Machine:</strong> Atomic multi-ingredient reserve before physical brew + Recipe Factory + Add-on Decorators.</li></ul><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem;color:var(--success)">Critical Interview Takeaways:</p><ul style="margin:0"><li>Mention why <strong>LOOK beats SCAN &amp; FIFO</strong> (no empty end trips, no back-and-forth thrashing).</li><li>In ATM CoR, verify downstream success before deducting notes!</li></ul></div><section class="topic-mcq-section" id="mcqs-topic-lld-14" data-mcq-topic="lld-14" data-mcq-title="14. Vending Machine, Elevator, ATM &amp; Coffee"></section>
+      </article>
+      <nav class="pager-nav">
+        <a class="pager-card prev" href="./06-java-collections-and-concurrency-for-lld.html"><span class="pager-label">&larr; Previous</span><span class="pager-title">6. Java Collections &amp; Concurrency</span></a>
+        <a class="pager-card next" href="./08-intermediate-lld-case-studies.html"><span class="pager-label">Next &rarr;</span><span class="pager-title">8. Intermediate LLD Case Studies (10)</span></a>
+      </nav>
+    </main>
+    <aside class="toc-rail">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-list">
+        <li class="toc-h2"><a href="#lld-13-parking-library-games">13. Parking Lot, Library Management, Tic-Tac-Toe (O(1) Win) &amp; Snake &amp; Ladder</a></li>
+<li class="toc-h3"><a href="#lld-13-parking-lot">13.1 Parking Lot System (Multi-Floor, Multi-Gate, Nearest-Spot + Pricing Strategy)</a></li>
+<li class="toc-h3"><a href="#lld-13-library-mgmt">13.2 Library Management System (Catalog vs. Physical Copies + Waitlist Observer)</a></li>
+<li class="toc-h3"><a href="#lld-13-tictactoe">13.3 Extensible N × N Tic-Tac-Toe (O(1) Win Detection + Bot Strategy)</a></li>
+<li class="toc-h3"><a href="#lld-13-snake-ladder">13.4 Snake &amp; Ladder (Unified Jump + Configurable Dice + Turn Queue)</a></li>
+<li class="toc-h3"><a href="#lld-13-interview-qa">Topic 13 Interview Questions</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-lld-13">📝 Practice MCQs (13)</a></li>
+<li class="toc-h2"><a href="#lld-14-vending-elevator-atm-coffee">14. Vending Machine (State), Elevator (LOOK), ATM (CoR Rollback) &amp; Coffee Machine</a></li>
+<li class="toc-h3"><a href="#lld-14-vending-machine">14.1 Vending Machine (Complete State Machine Classes)</a></li>
+<li class="toc-h3"><a href="#lld-14-elevator-system">14.2 Elevator System (LOOK Scheduling &amp; Multi-Car Dispatcher)</a></li>
+<li class="toc-h3"><a href="#lld-14-atm-and-coffee">14.3 ATM Machine (State + CoR Atomic Vault Rollback) &amp; Coffee Machine</a></li>
+<li class="toc-h3"><a href="#lld-14-interview-qa">Topic 14 Interview Questions</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-lld-14">📝 Practice MCQs (14)</a></li>
+      </ul>
+    </aside>
+  </div>
+  <script src="../assets/search-index.js"></script>
+  <script src="../assets/data/mcqs-lld.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

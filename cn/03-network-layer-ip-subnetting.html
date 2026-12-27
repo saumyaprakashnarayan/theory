@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit 3A: IP Addressing (IPv4/IPv6) &amp; Subnetting Mastery | Computer Networks | SDE Mastery Book</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-root-prefix="../" data-subject="cn">
+  <div id="read-progress"></div>
+<header class="topbar">
+  <div class="topbar-left">
+    <button id='menu-toggle' class='icon-btn menu-toggle' type='button'>☰ Menu</button>
+    <a class="brand" href="../index.html">
+      <span class="brand-badge">CS</span>
+      <span>SDE Mastery Book</span>
+    </a>
+    <nav class="topbar-nav">
+      <a class="nav-pill " href="../index.html">All 7 Subjects</a>
+      <a class="nav-pill " href="../cn/index.html">CN Index</a>
+      <a class="nav-pill " href="../practice.html?subject=cn">Practice Bank</a>
+      <a class="nav-pill hide-mobile " href="../diagrams.html?subject=cn">Visual Diagrams</a>
+      <a class="nav-pill hide-mobile " href="../revision.html">Revision Hub</a>
+    </nav>
+  </div>
+  <div class="topbar-controls">
+    <button id="search-open-btn" class="icon-btn" type="button" title="Quick Search Across All 7 Subjects (Ctrl+K or /)">Search (/)</button>
+    <button id="font-dec" class="icon-btn" type="button" title="Decrease font size">A-</button>
+    <button id="font-inc" class="icon-btn" type="button" title="Increase font size">A+</button>
+    <button id="theme-toggle" class="icon-btn" type="button" title="Switch color mode">☀ Light</button>
+    <button id="focus-toggle" class="icon-btn" type="button" title="Toggle focus reading mode (F)">Focus (F)</button>
+  </div>
+</header>
+<div id="search-modal-backdrop" class="search-modal-backdrop">
+  <div class="search-modal">
+    <div class="search-modal-head">
+      <span>🔎</span>
+      <input id="search-modal-input" class="search-modal-input" type="text" placeholder="Search any topic across OS, CN, DBMS, OOP, LLD, HLD, DSA... (Esc to close)">
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</div>
+  <div class="study-shell">
+    <aside id="sidebar" class="sidebar">
+  <div class="sidebar-section-title">Switch Subject</div>
+  <div class="subject-switcher-pills"><a class="subj-chip " href="../os/index.html" title="Operating Systems">OS</a><a class="subj-chip active" href="../cn/index.html" title="Computer Networks">CN</a><a class="subj-chip " href="../dbms/index.html" title="Database Management Systems">DBMS</a><a class="subj-chip " href="../oop/index.html" title="Object-Oriented Programming">OOP</a><a class="subj-chip " href="../lld/index.html" title="Low-Level Design">LLD</a><a class="subj-chip " href="../hld/index.html" title="High-Level System Design">HLD</a><a class="subj-chip " href="../dsa/index.html" title="Data Structures &amp; Algorithms">DSA</a></div>
+  <div class="sidebar-section-title">CN Navigation</div>
+  <a class="sidebar-link" href="../index.html"><span>📚 All 7 Subjects Home</span></a>
+  <a class="sidebar-link" href="./index.html"><span>📖 CN Subject &amp; Topic Index</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=cn#mcqs-section"><span>📝 CN MCQs</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=cn#interview-section"><span>💬 CN Interview Qs</span></a>
+  <a class="sidebar-link" href="../diagrams.html?subject=cn"><span>🎨 CN Visual Diagrams</span></a>
+  <div class="sidebar-section-title">Chapters (1–10)</div>
+  <a class="sidebar-link " href="./01-network-fundamentals.html"><span>1. Fundamentals &amp; OSI/TCP-IP</span><span class="done-dot" data-phase-dot="cn:1"></span></a><a class="sidebar-link " href="./02-physical-and-data-link.html"><span>2. Physical &amp; Data Link Layer</span><span class="done-dot" data-phase-dot="cn:2"></span></a><a class="sidebar-link active" href="./03-network-layer-ip-subnetting.html"><span>3. IP Addressing &amp; Subnetting</span><span class="done-dot" data-phase-dot="cn:3"></span></a><a class="sidebar-link " href="./04-network-protocols-and-routing.html"><span>4. DHCP, NAT, ICMP &amp; Routing</span><span class="done-dot" data-phase-dot="cn:4"></span></a><a class="sidebar-link " href="./05-transport-layer-tcp-udp.html"><span>5. TCP, UDP &amp; Congestion Control</span><span class="done-dot" data-phase-dot="cn:5"></span></a><a class="sidebar-link " href="./06-application-layer-http-dns.html"><span>6. HTTP, HTTPS/TLS &amp; DNS</span><span class="done-dot" data-phase-dot="cn:6"></span></a><a class="sidebar-link " href="./07-network-security.html"><span>7. Network Security &amp; Attacks</span><span class="done-dot" data-phase-dot="cn:7"></span></a><a class="sidebar-link " href="./08-practical-web-networking.html"><span>8. Web, Sockets &amp; Distributed Net</span><span class="done-dot" data-phase-dot="cn:8"></span></a><a class="sidebar-link " href="./09-cn-troubleshooting-and-qa.html"><span>9. Troubleshooting &amp; 45 Q&amp;As</span><span class="done-dot" data-phase-dot="cn:9"></span></a><a class="sidebar-link " href="./10-cn-comparisons-and-roadmap.html"><span>10. Revision &amp; 10-Day Plan</span><span class="done-dot" data-phase-dot="cn:10"></span></a>
+</aside>
+    <main class="doc-main">
+      <div class="doc-header-bar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <a class="nav-pill" href="./index.html">&larr; CN Index</a>
+          <span class="badge badge-vhigh">Priority: Very High</span>
+          <a class="nav-pill" href="../practice.html?subject=cn&amp;phase=cn:3#mcqs-section">Practice Ch.3 Qs &rarr;</a>
+        </div>
+        <button type="button" class="phase-complete-btn" data-toggle-phase="cn:3">○ Mark Completed</button>
+      </div>
+      <article class="doc-content">
+        <h1 id="unit-3a-ip-addressing-ipv4ipv6-subnetting-mastery">Unit 3A: IP Addressing (IPv4/IPv6) &amp; Subnetting Mastery</h1>
+<p><strong>Priority:</strong> Very High &nbsp;&bull;&nbsp; <strong>Core Goal:</strong> Master IPv4/IPv6 internals and solve any CIDR, VLSM, wildcard mask, or supernetting calculation accurately under interview pressure.</p>
+<hr>
+
+<h2 id="5-ip-addressing" class="topic-banner">5. IPv4 &amp; IPv6 Addressing (Internal Mechanics &amp; Evolution)<a class="heading-anchor" href="#5-ip-addressing" aria-label="Link to section">#</a></h2>
+
+<div class="topic-prereq-bar"><p><strong>Why it exists:</strong> MAC addresses are flat factory serial numbers with zero geographic hierarchy—you cannot route globally across billions of switches by MAC! <strong>How it works:</strong> IP assigns hierarchical logical addresses (Network Prefix + Host ID) enabling scalable prefix routing. <strong>When it matters:</strong> Knowing Public vs Private spaces, CIDR aggregation, and why IPv6 fixes IPv4's architectural bottlenecks is foundational for cloud VPCs and backend networking.</p><div class="topic-prereq-list"><span class="prereq-pill">Prereq: 4. MAC Addresses &amp; Default Gateway</span></div></div>
+
+<h3 id="ipv4-structure-and-types">IPv4 Header Anatomy &amp; Address Classifications<a class="heading-anchor" href="#ipv4-structure-and-types" aria-label="Link to section">#</a></h3>
+<p>An <strong>IP address</strong> is a hierarchical Layer-3 identifier uniquely naming a host interface within a network topology. An <strong>IPv4 header</strong> is <strong>20 bytes</strong> minimum (up to 60B with Options) carrying Version (4b), IHL (4b), DSCP/ECN (8b), Total Length (16b), Identification/Flags/Fragment Offset (32b for IP fragmentation), <strong>TTL</strong> (8b preventing loops), Protocol (8b: <code>6=TCP, 17=UDP, 1=ICMP</code>), Header Checksum (16b), Source IP (32b), and Destination IP (32b).</p>
+<ul class="def-list">
+<li><strong>IPv4 Structure (32 bits):</strong> Written as 4 dot-separated decimal octets (<code>0–255</code> each), e.g., <code>192.168.10.25</code>. Theoretical max = <code>2^32 = 4,294,967,296</code> addresses (~4.3B).</li>
+<li><strong>Network ID vs. Host ID &amp; Subnet Mask:</strong> Every IP splits into a Network prefix and a Host suffix via bitwise AND with the 32-bit <strong>Subnet Mask</strong> (contiguous <code>1</code>s followed by <code>0</code>s). Hosts sharing the same Network ID sit on the same broadcast domain and talk directly via ARP; hosts in different Network IDs route via the <strong>Default Gateway</strong>!</li>
+<li><strong>Static vs. Dynamic IP:</strong> Static IPs are manually pinned (critical for DNS roots, core routers, DB servers); Dynamic IPs are leased automatically by DHCP and rotate across reboots.</li>
+<li><strong>Special Reserved IPv4 Ranges:</strong>
+  <ul>
+  <li><strong>RFC 1918 Private Ranges (Non-routable on public Internet; reused behind NAT):</strong>
+    <code>10.0.0.0/8</code> (16.7M IPs), <code>172.16.0.0/12</code> (<code>172.16.0.0 – 172.31.255.255</code>, 1M IPs), <code>192.168.0.0/16</code> (65K IPs).</li>
+  <li><strong>Loopback (<code>127.0.0.0/8</code>, typically <code>127.0.0.1</code>):</strong> Loops packets internally inside the host's kernel network stack without ever touching the physical NIC!</li>
+  <li><strong>Link-Local / APIPA (<code>169.254.0.0/16</code>):</strong> Self-assigned when DHCP fails—also famously used by cloud instance metadata endpoints like AWS IMDS (<code>169.254.169.254</code>)!</li>
+  <li><strong>CGNAT Shared Space (<code>100.64.0.0/10</code>):</strong> Used by ISPs for Carrier-Grade NAT when public IPv4s run dry.</li>
+  </ul>
+</li>
+</ul>
+
+<h3 id="classful-vs-cidr-and-ipv6">Classful Addressing (A–E) vs. CIDR &amp; Why IPv6 Was Introduced<a class="heading-anchor" href="#classful-vs-cidr-and-ipv6" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Class</th><th>First Octet Range</th><th>Leading Bits</th><th>Default Mask</th><th>Historical Purpose</th></tr></thead><tbody><tr><td><strong>Class A</strong></td><td>1 – 126</td><td><code>0...</code></td><td><code>/8</code> (255.0.0.0)</td><td>Mega organizations (~16.7M hosts each)</td></tr><tr><td><strong>Class B</strong></td><td>128 – 191</td><td><code>10...</code></td><td><code>/16</code> (255.255.0.0)</td><td>Universities / enterprises (65,534 hosts)</td></tr><tr><td><strong>Class C</strong></td><td>192 – 223</td><td><code>110...</code></td><td><code>/24</code> (255.255.255.0)</td><td>Small office LANs (254 usable hosts)</td></tr><tr><td><strong>Class D</strong></td><td>224 – 239</td><td><code>1110...</code></td><td>N/A</td><td>Multicast groups (OSPF 224.0.0.5, mDNS 224.0.0.251)</td></tr><tr><td><strong>Class E</strong></td><td>240 – 255</td><td><code>1111...</code></td><td>N/A</td><td>Experimental / Reserved (except 255.255.255.255 limited broadcast)</td></tr></tbody></table></div>
+<p><strong>Classful Exhaustion &rarr; CIDR:</strong> Classful addressing forced a mid-sized company needing 400 IPs to take an entire Class B (wasting 65,134 IPs!) or juggle multiple Class C blocks that bloated global BGP tables. <strong>CIDR (Classless Inter-Domain Routing, RFC 1519)</strong> eliminated rigid A/B/C boundaries, introducing arbitrary bit-level prefixes (<code>10.20.0.0/22</code>) and hierarchical route aggregation (<em>supernetting</em>).</p>
+
+<p><strong>Why IPv6 Was Introduced (Beyond Just Bigger Numbers):</strong> Even with CIDR and NAT, smartphones, cloud microservices, and billions of IoT sensors exhausted IANA's central IPv4 pool in 2011. <strong>IPv6</strong> solves five structural IPv4 pain points simultaneously:</p>
+<ol class="step-list">
+<li><strong>128-Bit Address Space (<code>3.4 &times; 10^38</code> IPs):</strong> Written as eight 16-bit colon-separated hex groups (e.g., <code>2001:0db8:85a3:0000:0000:8a2e:0370:7334</code>). Supports zero-omission rules: drop leading zeros per group and collapse ONE contiguous all-zero run with <code>::</code> (e.g., <code>2001:db8:85a3::8a2e:370:7334</code>; loopback = <code>::1</code>).</li>
+<li><strong>NAT Elimination &amp; End-to-End Restoration:</strong> Every device on Earth can receive globally routable public IPv6 addresses (an ISP gives every home an entire <code>/64</code> or <code>/56</code>!), eliminating PAT translation tables, port exhaustion, and P2P NAT hole-punching hacks!</li>
+<li><strong>Fixed 40-Byte Header (Faster Hardware Routing):</strong> IPv6 strips variable options from the main header and removes the <strong>IP Header Checksum</strong> (since L2 CRC and L4 TCP/UDP checksums already check integrity!)—so routers don't recompute header checksums when decrementing Hop Limit (TTL)!</li>
+<li><strong>Zero Broadcast Traffic:</strong> IPv6 abolishes noisy LAN-wide broadcasts completely! Host discovery uses targeted <strong>Multicast</strong> (<code>ff02::1</code>) and <strong>Neighbor Discovery Protocol (NDP)</strong> over ICMPv6 instead of ARP.</li>
+<li><strong>SLAAC (Stateless Address Autoconfiguration) &amp; No Router Fragmentation:</strong> A device joining an IPv6 LAN receives the 64-bit network prefix from the router's Router Advertisement (RA) and generates its own unique 64-bit Interface ID (via EUI-64 MAC or privacy random hash) instantly—no DHCP server required! Plus intermediate routers never fragment IPv6 packets (hosts run Path MTU Discovery).</li>
+</ol>
+
+<div class="table-wrap"><table><thead><tr><th>Dimension</th><th>IPv4</th><th>IPv6</th></tr></thead><tbody><tr><td><strong>Address Size</strong></td><td>32 bits (<code>~4.29 &times; 10^9</code>)</td><td>128 bits (<code>~3.4 &times; 10^38</code>)</td></tr><tr><td><strong>Header Format</strong></td><td>Variable 20–60 bytes + Header Checksum</td><td><strong>Fixed 40 bytes</strong>, NO Header Checksum, Extension Headers chained cleanly</td></tr><tr><td><strong>Addressing &amp; ARP</strong></td><td>Unicast, Multicast, Broadcast; uses ARP</td><td>Unicast, Multicast, Anycast; <strong>NO Broadcast</strong>; uses ICMPv6 NDP</td></tr><tr><td><strong>Auto-Configuration</strong></td><td>Requires Stateful DHCP (or APIPA fallback)</td><td>Built-in stateless <strong>SLAAC</strong> (or optional DHCPv6)</td></tr><tr><td><strong>Fragmentation</strong></td><td>Intermediate routers AND senders can fragment</td><td><strong>Sender-only</strong> (routers drop oversized packets + send ICMPv6 Packet Too Big)</td></tr><tr><td><strong>NAT Dependency</strong></td><td>Heavily dependent on PAT/CGNAT</td><td>Designed to <strong>eliminate NAT</strong> (native end-to-end reachability + IPsec built-in)</td></tr></tbody></table></div>
+
+<div class="pros-cons-grid"><div class="pros-box"><h4 id="why-ipv6-is-superior-architecturally">✓ Why IPv6 Is Superior Architecturally<a class="heading-anchor" href="#why-ipv6-is-superior-architecturally" aria-label="Link to section">#</a></h4><ul><li><strong>IPv6:</strong> Solves IPv4 scarcity permanently, accelerates router ASIC forwarding via fixed 40B header, eliminates PAT bottlenecks, supports seamless SLAAC plug-and-play &amp; native Anycast.</li></ul></div><div class="cons-box"><h4 id="dual-stack-migration-realities">✗ Dual-Stack Migration Realities<a class="heading-anchor" href="#dual-stack-migration-realities" aria-label="Link to section">#</a></h4><ul><li><strong>IPv6 Adoption Friction:</strong> Not backward-compatible at the wire level with IPv4—requires Dual-Stack (running both IPv4 &amp; IPv6), NAT64/DNS64 translation, or tunneling; longer 128-bit addresses are harder for humans to memorize.</li></ul></div></div>
+
+<blockquote class="callout-warn"><span class="callout-label">⚠ Common Misconceptions — IPv4 &amp; IPv6</span><ul><li><strong>Misconception:</strong> "All <code>172.x.x.x</code> addresses are private." <strong>Truth:</strong> Only <code>172.16.0.0</code> through <code>172.31.255.255</code> (<code>/12</code>) are RFC 1918 private! <code>172.15.1.1</code> and <code>172.32.1.1</code> are public routable IPs!</li><li><strong>Misconception:</strong> "IPv6 removes the need for firewalls because there's no NAT." <strong>Truth:</strong> Without NAT hiding LAN hosts behind one IP, stateful firewalls are <em>even more essential</em> in IPv6 to block unsolicited inbound connections to globally addressable devices!</li></ul></blockquote>
+
+<details class="qa-card"><summary id="cn-qa-5-1"><span><span class="qa-tag">Conceptual</span>Why was IPv6 created, and what structural improvements does it bring beyond 128-bit addresses?</span></summary><div class="qa-card-body"><p>Beyond solving IPv4's 32-bit exhaustion (~4.3B IPs), IPv6 introduces a <strong>fixed 40-byte header</strong> with no per-hop checksum recalculation, <strong>zero LAN broadcasts</strong> (using targeted Multicast + NDP instead of ARP), <strong>SLAAC</strong> zero-config addressing, sender-only Path MTU fragmentation, and <strong>NAT elimination</strong>—restoring end-to-end connectivity.</p></div></details>
+<details class="qa-card"><summary id="cn-qa-5-2"><span><span class="qa-tag qa-tag-scenario">Scenario</span>Your cloud VM at <code>10.0.2.15/24</code> sends a packet to <code>169.254.169.254</code> (AWS Metadata) and another to <code>8.8.8.8</code>. How does it route each?</span></summary><div class="qa-card-body"><p><code>169.254.169.254</code> is a link-local address intercepted directly by the hypervisor/host local link without traversing internet gateways. <code>8.8.8.8</code> fails the local <code>10.0.2.0/24</code> mask match, so the VM sends the L2 Ethernet frame to its VPC Default Gateway (<code>10.0.2.1</code>) MAC address for outbound NAT/routing.</p></div></details>
+<details class="qa-card"><summary id="cn-qa-5-3"><span><span class="qa-tag qa-tag-trap">Tricky Follow-up</span>Why can you write <code>::1</code> in IPv6, yet writing <code>2001::85a3::1</code> is illegal?</span></summary><div class="qa-card-body"><p>The double-colon <code>::</code> compresses an arbitrary number of consecutive all-zero 16-bit groups. Allowing <code>::</code> <strong>twice</strong> in the same address creates mathematical ambiguity—a parser wouldn't know how many zero groups belong to the first <code>::</code> versus the second to reconstruct all 8 groups (128 bits)!</p></div></details>
+<details class="qa-card"><summary id="cn-qa-5-4"><span><span class="qa-tag qa-tag-company">Product Company</span>How do modern clients connect quickly when a domain publishes both IPv4 (A) and IPv6 (AAAA) records, yet one path is broken?</span></summary><div class="qa-card-body"><p>Browsers and mobile OSes implement <strong>Happy Eyeballs (RFC 8305)</strong>: they race IPv6 and IPv4 DNS/TCP connects almost simultaneously (giving IPv6 a tiny ~250ms head start) and pick whichever handshake succeeds first—eliminating 30-second timeouts on broken dual-stack networks!</p></div></details>
+
+<div class="quick-revision-box"><h4 id="quick-revision-notes-key-takeaways">📝 Quick Revision Notes &amp; Key Takeaways<a class="heading-anchor" href="#quick-revision-notes-key-takeaways" aria-label="Link to section">#</a></h4><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem">Fast Memory Checklist:</p><ul style="margin:0 0 12px"><li>Private IPv4: <code>10.0.0.0/8</code>, <code>172.16.0.0/12</code>, <code>192.168.0.0/16</code>. Loopback: <code>127.0.0.0/8</code> (IPv6 <code>::1</code>).</li><li>CIDR replaces fixed Class A/B/C boundaries with variable <code>/prefix</code> masks.</li><li>IPv6: 128-bit hex, fixed 40B header, no checksum, no broadcast, SLAAC, eliminates NAT.</li></ul><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem;color:var(--success)">Critical Interview Takeaways:</p><ul style="margin:0"><li>IPv4 header is 20B+ with per-hop checksum updates; IPv6 header is fixed 40B without checksum.</li><li>Always verify <code>172.16–172.31</code> bounds when spotting private vs public IPs in cloud configs.</li></ul></div>
+
+<section class="topic-mcq-section" id="mcqs-topic-cn-5" data-mcq-topic="cn-5" data-mcq-title="5. IPv4 &amp; IPv6 Addressing"></section>
+
+<hr>
+<h2 id="6-subnetting" class="topic-banner">6. Subnetting, VLSM, Wildcard Masks &amp; Supernetting<a class="heading-anchor" href="#6-subnetting" aria-label="Link to section">#</a></h2>
+
+<div class="topic-prereq-bar"><p><strong>Why it exists:</strong> Putting 50,000 servers inside one giant flat subnet floods every host with ARP broadcasts and mixes public web tiers with sensitive databases. <strong>How it works:</strong> Borrowing host bits extends the Network prefix, dividing one CIDR block into isolated smaller subnets. <strong>When it matters:</strong> Essential for designing AWS/GCP VPC subnets, security boundaries, and nailing SDE networking numericals.</p><div class="topic-prereq-list"><span class="prereq-pill">Prereq: 5. IPv4 Binary Octets &amp; CIDR Notation</span></div></div>
+
+<figure class="visual-figure"><img src="../assets/diagrams/cn/06-ipv4-cidr-subnetting.svg" alt="Diagram 3.1 — IPv4 CIDR Bit-Slicing &amp; Splitting 192.168.1.0/24 into Four /26 Subnets" loading="lazy"><figcaption>Diagram 3.1 — IPv4 CIDR Bit-Slicing &amp; Splitting 192.168.1.0/24 into Four /26 Subnets</figcaption></figure>
+
+<div class="math-block">
+Usable Hosts per Subnet = 2<sup>(32 &minus; prefix)</sup> &minus; 2 &emsp;&emsp; Block Size (Magic Number) = 256 &minus; interesting mask octet
+</div>
+
+<h3 id="cidr-cheat-sheet">Fast CIDR Reference Table (/23 through /32)<a class="heading-anchor" href="#cidr-cheat-sheet" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>CIDR</th><th>Subnet Mask</th><th>Wildcard Mask</th><th>Total IPs</th><th>Usable Hosts</th><th>Typical Role</th></tr></thead><tbody><tr><td><code>/23</code></td><td><code>255.255.254.0</code></td><td><code>0.0.1.255</code></td><td>512</td><td>510</td><td>Medium campus / large Kubernetes pod block</td></tr><tr><td><code>/24</code></td><td><code>255.255.255.0</code></td><td><code>0.0.0.255</code></td><td>256</td><td>254</td><td>Classic single LAN / VPC Availability Zone subnet</td></tr><tr><td><code>/25</code></td><td><code>255.255.255.128</code></td><td><code>0.0.0.127</code></td><td>128</td><td>126</td><td>Half-Class-C department subnet</td></tr><tr><td><code>/26</code></td><td><code>255.255.255.192</code></td><td><code>0.0.0.63</code></td><td>64</td><td>62</td><td>Quarter-Class-C microservice tier</td></tr><tr><td><code>/27</code></td><td><code>255.255.255.224</code></td><td><code>0.0.0.31</code></td><td>32</td><td>30</td><td>Small isolated database cluster subnet</td></tr><tr><td><code>/28</code></td><td><code>255.255.255.240</code></td><td><code>0.0.0.15</code></td><td>16</td><td>14</td><td>Tiny DMZ / Bastion host subnet</td></tr><tr><td><code>/30</code></td><td><code>255.255.255.252</code></td><td><code>0.0.0.3</code></td><td>4</td><td>2</td><td>Point-to-point WAN router link (<code>/31</code> saves 2 IPs per RFC 3021!)</td></tr><tr><td><code>/32</code></td><td><code>255.255.255.255</code></td><td><code>0.0.0.0</code></td><td>1</td><td>Host Route</td><td>Exact single host IP in firewall ACLs / BGP Anycast</td></tr></tbody></table></div>
+
+<div class="worked-card"><h4 id="worked-problem-1-classic-subnet-breakdown-1921681024">Worked Problem 1: Classic Subnet Breakdown — 192.168.1.0/24<a class="heading-anchor" href="#worked-problem-1-classic-subnet-breakdown-1921681024" aria-label="Link to section">#</a></h4>
+<ul>
+<li><strong>Prefix:</strong> <code>/24</code> &rarr; 24 network bits, <code>32 &minus; 24 = 8</code> host bits &rarr; <strong>Subnet Mask:</strong> <code>255.255.255.0</code>.</li>
+<li><strong>Network Address:</strong> All 8 host bits = <code>0</code> &rarr; <code>192.168.1.0</code>.</li>
+<li><strong>Broadcast Address:</strong> All 8 host bits = <code>1</code> &rarr; <code>192.168.1.255</code>.</li>
+<li><strong>Usable Host Range:</strong> <code>192.168.1.1 &ndash; 192.168.1.254</code> (<code>2^8 &minus; 2 = <strong>254 usable hosts</strong></code>).</li>
+</ul>
+</div>
+
+<div class="worked-card"><h4 id="worked-problem-2-find-exact-subnet-range-for-host-172164513826">Worked Problem 2: Find Exact Subnet Range for Host 172.16.45.138/26<a class="heading-anchor" href="#worked-problem-2-find-exact-subnet-range-for-host-172164513826" aria-label="Link to section">#</a></h4>
+<ol class="step-list">
+<li><strong>Subnet Mask:</strong> <code>/26 = 8 + 8 + 8 + 2</code> &rarr; top 2 bits of 4th octet = <code>128 + 64 = 192</code> &rarr; <code>255.255.255.192</code>.</li>
+<li><strong>Block Size (Magic Number):</strong> <code>256 &minus; 192 = 64</code> (equivalently <code>2^(32&minus;26) = 2^6 = 64</code>).</li>
+<li><strong>Locate Block Containing 138:</strong> Multiples of 64 are <code>0, 64, 128, 192</code>. Because <code>128 &le; 138 &lt; 192</code>:
+  <ul>
+  <li><strong>Network Address:</strong> <code>172.16.45.128</code></li>
+  <li><strong>Broadcast Address:</strong> <code>172.16.45.191</code> (1 less than the next subnet <code>.192</code>!)</li>
+  <li><strong>Usable Hosts:</strong> <code>172.16.45.129 &ndash; 172.16.45.190</code> (62 usable IPs).</li>
+  </ul>
+</li>
+</ol>
+</div>
+
+<div class="worked-card"><h4 id="worked-problem-3-vlsm-variable-length-subnet-masking-vpc-design">Worked Problem 3: VLSM (Variable Length Subnet Masking) VPC Design<a class="heading-anchor" href="#worked-problem-3-vlsm-variable-length-subnet-masking-vpc-design" aria-label="Link to section">#</a></h4>
+<p><strong>Design Goal:</strong> Allocate block <code>10.0.0.0/22</code> (1,024 total IPs: <code>10.0.0.0 &ndash; 10.0.3.255</code>) cleanly across 4 tiers with minimal waste. <strong>Golden Rule of VLSM: Always allocate LARGEST subnet requirement first!</strong></p>
+<ol class="step-list">
+<li><strong>Web Tier (Needs 400 hosts):</strong> <code>2^9 &minus; 2 = 510 &ge; 400</code> &rarr; needs <code>/23</code> (512 IPs): <code><strong>10.0.0.0/23</strong></code> (spans <code>10.0.0.0 &ndash; 10.0.1.255</code>).</li>
+<li><strong>App Tier (Needs 100 hosts):</strong> <code>2^7 &minus; 2 = 126 &ge; 100</code> &rarr; needs <code>/25</code> (128 IPs): <code><strong>10.0.2.0/25</strong></code> (spans <code>10.0.2.0 &ndash; 10.0.2.127</code>).</li>
+<li><strong>DB Tier (Needs 25 hosts):</strong> <code>2^5 &minus; 2 = 30 &ge; 25</code> &rarr; needs <code>/27</code> (32 IPs): <code><strong>10.0.2.128/27</strong></code> (spans <code>10.0.2.128 &ndash; 10.0.2.159</code>).</li>
+<li><strong>Router Link (Needs 2 hosts):</strong> <code>2^2 &minus; 2 = 2</code> &rarr; needs <code>/30</code> (4 IPs): <code><strong>10.0.2.160/30</strong></code> (spans <code>10.0.2.160 &ndash; 10.0.2.163</code>). Remaining <code>10.0.2.164..10.0.3.255</code> stays unallocated for future growth!</li>
+</ol>
+</div>
+
+<div class="worked-card"><h4 id="worked-problem-4-wildcard-masks-supernetting-route-aggregation">Worked Problem 4: Wildcard Masks &amp; Supernetting (Route Aggregation)<a class="heading-anchor" href="#worked-problem-4-wildcard-masks-supernetting-route-aggregation" aria-label="Link to section">#</a></h4>
+<ul class="def-list">
+<li><strong>Wildcard Mask Calculation:</strong> Subtract Subnet Mask from <code>255.255.255.255</code> (<code>0</code> = must match bit, <code>1</code> = ignore bit). For <code>/26</code> (<code>255.255.255.192</code>): Wildcard = <code>0.0.0.63</code>. Used in router ACLs &amp; OSPF area declarations!</li>
+<li><strong>Supernetting (CIDR Aggregation):</strong> Can you merge <code>192.168.0.0/24</code>, <code>192.168.1.0/24</code>, <code>192.168.2.0/24</code>, and <code>192.168.3.0/24</code> into 1 BGP route? Look at the 3rd octet in binary: <code>0=000000<strong>00</strong></code>, <code>1=000000<strong>01</strong></code>, <code>2=000000<strong>10</strong></code>, <code>3=000000<strong>11</strong></code>. The first 6 bits match identically across all 4! Thus they aggregate cleanly into <code><strong>192.168.0.0/22</strong></code> (<code>8 + 8 + 6 = 22</code>). <em>Trap:</em> <code>.1.0</code> through <code>.4.0</code> CANNOT merge into one <code>/22</code> because <code>.0</code> would be missing and <code>.4</code> flips the 3rd bit!</li>
+</ul>
+</div>
+
+<div class="code-wrap"><div class="code-toolbar"><span>PYTHON</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-kw">import</span> ipaddress
+
+net = ipaddress.ip_network(<span class="tok-str">&quot;172.16.45.138/26&quot;</span>, strict=False)
+print(<span class="tok-str">&quot;Network:     &quot;</span>, net.network_address)    <span class="tok-cmt"># 172.16.45.128</span>
+print(<span class="tok-str">&quot;Broadcast:   &quot;</span>, net.broadcast_address)  <span class="tok-cmt"># 172.16.45.191</span>
+print(<span class="tok-str">&quot;Netmask:     &quot;</span>, net.netmask)            <span class="tok-cmt"># 255.255.255.192</span>
+print(<span class="tok-str">&quot;Wildcard:    &quot;</span>, net.hostmask)           <span class="tok-cmt"># 0.0.0.63</span>
+print(<span class="tok-str">&quot;Total IPs:   &quot;</span>, net.num_addresses)      <span class="tok-cmt"># 64</span>
+print(<span class="tok-str">&quot;Usable Hosts:&quot;</span>, net.num_addresses - <span class="tok-num">2</span>)  <span class="tok-cmt"># 62 (.129 .. .190)</span>
+
+<span class="tok-cmt"># Supernetting / Route Aggregation of 4 contiguous /24 blocks:</span>
+blocks = [ipaddress.ip_network(f<span class="tok-str">&quot;192.168.{i}.0/24&quot;</span>) <span class="tok-kw">for</span> i <span class="tok-kw">in</span> range(<span class="tok-num">4</span>)]
+print(<span class="tok-str">&quot;Aggregated:  &quot;</span>, list(ipaddress.collapse_addresses(blocks)))  <span class="tok-cmt"># [IPv4Network(&#x27;192.168.0.0/22&#x27;)]</span></code></pre></div>
+
+<div class="pros-cons-grid"><div class="pros-box"><h4 id="benefits-of-cidr-vlsm">✓ Benefits of CIDR &amp; VLSM<a class="heading-anchor" href="#benefits-of-cidr-vlsm" aria-label="Link to section">#</a></h4><ul><li><strong>Subnetting &amp; VLSM:</strong> Shrinks noisy L2 broadcast domains, enforces strict tier isolation (DBs off public internet), eliminates IP waste across uneven departments, enables BGP supernetting to shrink global routing tables.</li></ul></div><div class="cons-box"><h4 id="fragmentation-pitfalls">✗ Fragmentation Pitfalls<a class="heading-anchor" href="#fragmentation-pitfalls" aria-label="Link to section">#</a></h4><ul><li><strong>Over-Granular Subnetting:</strong> Too many tiny <code>/28</code> subnets fragment available free space and waste 2–5 reserved gateway/broadcast IPs per subnet in cloud VPCs!</li></ul></div></div>
+
+<blockquote class="callout-warn"><span class="callout-label">⚠ Common Misconceptions — Subnetting &amp; Cloud VPCs</span><ul><li><strong>Misconception:</strong> "In AWS/GCP/Azure, a <code>/24</code> subnet gives 254 usable instance IPs." <strong>Truth:</strong> While standard textbook math is <code>2^h &minus; 2 = 254</code>, cloud providers reserve <strong>5</strong> IPs per subnet (e.g., AWS reserves <code>.0</code> network, <code>.1</code> VPC router, <code>.2</code> DNS, <code>.3</code> future use, <code>.255</code> broadcast), leaving <strong>251</strong> usable IPs!</li><li><strong>Misconception:</strong> "Any 4 consecutive <code>/24</code> networks can supernet into a <code>/22</code>." <strong>Truth:</strong> The starting network MUST be aligned on a multiple of 4 (power-of-2 boundary)!</li></ul></blockquote>
+
+<details class="qa-card"><summary id="cn-qa-6-1"><span><span class="qa-tag">Conceptual</span>Why do we subtract 2 when computing usable hosts (<code>2^h &minus; 2</code>), and is there any exception?</span></summary><div class="qa-card-body"><p>The all-zero host bits address identifies the <strong>Network ID</strong> itself, and the all-one host bits address is the <strong>Subnet Broadcast Address</strong>. Exception: Point-to-point router links using <strong><code>/31</code> (RFC 3021)</strong> need no broadcast and use both IPs cleanly (2 usable hosts out of 2), and <code>/32</code> represents a single exact host route.</p></div></details>
+<details class="qa-card"><summary id="cn-qa-6-2"><span><span class="qa-tag qa-tag-scenario">Scenario</span>You are designing an AWS VPC starting at <code>10.10.0.0/20</code> for 2 Availability Zones, each needing a Public subnet (~200 hosts) and Private subnet (~900 hosts). Pick the CIDR blocks.</span></summary><div class="qa-card-body"><p>Allocate largest first (VLSM): Private AZ-A needs <code>&ge; 900</code> hosts &rarr; <code>/22</code> (1,022 usable): <code>10.10.0.0/22</code>. Private AZ-B &rarr; <code>10.10.4.0/22</code>. Public AZ-A needs <code>&ge; 200</code> hosts &rarr; <code>/24</code>: <code>10.10.8.0/24</code>. Public AZ-B &rarr; <code>10.10.9.0/24</code>. All aligned on power-of-2 boundaries with zero overlap!</p></div></details>
+<details class="qa-card"><summary id="cn-qa-6-3"><span><span class="qa-tag qa-tag-trap">Tricky Follow-up</span>Are <code>192.168.10.60/27</code> and <code>192.168.10.70/27</code> in the same subnet or must traffic go through a router?</span></summary><div class="qa-card-body"><p>A <code>/27</code> mask has block size <code>256 &minus; 224 = 32</code> (blocks: <code>0, 32, 64, 96...</code>). <code>.60</code> sits in <code>192.168.10.32/27</code> (<code>.32&ndash;.63</code>), whereas <code>.70</code> sits in <code>192.168.10.64/27</code> (<code>.64&ndash;.95</code>)! They are in <strong>different subnets</strong> and MUST cross an L3 router!</p></div></details>
+<details class="qa-card"><summary id="cn-qa-6-4"><span><span class="qa-tag qa-tag-company">Product Company</span>Why do BGP core routers reject non-aggregated tiny <code>/28</code> prefixes on the public Internet?</span></summary><div class="qa-card-body"><p>Without CIDR supernetting (typically requiring <code>/24</code> minimum granularity on public BGP), the global Default-Free Zone routing table would explode from ~950,000 routes to hundreds of millions, exhausting high-speed router TCAM memory and destabilizing BGP convergence worldwide.</p></div></details>
+
+<div class="quick-revision-box"><h4 id="quick-revision-notes-key-takeaways-2">📝 Quick Revision Notes &amp; Key Takeaways<a class="heading-anchor" href="#quick-revision-notes-key-takeaways-2" aria-label="Link to section">#</a></h4><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem">Fast Memory Checklist:</p><ul style="margin:0 0 12px"><li>Formula: Usable Hosts = <code>2^(32&minus;prefix) &minus; 2</code>. Block Size = <code>256 &minus; mask_octet</code>.</li><li>VLSM rule: Always assign largest subnets first on power-of-2 aligned boundaries.</li><li>Wildcard Mask = <code>255.255.255.255 &minus; Subnet Mask</code> (0 = match, 1 = wildcard).</li><li>Supernetting merges contiguous power-of-2 aligned CIDRs into a shorter prefix.</li></ul><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem;color:var(--success)">Critical Interview Takeaways:</p><ul style="margin:0"><li>Check cloud reserved IPs (5 in AWS/Azure, 4 in GCP) before sizing production VPC subnets.</li><li>If two hosts yield different Network IDs after bitwise AND, packets MUST traverse the Default Gateway.</li></ul></div>
+
+<section class="topic-mcq-section" id="mcqs-topic-cn-6" data-mcq-topic="cn-6" data-mcq-title="6. Subnetting &amp; CIDR Calculations"></section>
+
+      </article>
+      <nav class="pager-nav">
+        <a class="pager-card prev" href="./02-physical-and-data-link.html"><span class="pager-label">&larr; Previous</span><span class="pager-title">2. Physical &amp; Data Link Layer</span></a>
+        <a class="pager-card next" href="./04-network-protocols-and-routing.html"><span class="pager-label">Next &rarr;</span><span class="pager-title">4. DHCP, NAT, ICMP &amp; Routing</span></a>
+      </nav>
+    </main>
+    <aside class="toc-rail">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-list">
+        <li class="toc-h2"><a href="#5-ip-addressing">5. IPv4 &amp; IPv6 Addressing (Internal Mechanics &amp; Evolution)</a></li>
+<li class="toc-h3"><a href="#ipv4-structure-and-types">IPv4 Header Anatomy &amp; Address Classifications</a></li>
+<li class="toc-h3"><a href="#classful-vs-cidr-and-ipv6">Classful Addressing (A–E) vs. CIDR &amp; Why IPv6 Was Introduced</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-cn-5">📝 Practice MCQs (5)</a></li>
+<li class="toc-h2"><a href="#6-subnetting">6. Subnetting, VLSM, Wildcard Masks &amp; Supernetting</a></li>
+<li class="toc-h3"><a href="#cidr-cheat-sheet">Fast CIDR Reference Table (/23 through /32)</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-cn-6">📝 Practice MCQs (6)</a></li>
+      </ul>
+    </aside>
+  </div>
+  <script src="../assets/search-index.js"></script>
+  <script src="../assets/data/mcqs-cn.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

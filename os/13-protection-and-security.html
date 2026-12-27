@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phase 13: Protection and Security | Operating Systems | SDE Mastery Book</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-root-prefix="../" data-subject="os">
+  <div id="read-progress"></div>
+<header class="topbar">
+  <div class="topbar-left">
+    <button id='menu-toggle' class='icon-btn menu-toggle' type='button'>☰ Menu</button>
+    <a class="brand" href="../index.html">
+      <span class="brand-badge">CS</span>
+      <span>SDE Mastery Book</span>
+    </a>
+    <nav class="topbar-nav">
+      <a class="nav-pill " href="../index.html">All 7 Subjects</a>
+      <a class="nav-pill " href="../os/index.html">OS Index</a>
+      <a class="nav-pill " href="../practice.html?subject=os">Practice Bank</a>
+      <a class="nav-pill hide-mobile " href="../diagrams.html?subject=os">Visual Diagrams</a>
+      <a class="nav-pill hide-mobile " href="../revision.html">Revision Hub</a>
+    </nav>
+  </div>
+  <div class="topbar-controls">
+    <button id="search-open-btn" class="icon-btn" type="button" title="Quick Search Across All 7 Subjects (Ctrl+K or /)">Search (/)</button>
+    <button id="font-dec" class="icon-btn" type="button" title="Decrease font size">A-</button>
+    <button id="font-inc" class="icon-btn" type="button" title="Increase font size">A+</button>
+    <button id="theme-toggle" class="icon-btn" type="button" title="Switch color mode">☀ Light</button>
+    <button id="focus-toggle" class="icon-btn" type="button" title="Toggle focus reading mode (F)">Focus (F)</button>
+  </div>
+</header>
+<div id="search-modal-backdrop" class="search-modal-backdrop">
+  <div class="search-modal">
+    <div class="search-modal-head">
+      <span>🔎</span>
+      <input id="search-modal-input" class="search-modal-input" type="text" placeholder="Search any topic across OS, CN, DBMS, OOP, LLD, HLD, DSA... (Esc to close)">
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</div>
+  <div class="study-shell">
+    <aside id="sidebar" class="sidebar">
+  <div class="sidebar-section-title">Switch Subject</div>
+  <div class="subject-switcher-pills"><a class="subj-chip active" href="../os/index.html" title="Operating Systems">OS</a><a class="subj-chip " href="../cn/index.html" title="Computer Networks">CN</a><a class="subj-chip " href="../dbms/index.html" title="Database Management Systems">DBMS</a><a class="subj-chip " href="../oop/index.html" title="Object-Oriented Programming">OOP</a><a class="subj-chip " href="../lld/index.html" title="Low-Level Design">LLD</a><a class="subj-chip " href="../hld/index.html" title="High-Level System Design">HLD</a><a class="subj-chip " href="../dsa/index.html" title="Data Structures &amp; Algorithms">DSA</a></div>
+  <div class="sidebar-section-title">OS Navigation</div>
+  <a class="sidebar-link" href="../index.html"><span>📚 All 7 Subjects Home</span></a>
+  <a class="sidebar-link" href="./index.html"><span>📖 OS Subject &amp; Topic Index</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=os#mcqs-section"><span>📝 OS MCQs</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=os#interview-section"><span>💬 OS Interview Qs</span></a>
+  <a class="sidebar-link" href="../diagrams.html?subject=os"><span>🎨 OS Visual Diagrams</span></a>
+  <div class="sidebar-section-title">Chapters (1–19)</div>
+  <a class="sidebar-link " href="./01-os-fundamentals.html"><span>1. OS Fundamentals</span><span class="done-dot" data-phase-dot="os:1"></span></a><a class="sidebar-link " href="./02-processes-and-threads.html"><span>2. Processes &amp; Threads</span><span class="done-dot" data-phase-dot="os:2"></span></a><a class="sidebar-link " href="./03-cpu-scheduling.html"><span>3. CPU Scheduling</span><span class="done-dot" data-phase-dot="os:3"></span></a><a class="sidebar-link " href="./04-process-synchronization.html"><span>4. Synchronization</span><span class="done-dot" data-phase-dot="os:4"></span></a><a class="sidebar-link " href="./05-deadlocks.html"><span>5. Deadlocks</span><span class="done-dot" data-phase-dot="os:5"></span></a><a class="sidebar-link " href="./06-memory-management.html"><span>6. Memory Management</span><span class="done-dot" data-phase-dot="os:6"></span></a><a class="sidebar-link " href="./07-virtual-memory.html"><span>7. Virtual Memory</span><span class="done-dot" data-phase-dot="os:7"></span></a><a class="sidebar-link " href="./08-file-systems.html"><span>8. File Systems</span><span class="done-dot" data-phase-dot="os:8"></span></a><a class="sidebar-link " href="./09-disk-scheduling.html"><span>9. Disk &amp; RAID</span><span class="done-dot" data-phase-dot="os:9"></span></a><a class="sidebar-link " href="./10-ipc.html"><span>10. IPC</span><span class="done-dot" data-phase-dot="os:10"></span></a><a class="sidebar-link " href="./11-system-calls-and-interrupts.html"><span>11. Syscalls &amp; Interrupts</span><span class="done-dot" data-phase-dot="os:11"></span></a><a class="sidebar-link " href="./12-io-management.html"><span>12. I/O Management</span><span class="done-dot" data-phase-dot="os:12"></span></a><a class="sidebar-link active" href="./13-protection-and-security.html"><span>13. Protection &amp; Security</span><span class="done-dot" data-phase-dot="os:13"></span></a><a class="sidebar-link " href="./14-linux-fundamentals.html"><span>14. Linux Fundamentals</span><span class="done-dot" data-phase-dot="os:14"></span></a><a class="sidebar-link " href="./15-advanced-os-concepts.html"><span>15. Advanced OS</span><span class="done-dot" data-phase-dot="os:15"></span></a><a class="sidebar-link " href="./16-os-comparisons.html"><span>16. All 40 Comparisons</span><span class="done-dot" data-phase-dot="os:16"></span></a><a class="sidebar-link " href="./17-interview-practice-and-scenarios.html"><span>17. Practice &amp; Scenarios</span><span class="done-dot" data-phase-dot="os:17"></span></a><a class="sidebar-link " href="./18-study-plan-and-roadmap.html"><span>18. 21-Day Study Plan</span><span class="done-dot" data-phase-dot="os:18"></span></a><a class="sidebar-link " href="./19-extra-topics-and-formulas.html"><span>19. Extra Topics &amp; Formulas</span><span class="done-dot" data-phase-dot="os:19"></span></a>
+</aside>
+    <main class="doc-main">
+      <div class="doc-header-bar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <a class="nav-pill" href="./index.html">&larr; OS Index</a>
+          <span class="badge badge-med">Priority: Medium</span>
+          <a class="nav-pill" href="../practice.html?subject=os&amp;phase=os:13#mcqs-section">Practice Ch.13 Qs &rarr;</a>
+        </div>
+        <button type="button" class="phase-complete-btn" data-toggle-phase="os:13">○ Mark Completed</button>
+      </div>
+      <article class="doc-content">
+        <h1 id="phase-13-protection-and-security">Phase 13: Protection and Security</h1>
+<p><strong>Priority:</strong> Medium   <strong>Core Goal:</strong> Understand internal OS protection vs. external security, authentication vs. authorization, ACLs vs. capabilities, memory safety mitigations (ASLR, NX, Stack Canaries), Secure Boot, and isolation boundaries across processes, sandboxes, containers, and VMs.</p>
+<hr>
+<h2 id="28-os-protection-and-security" class="topic-banner">28. OS Protection and Security<a class="heading-anchor" href="#28-os-protection-and-security" aria-label="Link to section">#</a></h2>
+<figure class="visual-figure"><img src="../assets/illustrations/illust-security-syscalls.jpg" alt="Visual Concept — Kernel Protection Rings, Authorized Gateways, and Process Isolation Sandboxes" loading="lazy"><figcaption>Visual Concept — Kernel Protection Rings, Authorized Gateways, and Process Isolation Sandboxes</figcaption></figure>
+<h3 id="protection-mechanisms-vs-security">Protection Mechanisms vs. Security<a class="heading-anchor" href="#protection-mechanisms-vs-security" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Protection (Internal):</strong> OS mechanisms controlling <em>internal</em> access of programs, processes, and users to OS-defined resources (preventing accidental bugs or unauthorized access between local users/processes via page tables, file permissions, and Ring 0/3 separation).</li>
+<li><strong>Security (External &amp; Holistic):</strong> Protecting the overall system integrity, confidentiality, and availability against <em>external and malicious attacks</em> (authentication, cryptography, network firewalls, malware defense, exploit mitigations).</li>
+</ul>
+<hr>
+<h3 id="authentication-vs-authorization">Authentication vs. Authorization<a class="heading-anchor" href="#authentication-vs-authorization" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Concept</th><th>Question Answered</th><th>Examples in OS</th></tr></thead><tbody><tr><td><strong>Authentication (AuthN)</strong></td><td><strong>&quot;Who are you?&quot;</strong> (Verifying identity)</td><td>Passwords (<code>/etc/shadow</code> salted hashes), SSH public/private keys, PAM biometrics, MFA hardware tokens</td></tr>
+<tr><td><strong>Authorization (AuthZ)</strong></td><td><strong>&quot;What are you allowed to do?&quot;</strong> (Checking permissions)</td><td>Checking UID/GID against inode RWX bits, sudoers rules, SELinux policies, Linux capabilities</td></tr></tbody></table></div>
+<p><em>Sequence:</em> Authentication <strong>always</strong> happens first (<code>login</code>/<code>sshd</code>), establishing a security context (UID/GIDs); Authorization happens on <strong>every</strong> subsequent resource access (<code>open()</code>, <code>kill()</code>, <code>bind()</code>).</p>
+<hr>
+<h3 id="access-control-acls-and-capability-based-security">Access Control, ACLs, and Capability-Based Security<a class="heading-anchor" href="#access-control-acls-and-capability-based-security" aria-label="Link to section">#</a></h3>
+<p>Conceptually, OS protection models an <strong>Access Control Matrix</strong> where rows = <em>Subjects/Domains</em> (users, processes) and columns = <em>Objects</em> (files, sockets, devices):</p>
+<ol class="step-list">
+<li><strong>Access Control Lists (ACLs — Column-Wise Storage):</strong><ul>
+<li>Each <strong>object</strong> (file) stores a list of <code>(Subject, Allowed Rights)</code> pairs (e.g., POSIX extended ACLs via <code>getfacl</code>/<code>setfacl</code>, NTFS ACLs).</li>
+<li><em>Pros:</em> Easy to inspect or revoke everyone&#x27;s access to a specific file.</li>
+<li><em>Cons:</em> Hard to find every file User X can access; checking ACL on every access costs lookup overhead.</li>
+</ul></li>
+<li><strong>Capability-Based Security (Row-Wise Storage):</strong><ul>
+<li>Each <strong>process/domain</strong> holds an unforgeable kernel-managed list of <strong>Capabilities</strong> (tokens specifying <code>(Object Reference, Rights)</code>). Possession of the token itself grants access!</li>
+<li><em>Classic Unix Example:</em> <strong>File Descriptors (<code>fd</code>)!</strong> Once a process opens a file <code>O_RDONLY</code>, its integer <code>fd</code> acts as a capability that can even be passed across a Unix Domain Socket (<code>SCM_RIGHTS</code>) to another sandboxed process that lacks filesystem access!</li>
+<li><em>Linux Capabilities (<code>capabilities(7)</code>):</em> Breaks all-powerful <code>root</code> (<code>UID 0</code>) into fine-grained privileges (e.g., <code>CAP_NET_BIND_SERVICE</code> lets a web server bind port <code>80</code> without full root power!).</li>
+</ul></li>
+</ol>
+<hr>
+<h3 id="file-permissions-user-accounts-groups-and-privilege-levels">File Permissions, User Accounts, Groups, and Privilege Levels<a class="heading-anchor" href="#file-permissions-user-accounts-groups-and-privilege-levels" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>User Accounts &amp; Groups:</strong><ul>
+<li><code>/etc/passwd</code>: Stores username, UID, primary GID, home directory, shell (world-readable).</li>
+<li><code>/etc/shadow</code>: Stores salted cryptographic password hashes (e.g., <code>yescrypt</code> / <code>bcrypt</code>), readable <strong>only by <code>root</code></strong>.</li>
+<li><strong>Real UID vs. Effective UID (EUID):</strong> Normal checks use <strong>EUID</strong>; a <code>setuid</code> binary temporarily elevates <code>EUID</code> to the file owner (e.g., <code>sudo</code> elevates to <code>EUID 0</code>) while keeping the original <code>RUID</code>.</li>
+</ul></li>
+<li><strong>Hardware Privilege Levels:</strong> x86 Protection Rings (<code>Ring 0</code> Kernel, <code>Ring 3</code> User; <code>Rings 1–2</code> rarely used on modern OSes) plus hypervisor root mode (<code>Ring -1</code> conceptually via VT-x).</li>
+</ul>
+<hr>
+<h3 id="principle-of-least-privilege">Principle of Least Privilege<a class="heading-anchor" href="#principle-of-least-privilege" aria-label="Link to section">#</a></h3>
+<p><strong>Every user, process, and kernel module should operate using the absolute minimum set of privileges and resources necessary to complete its job—nothing more.</strong></p>
+<ul>
+<li><em>Examples:</em> Running web servers (<code>nginx</code>, <code>postgres</code>) as dedicated unprivileged users (<code>www-data</code>, <code>postgres</code>) instead of <code>root</code>; dropping <code>CAP_*</code> capabilities right after opening port <code>80</code>; mounting static partitions <code>ro,nosuid,noexec</code>.</li>
+</ul>
+<hr>
+<h3 id="process-isolation-memory-protection-and-address-space-isolation">Process Isolation, Memory Protection, and Address-Space Isolation<a class="heading-anchor" href="#process-isolation-memory-protection-and-address-space-isolation" aria-label="Link to section">#</a></h3>
+<p>Modern OSes + CPUs layer multiple hardware and software defenses:</p>
+<ol class="step-list">
+<li><strong>Virtual Address-Space Isolation:</strong> Every process owns its own page table; kernel pages carry the <code>Supervisor</code> bit blocking User Mode access; <strong>KPTI</strong> unmaps most kernel pages while in Ring 3 to block Meltdown side-channels.</li>
+<li><strong>W^X / NX / DEP (No-Execute Bit):</strong> Memory pages are never simultaneously Writable and Executable—Stack and Heap are marked <strong>Non-Executable (<code>NX</code>)</strong>, stopping attackers from injecting raw shellcode onto the stack and jumping to it!</li>
+<li><strong>ASLR (Address Space Layout Randomization):</strong> Randomizes the virtual base addresses of Stack, Heap, <code>mmap</code> libraries (<code>libc.so</code>), and Position-Independent Executables (PIE) on every launch—defeating hardcoded jump addresses!</li>
+<li><strong>Stack Canaries:</strong> Compiler places a random secret value right before the saved return address on the stack; function epilogue verifies the canary wasn&#x27;t overwritten before <code>RET</code>.</li>
+<li><strong>SMEP &amp; SMAP (CPU Hardware):</strong> Prevents the kernel (Ring 0) from accidentally executing user-space code (<strong>SMEP</strong>) or reading/writing user-space pointers arbitrarily (<strong>SMAP</strong>) outside controlled <code>copy_to/from_user</code> helpers!</li>
+</ol>
+<hr>
+<h3 id="secure-boot-basics">Secure Boot Basics<a class="heading-anchor" href="#secure-boot-basics" aria-label="Link to section">#</a></h3>
+<p><strong>Threat:</strong> If malware infects the bootloader or kernel on disk, the OS itself is compromised before security software even starts!</p>
+<p><strong>UEFI Secure Boot Chain of Trust:</strong></p>
+<ol class="step-list">
+<li>Motherboard UEFI firmware holds trusted cryptographic root keys burned in NVRAM (<strong>PK</strong> = Platform Key, <strong>KEK</strong> = Key Exchange Key, <strong>db</strong> = authorized signing certificates, <strong>dbx</strong> = revoked signatures).</li>
+<li>UEFI <strong>verifies the digital signature</strong> of the bootloader (e.g., <code>shim.efi</code> / Windows Boot Manager) before executing it.</li>
+<li>The bootloader verifies the cryptographic signature of the <strong>OS Kernel</strong> (e.g., <code>vmlinuz</code>) and signed kernel modules before loading them.</li>
+<li><em>(Optional <strong>Measured Boot</strong> with a <strong>TPM</strong> chip hashes every stage into PCR registers, enabling full-disk encryption like BitLocker/LUKS to auto-unlock only if boot integrity wasn&#x27;t tampered with!)</em></li>
+</ol>
+<hr>
+<h3 id="buffer-overflows-kernel-vulnerabilities-and-privilege-escalation">Buffer Overflows, Kernel Vulnerabilities, and Privilege Escalation<a class="heading-anchor" href="#buffer-overflows-kernel-vulnerabilities-and-privilege-escalation" aria-label="Link to section">#</a></h3>
+<h4 id="1-buffer-overflow-fundamentals">1. Buffer Overflow Fundamentals<a class="heading-anchor" href="#1-buffer-overflow-fundamentals" aria-label="Link to section">#</a></h4>
+<p>Occurs when a program writes more bytes into a fixed-size stack/heap buffer than allocated (e.g., <code>strcpy(buf, user_input)</code> without bounds checking in C/C++):</p>
+<figure class="visual-figure"><img src="../assets/diagrams/os/d39-buffer-overflow.svg" alt="Diagram 13.1 — Stack Buffer Overflow Overwriting Saved Return Address" loading="lazy"><figcaption>Diagram 13.1 — Stack Buffer Overflow Overwriting Saved Return Address</figcaption></figure>
+<ul>
+<li><em>Defenses:</em> Use bounds-checked APIs / memory-safe languages (Rust, Go, Java), <strong>Stack Canaries</strong>, <strong>NX</strong>, <strong>ASLR</strong>, and Control-Flow Integrity (CFI).</li>
+</ul>
+<h4 id="2-kernel-vulnerabilities--privilege-escalation">2. Kernel Vulnerabilities &amp; Privilege Escalation<a class="heading-anchor" href="#2-kernel-vulnerabilities--privilege-escalation" aria-label="Link to section">#</a></h4>
+<ul>
+<li><strong>Privilege Escalation:</strong> Exploiting a bug to move from unprivileged user (<code>UID 1000</code>) to <code>root</code> (<code>UID 0</code>)—either via user-space misconfigurations (<code>sudo</code>, buggy <code>setuid</code> binaries, cron scripts) or <strong>Kernel Vulnerabilities</strong>:<ul>
+<li>Race conditions in kernel syscalls (e.g., historic <strong>Dirty COW</strong> race in Copy-on-Write granting write access to read-only root files!).</li>
+<li>Use-After-Free (UAF), integer overflows, or unvalidated user pointers inside kernel drivers/syscalls.</li>
+<li>Because <strong>monolithic kernel drivers run in Ring 0</strong>, a flaw in any third-party driver gives attackers complete control over the entire OS!</li>
+</ul></li>
+</ul>
+<hr>
+<h3 id="sandboxing-containers-and-virtualization-based-isolation">Sandboxing, Containers, and Virtualization-Based Isolation<a class="heading-anchor" href="#sandboxing-containers-and-virtualization-based-isolation" aria-label="Link to section">#</a></h3>
+<p>Isolation boundaries exist along a clear security vs. overhead spectrum:</p>
+<div class="table-wrap"><table><thead><tr><th>Layer</th><th>Isolation Boundary</th><th>Attack Surface</th><th>Examples</th></tr></thead><tbody><tr><td><strong>Standard Process</strong></td><td>Virtual address space + UID/GID</td><td>Full shared kernel syscall API (~350+ syscalls)</td><td>Normal Unix processes</td></tr>
+<tr><td><strong>Sandboxed Process</strong></td><td>Process + <strong>Syscall filtering (<code>seccomp-bpf</code>)</strong> + <strong>MAC (<code>SELinux</code>/<code>AppArmor</code>)</strong></td><td>Tiny whitelisted syscall subset (e.g., only <code>read</code>, <code>write</code>, <code>exit</code>)</td><td>Chrome renderer tabs, OpenSSH sandbox</td></tr>
+<tr><td><strong>Container</strong></td><td><strong>Namespaces + <code>cgroups</code> + capabilities + <code>seccomp</code></strong></td><td>Shared Host OS kernel (container escape if kernel vuln!)</td><td>Docker, containerd, Kubernetes pods</td></tr>
+<tr><td><strong>MicroVM / Full VM</strong></td><td><strong>Hardware CPU virtualization (VT-x/AMD-V)</strong> + separate Guest Kernel</td><td>Tiny hypervisor VM interface only (<strong>strongest boundary!</strong>)</td><td>AWS Firecracker, KVM, VMware ESXi</td></tr></tbody></table></div>
+      
+<section class="topic-mcq-section" id="mcqs-topic-28" data-mcq-topic="os-28" data-mcq-title="28. OS Protection and Security"></section>
+      </article>
+      <nav class="pager-nav">
+        <a class="pager-card prev" href="./12-io-management.html"><span class="pager-label">&larr; Previous</span><span class="pager-title">12. I/O Management</span></a>
+        <a class="pager-card next" href="./14-linux-fundamentals.html"><span class="pager-label">Next &rarr;</span><span class="pager-title">14. Linux Fundamentals</span></a>
+      </nav>
+    </main>
+    <aside class="toc-rail">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-list">
+        <li class="toc-h2"><a href="#28-os-protection-and-security">28. OS Protection and Security</a></li>
+<li class="toc-h3"><a href="#protection-mechanisms-vs-security">Protection Mechanisms vs. Security</a></li>
+<li class="toc-h3"><a href="#authentication-vs-authorization">Authentication vs. Authorization</a></li>
+<li class="toc-h3"><a href="#access-control-acls-and-capability-based-security">Access Control, ACLs, and Capability-Based Security</a></li>
+<li class="toc-h3"><a href="#file-permissions-user-accounts-groups-and-privilege-levels">File Permissions, User Accounts, Groups, and Privilege Levels</a></li>
+<li class="toc-h3"><a href="#principle-of-least-privilege">Principle of Least Privilege</a></li>
+<li class="toc-h3"><a href="#process-isolation-memory-protection-and-address-space-isolation">Process Isolation, Memory Protection, and Address-Space Isolation</a></li>
+<li class="toc-h3"><a href="#secure-boot-basics">Secure Boot Basics</a></li>
+<li class="toc-h3"><a href="#buffer-overflows-kernel-vulnerabilities-and-privilege-escalation">Buffer Overflows, Kernel Vulnerabilities, and Privilege Escalation</a></li>
+<li class="toc-h3"><a href="#sandboxing-containers-and-virtualization-based-isolation">Sandboxing, Containers, and Virtualization-Based Isolation</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-28">📝 Practice MCQs (28)</a></li>
+      </ul>
+    </aside>
+  </div>
+  <script src="../assets/search-index.js"></script>
+  <script src="../assets/data/mcqs-os.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

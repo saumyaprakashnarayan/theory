@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phase 15: Advanced OS Concepts | Operating Systems | SDE Mastery Book</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-root-prefix="../" data-subject="os">
+  <div id="read-progress"></div>
+<header class="topbar">
+  <div class="topbar-left">
+    <button id='menu-toggle' class='icon-btn menu-toggle' type='button'>☰ Menu</button>
+    <a class="brand" href="../index.html">
+      <span class="brand-badge">CS</span>
+      <span>SDE Mastery Book</span>
+    </a>
+    <nav class="topbar-nav">
+      <a class="nav-pill " href="../index.html">All 7 Subjects</a>
+      <a class="nav-pill " href="../os/index.html">OS Index</a>
+      <a class="nav-pill " href="../practice.html?subject=os">Practice Bank</a>
+      <a class="nav-pill hide-mobile " href="../diagrams.html?subject=os">Visual Diagrams</a>
+      <a class="nav-pill hide-mobile " href="../revision.html">Revision Hub</a>
+    </nav>
+  </div>
+  <div class="topbar-controls">
+    <button id="search-open-btn" class="icon-btn" type="button" title="Quick Search Across All 7 Subjects (Ctrl+K or /)">Search (/)</button>
+    <button id="font-dec" class="icon-btn" type="button" title="Decrease font size">A-</button>
+    <button id="font-inc" class="icon-btn" type="button" title="Increase font size">A+</button>
+    <button id="theme-toggle" class="icon-btn" type="button" title="Switch color mode">☀ Light</button>
+    <button id="focus-toggle" class="icon-btn" type="button" title="Toggle focus reading mode (F)">Focus (F)</button>
+  </div>
+</header>
+<div id="search-modal-backdrop" class="search-modal-backdrop">
+  <div class="search-modal">
+    <div class="search-modal-head">
+      <span>🔎</span>
+      <input id="search-modal-input" class="search-modal-input" type="text" placeholder="Search any topic across OS, CN, DBMS, OOP, LLD, HLD, DSA... (Esc to close)">
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</div>
+  <div class="study-shell">
+    <aside id="sidebar" class="sidebar">
+  <div class="sidebar-section-title">Switch Subject</div>
+  <div class="subject-switcher-pills"><a class="subj-chip active" href="../os/index.html" title="Operating Systems">OS</a><a class="subj-chip " href="../cn/index.html" title="Computer Networks">CN</a><a class="subj-chip " href="../dbms/index.html" title="Database Management Systems">DBMS</a><a class="subj-chip " href="../oop/index.html" title="Object-Oriented Programming">OOP</a><a class="subj-chip " href="../lld/index.html" title="Low-Level Design">LLD</a><a class="subj-chip " href="../hld/index.html" title="High-Level System Design">HLD</a><a class="subj-chip " href="../dsa/index.html" title="Data Structures &amp; Algorithms">DSA</a></div>
+  <div class="sidebar-section-title">OS Navigation</div>
+  <a class="sidebar-link" href="../index.html"><span>📚 All 7 Subjects Home</span></a>
+  <a class="sidebar-link" href="./index.html"><span>📖 OS Subject &amp; Topic Index</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=os#mcqs-section"><span>📝 OS MCQs</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=os#interview-section"><span>💬 OS Interview Qs</span></a>
+  <a class="sidebar-link" href="../diagrams.html?subject=os"><span>🎨 OS Visual Diagrams</span></a>
+  <div class="sidebar-section-title">Chapters (1–19)</div>
+  <a class="sidebar-link " href="./01-os-fundamentals.html"><span>1. OS Fundamentals</span><span class="done-dot" data-phase-dot="os:1"></span></a><a class="sidebar-link " href="./02-processes-and-threads.html"><span>2. Processes &amp; Threads</span><span class="done-dot" data-phase-dot="os:2"></span></a><a class="sidebar-link " href="./03-cpu-scheduling.html"><span>3. CPU Scheduling</span><span class="done-dot" data-phase-dot="os:3"></span></a><a class="sidebar-link " href="./04-process-synchronization.html"><span>4. Synchronization</span><span class="done-dot" data-phase-dot="os:4"></span></a><a class="sidebar-link " href="./05-deadlocks.html"><span>5. Deadlocks</span><span class="done-dot" data-phase-dot="os:5"></span></a><a class="sidebar-link " href="./06-memory-management.html"><span>6. Memory Management</span><span class="done-dot" data-phase-dot="os:6"></span></a><a class="sidebar-link " href="./07-virtual-memory.html"><span>7. Virtual Memory</span><span class="done-dot" data-phase-dot="os:7"></span></a><a class="sidebar-link " href="./08-file-systems.html"><span>8. File Systems</span><span class="done-dot" data-phase-dot="os:8"></span></a><a class="sidebar-link " href="./09-disk-scheduling.html"><span>9. Disk &amp; RAID</span><span class="done-dot" data-phase-dot="os:9"></span></a><a class="sidebar-link " href="./10-ipc.html"><span>10. IPC</span><span class="done-dot" data-phase-dot="os:10"></span></a><a class="sidebar-link " href="./11-system-calls-and-interrupts.html"><span>11. Syscalls &amp; Interrupts</span><span class="done-dot" data-phase-dot="os:11"></span></a><a class="sidebar-link " href="./12-io-management.html"><span>12. I/O Management</span><span class="done-dot" data-phase-dot="os:12"></span></a><a class="sidebar-link " href="./13-protection-and-security.html"><span>13. Protection &amp; Security</span><span class="done-dot" data-phase-dot="os:13"></span></a><a class="sidebar-link " href="./14-linux-fundamentals.html"><span>14. Linux Fundamentals</span><span class="done-dot" data-phase-dot="os:14"></span></a><a class="sidebar-link active" href="./15-advanced-os-concepts.html"><span>15. Advanced OS</span><span class="done-dot" data-phase-dot="os:15"></span></a><a class="sidebar-link " href="./16-os-comparisons.html"><span>16. All 40 Comparisons</span><span class="done-dot" data-phase-dot="os:16"></span></a><a class="sidebar-link " href="./17-interview-practice-and-scenarios.html"><span>17. Practice &amp; Scenarios</span><span class="done-dot" data-phase-dot="os:17"></span></a><a class="sidebar-link " href="./18-study-plan-and-roadmap.html"><span>18. 21-Day Study Plan</span><span class="done-dot" data-phase-dot="os:18"></span></a><a class="sidebar-link " href="./19-extra-topics-and-formulas.html"><span>19. Extra Topics &amp; Formulas</span><span class="done-dot" data-phase-dot="os:19"></span></a>
+</aside>
+    <main class="doc-main">
+      <div class="doc-header-bar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <a class="nav-pill" href="./index.html">&larr; OS Index</a>
+          <span class="badge badge-med">Priority: Medium</span>
+          <a class="nav-pill" href="../practice.html?subject=os&amp;phase=os:15#mcqs-section">Practice Ch.15 Qs &rarr;</a>
+        </div>
+        <button type="button" class="phase-complete-btn" data-toggle-phase="os:15">○ Mark Completed</button>
+      </div>
+      <article class="doc-content">
+        <h1 id="phase-15-advanced-operating-system-concepts">Phase 15: Advanced Operating System Concepts</h1>
+<p><strong>Priority:</strong> Medium (Study after mastering Phases 1–14)   <strong>Core Goal:</strong> Build systems-level fluency in multicore CPU architecture (cache coherence, false sharing, NUMA), real-time scheduling guarantees, virtualization vs. container internals (VT-x, EPT, namespaces, cgroups), and Linux kernel memory/execution internals.</p>
+<hr>
+<h2 id="33-multiprocessor-and-multicore-systems" class="topic-banner">33. Multiprocessor and Multicore Systems<a class="heading-anchor" href="#33-multiprocessor-and-multicore-systems" aria-label="Link to section">#</a></h2>
+<h3 id="smp-vs-asymmetric-multiprocessing-and-multicore-processors">SMP vs. Asymmetric Multiprocessing and Multicore Processors<a class="heading-anchor" href="#smp-vs-asymmetric-multiprocessing-and-multicore-processors" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Multiprocessing vs. Multithreading:</strong> Multiprocessing uses multiple physical CPUs/cores (or multiple isolated processes); multithreading runs multiple concurrent threads inside one process (which execute in parallel across cores).</li>
+<li><strong>Symmetric Multiprocessing (SMP):</strong> Every CPU core is an identical peer running the same kernel, sharing main memory, and scheduling from per-core balanced run queues. <em>(Standard across Linux, Windows, macOS.)</em></li>
+<li><strong>Asymmetric Multiprocessing (AMP):</strong> One designated master CPU controls scheduling, interrupts, and OS housekeeping while worker cores execute delegated tasks (seen in specialized heterogeneous embedded chips).</li>
+<li><strong>Multicore &amp; SMT (Hyper-Threading):</strong><ul>
+<li><strong>Multicore:</strong> Multiple independent execution cores on one silicon die (each with private L1/L2 caches and shared L3 cache).</li>
+<li><strong>SMT / Hyper-Threading:</strong> One physical core exposes 2 logical CPUs by duplicating architectural registers while <strong>sharing</strong> ALU/FPU execution pipelines and L1 cache—yielding ~15–30% extra throughput when one thread stalls on memory, <em>not</em> <span class="math-inline">2&times;</span> performance!</li>
+</ul></li>
+</ul>
+<hr>
+<h3 id="cpu-affinity-and-load-balancing">CPU Affinity and Load Balancing<a class="heading-anchor" href="#cpu-affinity-and-load-balancing" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>CPU Affinity (Soft vs. Hard):</strong> Because migrating a thread to another CPU core throws away its warm L1/L2 cache lines (<strong>cache affinity</strong>), OS schedulers try to keep a thread on the same core (<strong>soft affinity</strong>). Users can pin critical low-latency threads to specific cores via <strong><code>sched_setaffinity()</code></strong> or <strong><code>taskset</code></strong> (<strong>hard affinity</strong>).</li>
+<li><strong>Load Balancing:</strong> On SMP systems with per-core ready queues, work must stay balanced across idle and overloaded cores:<ul>
+<li><strong>Push Migration:</strong> A periodic kernel task checks core loads and pushes tasks from overloaded queues to idle cores.</li>
+<li><strong>Pull Migration:</strong> An idle CPU core steals (&quot;work stealing&quot;) a waiting task from a busy core&#x27;s queue. <em>(Trade-off: Aggressive load balancing hurts cache affinity; lazy balancing hurts core utilization!)</em></li>
+</ul></li>
+</ul>
+<hr>
+<h3 id="cache-coherence-mesi-and-false-sharing">Cache Coherence (MESI) and False Sharing<a class="heading-anchor" href="#cache-coherence-mesi-and-false-sharing" aria-label="Link to section">#</a></h3>
+<h4 id="1-cache-coherence-basics-mesi-protocol">1. Cache Coherence Basics (MESI Protocol)<a class="heading-anchor" href="#1-cache-coherence-basics-mesi-protocol" aria-label="Link to section">#</a></h4>
+<p>Each CPU core has private L1/L2 caches. If Core 0 writes <code>x = 10</code> in its private L1 cache while Core 1 holds stale <code>x = 5</code> in Core 1&#x27;s L1 cache, threads see corrupted memory!</p>
+<p><strong>Hardware MESI Protocol</strong> keeps caches consistent per <strong>64-byte Cache Line</strong> via bus snooping/directory coherence. Every cache line is in one of 4 states:</p>
+<ul class="def-list">
+<li><strong>M (Modified):</strong> Dirty, unique to this core—must write back to RAM/owner transfer if another core reads it.</li>
+<li><strong>E (Exclusive):</strong> Clean, identical to RAM, held <em>only</em> by this core.</li>
+<li><strong>S (Shared):</strong> Clean, potentially cached read-only across multiple cores.</li>
+<li><strong>I (Invalid):</strong> Stale—must refetch before reading/writing.</li>
+</ul>
+<h4 id="2-false-sharing-classic-systems-performance-killer">2. False Sharing (Classic Systems Performance Killer!)<a class="heading-anchor" href="#2-false-sharing-classic-systems-performance-killer" aria-label="Link to section">#</a></h4>
+<p>Occurs when <strong>two threads on separate cores modify completely independent variables (<code>a</code> and <code>b</code>) that happen to sit inside the SAME 64-byte CPU cache line!</strong></p>
+<figure class="visual-figure"><img src="../assets/diagrams/os/15-cache-mesi-false-sharing.svg" alt="Diagram 15.1 — 64-Byte Cache-Line False Sharing &amp; MESI Coherence" loading="lazy"><figcaption>Diagram 15.1 — 64-Byte Cache-Line False Sharing &amp; MESI Coherence</figcaption></figure>
+<p>Even though there is <strong>zero logical sharing</strong> and <strong>zero locks</strong>, Core 0 writing <code>thread0_counter</code> invalidates the entire 64-byte cache line in Core 1, forcing constant L1 cache misses and bus traffic—making multithreaded code <strong><span class="math-inline">10&times;</span> slower</strong> than single-threaded!</p>
+<ul>
+<li><strong>Fix:</strong> Pad or align per-thread hot variables to cache-line boundaries (<code>alignas(64)</code> in C++ / <code>@Contended</code> in Java).</li>
+</ul>
+<hr>
+<h3 id="numa-architecture-and-parallel-processing">NUMA Architecture and Parallel Processing<a class="heading-anchor" href="#numa-architecture-and-parallel-processing" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>UMA (Uniform Memory Access):</strong> All CPUs access all DRAM chips at equal latency over a shared bus (breaks down beyond ~8–16 cores).</li>
+<li><strong>NUMA (Non-Uniform Memory Access):</strong> Multi-socket servers group CPUs + local RAM controllers into <strong>NUMA Nodes</strong> connected via high-speed interconnects (UPI / Infinity Fabric). Accessing <strong>local node RAM</strong> is fast (<code>~70 ns</code>); accessing <strong>remote node RAM</strong> across the interconnect is **<code>1.5\times–2\times$ slower** (</code>~140+ ns`)!</li>
+<li><strong>OS NUMA Awareness:</strong> Linux allocates memory by default on the <strong>local NUMA node</strong> of the core running the thread (<strong>First-Touch Policy</strong>), and balances thread placement with memory placement (<code>numactl</code>).</li>
+<li><strong>Parallel Processing:</strong> Splitting workloads via <strong>Data Parallelism</strong> (partitioning arrays across cores) or <strong>Task Parallelism</strong> (assigning pipeline stages/independent jobs to cores).</li>
+</ul>
+<section class="topic-mcq-section" id="mcqs-topic-33" data-mcq-topic="os-33" data-mcq-title="33. Multiprocessor and Multicore Systems"></section>
+
+<hr>
+<h2 id="34-real-time-operating-systems" class="topic-banner">34. Real-Time Operating Systems<a class="heading-anchor" href="#34-real-time-operating-systems" aria-label="Link to section">#</a></h2>
+<h3 id="hard-vs-soft-real-time-systems-deadlines-and-wcet">Hard vs. Soft Real-Time Systems, Deadlines, and WCET<a class="heading-anchor" href="#hard-vs-soft-real-time-systems-deadlines-and-wcet" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Hard Real-Time:</strong> Missing even <strong>one</strong> deadline causes system failure or safety hazards (flight control, airbags, pacemakers). Strictly bounded determinism; no unbounded paging or uncontrolled heap GC!</li>
+<li><strong>Soft Real-Time:</strong> Occasional missed deadlines degrade output quality gracefully without failure (video conferencing, audio playback, gaming).</li>
+<li><strong>Task Timing Model:</strong> Arrival time, Execution time (<span class="math-inline">C</span>), Relative Deadline (<span class="math-inline">D</span>), Period (<span class="math-inline">T</span>).</li>
+<li><strong>Worst-Case Execution Time (WCET):</strong> Strict upper bound on how long a task can take under worst-case inputs, disabled caches, and max contention.</li>
+<li><strong>Interrupt Latency &amp; Dispatch Latency:</strong><ul>
+<li><em>Interrupt Latency:</em> Arrival of hardware IRQ <span class="math-inline">&rarr;</span> start of ISR.</li>
+<li><em>Dispatch Latency:</em> Stopping current task <span class="math-inline">&rarr;</span> starting highest-priority real-time task (kept microseconds small via <strong>fully preemptible kernels</strong>!).</li>
+</ul></li>
+</ul>
+<hr>
+<h3 id="real-time-task-scheduling-rms-edf-and-priority-inversion">Real-Time Task Scheduling, RMS, EDF, and Priority Inversion<a class="heading-anchor" href="#real-time-task-scheduling-rms-edf-and-priority-inversion" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Priority Inversion in RTOS:</strong> Solved mandatorily with <strong>Priority Inheritance Protocol (PIP)</strong> or <strong>Priority Ceiling Protocol (PCP)</strong> so medium-priority tasks never starve high-priority critical loops behind a low-priority mutex holder.</li>
+<li><strong>Rate Monotonic Scheduling (RMS):</strong> Static priorities assigned inversely to task period (<span class="math-inline">P<sub>i</sub> &prop; 1/T<sub>i</sub></span>). Guarantee test: <span class="math-inline">&Sigma; <span class="frac"><span class="num">C<sub>i</sub></span><span class="den">T<sub>i</sub></span></span> &le; n(2<sup>1/n</sup> - 1)  <span style="font-size:0.8em">[&rarr; n &rarr; &infin;]</span>  69.3%</span>. Predictable overload degradation.</li>
+<li><strong>Earliest Deadline First (EDF):</strong> Dynamic priorities always running the ready task with nearest deadline. Achieves up to <strong><span class="math-inline">100%</span> utilization</strong> (<span class="math-inline">U &le; 1</span>) on single CPU. <em>(See <a href="./03-cpu-scheduling.html#real-time-scheduling-basics-rms-and-edf">Phase 3</a> for worked example!)</em></li>
+</ul>
+<section class="topic-mcq-section" id="mcqs-topic-34" data-mcq-topic="os-34" data-mcq-title="34. Real-Time Operating Systems"></section>
+
+<hr>
+<h2 id="35-virtualization-and-containers" class="topic-banner">35. Virtualization and Containers<a class="heading-anchor" href="#35-virtualization-and-containers" aria-label="Link to section">#</a></h2>
+<h3 id="hardware-virtualization-and-virtual-memory-virtualization">Hardware Virtualization and Virtual Memory Virtualization<a class="heading-anchor" href="#hardware-virtualization-and-virtual-memory-virtualization" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Trap-and-Emulate &amp; Binary Translation:</strong> Classic x86 had ~17 sensitive unprivileged instructions that failed silently instead of trapping in Ring 3—early VMware used dynamic <strong>Binary Translation</strong> to rewrite them on the fly.</li>
+<li><strong>Hardware-Assisted Virtualization (Intel VT-x / AMD-V):</strong> Added hardware <strong>VMX Root Mode</strong> (Hypervisor) and <strong>VMX Non-Root Mode</strong> (Guest OS in virtual Ring 0). Sensitive guest operations cause a clean hardware <strong>VM Exit</strong> to the hypervisor!</li>
+<li><strong>Virtual Memory Virtualization (2-Level Address Translation!):</strong> In a VM, there are <strong>THREE</strong> address spaces: <strong>Guest Virtual Address (GVA) <span class="math-inline"> <span style="font-size:0.8em">[&rarr; <span style="font-family:var(--font-sans);font-style:normal">Guest OS PT</span>]</span> </span> Guest Physical Address (GPA) <span class="math-inline"> <span style="font-size:0.8em">[&rarr; <span style="font-family:var(--font-sans);font-style:normal">Hypervisor PT</span>]</span> </span> Host Physical Address (HPA)!</strong><ol>
+<li><strong>Shadow Page Tables (Software — Old):</strong> Hypervisor trapped every guest page-table edit to keep a merged <code>GVA → HPA</code> shadow table synced—huge VM-exit overhead!</li>
+<li><strong>Nested / Extended Page Tables (<code>Intel EPT</code> / <code>AMD NPT</code> — Hardware):</strong> MMU hardware walks <strong>both</strong> Guest Page Tables and Hypervisor EPT in silicon (<strong>2D Page Walk</strong>: <span class="math-inline">4 &times; 4 + 4 = 24</span> worst-case memory accesses on a TLB miss, mitigated by huge pages and VPID TLB tags!)—zero VM exits on guest page table changes!</li>
+</ol></li>
+</ul>
+<hr>
+<h3 id="os-level-virtualization-namespaces-cgroups-and-docker-internals">OS-Level Virtualization: Namespaces, cgroups, and Docker Internals<a class="heading-anchor" href="#os-level-virtualization-namespaces-cgroups-and-docker-internals" aria-label="Link to section">#</a></h3>
+<p><strong>Containers</strong> provide lightweight <strong>OS-level virtualization</strong> sharing one single Host Linux kernel:</p>
+<ol class="step-list">
+<li><strong>Linux Namespaces (&quot;What processes can see&quot;):</strong><ul>
+<li><code>pid</code> (isolated PID numbering starting at PID 1 inside container)</li>
+<li><code>net</code> (private <code>eth0</code>, loopback, IP, port bindings <code>8080</code>, iptables)</li>
+<li><code>mnt</code> (isolated filesystem mount tree / <code>pivot_root</code>)</li>
+<li><code>uts</code> (isolated hostname/domain)</li>
+<li><code>ipc</code> (isolated shared memory &amp; SysV message queues)</li>
+<li><code>user</code> (maps container <code>root</code> to unprivileged host UID—critical for rootless containers!)</li>
+<li><code>cgroup</code> (virtualized <code>/proc/cgroups</code> view)</li>
+</ul></li>
+<li><strong>Control Groups (<code>cgroups</code> v1/v2 — &quot;How much resources processes can consume&quot;):</strong><ul>
+<li>Enforces hard limits and telemetry for <strong>CPU</strong> (quotas/shares), <strong>Memory</strong> (OOM boundary inside container only!), <strong>Block I/O</strong>, and <strong>PID max limits</strong> (stops fork bombs inside one container from crashing the host!).</li>
+</ul></li>
+<li><strong>Union Filesystems (OverlayFS) &amp; Copy-on-Write:</strong><ul>
+<li>Stacks immutable read-only image layers (<code>lowerdir</code>) below one writable container layer (<code>upperdir</code>), exposing a unified merged root (<code>merged</code>). Reading reads directly from shared base layers; writing copies-up just the modified file into <code>upperdir</code>!</li>
+</ul></li>
+<li><strong>Security Hardening:</strong> Combining namespaces/cgroups with <strong>Capabilities dropping</strong> + <strong><code>seccomp-bpf</code></strong> (blocking dangerous syscalls like <code>kexec_load</code>, <code>reboot</code>, <code>ptrace</code>) + <strong>AppArmor/SELinux</strong>.</li>
+</ol>
+<section class="topic-mcq-section" id="mcqs-topic-35" data-mcq-topic="os-35" data-mcq-title="35. Virtualization and Containers"></section>
+
+<hr>
+<h2 id="36-advanced-memory-and-kernel-concepts" class="topic-banner">36. Advanced Memory and Kernel Concepts<a class="heading-anchor" href="#36-advanced-memory-and-kernel-concepts" aria-label="Link to section">#</a></h2>
+<h3 id="kernel-memory-allocation-buddy-allocator-and-slabslub">Kernel Memory Allocation (Buddy Allocator and Slab/SLUB)<a class="heading-anchor" href="#kernel-memory-allocation-buddy-allocator-and-slabslub" aria-label="Link to section">#</a></h3>
+<p>The kernel cannot use standard user-space <code>malloc</code>—it manages physical RAM directly using <strong>two cooperating allocators</strong>:</p>
+<ol class="step-list">
+<li><strong>Buddy Allocator (Page-Frame Level):</strong><ul>
+<li>Allocates contiguous physical blocks in <strong>power-of-2 page sizes</strong> (<span class="math-inline">2<sup>0</sup> = 1<span style="font-family:var(--font-sans);font-style:normal"> page </span> (4<span style="font-family:var(--font-sans);font-style:normal"> KB</span>)</span>, <span class="math-inline">2<sup>1</sup> = 2<span style="font-family:var(--font-sans);font-style:normal"> pages</span></span>, <span class="math-inline">&hellip;</span>, <span class="math-inline">2<sup>10</sup> = 4<span style="font-family:var(--font-sans);font-style:normal"> MB</span></span>).</li>
+<li><strong>Splitting &amp; Coalescing:</strong> If an 8-page request arrives and only a 16-page block exists, split into two 8-page <strong>buddies</strong>; when both adjacent buddies are later freed, coalesce immediately back into 16 pages in <span class="math-inline">O(1)</span> bit math—limiting external fragmentation cleanly!</li>
+</ul></li>
+<li><strong>Slab / SLUB Allocator (Sub-Page Object Level):</strong><ul>
+<li>Kernel constantly creates/destroys tiny fixed-size objects (<code>task_struct</code> ~few KB, <code>inode</code> ~600 B, <code>dentry</code> ~192 B). Allocating a full 4 KB page via Buddy for a 192 B <code>dentry</code> wastes <strong>95% internal fragmentation</strong>!</li>
+<li><strong>SLUB (default modern Linux slab allocator):</strong> Requests raw pages from Buddy and carves them into <strong>caches of pre-sized, pre-initialized object slots</strong> (<code>dentry_cache</code>, <code>inode_cache</code>). Zero internal object fragmentation + instant object reuse without repeated constructor/destructor overhead!</li>
+</ul></li>
+</ol>
+<hr>
+<h3 id="memory-leaks-stack-overflow-demand-zero-pages-and-page-cache">Memory Leaks, Stack Overflow, Demand-Zero Pages, and Page Cache<a class="heading-anchor" href="#memory-leaks-stack-overflow-demand-zero-pages-and-page-cache" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Memory Leak:</strong> Dynamically allocated heap/kernel memory whose pointers are lost without ever calling <code>free()</code>/<code>kfree()</code>. Long-running services steadily consume RAM until hitting OOM Killer. <em>(Detect with Valgrind, AddressSanitizer/LeakSanitizer, <code>kmemleak</code>.)</em></li>
+<li><strong>Stack Overflow:</strong> Exceeding a thread&#x27;s fixed stack limit (typically 8 MB in Linux user space, <strong>only 8 KB–16 KB in Linux Kernel space!</strong>) via infinite recursion or giant local arrays (<code>int huge[10000000]</code>). Hits an unmapped <strong>Guard Page</strong> triggering <code>SIGSEGV</code> (or kernel stack corruption!).</li>
+<li><strong>Demand-Zero Pages:</strong> Anonymous pages (<code>BSS</code>, heap <code>mmap(MAP_ANONYMOUS)</code>) initially point PTEs to a single shared read-only hardware <strong>Zero Page</strong> filled with <code>0x00</code>; the moment a process writes to a page, COW allocates a real zero-filled physical frame lazily!</li>
+<li><strong>Page Cache:</strong> Unified Linux kernel cache storing disk file contents in spare RAM to accelerate <code>read()</code>, <code>write()</code>, and <code>mmap()</code>.</li>
+</ul>
+<hr>
+<h3 id="kernel-modules-device-drivers-kernel-preemption-and-contexts">Kernel Modules, Device Drivers, Kernel Preemption, and Contexts<a class="heading-anchor" href="#kernel-modules-device-drivers-kernel-preemption-and-contexts" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Loadable Kernel Modules (LKMs):</strong> <code>.ko</code> object binaries dynamically inserted into (<code>modprobe</code>/<code>insmod</code>) or removed from (<code>rmmod</code>) the running kernel at runtime without recompiling or rebooting (e.g., GPU drivers, filesystems, <code>kvm.ko</code>).</li>
+<li><strong>Device Drivers:</strong> Kernel code translating abstract VFS/network requests into hardware bus protocols (Character drivers <code>/dev/tty</code>, Block drivers <code>/dev/nvme0n1</code>, Network drivers <code>eth0</code>).</li>
+<li><strong>Kernel Preemption (<code>CONFIG_PREEMPT</code>):</strong><ul>
+<li>Classic Unix kernels were <strong>non-preemptive inside Kernel Mode</strong> (a syscall ran until it blocked or exited back to User Mode).</li>
+<li>Modern preemptible Linux (<code>PREEMPT</code> / <code>PREEMPT_RT</code>) allows high-priority tasks (e.g., audio/real-time threads) to <strong>preempt another task even while it is executing inside a system call</strong>, as long as it does not currently hold a spinlock or run in atomic context!</li>
+</ul></li>
+<li><strong>Process Context vs. Interrupt Context (CRITICAL Kernel Distinction!):</strong></li>
+</ul>
+<div class="table-wrap"><table><thead><tr><th>Dimension</th><th>Process Context</th><th>Interrupt Context</th></tr></thead><tbody><tr><td><strong>Triggered By</strong></td><td>Syscall or exception from a user process (or kernel thread)</td><td>Asynchronous hardware IRQ / <code>softirq</code></td></tr>
+<tr><td><strong>Associated <code>current</code> Task?</strong></td><td><strong>Yes!</strong> (<code>current</code> points to calling process&#x27;s <code>task_struct</code>)</td><td><strong>No!</strong> Runs borrowing whatever random process happened to be on that CPU!</td></tr>
+<tr><td><strong>Can It Sleep / Block?</strong></td><td><strong>YES</strong> (can acquire mutexes, allocate with <code>GFP_KERNEL</code>, wait for I/O)</td><td><strong>NEVER!</strong> Must NEVER sleep, lock a mutex, or copy from user space—sleeping in IRQ context deadlocks/crashes the entire kernel!</td></tr>
+<tr><td><strong>Stack Used</strong></td><td>Process&#x27;s kernel stack</td><td>Dedicated IRQ stack</td></tr></tbody></table></div>
+<hr>
+<h3 id="basic-linux-kernel-architecture">Basic Linux Kernel Architecture<a class="heading-anchor" href="#basic-linux-kernel-architecture" aria-label="Link to section">#</a></h3>
+<figure class="visual-figure"><img src="../assets/diagrams/os/d41-linux-kernel-arch.svg" alt="Diagram 15.2 — Linux Kernel Layered Architecture" loading="lazy"><figcaption>Diagram 15.2 — Linux Kernel Layered Architecture</figcaption></figure>
+      
+<section class="topic-mcq-section" id="mcqs-topic-36" data-mcq-topic="os-36" data-mcq-title="36. Advanced Memory and Kernel Concepts"></section>
+      </article>
+      <nav class="pager-nav">
+        <a class="pager-card prev" href="./14-linux-fundamentals.html"><span class="pager-label">&larr; Previous</span><span class="pager-title">14. Linux Fundamentals</span></a>
+        <a class="pager-card next" href="./16-os-comparisons.html"><span class="pager-label">Next &rarr;</span><span class="pager-title">16. All 40 Comparisons</span></a>
+      </nav>
+    </main>
+    <aside class="toc-rail">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-list">
+        <li class="toc-h2"><a href="#33-multiprocessor-and-multicore-systems">33. Multiprocessor and Multicore Systems</a></li>
+<li class="toc-h3"><a href="#smp-vs-asymmetric-multiprocessing-and-multicore-processors">SMP vs. Asymmetric Multiprocessing and Multicore Processors</a></li>
+<li class="toc-h3"><a href="#cpu-affinity-and-load-balancing">CPU Affinity and Load Balancing</a></li>
+<li class="toc-h3"><a href="#cache-coherence-mesi-and-false-sharing">Cache Coherence (MESI) and False Sharing</a></li>
+<li class="toc-h3"><a href="#numa-architecture-and-parallel-processing">NUMA Architecture and Parallel Processing</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-33">📝 Practice MCQs (33)</a></li>
+<li class="toc-h2"><a href="#34-real-time-operating-systems">34. Real-Time Operating Systems</a></li>
+<li class="toc-h3"><a href="#hard-vs-soft-real-time-systems-deadlines-and-wcet">Hard vs. Soft Real-Time Systems, Deadlines, and WCET</a></li>
+<li class="toc-h3"><a href="#real-time-task-scheduling-rms-edf-and-priority-inversion">Real-Time Task Scheduling, RMS, EDF, and Priority Inversion</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-34">📝 Practice MCQs (34)</a></li>
+<li class="toc-h2"><a href="#35-virtualization-and-containers">35. Virtualization and Containers</a></li>
+<li class="toc-h3"><a href="#hardware-virtualization-and-virtual-memory-virtualization">Hardware Virtualization and Virtual Memory Virtualization</a></li>
+<li class="toc-h3"><a href="#os-level-virtualization-namespaces-cgroups-and-docker-internals">OS-Level Virtualization: Namespaces, cgroups, and Docker Internals</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-35">📝 Practice MCQs (35)</a></li>
+<li class="toc-h2"><a href="#36-advanced-memory-and-kernel-concepts">36. Advanced Memory and Kernel Concepts</a></li>
+<li class="toc-h3"><a href="#kernel-memory-allocation-buddy-allocator-and-slabslub">Kernel Memory Allocation (Buddy Allocator and Slab/SLUB)</a></li>
+<li class="toc-h3"><a href="#memory-leaks-stack-overflow-demand-zero-pages-and-page-cache">Memory Leaks, Stack Overflow, Demand-Zero Pages, and Page Cache</a></li>
+<li class="toc-h3"><a href="#kernel-modules-device-drivers-kernel-preemption-and-contexts">Kernel Modules, Device Drivers, Kernel Preemption, and Contexts</a></li>
+<li class="toc-h3"><a href="#basic-linux-kernel-architecture">Basic Linux Kernel Architecture</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-36">📝 Practice MCQs (36)</a></li>
+      </ul>
+    </aside>
+  </div>
+  <script src="../assets/search-index.js"></script>
+  <script src="../assets/data/mcqs-os.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 3: Linked Lists, Stacks, Monotonic Stacks &amp; Queues | Data Structures &amp; Algorithms | SDE Mastery Book</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-root-prefix="../" data-subject="dsa">
+  <div id="read-progress"></div>
+<header class="topbar">
+  <div class="topbar-left">
+    <button id='menu-toggle' class='icon-btn menu-toggle' type='button'>☰ Menu</button>
+    <a class="brand" href="../index.html">
+      <span class="brand-badge">CS</span>
+      <span>SDE Mastery Book</span>
+    </a>
+    <nav class="topbar-nav">
+      <a class="nav-pill " href="../index.html">All 7 Subjects</a>
+      <a class="nav-pill " href="../dsa/index.html">DSA Index</a>
+      <a class="nav-pill " href="../practice.html?subject=dsa">Practice Bank</a>
+      <a class="nav-pill hide-mobile " href="../diagrams.html?subject=dsa">Visual Diagrams</a>
+      <a class="nav-pill hide-mobile " href="../revision.html">Revision Hub</a>
+    </nav>
+  </div>
+  <div class="topbar-controls">
+    <button id="search-open-btn" class="icon-btn" type="button" title="Quick Search Across All 7 Subjects (Ctrl+K or /)">Search (/)</button>
+    <button id="font-dec" class="icon-btn" type="button" title="Decrease font size">A-</button>
+    <button id="font-inc" class="icon-btn" type="button" title="Increase font size">A+</button>
+    <button id="theme-toggle" class="icon-btn" type="button" title="Switch color mode">☀ Light</button>
+    <button id="focus-toggle" class="icon-btn" type="button" title="Toggle focus reading mode (F)">Focus (F)</button>
+  </div>
+</header>
+<div id="search-modal-backdrop" class="search-modal-backdrop">
+  <div class="search-modal">
+    <div class="search-modal-head">
+      <span>🔎</span>
+      <input id="search-modal-input" class="search-modal-input" type="text" placeholder="Search any topic across OS, CN, DBMS, OOP, LLD, HLD, DSA... (Esc to close)">
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</div>
+  <div class="study-shell">
+    <aside id="sidebar" class="sidebar">
+  <div class="sidebar-section-title">Switch Subject</div>
+  <div class="subject-switcher-pills"><a class="subj-chip " href="../os/index.html" title="Operating Systems">OS</a><a class="subj-chip " href="../cn/index.html" title="Computer Networks">CN</a><a class="subj-chip " href="../dbms/index.html" title="Database Management Systems">DBMS</a><a class="subj-chip " href="../oop/index.html" title="Object-Oriented Programming">OOP</a><a class="subj-chip " href="../lld/index.html" title="Low-Level Design">LLD</a><a class="subj-chip " href="../hld/index.html" title="High-Level System Design">HLD</a><a class="subj-chip active" href="../dsa/index.html" title="Data Structures &amp; Algorithms">DSA</a></div>
+  <div class="sidebar-section-title">DSA Navigation</div>
+  <a class="sidebar-link" href="../index.html"><span>📚 All 7 Subjects Home</span></a>
+  <a class="sidebar-link" href="./index.html"><span>📖 DSA Subject &amp; Topic Index</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=dsa#mcqs-section"><span>📝 DSA MCQs</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=dsa#interview-section"><span>💬 DSA Interview Qs</span></a>
+  <a class="sidebar-link" href="../diagrams.html?subject=dsa"><span>🎨 DSA Visual Diagrams</span></a>
+  <div class="sidebar-section-title">Chapters (1–10)</div>
+  <a class="sidebar-link " href="./01-complexity-arrays-and-strings.html"><span>1. Complexity, Arrays &amp; Strings</span><span class="done-dot" data-phase-dot="dsa:1"></span></a><a class="sidebar-link " href="./02-binary-search-and-sorting.html"><span>2. Binary Search &amp; Sorting</span><span class="done-dot" data-phase-dot="dsa:2"></span></a><a class="sidebar-link active" href="./03-linked-lists-stacks-and-queues.html"><span>3. Linked Lists, Stacks &amp; Queues</span><span class="done-dot" data-phase-dot="dsa:3"></span></a><a class="sidebar-link " href="./04-hashing-recursion-and-backtracking.html"><span>4. Hashing, Recursion &amp; Backtracking</span><span class="done-dot" data-phase-dot="dsa:4"></span></a><a class="sidebar-link " href="./05-trees-bst-and-heaps.html"><span>5. Trees, BST &amp; Heaps</span><span class="done-dot" data-phase-dot="dsa:5"></span></a><a class="sidebar-link " href="./06-greedy-and-intervals.html"><span>6. Greedy &amp; Intervals</span><span class="done-dot" data-phase-dot="dsa:6"></span></a><a class="sidebar-link " href="./07-graphs-and-shortest-paths.html"><span>7. Graphs, Dijkstra, MST &amp; DSU</span><span class="done-dot" data-phase-dot="dsa:7"></span></a><a class="sidebar-link " href="./08-dynamic-programming.html"><span>8. Dynamic Programming Patterns</span><span class="done-dot" data-phase-dot="dsa:8"></span></a><a class="sidebar-link " href="./09-tries-bits-advanced-ds-and-math.html"><span>9. Tries, Range Trees, Bits &amp; Math</span><span class="done-dot" data-phase-dot="dsa:9"></span></a><a class="sidebar-link " href="./10-dsa-patterns-java-cheatsheet-and-roadmap.html"><span>10. 20 Patterns, Java &amp; 12-Week Plan</span><span class="done-dot" data-phase-dot="dsa:10"></span></a>
+</aside>
+    <main class="doc-main">
+      <div class="doc-header-bar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <a class="nav-pill" href="./index.html">&larr; DSA Index</a>
+          <span class="badge badge-vhigh">Priority: P0 — Must Know</span>
+          <a class="nav-pill" href="../practice.html?subject=dsa&amp;phase=dsa:3#mcqs-section">Practice Ch.3 Qs &rarr;</a>
+        </div>
+        <button type="button" class="phase-complete-btn" data-toggle-phase="dsa:3">○ Mark Completed</button>
+      </div>
+      <article class="doc-content">
+        <h1 id="chapter-3-linked-lists-stacks-monotonic-stacks-queues">Chapter 3: Linked Lists, Stacks, Monotonic Stacks &amp; Queues</h1>
+<p><strong>Priority:</strong> P0 — Must Know &nbsp;&bull;&nbsp; <strong>Core Goal:</strong> Manipulate linked pointers safely without null dereferences and spot Monotonic Stack/Deque O(N) patterns immediately.</p>
+<hr>
+<h2 id="dsa-6-linked-lists-mastery" class="topic-banner">6. Linked Lists: Dummy Nodes, Floyd Cycle Proof &amp; Pointer Patterns<a class="heading-anchor" href="#dsa-6-linked-lists-mastery" aria-label="Link to section">#</a></h2><figure class="visual-figure"><img src="../assets/diagrams/dsa/06-linked-list-cycle-lru.svg" alt="Diagram 3.1 — Floyd Tortoise-Hare Cycle Detection Proof &amp;amp; HashMap + Doubly Linked List O(1) LRU Cache" loading="lazy"><figcaption>Diagram 3.1 — Floyd Tortoise-Hare Cycle Detection Proof &amp;amp; HashMap + Doubly Linked List O(1) LRU Cache</figcaption></figure><ul class="def-list"><li><strong>Golden Pointer Rules:</strong> Always attach a <strong>Dummy Sentinel Head</strong> (<code>new ListNode(0, head)</code>) whenever head can change (<code>Merge 2 Lists</code>, <code>Remove Nth From End</code> via N-gap two pointers, <code>Reverse II</code>).</li><li><strong>Floyd's Cycle Finding &amp; Entry Node Proof (<code>O(N)</code> time, <code>O(1)</code> space!):</strong> Move <code>slow += 1, fast += 2</code>. If they meet inside cycle, reset one pointer back to <code>head</code> and advance BOTH by <code>+1</code> step—they collide cleanly right at the cycle start because <code>dist(head, entry) == remaining steps around cycle</code>!</li><li><strong>Core Classic Solutions:</strong> <em>Reverse In-Place</em> (<code>prev, cur, next</code>), <em>Reverse K-Group</em> (verify K nodes exist before reversing segment &amp; stitch tails), <em>Intersection of 2 Lists</em> (<code>pA = pA==null ? headB : pA.next</code> walks equal length <code>A+B</code>!), <em>Palindrome LL</em> (find middle + reverse second half + compare + restore), <em>Sort List</em> (Middle split + recursive Merge Sort in <code>O(N log N)</code>), <em>Reorder List (<code>L0->Ln->L1...</code>)</em>, <em>Copy Random Pointer in <code>O(1)</code> space</em> (interleave <code>A -> A' -> B -> B'</code>, copy <code>A'.random = A.random.next</code>, then unweave!).</li></ul><section class="topic-mcq-section" id="mcqs-topic-dsa-6" data-mcq-topic="dsa-6" data-mcq-title="6. Linked Lists, Floyd Cycle &amp; Pointer Tricks"></section><hr><h2 id="dsa-7-stacks-monotonic-queues" class="topic-banner">7. Stacks, Monotonic Stack (Histogram/NGE), Queues &amp; Sliding Window Max<a class="heading-anchor" href="#dsa-7-stacks-monotonic-queues" aria-label="Link to section">#</a></h2><figure class="visual-figure"><img src="../assets/diagrams/dsa/07-monotonic-stack-histogram.svg" alt="Diagram 3.2 — Monotonic Stack Tracing Next Greater Elements &amp;amp; Largest Rectangle in Histogram in O(N)" loading="lazy"><figcaption>Diagram 3.2 — Monotonic Stack Tracing Next Greater Elements &amp;amp; Largest Rectangle in Histogram in O(N)</figcaption></figure><ul class="def-list"><li><strong>Stack Essentials:</strong> <strong>Min Stack</strong> stores <code>(val, currentMin)</code> pairs (or <code>min</code> encoded math) for <code>O(1)</code> <code>getMin()</code>. <strong>Queue using 2 Stacks (<code>in</code> / <code>out</code>)</strong> transfers elements lazily from <code>in</code> to <code>out</code> ONLY when <code>out</code> is empty &rarr; amortized <code>O(1)</code> per op! <strong>Evaluate RPN / Basic Calculator</strong> uses operator precedence stack cleanly. <strong>Decode String (<code>3[a2[c]]</code>)</strong> pushes counts &amp; partial strings onto stacks!</li><li><strong>Monotonic Stack (<code>O(N)</code> Nearest Greater/Smaller!):</strong> Whenever asked <em>"first taller/smaller element to left/right"</em> or <em>"area/span bounded by smaller bars"</em>, pop elements breaking monotonic order cleanly! Each index pushes ONCE and pops ONCE &rarr; strict <strong><code>O(N)</code></strong> time! Master: <strong>Next Greater Element I/II</strong> (2N loop for circular), <strong>Daily Temperatures</strong>, <strong>Online Stock Span</strong> (<code>&lt;=</code>), <strong>Largest Rectangle in Histogram</strong> (monotonic increasing stack popping whenever <code>h[i] &lt; h[top]</code> computing width <code>i - stack.peek() - 1</code> using sentinel height <code>0</code> at end!), <strong>Maximal Rectangle</strong> (accumulate row histogram heights!), <strong>Sum of Subarray Minimums</strong>.</li><li><strong>Queues, Deques &amp; BFS Grids:</strong> <strong>Sliding Window Maximum</strong> uses a decreasing Monotonic <code>ArrayDeque&lt;Integer&gt;</code> storing indexes (drop out-of-window front, pop smaller backs, front = window max in <code>O(N)</code>!). Use <strong>Circular Queue</strong> fixed ring array <code>(tail + 1) % cap</code> and <strong>Multi-source BFS</strong> Queue seeded with ALL initially rotten oranges simultaneously (<code>Rotten Oranges</code>).</li></ul><div class="code-wrap"><div class="code-toolbar"><span>JAVA</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-cmt">// Largest Rectangle in Histogram — Single-Pass Monotonic Increasing Stack O(N)</span>
+<span class="tok-type">int</span> largestRectangleArea(<span class="tok-type">int</span>[] h) {
+    <span class="tok-type">int</span> n = h.length, maxArea = <span class="tok-num">0</span>;
+    java.util.<span class="tok-type">Deque</span>&lt;<span class="tok-type">Integer</span>&gt; st = <span class="tok-kw">new</span> java.util.<span class="tok-type">ArrayDeque</span>&lt;&gt;(); <span class="tok-cmt">// Stores indices of increasing bars</span>
+    <span class="tok-kw">for</span> (<span class="tok-type">int</span> i = <span class="tok-num">0</span>; i &lt;= n; i++) {
+        <span class="tok-type">int</span> curH = (i == n) ? <span class="tok-num">0</span> : h[i]; <span class="tok-cmt">// Sentinel 0 flushes all remaining bars cleanly!</span>
+        <span class="tok-kw">while</span> (!st.isEmpty() &amp;&amp; curH &lt; h[st.peek()]) {
+            <span class="tok-type">int</span> height = h[st.pop()];
+            <span class="tok-type">int</span> width = st.isEmpty() ? i : (i - st.peek() - <span class="tok-num">1</span>);
+            maxArea = Math.max(maxArea, height * width);
+        }
+        st.push(i);
+    }
+    <span class="tok-kw">return</span> maxArea;
+}</code></pre></div><section class="topic-mcq-section" id="mcqs-topic-dsa-7" data-mcq-topic="dsa-7" data-mcq-title="7. Stacks, Monotonic Stack &amp; Sliding Window Max"></section>
+      </article>
+      <nav class="pager-nav">
+        <a class="pager-card prev" href="./02-binary-search-and-sorting.html"><span class="pager-label">&larr; Previous</span><span class="pager-title">2. Binary Search &amp; Sorting</span></a>
+        <a class="pager-card next" href="./04-hashing-recursion-and-backtracking.html"><span class="pager-label">Next &rarr;</span><span class="pager-title">4. Hashing, Recursion &amp; Backtracking</span></a>
+      </nav>
+    </main>
+    <aside class="toc-rail">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-list">
+        <li class="toc-h2"><a href="#dsa-6-linked-lists-mastery">6. Linked Lists: Dummy Nodes, Floyd Cycle Proof &amp; Pointer Patterns</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-dsa-6">📝 Practice MCQs (6)</a></li>
+<li class="toc-h2"><a href="#dsa-7-stacks-monotonic-queues">7. Stacks, Monotonic Stack (Histogram/NGE), Queues &amp; Sliding Window Max</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-dsa-7">📝 Practice MCQs (7)</a></li>
+      </ul>
+    </aside>
+  </div>
+  <script src="../assets/search-index.js"></script>
+  <script src="../assets/data/mcqs-dsa.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit 3B: Network Protocols (DHCP, NAT, ICMP) &amp; Routing | Computer Networks | SDE Mastery Book</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-root-prefix="../" data-subject="cn">
+  <div id="read-progress"></div>
+<header class="topbar">
+  <div class="topbar-left">
+    <button id='menu-toggle' class='icon-btn menu-toggle' type='button'>☰ Menu</button>
+    <a class="brand" href="../index.html">
+      <span class="brand-badge">CS</span>
+      <span>SDE Mastery Book</span>
+    </a>
+    <nav class="topbar-nav">
+      <a class="nav-pill " href="../index.html">All 7 Subjects</a>
+      <a class="nav-pill " href="../cn/index.html">CN Index</a>
+      <a class="nav-pill " href="../practice.html?subject=cn">Practice Bank</a>
+      <a class="nav-pill hide-mobile " href="../diagrams.html?subject=cn">Visual Diagrams</a>
+      <a class="nav-pill hide-mobile " href="../revision.html">Revision Hub</a>
+    </nav>
+  </div>
+  <div class="topbar-controls">
+    <button id="search-open-btn" class="icon-btn" type="button" title="Quick Search Across All 7 Subjects (Ctrl+K or /)">Search (/)</button>
+    <button id="font-dec" class="icon-btn" type="button" title="Decrease font size">A-</button>
+    <button id="font-inc" class="icon-btn" type="button" title="Increase font size">A+</button>
+    <button id="theme-toggle" class="icon-btn" type="button" title="Switch color mode">☀ Light</button>
+    <button id="focus-toggle" class="icon-btn" type="button" title="Toggle focus reading mode (F)">Focus (F)</button>
+  </div>
+</header>
+<div id="search-modal-backdrop" class="search-modal-backdrop">
+  <div class="search-modal">
+    <div class="search-modal-head">
+      <span>🔎</span>
+      <input id="search-modal-input" class="search-modal-input" type="text" placeholder="Search any topic across OS, CN, DBMS, OOP, LLD, HLD, DSA... (Esc to close)">
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</div>
+  <div class="study-shell">
+    <aside id="sidebar" class="sidebar">
+  <div class="sidebar-section-title">Switch Subject</div>
+  <div class="subject-switcher-pills"><a class="subj-chip " href="../os/index.html" title="Operating Systems">OS</a><a class="subj-chip active" href="../cn/index.html" title="Computer Networks">CN</a><a class="subj-chip " href="../dbms/index.html" title="Database Management Systems">DBMS</a><a class="subj-chip " href="../oop/index.html" title="Object-Oriented Programming">OOP</a><a class="subj-chip " href="../lld/index.html" title="Low-Level Design">LLD</a><a class="subj-chip " href="../hld/index.html" title="High-Level System Design">HLD</a><a class="subj-chip " href="../dsa/index.html" title="Data Structures &amp; Algorithms">DSA</a></div>
+  <div class="sidebar-section-title">CN Navigation</div>
+  <a class="sidebar-link" href="../index.html"><span>📚 All 7 Subjects Home</span></a>
+  <a class="sidebar-link" href="./index.html"><span>📖 CN Subject &amp; Topic Index</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=cn#mcqs-section"><span>📝 CN MCQs</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=cn#interview-section"><span>💬 CN Interview Qs</span></a>
+  <a class="sidebar-link" href="../diagrams.html?subject=cn"><span>🎨 CN Visual Diagrams</span></a>
+  <div class="sidebar-section-title">Chapters (1–10)</div>
+  <a class="sidebar-link " href="./01-network-fundamentals.html"><span>1. Fundamentals &amp; OSI/TCP-IP</span><span class="done-dot" data-phase-dot="cn:1"></span></a><a class="sidebar-link " href="./02-physical-and-data-link.html"><span>2. Physical &amp; Data Link Layer</span><span class="done-dot" data-phase-dot="cn:2"></span></a><a class="sidebar-link " href="./03-network-layer-ip-subnetting.html"><span>3. IP Addressing &amp; Subnetting</span><span class="done-dot" data-phase-dot="cn:3"></span></a><a class="sidebar-link active" href="./04-network-protocols-and-routing.html"><span>4. DHCP, NAT, ICMP &amp; Routing</span><span class="done-dot" data-phase-dot="cn:4"></span></a><a class="sidebar-link " href="./05-transport-layer-tcp-udp.html"><span>5. TCP, UDP &amp; Congestion Control</span><span class="done-dot" data-phase-dot="cn:5"></span></a><a class="sidebar-link " href="./06-application-layer-http-dns.html"><span>6. HTTP, HTTPS/TLS &amp; DNS</span><span class="done-dot" data-phase-dot="cn:6"></span></a><a class="sidebar-link " href="./07-network-security.html"><span>7. Network Security &amp; Attacks</span><span class="done-dot" data-phase-dot="cn:7"></span></a><a class="sidebar-link " href="./08-practical-web-networking.html"><span>8. Web, Sockets &amp; Distributed Net</span><span class="done-dot" data-phase-dot="cn:8"></span></a><a class="sidebar-link " href="./09-cn-troubleshooting-and-qa.html"><span>9. Troubleshooting &amp; 45 Q&amp;As</span><span class="done-dot" data-phase-dot="cn:9"></span></a><a class="sidebar-link " href="./10-cn-comparisons-and-roadmap.html"><span>10. Revision &amp; 10-Day Plan</span><span class="done-dot" data-phase-dot="cn:10"></span></a>
+</aside>
+    <main class="doc-main">
+      <div class="doc-header-bar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <a class="nav-pill" href="./index.html">&larr; CN Index</a>
+          <span class="badge badge-vhigh">Priority: Very High</span>
+          <a class="nav-pill" href="../practice.html?subject=cn&amp;phase=cn:4#mcqs-section">Practice Ch.4 Qs &rarr;</a>
+        </div>
+        <button type="button" class="phase-complete-btn" data-toggle-phase="cn:4">○ Mark Completed</button>
+      </div>
+      <article class="doc-content">
+        <h1 id="unit-3b-network-protocols-dhcp-nat-icmp-routing">Unit 3B: Network Protocols (DHCP, NAT, ICMP) &amp; Routing</h1>
+<p><strong>Priority:</strong> Very High &nbsp;&bull;&nbsp; <strong>Core Goal:</strong> Understand how hosts acquire IPs automatically, share public gateways via PAT, diagnose router paths with ICMP, and route traffic across the global Internet.</p>
+<hr>
+
+<h2 id="7-important-network-layer-protocols" class="topic-banner">7. Core Network Layer Protocols: IP, ICMP, DHCP, NAT/PAT &amp; IGMP<a class="heading-anchor" href="#7-important-network-layer-protocols" aria-label="Link to section">#</a></h2>
+
+<div class="topic-prereq-bar"><p><strong>Why they exist:</strong> IP addresses alone cannot configure themselves on laptops, report unreachable routers, or let 50 office devices share 1 public IPv4 address. <strong>How they work:</strong> Control protocols (ICMP, ARP, IGMP) and edge services (DHCP, NAT/PAT) automate addressing, translation, and failure signaling. <strong>When it matters:</strong> Understanding PAT tables, DHCP DORA broadcasts, and ICMP drops solves 80% of cloud VPC &amp; home router bugs.</p><div class="topic-prereq-list"><span class="prereq-pill">Prereq: 5. IPv4 Private/Public Spaces</span><span class="prereq-pill">Prereq: 4. ARP &amp; LAN Broadcasts</span></div></div>
+
+<figure class="visual-figure"><img src="../assets/diagrams/cn/07-dhcp-dora-nat.svg" alt="Diagram 4.1 — DHCP 4-Step DORA Process &amp; Port Address Translation (PAT / NAT)" loading="lazy"><figcaption>Diagram 4.1 — DHCP 4-Step DORA Process &amp; Port Address Translation (PAT / NAT)</figcaption></figure>
+
+<h3 id="ip-and-icmp-internals">IP Delivery, Path MTU Discovery &amp; ICMP (<code>ping</code> / <code>traceroute</code>)<a class="heading-anchor" href="#ip-and-icmp-internals" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>IP (Internet Protocol):</strong> Connectionless, best-effort packet delivery. Packets can drop, duplicate, or arrive out of order. If an IPv4 packet exceeds an egress link's MTU (typically 1500B), routers fragment it unless <code>DF=1</code> (Don't Fragment)—modern TCP sets <code>DF=1</code> so routers emit ICMP <em>Fragmentation Needed</em>, letting the sender shrink MSS cleanly (<strong>Path MTU Discovery</strong>).</li>
+<li><strong>ICMP (Internet Control Message Protocol — IP Protocol <code>1</code>):</strong> Network-layer diagnostic &amp; error control plane (carries Type + Code; <strong>NO TCP/UDP ports!</strong>):
+  <ul>
+  <li><strong><code>ping</code> (Type 8 Echo Request / Type 0 Echo Reply):</strong> Measures round-trip time (RTT), jitter, and packet loss directly against a host's L3 IP stack.</li>
+  <li><strong><code>traceroute</code> Internals:</strong> Sends probe packets with incrementing <code>TTL = 1, 2, 3, ...</code> (Linux sends UDP probes to high ports <code>33434+</code>; Windows <code>tracert</code> sends ICMP Echo Requests). At each hop, the router decrements TTL; when <code>TTL == 0</code>, the router drops the packet and returns <strong>ICMP Time Exceeded (Type 11, Code 0)</strong> revealing its IP and hop latency! When the probe finally hits the target host, target returns <em>ICMP Port Unreachable (Type 3, Code 3)</em> (for UDP probes) or <em>Echo Reply</em> (for ICMP probes). Note: <code>* * *</code> means an intermediate firewall silently drops TTL=0 probes!</li>
+  </ul>
+</li>
+</ul>
+
+<h3 id="dhcp-dora-internals">DHCP (Dynamic Host Configuration Protocol — UDP Ports 67 / 68)<a class="heading-anchor" href="#dhcp-dora-internals" aria-label="Link to section">#</a></h3>
+<p>How does a newly booted laptop with zero IP address get its IP, Subnet Mask, Default Gateway, and DNS Server? Using the 4-step <strong>DHCP DORA</strong> state machine:</p>
+<ol class="step-list">
+<li><strong>Discover (Client &rarr; <code>255.255.255.255:67</code>):</strong> Client uses source IP <code>0.0.0.0:68</code> and its burned-in MAC address (<code>chaddr</code>) + random Transaction ID (<code>xid</code>) to broadcast a <code>DHCPDISCOVER</code> across the LAN. (If the DHCP server lives on another subnet, the local router acts as a <strong>DHCP Relay</strong> / <code>ip helper-address</code> forwarding unicast to it!)</li>
+<li><strong>Offer (Server &rarr; Client):</strong> One or more DHCP servers reserve an unleased IP from their pool and respond with <code>DHCPOFFER</code> containing proposed IP (e.g., <code>192.168.1.42</code>), Mask (<code>/24</code>), Gateway, DNS, and Lease Time.</li>
+<li><strong>Request (Client &rarr; <code>255.255.255.255:67</code>):</strong> Client <em>broadcasts</em> <code>DHCPREQUEST</code> naming the chosen Server Identifier—notifying rejected DHCP servers to immediately release their tentative IP reservations!</li>
+<li><strong>Acknowledge (Server &rarr; Client):</strong> Selected server commits the binding in its lease table and sends <code>DHCPACK</code>. At <code>50%</code> of lease life (<strong>T1</strong>), client sends a unicast renewal directly to that server; if unreachable by <code>87.5%</code> (<strong>T2</strong>), client broadcasts rebinding to any DHCP server!</li>
+</ol>
+
+<h3 id="nat-and-pat-deep-dive">NAT &amp; PAT (Port Address Translation) Internal Table<a class="heading-anchor" href="#nat-and-pat-deep-dive" aria-label="Link to section">#</a></h3>
+<figure class="visual-figure"><img src="../assets/diagrams/cn/19-nat-pat-traversal.svg" alt="Diagram 4.2 — Port Address Translation (PAT): Sharing 1 Public IP Across Conflicting Ephemeral Ports" loading="lazy"><figcaption>Diagram 4.2 — Port Address Translation (PAT): Sharing 1 Public IP Across Conflicting Ephemeral Ports</figcaption></figure>
+<p>Because RFC 1918 private IPs (<code>192.168.x.x</code>, <code>10.x.x.x</code>) are non-routable on the public Internet, border routers perform <strong>NAT (Network Address Translation)</strong>:</p>
+<ul class="def-list">
+<li><strong>Static NAT:</strong> Fixed 1-to-1 binding between one Private IP and one Public IP (e.g., exposing an internal server in a DMZ). Does NOT conserve IPv4 addresses.</li>
+<li><strong>Dynamic NAT:</strong> Maps private hosts dynamically to a pool of public IPs on a first-come 1-to-1 basis (fails once pool size is exhausted).</li>
+<li><strong>PAT (Port Address Translation / NAPT / Overloaded NAT):</strong> Powers home routers, corporate offices, and AWS NAT Gateways! Maps <strong>thousands of private <code>IP:Port</code> sessions onto ONE single public IP</strong> by rewriting the source TCP/UDP port and maintaining a stateful translation table (e.g., Linux <code>conntrack</code>):
+<div class="table-wrap"><table><thead><tr><th>Direction</th><th>Internal Private Tuple</th><th>NAT Router Action</th><th>External Public Tuple</th></tr></thead><tbody><tr><td>Outbound (Laptop A)</td><td><code>192.168.1.10:51024</code> &rarr; <code>93.184.216.34:443</code></td><td>Allocates WAN port <code>:40001</code>; rewrites Src IP/Port + recomputes IP &amp; TCP checksums!</td><td><code>203.0.113.5:40001</code> &rarr; <code>93.184.216.34:443</code></td></tr><tr><td>Outbound (Phone B)</td><td><code>192.168.1.25:51024</code> &rarr; <code>93.184.216.34:443</code></td><td>Collision on <code>:51024</code>! Allocates distinct WAN port <code>:40002</code> cleanly!</td><td><code>203.0.113.5:40002</code> &rarr; <code>93.184.216.34:443</code></td></tr><tr><td>Inbound Return Reply</td><td><code>93.184.216.34:443</code> &rarr; <code>192.168.1.25:51024</code></td><td>Matches <code>:40002</code> in PAT table; rewrites Dst IP/Port back to Phone B!</td><td><code>93.184.216.34:443</code> &rarr; <code>203.0.113.5:40002</code></td></tr></tbody></table></div>
+</li>
+<li><strong>IGMP &amp; RARP:</strong> <strong>IGMP (Internet Group Management Protocol)</strong> lets hosts join/leave IPv4 multicast groups (<code>224.0.0.0/4</code>) so switches/routers prune unnecessary video/telemetry streams. <strong>RARP</strong> historically mapped MAC &rarr; IP for diskless workstations before BOOTP/DHCP replaced it.</li>
+</ul>
+
+<div class="worked-card"><h4 id="worked-trace-what-happens-when-laptop-behind-pat-runs-curl-httpsexamplecom">Worked Trace: What Happens When Laptop Behind PAT Runs <code>curl https://example.com</code>?<a class="heading-anchor" href="#worked-trace-what-happens-when-laptop-behind-pat-runs-curl-httpsexamplecom" aria-label="Link to section">#</a></h4>
+<ol class="step-list">
+<li><strong>DHCP Boot:</strong> Earlier, Laptop acquired IP <code>192.168.1.10/24</code>, Gateway <code>192.168.1.1</code>, DNS <code>8.8.8.8</code> via DHCP DORA.</li>
+<li><strong>Routing &amp; ARP:</strong> Target <code>93.184.216.34</code> is outside <code>192.168.1.0/24</code>, so Laptop ARPs for Gateway <code>192.168.1.1</code>'s MAC and emits TCP SYN (<code>Src=192.168.1.10:51024, Dst=93.184.216.34:443</code>).</li>
+<li><strong>PAT Translation at Gateway:</strong> Router records <code>(TCP, 192.168.1.10, 51024) &harr; (203.0.113.5, 40001)</code> in its state table, updates IP + TCP pseudo-header checksums, decrements TTL, and forwards to ISP.</li>
+<li><strong>Return Path:</strong> Server replies to <code>203.0.113.5:40001</code>. Router looks up <code>40001</code>, swaps Dst back to <code>192.168.1.10:51024</code>, and delivers seamlessly!</li>
+</ol>
+</div>
+
+<div class="code-wrap"><div class="code-toolbar"><span>BASH</span><button type="button" class="copy-btn">Copy</button></div><pre><code>$ traceroute -n <span class="tok-num">1.1</span>.<span class="tok-num">1.1</span>
+ <span class="tok-num">1</span>  <span class="tok-num">192.168</span>.<span class="tok-num">1.1</span>     <span class="tok-num">1.12</span> ms   <span class="tok-num">0.98</span> ms   <span class="tok-num">0.91</span> ms   <span class="tok-cmt"># Home Router (TTL=1 expired)</span>
+ <span class="tok-num">2</span>  <span class="tok-num">100.64</span>.<span class="tok-num">0.1</span>      <span class="tok-num">6.42</span> ms   <span class="tok-num">6.18</span> ms   <span class="tok-num">6.05</span> ms   <span class="tok-cmt"># ISP CGNAT Router (TTL=2 expired)</span>
+ <span class="tok-num">3</span>  * * *                                         <span class="tok-cmt"># Firewall drops ICMP Time Exceeded</span>
+ <span class="tok-num">4</span>  <span class="tok-num">172.70</span>.<span class="tok-num">92.2</span>     <span class="tok-num">11.8</span> ms  <span class="tok-num">11.4</span> ms   <span class="tok-num">11.2</span> ms    <span class="tok-cmt"># Cloudflare Edge Router</span>
+ <span class="tok-num">5</span>  <span class="tok-num">1.1</span>.<span class="tok-num">1.1</span>         <span class="tok-num">12.1</span> ms  <span class="tok-num">11.9</span> ms   <span class="tok-num">11.7</span> ms    <span class="tok-cmt"># Target reached!</span>
+
+$ ip route get <span class="tok-num">8.8</span>.<span class="tok-num">8.8</span>
+<span class="tok-num">8.8</span>.<span class="tok-num">8.8</span> via <span class="tok-num">192.168</span>.<span class="tok-num">1.1</span> dev eth0 src <span class="tok-num">192.168</span>.<span class="tok-num">1.25</span> uid <span class="tok-num">1000</span></code></pre></div>
+
+<div class="pros-cons-grid"><div class="pros-box"><h4 id="why-pat-saved-ipv4">✓ Why PAT Saved IPv4<a class="heading-anchor" href="#why-pat-saved-ipv4" aria-label="Link to section">#</a></h4><ul><li><strong>PAT / NAT:</strong> Stretched IPv4 lifespan by decades, hides internal topology from casual external port scans, lets you swap ISPs without renumbering 1,000 office PCs.</li></ul></div><div class="cons-box"><h4 id="pat-nat-limitations">✗ PAT &amp; NAT Limitations<a class="heading-anchor" href="#pat-nat-limitations" aria-label="Link to section">#</a></h4><ul><li><strong>PAT / NAT Drawbacks:</strong> Breaks end-to-end connectivity for P2P apps (WebRTC/gaming need STUN/TURN hole punching), limits max concurrent flows to ~65,000 per public IP to a given destination, consumes stateful router RAM (<code>conntrack</code> limits under DDoS!).</li></ul></div></div>
+
+<blockquote class="callout-warn"><span class="callout-label">⚠ Common Misconceptions — ICMP, DHCP &amp; NAT</span><ul><li><strong>Misconception:</strong> "<code>ping</code> tests whether port 80 or 443 is open on a web server." <strong>Truth:</strong> <code>ping</code> uses raw ICMP (no ports!)—a server can answer <code>ping</code> cleanly while Nginx is crashed, OR block ICMP via firewall while serving HTTPS perfectly! Use <code>nc -zv host 443</code> or <code>curl</code> to test TCP ports.</li><li><strong>Misconception:</strong> "NAT is a replacement for a firewall." <strong>Truth:</strong> Stateful PAT rejects unsolicited inbound packets only as a side effect of missing table entries; it does NOT inspect malware, L7 exploits, or outbound data exfiltration!</li></ul></blockquote>
+
+<details class="qa-card"><summary id="cn-qa-7-1"><span><span class="qa-tag">Conceptual</span>Explain exactly how <code>traceroute</code> works internally and why some hops show <code>* * *</code>.</span></summary><div class="qa-card-body"><p><code>traceroute</code> sends probes starting with <code>TTL = 1</code>, then <code>2, 3...</code> Each router decrements TTL; when TTL hits 0, the router drops the packet and replies with <strong>ICMP Time Exceeded</strong> revealing its IP and hop RTT. Hops show <code>* * *</code> when a router or firewall drops TTL=0 packets silently or rate-limits ICMP replies without affecting actual forwarded data traffic!</p></div></details>
+<details class="qa-card"><summary id="cn-qa-7-2"><span><span class="qa-tag qa-tag-scenario">Scenario</span>Two devices on your home Wi-Fi simultaneously pick random ephemeral source port <code>51024</code> to hit Google <code>443</code>. Doesn't the router confuse their return replies?</span></summary><div class="qa-card-body"><p>No! Your PAT router checks its translation table, sees port <code>51024</code> already mapped (or remaps both dynamically), and assigns distinct WAN ports—e.g., Laptop gets <code>203.0.113.5:40001</code> and Phone gets <code>203.0.113.5:40002</code>. Return traffic is disambiguated cleanly by the destination port on the WAN interface.</p></div></details>
+<details class="qa-card"><summary id="cn-qa-7-3"><span><span class="qa-tag qa-tag-trap">Tricky Follow-up</span>In DHCP DORA, why is Step 3 (<code>DHCPREQUEST</code>) sent as a broadcast even though the client already got a unicast/targeted <code>DHCPOFFER</code>?</span></summary><div class="qa-card-body"><p>Because <code>DHCPDISCOVER</code> may trigger offers from <em>multiple</em> redundant DHCP servers on the network! Broadcasting <code>DHCPREQUEST</code> with the winning server's <code>Server Identifier</code> option tells all unchosen DHCP servers to cancel their temporary reservations immediately and return those IPs to the free pool.</p></div></details>
+<details class="qa-card"><summary id="cn-qa-7-4"><span><span class="qa-tag qa-tag-company">Product Company</span>Your cloud NAT Gateway sits in front of 200 worker nodes hitting one external partner API (<code>198.51.100.10:443</code>) at 3,000 new TCP connections/sec. Suddenly connections fail with timeouts. Why?</span></summary><div class="qa-card-body"><p><strong>PAT Ephemeral Port Exhaustion!</strong> A single public IP on a NAT gateway has ~64,000 usable source ports to map unique 5-tuples toward that same <code>198.51.100.10:443</code>. With connections lingering in <code>TIME_WAIT</code> (~60–120s), ~3,000 new conns/sec saturates all 64K ports in ~21 seconds! Fix via HTTP Keep-Alive connection pooling or attaching multiple Elastic Public IPs to the NAT Gateway.</p></div></details>
+
+<div class="quick-revision-box"><h4 id="quick-revision-notes-key-takeaways">📝 Quick Revision Notes &amp; Key Takeaways<a class="heading-anchor" href="#quick-revision-notes-key-takeaways" aria-label="Link to section">#</a></h4><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem">Fast Memory Checklist:</p><ul style="margin:0 0 12px"><li>ICMP powers <code>ping</code> (Echo Req/Reply) and <code>traceroute</code> (TTL=1,2,3... &rarr; ICMP Time Exceeded).</li><li>DHCP DORA (UDP 67/68): Discover (broadcast) &rarr; Offer &rarr; Request (broadcast) &rarr; Acknowledge; renew at T1=50%.</li><li>PAT maps thousands of private <code>IP:Port</code> pairs onto 1 public IP via a stateful translation table + checksum recalculation.</li></ul><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem;color:var(--success)">Critical Interview Takeaways:</p><ul style="margin:0"><li>ICMP has NO port numbers—<code>ping</code> cannot verify if an application TCP port is open.</li><li>Always watch for NAT Gateway port exhaustion under high-churn outbound connections to a single destination IP:Port.</li></ul></div>
+
+<section class="topic-mcq-section" id="mcqs-topic-cn-7" data-mcq-topic="cn-7" data-mcq-title="7. Network Layer Protocols (ICMP, DHCP, NAT)"></section>
+
+<hr>
+<h2 id="8-routing" class="topic-banner">8. Routing Algorithms &amp; Protocols (RIP, OSPF, BGP)<a class="heading-anchor" href="#8-routing" aria-label="Link to section">#</a></h2>
+
+<div class="topic-prereq-bar"><p><strong>Why it exists:</strong> A packet crossing 15 countries traverses dozens of ISPs and submarine links—switches cannot flood ARP globally! <strong>How it works:</strong> Routers exchange reachability advertisements to build Routing Tables, pick the most specific match (Longest Prefix Match), and forward packets hop-by-hop toward the Next Hop. <strong>When it matters:</strong> Explains Internet BGP outage cascades, Anycast CDNs, and how cloud VPC route tables direct traffic.</p><div class="topic-prereq-list"><span class="prereq-pill">Prereq: 5. CIDR Prefixes &amp; Default Gateway</span><span class="prereq-pill">Prereq: 2. Router L2 Re-encapsulation</span></div></div>
+
+<figure class="visual-figure"><img src="../assets/diagrams/cn/08-routing-ospf-bgp.svg" alt="Diagram 4.3 — Distance Vector (RIP), Link State (OSPF), Path Vector (BGP) &amp; Longest Prefix Match" loading="lazy"><figcaption>Diagram 4.3 — Distance Vector (RIP), Link State (OSPF), Path Vector (BGP) &amp; Longest Prefix Match</figcaption></figure>
+
+<h3 id="routing-fundamentals-and-forwarding">Control Plane vs. Data Plane, Longest Prefix Match &amp; Static vs. Dynamic<a class="heading-anchor" href="#routing-fundamentals-and-forwarding" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Control Plane (RIB) vs. Data Plane (FIB):</strong> The <em>Control Plane</em> runs RIP/OSPF/BGP daemons in CPU to compute optimal paths into the Routing Information Base (RIB). The <em>Data Plane</em> pushes compiled routes into ultra-fast hardware TCAM/ASIC memory (Forwarding Information Base / FIB) to switch millions of packets per second at wire speed!</li>
+<li><strong>Static vs. Dynamic Routing:</strong> <em>Static routing</em> uses manually configured routes (zero CPU/network update chatter, deterministic—ideal for stub VPC subnets pointing <code>0.0.0.0/0 &rarr; Internet Gateway</code>, fails when links break). <em>Dynamic routing</em> exchanges live updates so routers automatically compute detours around severed fiber cables.</li>
+<li><strong>Routing Table Anatomy:</strong> Each entry maps <code>Destination CIDR &rarr; Next-Hop Router IP + Outgoing Interface + Metric/Administrative Distance</code>.</li>
+<li><strong>Default Route (<code>0.0.0.0/0</code> in IPv4, <code>::/0</code> in IPv6):</strong> Prefix length 0 matches every possible address—used strictly as the fallback "gateway of last resort" when no more specific route matches.</li>
+<li><strong>Longest Prefix Match (LPM):</strong> When a destination IP matches multiple overlapping routes (e.g., <code>0.0.0.0/0</code>, <code>10.0.0.0/8</code>, and <code>10.20.4.0/24</code>), the router <strong>ALWAYS picks the longest prefix mask (<code>/24</code>)</strong> regardless of row order or metric!</li>
+</ul>
+
+<h3 id="routing-protocols-comparison">Distance Vector (RIP) vs. Link State (OSPF) vs. Path Vector (BGP)<a class="heading-anchor" href="#routing-protocols-comparison" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Protocol &amp; Class</th><th>Algorithm &amp; Scope</th><th>Metric &amp; Update Mechanics</th><th>Strengths &amp; Failure Modes</th></tr></thead><tbody><tr><td><strong>RIP</strong><br>(Distance Vector)</td><td>Bellman-Ford<br>(Interior IGP)</td><td>Hop count (max 15; 16 = unreachable). Broadcasts full vector table to neighbors every 30s (<em>"routing by rumor"</em>).</td><td>Simple, tiny config; slow convergence, suffers <strong>Count-to-Infinity</strong> loops (mitigated via Split Horizon &amp; Poison Reverse).</td></tr><tr><td><strong>OSPF</strong><br>(Link State)</td><td>Dijkstra Shortest Path First<br>(Interior IGP)</td><td>Link cost (<code>100M / bandwidth</code>). Floods Link-State Advertisements (LSAs) so every router holds the exact full graph &amp; computes loop-free SPF trees.</td><td>Fast sub-second convergence, scales across enterprise areas (<code>Area 0</code> backbone); higher RAM/CPU for full LSDB.</td></tr><tr><td><strong>BGP</strong><br>(Path Vector)</td><td>Policy + Loop-Free AS Path<br>(Exterior EGP)</td><td>Connects Autonomous Systems (ISPs, AWS, Cloudflare) over <strong>TCP Port 179</strong>. Picks paths via Local Pref, shortest <code>AS_PATH</code>, MED &amp; peering policy.</td><td>Prevents loops by rejecting any route containing its own ASN! Scales to the ~950K-prefix global Internet; vulnerable to misconfigured Route Hijacks without <strong>RPKI</strong>.</td></tr></tbody></table></div>
+
+<blockquote class="callout-tip"><span class="callout-label">★ Router vs. Switch — Crystal Clear Architectural Distinction</span><p>An <strong>L2 Switch</strong> forwards frames inside ONE local subnet using a MAC CAM table (splits collision domains, forwards broadcasts). An <strong>L3 Router</strong> interconnects DIFFERENT IP networks using a Routing Table + Longest Prefix Match (strips &amp; rebuilds L2 MAC frames, decrements IP TTL, and <strong>blocks L2 broadcasts</strong>!). Modern cloud edge CDNs also run <strong>BGP Anycast</strong>: announcing the same IP like <code>1.1.1.1</code> from 300 global data centers so BGP automatically routes users to the topologically nearest server!</p></blockquote>
+
+<div class="worked-card"><h4 id="worked-example-longest-prefix-match-count-to-infinity-trace">Worked Example: Longest Prefix Match &amp; Count-to-Infinity Trace<a class="heading-anchor" href="#worked-example-longest-prefix-match-count-to-infinity-trace" aria-label="Link to section">#</a></h4>
+<p><strong>Part A — Longest Prefix Match:</strong> A router holds these 4 routes:</p>
+<ul>
+<li><code>0.0.0.0/0 &rarr; Gateway A</code> &emsp;|&emsp; <code>10.0.0.0/8 &rarr; eth0</code> &emsp;|&emsp; <code>10.20.0.0/16 &rarr; eth1</code> &emsp;|&emsp; <code>10.20.5.128/25 &rarr; eth2</code></li>
+<li>Packet arrives for <code><strong>10.20.5.200</strong></code>: Matches <code>/0</code>, <code>/8</code>, <code>/16</code>, AND <code>/25</code> (since <code>200 &ge; 128</code>). Router selects <code><strong>eth2</strong></code> (<code>/25</code> is longest!).</li>
+<li>Packet arrives for <code><strong>10.20.5.40</strong></code>: Fails <code>/25</code> (<code>40 &lt; 128</code>), matches <code>/0, /8, /16</code> &rarr; Router selects <code><strong>eth1</strong></code> (<code>/16</code>)!</li>
+</ul>
+<p><strong>Part B — Count-to-Infinity in Distance Vector (<code>A &mdash; B &mdash; NetX</code>):</strong> Initially <code>B</code> reaches <code>NetX</code> in 1 hop, and tells <code>A</code> (so <code>A</code> reaches <code>NetX</code> via <code>B</code> in 2 hops). Suddenly the link <code>B&mdash;NetX</code> snaps! Before <code>B</code> announces infinity, <code>A</code> sends its periodic update saying <em>"I can reach NetX in 2 hops!"</em> Naive <code>B</code> thinks it can detour through <code>A</code> in <code>2 + 1 = 3</code> hops, then <code>A</code> updates to <code>4</code>, bouncing endlessly up to <code>16</code>! <strong>Fix:</strong> <em>Split Horizon</em> forbids <code>A</code> from advertising routes back out the exact interface it learned them from!</p>
+</div>
+
+<div class="pros-cons-grid"><div class="pros-box"><h4 id="ospf-bgp-strengths">✓ OSPF &amp; BGP Strengths<a class="heading-anchor" href="#ospf-bgp-strengths" aria-label="Link to section">#</a></h4><ul><li><strong>Link State (OSPF):</strong> Converges rapidly on link cuts, holds complete topological map (loop-free), tunes paths by link bandwidth rather than naive hop counts.</li><li><strong>Path Vector (BGP):</strong> Enables commercial policy routing between competing ISPs &amp; powers global Anycast failover across continents.</li></ul></div><div class="cons-box"><h4 id="convergence-trust-risks">✗ Convergence &amp; Trust Risks<a class="heading-anchor" href="#convergence-trust-risks" aria-label="Link to section">#</a></h4><ul><li><strong>Distance Vector (RIP):</strong> Blind to full topology; slow convergence and 15-hop limit restrict it to tiny legacy networks.</li><li><strong>BGP Trust Model:</strong> Historically lacked origin verification—one typo in an ISP's BGP filter can hijack global traffic (e.g., 2008 YouTube/Pakistan BGP leak) unless RPKI is enforced!</li></ul></div></div>
+
+<blockquote class="callout-warn"><span class="callout-label">⚠ Common Misconceptions — Routing</span><ul><li><strong>Misconception:</strong> "BGP always picks the physically fastest or lowest-latency fiber path across the Internet." <strong>Truth:</strong> BGP is <strong>policy-driven</strong> (peering settlements, Local Preference, shortest AS-hop count)—a cheaper peer route with fewer AS hops can take a longer geographic detour!</li><li><strong>Misconception:</strong> "Routers inspect TCP ports to route packets." <strong>Truth:</strong> Standard L3 IP routers route solely on the <strong>Destination IP</strong> (though ECMP hashing and L4 firewalls inspect ports).</li></ul></blockquote>
+
+<details class="qa-card"><summary id="cn-qa-8-1"><span><span class="qa-tag">Conceptual</span>What is Longest Prefix Match and why does every router use it instead of first-match?</span></summary><div class="qa-card-body"><p>Because hierarchical CIDR blocks overlap (like <code>0.0.0.0/0</code>, <code>10.0.0.0/8</code>, and <code>10.20.4.0/24</code>), matching the <strong>longest subnet mask prefix</strong> guarantees packets always follow the most specific route rather than falling into a coarse catch-all default route, regardless of table insertion order.</p></div></details>
+<details class="qa-card"><summary id="cn-qa-8-2"><span><span class="qa-tag qa-tag-scenario">Scenario</span>In a cloud outage, a bad BGP announcement from an ISP suddenly pulled half the world's traffic to a blackhole. How do BGP loops get prevented, and how do networks stop route hijacks?</span></summary><div class="qa-card-body"><p>BGP prevents infinite routing loops via the <strong><code>AS_PATH</code></strong> attribute—any router seeing its own ASN already inside an incoming update's <code>AS_PATH</code> drops it immediately. To stop accidental or malicious prefix hijacks, networks sign cryptographic Route Origin Authorizations via <strong>RPKI (Resource Public Key Infrastructure)</strong> so peers drop invalid BGP announcements.</p></div></details>
+<details class="qa-card"><summary id="cn-qa-8-3"><span><span class="qa-tag qa-tag-trap">Tricky Follow-up</span>Compare OSPF and BGP: why not run OSPF across the entire global Internet?</span></summary><div class="qa-card-body"><p>OSPF floods every link state change to <em>every</em> router and runs Dijkstra over the full graph—across millions of routers worldwide, OSPF LSA flooding and SPF recomputation would melt router CPUs! Furthermore, competing ISPs refuse to reveal internal topology maps or obey uniform shortest-cost rules; <strong>BGP</strong> hides internal topology behind ASNs and enforces business routing policies.</p></div></details>
+<details class="qa-card"><summary id="cn-qa-8-4"><span><span class="qa-tag qa-tag-company">Product Company</span>How does Cloudflare or Google DNS serve <code>1.1.1.1</code> / <code>8.8.8.8</code> with &lt;15 ms latency from Mumbai, London, and Tokyo simultaneously?</span></summary><div class="qa-card-body"><p><strong>BGP Anycast!</strong> Hundreds of global edge PoPs advertise the exact same <code>/24</code> prefix (containing <code>1.1.1.1</code>) from the same ASN into global BGP. Internet routers naturally route each user's packets to the topologically closest announcing PoP—giving automatic geographic load balancing and instant DDoS absorption!</p></div></details>
+
+<div class="quick-revision-box"><h4 id="quick-revision-notes-key-takeaways-2">📝 Quick Revision Notes &amp; Key Takeaways<a class="heading-anchor" href="#quick-revision-notes-key-takeaways-2" aria-label="Link to section">#</a></h4><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem">Fast Memory Checklist:</p><ul style="margin:0 0 12px"><li>Control Plane computes RIB (OSPF/BGP); Data Plane pushes FIB into hardware TCAM for wire-speed forwarding.</li><li>Longest Prefix Match always chooses the most specific matching CIDR prefix (e.g., <code>/24 &gt; /16 &gt; /8 &gt; /0</code>).</li><li>RIP = Bellman-Ford (15 hops max, Count-to-Infinity); OSPF = Dijkstra SPF (intra-AS); BGP = Path Vector over TCP 179 (inter-AS).</li></ul><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem;color:var(--success)">Critical Interview Takeaways:</p><ul style="margin:0"><li>Routers split broadcast domains, decrement TTL, and rewrite L2 MAC headers per hop.</li><li>BGP Anycast powers global CDNs and DNS resolvers by announcing the same IP from hundreds of edge locations.</li></ul></div>
+
+<section class="topic-mcq-section" id="mcqs-topic-cn-8" data-mcq-topic="cn-8" data-mcq-title="8. Routing Algorithms &amp; Protocols"></section>
+
+      </article>
+      <nav class="pager-nav">
+        <a class="pager-card prev" href="./03-network-layer-ip-subnetting.html"><span class="pager-label">&larr; Previous</span><span class="pager-title">3. IP Addressing &amp; Subnetting</span></a>
+        <a class="pager-card next" href="./05-transport-layer-tcp-udp.html"><span class="pager-label">Next &rarr;</span><span class="pager-title">5. TCP, UDP &amp; Congestion Control</span></a>
+      </nav>
+    </main>
+    <aside class="toc-rail">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-list">
+        <li class="toc-h2"><a href="#7-important-network-layer-protocols">7. Core Network Layer Protocols: IP, ICMP, DHCP, NAT/PAT &amp; IGMP</a></li>
+<li class="toc-h3"><a href="#ip-and-icmp-internals">IP Delivery, Path MTU Discovery &amp; ICMP (ping / traceroute)</a></li>
+<li class="toc-h3"><a href="#dhcp-dora-internals">DHCP (Dynamic Host Configuration Protocol — UDP Ports 67 / 68)</a></li>
+<li class="toc-h3"><a href="#nat-and-pat-deep-dive">NAT &amp; PAT (Port Address Translation) Internal Table</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-cn-7">📝 Practice MCQs (7)</a></li>
+<li class="toc-h2"><a href="#8-routing">8. Routing Algorithms &amp; Protocols (RIP, OSPF, BGP)</a></li>
+<li class="toc-h3"><a href="#routing-fundamentals-and-forwarding">Control Plane vs. Data Plane, Longest Prefix Match &amp; Static vs. Dynamic</a></li>
+<li class="toc-h3"><a href="#routing-protocols-comparison">Distance Vector (RIP) vs. Link State (OSPF) vs. Path Vector (BGP)</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-cn-8">📝 Practice MCQs (8)</a></li>
+      </ul>
+    </aside>
+  </div>
+  <script src="../assets/search-index.js"></script>
+  <script src="../assets/data/mcqs-cn.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

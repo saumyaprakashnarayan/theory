@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit 6: Network Security, Attacks &amp; Defense Mechanisms | Computer Networks | SDE Mastery Book</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-root-prefix="../" data-subject="cn">
+  <div id="read-progress"></div>
+<header class="topbar">
+  <div class="topbar-left">
+    <button id='menu-toggle' class='icon-btn menu-toggle' type='button'>☰ Menu</button>
+    <a class="brand" href="../index.html">
+      <span class="brand-badge">CS</span>
+      <span>SDE Mastery Book</span>
+    </a>
+    <nav class="topbar-nav">
+      <a class="nav-pill " href="../index.html">All 7 Subjects</a>
+      <a class="nav-pill " href="../cn/index.html">CN Index</a>
+      <a class="nav-pill " href="../practice.html?subject=cn">Practice Bank</a>
+      <a class="nav-pill hide-mobile " href="../diagrams.html?subject=cn">Visual Diagrams</a>
+      <a class="nav-pill hide-mobile " href="../revision.html">Revision Hub</a>
+    </nav>
+  </div>
+  <div class="topbar-controls">
+    <button id="search-open-btn" class="icon-btn" type="button" title="Quick Search Across All 7 Subjects (Ctrl+K or /)">Search (/)</button>
+    <button id="font-dec" class="icon-btn" type="button" title="Decrease font size">A-</button>
+    <button id="font-inc" class="icon-btn" type="button" title="Increase font size">A+</button>
+    <button id="theme-toggle" class="icon-btn" type="button" title="Switch color mode">☀ Light</button>
+    <button id="focus-toggle" class="icon-btn" type="button" title="Toggle focus reading mode (F)">Focus (F)</button>
+  </div>
+</header>
+<div id="search-modal-backdrop" class="search-modal-backdrop">
+  <div class="search-modal">
+    <div class="search-modal-head">
+      <span>🔎</span>
+      <input id="search-modal-input" class="search-modal-input" type="text" placeholder="Search any topic across OS, CN, DBMS, OOP, LLD, HLD, DSA... (Esc to close)">
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</div>
+  <div class="study-shell">
+    <aside id="sidebar" class="sidebar">
+  <div class="sidebar-section-title">Switch Subject</div>
+  <div class="subject-switcher-pills"><a class="subj-chip " href="../os/index.html" title="Operating Systems">OS</a><a class="subj-chip active" href="../cn/index.html" title="Computer Networks">CN</a><a class="subj-chip " href="../dbms/index.html" title="Database Management Systems">DBMS</a><a class="subj-chip " href="../oop/index.html" title="Object-Oriented Programming">OOP</a><a class="subj-chip " href="../lld/index.html" title="Low-Level Design">LLD</a><a class="subj-chip " href="../hld/index.html" title="High-Level System Design">HLD</a><a class="subj-chip " href="../dsa/index.html" title="Data Structures &amp; Algorithms">DSA</a></div>
+  <div class="sidebar-section-title">CN Navigation</div>
+  <a class="sidebar-link" href="../index.html"><span>📚 All 7 Subjects Home</span></a>
+  <a class="sidebar-link" href="./index.html"><span>📖 CN Subject &amp; Topic Index</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=cn#mcqs-section"><span>📝 CN MCQs</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=cn#interview-section"><span>💬 CN Interview Qs</span></a>
+  <a class="sidebar-link" href="../diagrams.html?subject=cn"><span>🎨 CN Visual Diagrams</span></a>
+  <div class="sidebar-section-title">Chapters (1–10)</div>
+  <a class="sidebar-link " href="./01-network-fundamentals.html"><span>1. Fundamentals &amp; OSI/TCP-IP</span><span class="done-dot" data-phase-dot="cn:1"></span></a><a class="sidebar-link " href="./02-physical-and-data-link.html"><span>2. Physical &amp; Data Link Layer</span><span class="done-dot" data-phase-dot="cn:2"></span></a><a class="sidebar-link " href="./03-network-layer-ip-subnetting.html"><span>3. IP Addressing &amp; Subnetting</span><span class="done-dot" data-phase-dot="cn:3"></span></a><a class="sidebar-link " href="./04-network-protocols-and-routing.html"><span>4. DHCP, NAT, ICMP &amp; Routing</span><span class="done-dot" data-phase-dot="cn:4"></span></a><a class="sidebar-link " href="./05-transport-layer-tcp-udp.html"><span>5. TCP, UDP &amp; Congestion Control</span><span class="done-dot" data-phase-dot="cn:5"></span></a><a class="sidebar-link " href="./06-application-layer-http-dns.html"><span>6. HTTP, HTTPS/TLS &amp; DNS</span><span class="done-dot" data-phase-dot="cn:6"></span></a><a class="sidebar-link active" href="./07-network-security.html"><span>7. Network Security &amp; Attacks</span><span class="done-dot" data-phase-dot="cn:7"></span></a><a class="sidebar-link " href="./08-practical-web-networking.html"><span>8. Web, Sockets &amp; Distributed Net</span><span class="done-dot" data-phase-dot="cn:8"></span></a><a class="sidebar-link " href="./09-cn-troubleshooting-and-qa.html"><span>9. Troubleshooting &amp; 45 Q&amp;As</span><span class="done-dot" data-phase-dot="cn:9"></span></a><a class="sidebar-link " href="./10-cn-comparisons-and-roadmap.html"><span>10. Revision &amp; 10-Day Plan</span><span class="done-dot" data-phase-dot="cn:10"></span></a>
+</aside>
+    <main class="doc-main">
+      <div class="doc-header-bar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <a class="nav-pill" href="./index.html">&larr; CN Index</a>
+          <span class="badge badge-high">Priority: High</span>
+          <a class="nav-pill" href="../practice.html?subject=cn&amp;phase=cn:7#mcqs-section">Practice Ch.7 Qs &rarr;</a>
+        </div>
+        <button type="button" class="phase-complete-btn" data-toggle-phase="cn:7">○ Mark Completed</button>
+      </div>
+      <article class="doc-content">
+        <h1 id="unit-6-network-security-attacks-defense-mechanisms">Unit 6: Network Security, Attacks &amp; Defense Mechanisms</h1>
+<p><strong>Priority:</strong> High &nbsp;&bull;&nbsp; <strong>Core Goal:</strong> Understand cryptographic primitives, dissect real-world packet-level network attacks, and architect defense-in-depth enterprise controls.</p>
+<hr>
+
+<h2 id="16-security-fundamentals" class="topic-banner">16. Security Fundamentals: CIA Triad, Crypto, PKI, Proxies, VPN &amp; IDS/IPS<a class="heading-anchor" href="#16-security-fundamentals" aria-label="Link to section">#</a></h2>
+
+<div class="topic-prereq-bar"><p><strong>Why it exists:</strong> Computer networks traverse untrusted Wi-Fi, multi-tenant clouds, and public ISP backbones where adversaries can sniff, forge, replay, or flood packets. <strong>How it works:</strong> Cryptographic primitives enforce Confidentiality, Integrity, and Authenticity, while perimeter/inline guards inspect and isolate traffic. <strong>When it matters:</strong> Every backend auth flow, password storage schema, API gateway, and cloud security audit tests these exact distinctions.</p><div class="topic-prereq-list"><span class="prereq-pill">Prereq: 13. HTTPS &amp; TLS Certificates</span><span class="prereq-pill">Prereq: 4. ARP &amp; 14. DNS</span></div></div>
+
+<h3 id="cia-crypto-and-pki">The CIA Triad, AuthN vs. AuthZ, Crypto Primitives &amp; PKI<a class="heading-anchor" href="#cia-crypto-and-pki" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>CIA Triad:</strong>
+  <ul>
+  <li><strong>Confidentiality:</strong> Preventing unauthorized reading of data (Symmetric AES-GCM / ChaCha20, TLS, IPsec).</li>
+  <li><strong>Integrity:</strong> Detecting unauthorized tampering of bytes in transit or storage (SHA-256 hashes, <strong>HMAC</strong>, AEAD tags, Digital Signatures).</li>
+  <li><strong>Availability:</strong> Keeping legitimate services responsive under hardware failure or DDoS attacks (Anycast scrubbing, redundancy, rate limiting).</li>
+  </ul>
+</li>
+<li><strong>Authentication (AuthN) vs. Authorization (AuthZ):</strong> <strong>AuthN</strong> verifies identity (Password + MFA, JWT, OpenID Connect / OIDC, mTLS cert &rarr; <code>401</code>). <strong>AuthZ</strong> checks permissions (RBAC, ACLs, OAuth 2.0 scopes &rarr; <code>403</code>).</li>
+<li><strong>Encryption vs. Hashing (Never Confuse!):</strong>
+  <div class="table-wrap"><table><thead><tr><th>Property</th><th>Encryption (AES, RSA)</th><th>Cryptographic Hashing (SHA-256, Argon2)</th></tr></thead><tbody><tr><td><strong>Reversibility</strong></td><td><strong>Reversible</strong> using the matching decryption key</td><td><strong>Irreversible one-way</strong> mathematical digest</td></tr><tr><td><strong>Key Usage</strong></td><td>Requires secret/private key</td><td>Keyless (use <strong>HMAC</strong> if keyed integrity is needed!)</td></tr><tr><td><strong>Primary Use Cases</strong></td><td>HTTPS transit encryption, encrypting PII/credit cards at rest</td><td>File integrity checksums, password hashing (salted Argon2/bcrypt!), Merkle trees</td></tr></tbody></table></div>
+</li>
+<li><strong>Digital Signatures &amp; HMAC:</strong> For asymmetric <strong>Digital Signatures</strong>, the sender hashes the payload and signs the digest using its <strong>Private Key</strong>; anyone verifies authenticity and non-repudiation with the sender's <strong>Public Key</strong>. For fast shared-secret API webhook verification (e.g. Stripe webhooks), use <strong>HMAC-SHA256</strong> (resistant to length-extension attacks unlike naive <code>SHA256(secret + body)</code>!).</li>
+<li><strong>PKI (Public Key Infrastructure):</strong> The ecosystem of Certificate Authorities (Root/Intermediate CAs), X.509 certificates, Registration Authorities, and revocation checks (CRL / OCSP) binding real-world identities to public keys.</li>
+</ul>
+
+<h3 id="firewall-proxy-vpn-ids-ips">Firewall vs. Proxy Server vs. VPN &amp; IDS vs. IPS<a class="heading-anchor" href="#firewall-proxy-vpn-ids-ips" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Firewall:</strong> Policy enforcement point inspecting packet headers (or L7 payloads) to permit or block traffic between trust zones.</li>
+<li><strong>Proxy Server:</strong> Terminates and re-initiates connections on behalf of callers—<em>Forward Proxy</em> sits near clients (outbound filtering, caching, hiding client IPs); <em>Reverse Proxy</em> sits near origin servers (TLS termination, WAF, caching).</li>
+<li><strong>VPN (Virtual Private Network):</strong> Encapsulates IP packets inside an encrypted outer tunnel over untrusted networks so remote clients or branch offices communicate securely as if inside one private LAN.</li>
+<li><strong>IDS vs. IPS:</strong>
+  <ul>
+  <li><strong>IDS (Intrusion Detection System):</strong> Receives a passive mirrored copy of traffic (SPAN/TAP port), matches exploit signatures or anomaly baselines, and fires <strong>alerts</strong> to SOC/SIEM—zero latency added, cannot block fast single-packet attacks!</li>
+  <li><strong>IPS (Intrusion Prevention System):</strong> Sits <strong>inline</strong> directly in the packet path and actively <strong>drops/resets</strong> malicious flows in real time (requires ultra-low false positives so legitimate traffic isn't broken!).</li>
+  </ul>
+</li>
+</ul>
+
+<div class="pros-cons-grid"><div class="pros-box"><h4 id="symmetric-speed-passive-ids">✓ Symmetric Speed &amp; Passive IDS<a class="heading-anchor" href="#symmetric-speed-passive-ids" aria-label="Link to section">#</a></h4><ul><li><strong>Symmetric Encryption (AES-256-GCM):</strong> Hardware-accelerated multi-Gbps throughput, small keys; ideal for bulk streams and disk encryption.</li><li><strong>IDS (Out-of-Band):</strong> Zero production latency impact or risk of accidental false-positive outages.</li></ul></div><div class="cons-box"><h4 id="asymmetric-cost-inline-ips-risks">✗ Asymmetric Cost &amp; Inline IPS Risks<a class="heading-anchor" href="#asymmetric-cost-inline-ips-risks" aria-label="Link to section">#</a></h4><ul><li><strong>Asymmetric Encryption (RSA/ECDSA):</strong> 100–1000&times; slower CPU cost; strictly for handshakes &amp; signatures.</li><li><strong>IPS (Inline):</strong> False positives block real users; becomes a throughput bottleneck or SPOF if misconfigured.</li></ul></div></div>
+
+<blockquote class="callout-warn"><span class="callout-label">⚠ Common Misconceptions — Cryptography &amp; Guards</span><ul><li><strong>Misconception:</strong> "Encrypt user passwords with AES-256 in the database so we can protect them." <strong>Truth:</strong> Never use reversible encryption for passwords! Always hash passwords with a per-user random <strong>salt</strong> and intentionally slow memory-hard algorithm (<strong>Argon2id</strong> or <strong>bcrypt</strong>)—NEVER fast SHA-256 alone!</li><li><strong>Misconception:</strong> "Digital signatures encrypt messages for secrecy." <strong>Truth:</strong> Signing with your Private Key proves <em>authenticity &amp; integrity</em> (anyone with your Public Key can verify/read it!). To hide content, encrypt with the <em>recipient's Public Key</em> (or a shared symmetric session key).</li></ul></blockquote>
+
+<details class="qa-card"><summary id="cn-qa-16-1"><span><span class="qa-tag">Conceptual</span>Explain Authentication vs. Authorization and Hashing vs. Encryption with real backend examples.</span></summary><div class="qa-card-body"><p><strong>AuthN</strong> checks identity (verifying a user's JWT signature or login password &rarr; <code>401</code> if invalid); <strong>AuthZ</strong> verifies role permissions (checking if that logged-in user owns Order #42 &rarr; <code>403</code> if denied). <strong>Hashing</strong> produces an irreversible digest (bcrypt for passwords, SHA-256 for checksums); <strong>Encryption</strong> reversibly scrambles secrets with a key so authorized callers can decrypt them later.</p></div></details>
+<details class="qa-card"><summary id="cn-qa-16-2"><span><span class="qa-tag qa-tag-scenario">Scenario</span>You are integrating Stripe webhooks. Why does Stripe ask you to verify an <code>HMAC-SHA256</code> signature header using your webhook secret instead of plain <code>SHA256(secret + body)</code>?</span></summary><div class="qa-card-body"><p>Naive prefix hashes like <code>SHA256(secret + msg)</code> in Merkle–Damgård hashes (SHA-256/MD5) are vulnerable to <strong>Length-Extension Attacks</strong> where an attacker can append extra fields without knowing the secret! <strong>HMAC</strong> applies nested dual-pass keyed hashing, mathematically preventing forgery and proving integrity + authenticity.</p></div></details>
+<details class="qa-card"><summary id="cn-qa-16-3"><span><span class="qa-tag qa-tag-trap">Tricky Follow-up</span>When would an enterprise deploy an IDS over an IPS, or vice versa?</span></summary><div class="qa-card-body"><p>Use an <strong>IDS</strong> on latency-critical high-throughput core links where even a 0.1% false-positive drop would break customer transactions (or during initial tuning). Use an <strong>IPS</strong> (or inline WAF) at the untrusted internet perimeter where known CVE exploits, SQL injection, and brute-force traffic must be blocked immediately before reaching backend servers.</p></div></details>
+
+<div class="quick-revision-box"><h4 id="quick-revision-notes-key-takeaways">📝 Quick Revision Notes &amp; Key Takeaways<a class="heading-anchor" href="#quick-revision-notes-key-takeaways" aria-label="Link to section">#</a></h4><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem">Fast Memory Checklist:</p><ul style="margin:0 0 12px"><li>CIA Triad = Confidentiality (Encryption), Integrity (Hash/HMAC/Sig), Availability (Redundancy/Rate-Limit).</li><li>AuthN = Who are you? (401). AuthZ = What can you do? (403).</li><li>Passwords = Salted Argon2/bcrypt (never plain SHA-256 or reversible AES!).</li><li>IDS = passive monitor &amp; alert; IPS = inline active blocker.</li></ul><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem;color:var(--success)">Critical Interview Takeaways:</p><ul style="margin:0"><li>Digital Signatures sign with Sender Private Key &amp; verify with Sender Public Key.</li><li>PKI binds domains/identities to public keys through trusted Certificate Authorities.</li></ul></div>
+
+<section class="topic-mcq-section" id="mcqs-topic-cn-16" data-mcq-topic="cn-16" data-mcq-title="16. Security Fundamentals &amp; Cryptography"></section>
+
+<hr>
+<h2 id="17-common-network-attacks-and-defenses" class="topic-banner">17. Common Network Attacks &amp; Layered Defense Mechanisms<a class="heading-anchor" href="#17-common-network-attacks-and-defenses" aria-label="Link to section">#</a></h2>
+
+<div class="topic-prereq-bar"><p><strong>Why it exists:</strong> Classic Internet protocols (ARP, IP, TCP, UDP, DNS) were designed in an era of implicit trust without cryptographic verification. <strong>How it works:</strong> Attackers abuse statelessness, spoofing, amplification, and resource queues—while modern defenses counter with SYN cookies, stateful firewalls, DNSSEC, segmentation, and Zero Trust identity. <strong>When it matters:</strong> System design interviews regularly ask how to defend APIs against DDoS, SYN floods, replay, and MITM attacks.</p><div class="topic-prereq-list"><span class="prereq-pill">Prereq: 16. Security Fundamentals</span><span class="prereq-pill">Prereq: 9. TCP SYN Queue &amp; 14. DNS</span></div></div>
+
+<h3 id="common-network-attacks-catalog">11 Common Network Attacks: Mechanism &amp; Mitigation<a class="heading-anchor" href="#common-network-attacks-catalog" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Attack</th><th>Exact Technical Mechanism</th><th>Primary Production Defenses</th></tr></thead><tbody><tr><td><strong>DoS / DDoS</strong></td><td>Overwhelms bandwidth (volumetric UDP amplification via DNS/NTP/Memcached), kernel queues, or app CPU (HTTP/Slowloris) using 1 or 100,000+ botnet IPs.</td><td><strong>BGP Anycast Scrubbing CDNs</strong> (Cloudflare/Shield), rate limiting, auto-scaling, closing slow-header connections.</td></tr><tr><td><strong>SYN Flooding</strong></td><td>Attacker blasts forged-source TCP <code>SYN</code> packets and never sends the 3rd ACK—filling server's <code>SYN_RCVD</code> queue so real users cannot connect!</td><td><strong>SYN Cookies</strong> (stateless ISN encoding, zero SYN queue RAM!), increasing <code>tcp_max_syn_backlog</code>, edge SYN proxies.</td></tr><tr><td><strong>Man-in-the-Middle (MITM)</strong></td><td>Attacker sits on the path (rogue Wi-Fi AP, compromised ISP, ARP hijack) silently intercepting and altering traffic.</td><td><strong>HTTPS/TLS everywhere</strong>, HSTS preload, Certificate Pinning (mobile apps), mTLS.</td></tr><tr><td><strong>IP Spoofing</strong></td><td>Forging the Layer-3 Source IP header in raw IP packets (used for DDoS amplification &amp; bypassing naive IP allowlists).</td><td><strong>BCP 38 / uRPF</strong> ingress filtering at ISPs, never trust raw Source IP alone without crypto AuthN!</td></tr><tr><td><strong>ARP Spoofing (ARP Poisoning)</strong></td><td>Sending fake unsolicited ARP Replies on a LAN claiming <em>"I am the gateway IP!"</em> to redirect local victim traffic.</td><td>Switch <strong>Dynamic ARP Inspection (DAI)</strong> + DHCP Snooping, static ARP for critical gateways, TLS.</td></tr><tr><td><strong>SSRF (Server-Side Request Forgery)</strong></td><td>Tricks backend URL fetchers into querying internal VPC metadata (<code>169.254.169.254</code>) or private DB ports.</td><td>Block private/link-local egress IPs, enforce IMDSv2 session tokens, strict URL allowlists.</td></tr><tr><td><strong>DNS Spoofing / Cache Poisoning</strong></td><td>Races forged UDP DNS responses (or alters hosts/rogue DNS) to inject attacker IPs into resolver caches.</td><td><strong>DNSSEC</strong> cryptographic signatures, query source-port + TxID randomization, <strong>DoH / DoT</strong>.</td></tr><tr><td><strong>Packet Sniffing</strong></td><td>Setting a NIC into <em>promiscuous mode</em> on shared Wi-Fi/hubs (Wireshark/tcpdump) to capture plaintext frames.</td><td>End-to-end TLS/SSH, WPA3 Wi-Fi per-client encryption, switched (non-hub) VLANs.</td></tr><tr><td><strong>Replay Attack</strong></td><td>Recording valid signed/encrypted request packets and re-transmitting them later to repeat an operation (e.g., bank transfer).</td><td><strong>Cryptographic Nonces</strong> (used once), tight expiry timestamps, TLS AEAD sequence numbers, Idempotency keys.</td></tr><tr><td><strong>Session Hijacking</strong></td><td>Stealing an active <code>session_id</code> cookie (via XSS script injection or unencrypted HTTP Wi-Fi sniffing) to impersonate a user.</td><td><strong><code>HttpOnly</code></strong> (blocks JS access), <strong><code>Secure</code></strong> (HTTPS only), <strong><code>SameSite=Lax/Strict</code></strong>, short rotation.</td></tr></tbody></table></div>
+
+<h3 id="network-security-mechanisms">Defense-in-Depth Security Mechanisms<a class="heading-anchor" href="#network-security-mechanisms" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Stateless vs. Stateful vs. Application (WAF) Firewalls:</strong>
+  <ul>
+  <li><strong>Stateless Packet Filter (e.g., AWS Network ACL):</strong> Evaluates each packet in isolation via static <code>(SrcIP, DstIP, Port, Proto)</code> rules. Blazing fast in ASIC hardware, but blind to connection state—requiring you to manually open all inbound ephemeral ports <code>1024–65535</code> for return replies!</li>
+  <li><strong>Stateful Inspection Firewall (e.g., Linux <code>iptables/nftables conntrack</code>, AWS Security Groups):</strong> Maintains an active session state table! Allowing outbound <code>:443</code> automatically permits matching return reply packets while dropping unsolicited inbound probes on high ports!</li>
+  <li><strong>WAF / Application Firewall (L7):</strong> Terminates TLS to inspect decoded HTTP URIs, headers, and JSON payloads against SQL injection, XSS, and bot signatures.</li>
+  </ul>
+</li>
+<li><strong>VPN Tunneling &amp; IPsec:</strong> <strong>IPsec</strong> operates at Layer 3 using <strong>AH</strong> (integrity/auth only) or <strong>ESP</strong> (encryption + integrity) in <em>Transport Mode</em> (host-to-host, encrypts payload) or <em>Tunnel Mode</em> (site-to-site VPN, encrypts the entire original IP packet inside a new outer IP packet!). Modern deployments also favor lean <strong>WireGuard</strong> over UDP.</li>
+<li><strong>Network Segmentation &amp; Rate Limiting:</strong> Isolate tiers into <em>DMZ / Public Subnets</em> (Load Balancers only) vs <em>Private Subnets</em> (App servers, zero public IPs) vs <em>Isolated DB Subnets</em>—containing lateral movement if one node is breached. Token-Bucket / Sliding-Window rate limiters at the API Gateway stop credential stuffing and L7 floods.</li>
+<li><strong>Zero Trust Architecture:</strong> Replaces the brittle legacy <em>"castle-and-moat"</em> assumption (where anything inside the corporate VPN/LAN is trusted blindly). Core tenet: <strong>"Never trust, always verify"</strong>—every human and service call must authenticate explicitly (mTLS + short-lived OIDC/JWT), authorize least-privilege per request, and assume the network itself is hostile!</li>
+</ul>
+
+<div class="worked-card"><h4 id="worked-example-defeating-a-500000-synsec-flood-with-syn-cookies">Worked Example: Defeating a 500,000 SYN/sec Flood with SYN Cookies<a class="heading-anchor" href="#worked-example-defeating-a-500000-synsec-flood-with-syn-cookies" aria-label="Link to section">#</a></h4>
+<ol class="step-list">
+<li><strong>Without SYN Cookies:</strong> Each spoofed <code>SYN</code> allocates ~256 bytes of <code>request_sock</code> kernel RAM in the SYN Queue (<code>tcp_max_syn_backlog = 4096</code>). At 500,000 spoofed SYNs/sec, the 4,096 slots fill in <strong>8 milliseconds</strong>! Real customers get dropped!</li>
+<li><strong>With SYN Cookies Active:</strong> Once the SYN Queue saturates, the kernel stops allocating RAM completely. Instead, it constructs the 32-bit <code>SYN-ACK</code> Initial Sequence Number as: <code>ISN = (5-bit timestamp mod 32) | (3-bit MSS index) | (24-bit SipHash(SrcIP, SrcPort, DstIP, DstPort, secret, t))</code> and replies <code>SYN-ACK</code>!</li>
+<li><strong>Legitimate Client vs. Attacker:</strong> Spoofed attackers never receive the <code>SYN-ACK</code> and drop silently (0 bytes RAM wasted!). A real client replies with <code>ACK(ack = ISN + 1)</code>; the server subtracts 1, recomputes the 24-bit SipHash in nanoseconds, validates the timestamp/MSS, and directly constructs the <code>ESTABLISHED</code> socket!</li>
+</ol>
+</div>
+
+<div class="pros-cons-grid"><div class="pros-box"><h4 id="stateful-inspection-zero-trust">✓ Stateful Inspection &amp; Zero Trust<a class="heading-anchor" href="#stateful-inspection-zero-trust" aria-label="Link to section">#</a></h4><ul><li><strong>Stateful Firewalls:</strong> Zero need to expose wide inbound ephemeral port ranges; prevents unsolicited inbound port scans cleanly.</li><li><strong>Zero Trust (mTLS + Least Privilege):</strong> Stops lateral movement inside compromised cloud VPCs/Kubernetes clusters.</li></ul></div><div class="cons-box"><h4 id="state-exhaustion-operational-costs">✗ State Exhaustion &amp; Operational Costs<a class="heading-anchor" href="#state-exhaustion-operational-costs" aria-label="Link to section">#</a></h4><ul><li><strong>Stateful Firewalls Risk:</strong> State tracking table (<code>conntrack</code>) can itself overflow under extreme DDoS connection churn unless stateless/SYN-proxy layers sit in front!</li><li><strong>Zero Trust Complexity:</strong> Requires automated short-lived cert rotation (SPIFFE/cert-manager) and identity infrastructure.</li></ul></div></div>
+
+<blockquote class="callout-warn"><span class="callout-label">⚠ Common Misconceptions — Attacks &amp; Firewalls</span><ul><li><strong>Misconception:</strong> "Encrypting traffic with AES/TLS automatically stops Replay Attacks." <strong>Truth:</strong> If a custom protocol uses static keys without nonces/sequence checks, an attacker doesn't need to decrypt the ciphertext—they simply re-send the exact encrypted blob to replay a payment! TLS prevents this via per-record AEAD nonces/sequence counters.</li><li><strong>Misconception:</strong> "A Layer-4 Stateful Firewall prevents SQL Injection over HTTPS." <strong>Truth:</strong> L4 firewalls only inspect IP/TCP headers; encrypted port 443 payloads look opaque—only an L7 TLS-terminating WAF or parameterized DB queries stop SQL injection!</li></ul></blockquote>
+
+<details class="qa-card"><summary id="cn-qa-17-1"><span><span class="qa-tag">Conceptual</span>How does a TCP SYN Flood cripple a server, and how do SYN Cookies defeat it with zero extra RAM?</span></summary><div class="qa-card-body"><p>Attackers blast thousands of forged-IP <code>SYN</code> segments without sending the 3rd <code>ACK</code>, filling the server's bounded <code>SYN_RCVD</code> backlog queue so real clients get dropped. <strong>SYN Cookies</strong> avoid allocating queue state—encoding MSS, timestamp, and a cryptographic hash of the 4-tuple directly inside the returned <code>SYN-ACK</code> Sequence Number, verifying it statelessly only if a real 3rd <code>ACK</code> arrives.</p></div></details>
+<details class="qa-card"><summary id="cn-qa-17-2"><span><span class="qa-tag qa-tag-scenario">Scenario</span>In AWS VPC design, why do engineers pair a Stateless Network ACL (NACL) at the subnet boundary with Stateful Security Groups on instances?</span></summary><div class="qa-card-body"><p><strong>Stateless NACLs</strong> filter fast at the subnet edge (and support explicit <code>DENY</code> rules to block specific abusive IPs), though return ephemeral ports must be allowed explicitly. <strong>Stateful Security Groups</strong> wrap individual instances so outbound traffic automatically allows return replies without opening wide inbound ephemeral ranges—delivering defense-in-depth!</p></div></details>
+<details class="qa-card"><summary id="cn-qa-17-3"><span><span class="qa-tag qa-tag-trap">Tricky Follow-up</span>Explain how an IP Amplification DDoS attack turns a 60-byte request into a 3,000-byte flood against a victim.</span></summary><div class="qa-card-body"><p>Using <strong>IP Spoofing</strong> over connectionless UDP! The attacker sends a 60-byte UDP query (e.g., DNS <code>ANY</code> or NTP <code>monlist</code>) with the <em>Victim's IP</em> forged in the Source IP header to thousands of open public servers. Those servers amplify the response 50&times; and blast 3,000-byte replies straight at the victim—which is why BCP 38 source-IP validation and disabling open amplification endpoints are critical.</p></div></details>
+<details class="qa-card"><summary id="cn-qa-17-4"><span><span class="qa-tag qa-tag-company">Product Company</span>Describe Zero Trust Architecture and how you would migrate a legacy flat corporate VPC toward it.</span></summary><div class="qa-card-body"><p>Zero Trust replaces implicit trust in private IPs (<code>10.0.0.0/8</code>) with explicit per-request verification: enforce workload identities (<strong>mTLS</strong> via Envoy/Istio), verify user JWT/OIDC tokens at every service hop, apply fine-grained RBAC authorization, segment DBs into isolated subnets, and continuously log/audit access—never allowing unauthenticated plaintext east-west microservice calls.</p></div></details>
+
+<div class="quick-revision-box"><h4 id="quick-revision-notes-key-takeaways-2">📝 Quick Revision Notes &amp; Key Takeaways<a class="heading-anchor" href="#quick-revision-notes-key-takeaways-2" aria-label="Link to section">#</a></h4><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem">Fast Memory Checklist:</p><ul style="margin:0 0 12px"><li>Attacks: SYN Flood (defend w/ SYN Cookies), MITM (TLS+HSTS), Replay (Nonces/Timestamps), Session Hijack (HttpOnly/Secure/SameSite).</li><li>Firewalls: Stateless (fast ACL, blind to state), Stateful (tracks active sessions), WAF (inspects L7 HTTP).</li><li>IPsec VPN: AH (integrity) vs ESP (encryption+integrity); Transport (host-to-host) vs Tunnel (site-to-site).</li><li>Zero Trust: 'Never trust, always verify'—authenticate &amp; encrypt every internal service call too.</li></ul><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem;color:var(--success)">Critical Interview Takeaways:</p><ul style="margin:0"><li>Pair Network Segmentation (DMZ/Private/DB subnets) + Rate Limiting + Anycast CDN for resilient production defense.</li><li>Remember: L4 firewalls cannot detect L7 SQLi/XSS inside encrypted TLS payloads.</li></ul></div>
+
+<section class="topic-mcq-section" id="mcqs-topic-cn-17" data-mcq-topic="cn-17" data-mcq-title="17. Network Attacks &amp; Defense Mechanisms"></section>
+
+      </article>
+      <nav class="pager-nav">
+        <a class="pager-card prev" href="./06-application-layer-http-dns.html"><span class="pager-label">&larr; Previous</span><span class="pager-title">6. HTTP, HTTPS/TLS &amp; DNS</span></a>
+        <a class="pager-card next" href="./08-practical-web-networking.html"><span class="pager-label">Next &rarr;</span><span class="pager-title">8. Web, Sockets &amp; Distributed Net</span></a>
+      </nav>
+    </main>
+    <aside class="toc-rail">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-list">
+        <li class="toc-h2"><a href="#16-security-fundamentals">16. Security Fundamentals: CIA Triad, Crypto, PKI, Proxies, VPN &amp; IDS/IPS</a></li>
+<li class="toc-h3"><a href="#cia-crypto-and-pki">The CIA Triad, AuthN vs. AuthZ, Crypto Primitives &amp; PKI</a></li>
+<li class="toc-h3"><a href="#firewall-proxy-vpn-ids-ips">Firewall vs. Proxy Server vs. VPN &amp; IDS vs. IPS</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-cn-16">📝 Practice MCQs (16)</a></li>
+<li class="toc-h2"><a href="#17-common-network-attacks-and-defenses">17. Common Network Attacks &amp; Layered Defense Mechanisms</a></li>
+<li class="toc-h3"><a href="#common-network-attacks-catalog">11 Common Network Attacks: Mechanism &amp; Mitigation</a></li>
+<li class="toc-h3"><a href="#network-security-mechanisms">Defense-in-Depth Security Mechanisms</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-cn-17">📝 Practice MCQs (17)</a></li>
+      </ul>
+    </aside>
+  </div>
+  <script src="../assets/search-index.js"></script>
+  <script src="../assets/data/mcqs-cn.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

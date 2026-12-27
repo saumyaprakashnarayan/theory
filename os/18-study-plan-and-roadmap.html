@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phase 18: 21-Day Study Plan &amp; Priority Guide | Operating Systems | SDE Mastery Book</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-root-prefix="../" data-subject="os">
+  <div id="read-progress"></div>
+<header class="topbar">
+  <div class="topbar-left">
+    <button id='menu-toggle' class='icon-btn menu-toggle' type='button'>☰ Menu</button>
+    <a class="brand" href="../index.html">
+      <span class="brand-badge">CS</span>
+      <span>SDE Mastery Book</span>
+    </a>
+    <nav class="topbar-nav">
+      <a class="nav-pill " href="../index.html">All 7 Subjects</a>
+      <a class="nav-pill " href="../os/index.html">OS Index</a>
+      <a class="nav-pill " href="../practice.html?subject=os">Practice Bank</a>
+      <a class="nav-pill hide-mobile " href="../diagrams.html?subject=os">Visual Diagrams</a>
+      <a class="nav-pill hide-mobile " href="../revision.html">Revision Hub</a>
+    </nav>
+  </div>
+  <div class="topbar-controls">
+    <button id="search-open-btn" class="icon-btn" type="button" title="Quick Search Across All 7 Subjects (Ctrl+K or /)">Search (/)</button>
+    <button id="font-dec" class="icon-btn" type="button" title="Decrease font size">A-</button>
+    <button id="font-inc" class="icon-btn" type="button" title="Increase font size">A+</button>
+    <button id="theme-toggle" class="icon-btn" type="button" title="Switch color mode">☀ Light</button>
+    <button id="focus-toggle" class="icon-btn" type="button" title="Toggle focus reading mode (F)">Focus (F)</button>
+  </div>
+</header>
+<div id="search-modal-backdrop" class="search-modal-backdrop">
+  <div class="search-modal">
+    <div class="search-modal-head">
+      <span>🔎</span>
+      <input id="search-modal-input" class="search-modal-input" type="text" placeholder="Search any topic across OS, CN, DBMS, OOP, LLD, HLD, DSA... (Esc to close)">
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</div>
+  <div class="study-shell">
+    <aside id="sidebar" class="sidebar">
+  <div class="sidebar-section-title">Switch Subject</div>
+  <div class="subject-switcher-pills"><a class="subj-chip active" href="../os/index.html" title="Operating Systems">OS</a><a class="subj-chip " href="../cn/index.html" title="Computer Networks">CN</a><a class="subj-chip " href="../dbms/index.html" title="Database Management Systems">DBMS</a><a class="subj-chip " href="../oop/index.html" title="Object-Oriented Programming">OOP</a><a class="subj-chip " href="../lld/index.html" title="Low-Level Design">LLD</a><a class="subj-chip " href="../hld/index.html" title="High-Level System Design">HLD</a><a class="subj-chip " href="../dsa/index.html" title="Data Structures &amp; Algorithms">DSA</a></div>
+  <div class="sidebar-section-title">OS Navigation</div>
+  <a class="sidebar-link" href="../index.html"><span>📚 All 7 Subjects Home</span></a>
+  <a class="sidebar-link" href="./index.html"><span>📖 OS Subject &amp; Topic Index</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=os#mcqs-section"><span>📝 OS MCQs</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=os#interview-section"><span>💬 OS Interview Qs</span></a>
+  <a class="sidebar-link" href="../diagrams.html?subject=os"><span>🎨 OS Visual Diagrams</span></a>
+  <div class="sidebar-section-title">Chapters (1–19)</div>
+  <a class="sidebar-link " href="./01-os-fundamentals.html"><span>1. OS Fundamentals</span><span class="done-dot" data-phase-dot="os:1"></span></a><a class="sidebar-link " href="./02-processes-and-threads.html"><span>2. Processes &amp; Threads</span><span class="done-dot" data-phase-dot="os:2"></span></a><a class="sidebar-link " href="./03-cpu-scheduling.html"><span>3. CPU Scheduling</span><span class="done-dot" data-phase-dot="os:3"></span></a><a class="sidebar-link " href="./04-process-synchronization.html"><span>4. Synchronization</span><span class="done-dot" data-phase-dot="os:4"></span></a><a class="sidebar-link " href="./05-deadlocks.html"><span>5. Deadlocks</span><span class="done-dot" data-phase-dot="os:5"></span></a><a class="sidebar-link " href="./06-memory-management.html"><span>6. Memory Management</span><span class="done-dot" data-phase-dot="os:6"></span></a><a class="sidebar-link " href="./07-virtual-memory.html"><span>7. Virtual Memory</span><span class="done-dot" data-phase-dot="os:7"></span></a><a class="sidebar-link " href="./08-file-systems.html"><span>8. File Systems</span><span class="done-dot" data-phase-dot="os:8"></span></a><a class="sidebar-link " href="./09-disk-scheduling.html"><span>9. Disk &amp; RAID</span><span class="done-dot" data-phase-dot="os:9"></span></a><a class="sidebar-link " href="./10-ipc.html"><span>10. IPC</span><span class="done-dot" data-phase-dot="os:10"></span></a><a class="sidebar-link " href="./11-system-calls-and-interrupts.html"><span>11. Syscalls &amp; Interrupts</span><span class="done-dot" data-phase-dot="os:11"></span></a><a class="sidebar-link " href="./12-io-management.html"><span>12. I/O Management</span><span class="done-dot" data-phase-dot="os:12"></span></a><a class="sidebar-link " href="./13-protection-and-security.html"><span>13. Protection &amp; Security</span><span class="done-dot" data-phase-dot="os:13"></span></a><a class="sidebar-link " href="./14-linux-fundamentals.html"><span>14. Linux Fundamentals</span><span class="done-dot" data-phase-dot="os:14"></span></a><a class="sidebar-link " href="./15-advanced-os-concepts.html"><span>15. Advanced OS</span><span class="done-dot" data-phase-dot="os:15"></span></a><a class="sidebar-link " href="./16-os-comparisons.html"><span>16. All 40 Comparisons</span><span class="done-dot" data-phase-dot="os:16"></span></a><a class="sidebar-link " href="./17-interview-practice-and-scenarios.html"><span>17. Practice &amp; Scenarios</span><span class="done-dot" data-phase-dot="os:17"></span></a><a class="sidebar-link active" href="./18-study-plan-and-roadmap.html"><span>18. 21-Day Study Plan</span><span class="done-dot" data-phase-dot="os:18"></span></a><a class="sidebar-link " href="./19-extra-topics-and-formulas.html"><span>19. Extra Topics &amp; Formulas</span><span class="done-dot" data-phase-dot="os:19"></span></a>
+</aside>
+    <main class="doc-main">
+      <div class="doc-header-bar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <a class="nav-pill" href="./index.html">&larr; OS Index</a>
+          <span class="badge badge-easy">Priority: Guide</span>
+          <a class="nav-pill" href="../practice.html?subject=os&amp;phase=os:18#mcqs-section">Practice Ch.18 Qs &rarr;</a>
+        </div>
+        <button type="button" class="phase-complete-btn" data-toggle-phase="os:18">○ Mark Completed</button>
+      </div>
+      <article class="doc-content">
+        <h1 id="phase-18-21-day-os-interview-study-plan-priority-guide--resources">Phase 18: 21-Day OS Interview Study Plan, Priority Guide &amp; Resources</h1>
+<p><strong>Core Goal:</strong> Follow a structured 21-day execution plan, prioritize high-ROI interview topics first, apply the 4-step mastery method, and link directly to the exact detailed notes for every day.</p>
+<hr>
+<h2 id="the-21-day-clickable-study-plan">The 21-Day Clickable Study Plan<a class="heading-anchor" href="#the-21-day-clickable-study-plan" aria-label="Link to section">#</a></h2>
+<p>Click any topic on a given day to jump straight to its full notes:</p>
+<div class="table-wrap"><table><thead><tr><th>Day</th><th>Topics to Study (Click to Redirect Directly to Notes)</th></tr></thead><tbody><tr><td><strong>1</strong></td><td><a href="./01-os-fundamentals.html#1-introduction-to-operating-systems">Intro to OS</a>, <a href="./01-os-fundamentals.html#the-kernel-and-its-functions">Kernel</a>, <a href="./01-os-fundamentals.html#user-mode-vs-kernel-mode">User vs Kernel Mode</a>, <a href="./01-os-fundamentals.html#2-types-of-operating-systems">OS Types</a> &amp; <a href="./01-os-fundamentals.html#3-os-architectures">Architectures</a></td></tr>
+<tr><td><strong>2</strong></td><td><a href="./02-processes-and-threads.html#4-processes">Processes</a>, <a href="./02-processes-and-threads.html#process-control-block-pcb">PCB</a>, <a href="./02-processes-and-threads.html#process-states-and-state-transition-diagram">Process States</a>, <a href="./02-processes-and-threads.html#fork-exec-and-wait-in-unix-and-linux"><code>fork</code>/<code>exec</code>/<code>wait</code></a></td></tr>
+<tr><td><strong>3</strong></td><td><a href="./02-processes-and-threads.html#5-threads">Threads</a>, <a href="./02-processes-and-threads.html#threading-models">Threading Models</a>, <a href="./02-processes-and-threads.html#concurrency-vs-parallelism">Concurrency vs Parallelism</a>, <a href="./02-processes-and-threads.html#thread-creation-termination-and-thread-pools">Thread Pools</a></td></tr>
+<tr><td><strong>4</strong></td><td><a href="./02-processes-and-threads.html#context-switching-and-its-overhead">Context Switching</a>, <a href="./02-processes-and-threads.html#long-term-short-term-and-medium-term-schedulers">Schedulers</a>, <a href="./03-cpu-scheduling.html#6-cpu-scheduling-fundamentals">CPU Scheduling Fundamentals &amp; Formulas</a></td></tr>
+<tr><td><strong>5</strong></td><td><a href="./03-cpu-scheduling.html#7-cpu-scheduling-algorithms">FCFS, SJF, SRTF</a> &amp; <a href="./03-cpu-scheduling.html#master-process-set-comparison">Worked Scheduling Numericals</a></td></tr>
+<tr><td><strong>6</strong></td><td><a href="./03-cpu-scheduling.html#priority-scheduling-preemptive-and-non-preemptive">Priority, Round Robin, MLQ/MLFQ</a> &amp; <a href="./03-cpu-scheduling.html#comparison-of-major-scheduling-algorithms">Algorithm Comparisons</a></td></tr>
+<tr><td><strong>7</strong></td><td><a href="./04-process-synchronization.html#8-critical-section-problem">Critical Sections, Race Conditions, Mutual Exclusion</a>, <a href="./04-process-synchronization.html#petersons-solution">Peterson &amp; CAS</a></td></tr>
+<tr><td><strong>8</strong></td><td><a href="./04-process-synchronization.html#9-mutex-locks">Mutex Locks</a>, <a href="./04-process-synchronization.html#10-semaphores">Semaphores</a>, <a href="./04-process-synchronization.html#11-monitors-and-condition-variables">Monitors &amp; Condition Variables</a></td></tr>
+<tr><td><strong>9</strong></td><td><a href="./04-process-synchronization.html#1-producer-consumer-bounded-buffer-problem">Producer-Consumer</a>, <a href="./04-process-synchronization.html#2-readers-writers-problem">Readers-Writers</a>, <a href="./04-process-synchronization.html#3-dining-philosophers-problem">Dining Philosophers</a>, <a href="./04-process-synchronization.html#4-sleeping-barber-problem">Sleeping Barber</a></td></tr>
+<tr><td><strong>10</strong></td><td><a href="./05-deadlocks.html#13-deadlock-fundamentals">Deadlock Conditions &amp; Resource Allocation Graphs</a></td></tr>
+<tr><td><strong>11</strong></td><td><a href="./05-deadlocks.html#14-deadlock-handling">Deadlock Prevention &amp; Avoidance</a>, <a href="./05-deadlocks.html#problem-2-bankers-algorithm-safe-sequence-and-resource-requests">Banker&#x27;s Algorithm Numericals</a></td></tr>
+<tr><td><strong>12</strong></td><td><a href="./06-memory-management.html#15-memory-management-fundamentals">Memory Management, Address Binding, Fragmentation &amp; Fit Strategies</a></td></tr>
+<tr><td><strong>13</strong></td><td><a href="./06-memory-management.html#16-paging">Paging</a>, <a href="./06-memory-management.html#multi-level-hierarchical-hashed-and-inverted-page-tables">Multi-Level &amp; Inverted Tables</a>, <a href="./06-memory-management.html#translation-lookaside-buffer-tlb-and-effective-access-time-eat">TLB &amp; EAT Numericals</a></td></tr>
+<tr><td><strong>14</strong></td><td><a href="./06-memory-management.html#17-segmentation">Segmentation</a>, <a href="./06-memory-management.html#18-paging-vs-segmentation">Paging vs Segmentation</a>, <a href="./07-virtual-memory.html#19-virtual-memory-fundamentals">Virtual Memory &amp; Demand Paging</a></td></tr>
+<tr><td><strong>15</strong></td><td><a href="./07-virtual-memory.html#page-faults-and-exact-page-fault-handling-flow">Page Faults</a>, <a href="./07-virtual-memory.html#20-page-replacement-algorithms">FIFO, LRU, Optimal, Clock</a>, <a href="./07-virtual-memory.html#worked-page-replacement-numerical-problems">Belady&#x27;s Anomaly &amp; Thrashing</a></td></tr>
+<tr><td><strong>16</strong></td><td><a href="./08-file-systems.html#21-file-system-fundamentals">File Systems, Inodes, Links, Allocation &amp; Journaling</a></td></tr>
+<tr><td><strong>17</strong></td><td><a href="./09-disk-scheduling.html#23-disk-scheduling-and-storage-management">Disk Scheduling Numericals, HDD vs SSD &amp; RAID</a></td></tr>
+<tr><td><strong>18</strong></td><td><a href="./10-ipc.html#24-ipc-fundamentals">IPC: Pipes, Message Queues, Shared Memory, Signals, Sockets &amp; RPC</a></td></tr>
+<tr><td><strong>19</strong></td><td><a href="./11-system-calls-and-interrupts.html#25-system-calls">System Calls &amp; Interrupts</a>, <a href="./12-io-management.html#27-inputoutput-systems">I/O Management &amp; DMA</a>, <a href="./13-protection-and-security.html#28-os-protection-and-security">Protection &amp; Security</a></td></tr>
+<tr><td><strong>20</strong></td><td><a href="./14-linux-fundamentals.html#29-linux-process-management">Linux Commands, Processes, Memory (<code>VSZ</code>/<code>RSS</code>), Permissions &amp; Pipelines</a>, <a href="./15-advanced-os-concepts.html#33-multiprocessor-and-multicore-systems">Advanced Concepts</a> &amp; <a href="./19-extra-topics-and-formulas.html#37-io-multiplexing-and-zero-copy-networking">Extra Topics (<code>epoll</code>, Cache Mapping, Allocators, RCU)</a></td></tr>
+<tr><td><strong>21</strong></td><td><a href="./16-os-comparisons.html#quick-navigation-1-to-40">All 40 Comparison Questions</a>, <a href="./17-interview-practice-and-scenarios.html#e-ten-practical-os-scenarios">10 Practical OS Scenarios</a>, <a href="./19-extra-topics-and-formulas.html#consolidated-master-formula-sheet">Master Formula Sheet</a> &amp; <a href="./19-extra-topics-and-formulas.html#extra-interview-scenarios-11-to-13">Extra Scenarios 11–13</a></td></tr></tbody></table></div>
+<hr>
+<h2 id="daily-2-hour-study-routine">Daily 2-Hour Study Routine<a class="heading-anchor" href="#daily-2-hour-study-routine" aria-label="Link to section">#</a></h2>
+<p>If dedicating ~2 hours daily, split every session cleanly:</p>
+<ul class="def-list">
+<li><strong>60 minutes:</strong> Learn concepts deeply and draw memory/state/timeline diagrams.</li>
+<li><strong>30 minutes:</strong> Solve numerical problems by hand (scheduling Gantt charts, Banker&#x27;s safety check, TLB EAT, page replacement tables, disk head movement).</li>
+<li><strong>20 minutes:</strong> Answer interview questions aloud <em>without looking at notes</em>.</li>
+<li><strong>10 minutes:</strong> Rapidly revise the previous day&#x27;s key comparisons and formulas.</li>
+</ul>
+<hr>
+<h2 id="final-priority-list-tier-1-tier-2-tier-3">Final Priority List (Tier 1, Tier 2, Tier 3)<a class="heading-anchor" href="#final-priority-list-tier-1-tier-2-tier-3" aria-label="Link to section">#</a></h2>
+<h3 id="tier-1--must-master-highest-interview-frequency">Tier 1 — Must Master (Highest Interview Frequency)<a class="heading-anchor" href="#tier-1--must-master-highest-interview-frequency" aria-label="Link to section">#</a></h3>
+<ol class="step-list">
+<li><a href="./02-processes-and-threads.html">Processes and Threads</a></li>
+<li><a href="./02-processes-and-threads.html#process-states-and-state-transition-diagram">Process States and Context Switching</a></li>
+<li><a href="./03-cpu-scheduling.html">CPU Scheduling Algorithms &amp; Numericals</a></li>
+<li><a href="./04-process-synchronization.html#8-critical-section-problem">Race Conditions and Critical Sections</a></li>
+<li><a href="./04-process-synchronization.html#9-mutex-locks">Mutexes, Semaphores, and Condition Variables</a></li>
+<li><a href="./05-deadlocks.html">Deadlocks and Banker&#x27;s Algorithm</a></li>
+<li><a href="./06-memory-management.html#16-paging">Paging and Segmentation</a></li>
+<li><a href="./07-virtual-memory.html#19-virtual-memory-fundamentals">Virtual Memory and Page Fault Handling</a></li>
+<li><a href="./07-virtual-memory.html#20-page-replacement-algorithms">Page Replacement Algorithms &amp; Thrashing</a></li>
+<li><a href="./04-process-synchronization.html#classical-synchronization-problems">Classical Synchronization Problems</a></li>
+<li><a href="./11-system-calls-and-interrupts.html#25-system-calls">System Calls and User/Kernel Mode</a></li>
+<li><a href="./16-os-comparisons.html">Process vs. Thread &amp; Major Comparisons (All 40)</a></li>
+</ol>
+<h3 id="tier-2--important">Tier 2 — Important<a class="heading-anchor" href="#tier-2--important" aria-label="Link to section">#</a></h3>
+<ol class="step-list">
+<li><a href="./06-memory-management.html#internal-vs-external-fragmentation-and-compaction">Memory Fragmentation and Fit Strategies</a></li>
+<li><a href="./06-memory-management.html#translation-lookaside-buffer-tlb-and-effective-access-time-eat">TLB and Effective Access Time</a></li>
+<li><a href="./10-ipc.html">IPC Mechanisms</a></li>
+<li><a href="./08-file-systems.html">File Systems, Inodes, and Journaling</a></li>
+<li><a href="./11-system-calls-and-interrupts.html#26-interrupts-and-exceptions">Interrupts and Exceptions</a></li>
+<li><a href="./09-disk-scheduling.html">Disk Scheduling</a></li>
+<li><a href="./14-linux-fundamentals.html">Linux Process, Memory &amp; File Management</a></li>
+<li><a href="./12-io-management.html#blocking-vs-non-blocking-and-synchronous-vs-asynchronous-io">Blocking vs. Non-Blocking &amp; Async I/O</a></li>
+<li><a href="./02-processes-and-threads.html#thread-safety-and-thread-local-storage-tls">Multithreading, Thread Safety &amp; Thread Pools</a></li>
+</ol>
+<h3 id="tier-3--learn-after-core-topics">Tier 3 — Learn After Core Topics<a class="heading-anchor" href="#tier-3--learn-after-core-topics" aria-label="Link to section">#</a></h3>
+<ol class="step-list">
+<li><a href="./01-os-fundamentals.html#3-os-architectures">OS Kernel Architectures (Monolithic, Microkernel, Hybrid)</a></li>
+<li><a href="./15-advanced-os-concepts.html#34-real-time-operating-systems">Real-Time Scheduling (RMS, EDF, WCET)</a></li>
+<li><a href="./15-advanced-os-concepts.html#33-multiprocessor-and-multicore-systems">NUMA, Cache Coherence (MESI) &amp; False Sharing</a></li>
+<li><a href="./15-advanced-os-concepts.html#36-advanced-memory-and-kernel-concepts">Advanced Linux Kernel Internals (Buddy, SLUB, IRQ vs Process Context)</a></li>
+<li><a href="./09-disk-scheduling.html#raid-basics-levels-0-1-5-6-10">RAID Configurations (0, 1, 5, 6, 10)</a></li>
+<li><a href="./15-advanced-os-concepts.html#35-virtualization-and-containers">Virtualization &amp; Containers (VT-x, EPT, Namespaces, cgroups)</a></li>
+<li><a href="./04-process-synchronization.html#12-advanced-synchronization">Lock-Free, Wait-Free &amp; Memory Ordering</a></li>
+<li><a href="./13-protection-and-security.html">OS Protection &amp; Security (ASLR, NX, Capabilities, Secure Boot)</a></li>
+<li><a href="./12-io-management.html">Device Drivers &amp; DMA Internals</a></li>
+</ol>
+<hr>
+<h2 id="the-4-step-interview-mastery-method">The 4-Step Interview Mastery Method<a class="heading-anchor" href="#the-4-step-interview-mastery-method" aria-label="Link to section">#</a></h2>
+<p>Do <strong>not</strong> memorize definitions blindly—focus on <strong>what happens inside the hardware and kernel and why each mechanism exists</strong>:</p>
+<ol class="step-list">
+<li><strong>Understand:</strong> Learn the mechanism in clear conceptual terms.</li>
+<li><strong>Visualize:</strong> Draw the state diagram, memory layout, Gantt chart, or RAG.</li>
+<li><strong>Apply:</strong> Solve numericals by hand and trace real race/deadlock code.</li>
+<li><strong>Explain:</strong> Practice answering <a href="./17-interview-practice-and-scenarios.html#e-ten-practical-os-scenarios">Practical OS Scenarios</a> aloud in under 90 seconds cleanly.</li>
+</ol>
+<p><strong>Optimal Recommended Study Sequence:</strong>   Processes &amp; Threads <span class="math-inline">&rarr;</span> CPU Scheduling <span class="math-inline">&rarr;</span> Synchronization <span class="math-inline">&rarr;</span> Deadlocks <span class="math-inline">&rarr;</span> Memory Management <span class="math-inline">&rarr;</span> Virtual Memory <span class="math-inline">&rarr;</span> File Systems <span class="math-inline">&rarr;</span> IPC <span class="math-inline">&rarr;</span> Linux Fundamentals.</p>
+<hr>
+<h2 id="best-resources-to-study-os">Best Resources to Study OS<a class="heading-anchor" href="#best-resources-to-study-os" aria-label="Link to section">#</a></h2>
+<ol class="step-list">
+<li><strong>Operating Systems: Three Easy Pieces (OSTEP)</strong> — Free online textbook by Remzi &amp; Andrea Arpaci-Dusseau: <a href="https://pages.cs.wisc.edu/~remzi/OSTEP/" target="_blank" rel="noopener">https://pages.cs.wisc.edu/~remzi/OSTEP/</a> <em>(Best for deep intuition on processes, scheduling, concurrency, and virtual memory).</em></li>
+<li><strong>GeeksforGeeks Operating Systems</strong> — <a href="https://www.geeksforgeeks.org/operating-systems/" target="_blank" rel="noopener">https://www.geeksforgeeks.org/operating-systems/</a> <em>(Great for quick revision and comparison tables).</em></li>
+<li><strong>Gate Smashers — Operating Systems</strong> — <a href="https://www.youtube.com/@GateSmashers" target="_blank" rel="noopener">https://www.youtube.com/@GateSmashers</a> <em>(Clear Hindi/English video walkthroughs of numericals).</em></li>
+<li><strong>Neso Academy — Operating Systems</strong> — <a href="https://www.youtube.com/@nesoacademy" target="_blank" rel="noopener">https://www.youtube.com/@nesoacademy</a> <em>(Structured visual fundamentals).</em></li>
+<li><strong>Operating System Concepts</strong> — <em>Silberschatz, Galvin, and Gagne</em> <em>(Comprehensive university &amp; reference textbook).</em></li>
+</ol>
+      
+<section class="topic-mcq-section" id="mcqs-phase-18" data-mcq-topic="os-p18" data-mcq-title="Phase 18: 21-Day Mastery &amp; Priority Guide"></section>
+      </article>
+      <nav class="pager-nav">
+        <a class="pager-card prev" href="./17-interview-practice-and-scenarios.html"><span class="pager-label">&larr; Previous</span><span class="pager-title">17. Practice &amp; Scenarios</span></a>
+        <a class="pager-card next" href="./19-extra-topics-and-formulas.html"><span class="pager-label">Next &rarr;</span><span class="pager-title">19. Extra Topics &amp; Formulas</span></a>
+      </nav>
+    </main>
+    <aside class="toc-rail">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-list">
+        <li class="toc-h2"><a href="#the-21-day-clickable-study-plan">The 21-Day Clickable Study Plan</a></li>
+<li class="toc-h2"><a href="#daily-2-hour-study-routine">Daily 2-Hour Study Routine</a></li>
+<li class="toc-h2"><a href="#final-priority-list-tier-1-tier-2-tier-3">Final Priority List (Tier 1, Tier 2, Tier 3)</a></li>
+<li class="toc-h3"><a href="#tier-1--must-master-highest-interview-frequency">Tier 1 — Must Master (Highest Interview Frequency)</a></li>
+<li class="toc-h3"><a href="#tier-2--important">Tier 2 — Important</a></li>
+<li class="toc-h3"><a href="#tier-3--learn-after-core-topics">Tier 3 — Learn After Core Topics</a></li>
+<li class="toc-h2"><a href="#the-4-step-interview-mastery-method">The 4-Step Interview Mastery Method</a></li>
+<li class="toc-h2"><a href="#best-resources-to-study-os">Best Resources to Study OS</a></li>
+<li class="toc-h3"><a href="#mcqs-phase-18">📝 Practice MCQs (Phase 18: 21-Day Mastery &amp; Priority Guide)</a></li>
+      </ul>
+    </aside>
+  </div>
+  <script src="../assets/search-index.js"></script>
+  <script src="../assets/data/mcqs-os.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

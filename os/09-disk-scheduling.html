@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phase 9: Disk Scheduling &amp; Storage | Operating Systems | SDE Mastery Book</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-root-prefix="../" data-subject="os">
+  <div id="read-progress"></div>
+<header class="topbar">
+  <div class="topbar-left">
+    <button id='menu-toggle' class='icon-btn menu-toggle' type='button'>☰ Menu</button>
+    <a class="brand" href="../index.html">
+      <span class="brand-badge">CS</span>
+      <span>SDE Mastery Book</span>
+    </a>
+    <nav class="topbar-nav">
+      <a class="nav-pill " href="../index.html">All 7 Subjects</a>
+      <a class="nav-pill " href="../os/index.html">OS Index</a>
+      <a class="nav-pill " href="../practice.html?subject=os">Practice Bank</a>
+      <a class="nav-pill hide-mobile " href="../diagrams.html?subject=os">Visual Diagrams</a>
+      <a class="nav-pill hide-mobile " href="../revision.html">Revision Hub</a>
+    </nav>
+  </div>
+  <div class="topbar-controls">
+    <button id="search-open-btn" class="icon-btn" type="button" title="Quick Search Across All 7 Subjects (Ctrl+K or /)">Search (/)</button>
+    <button id="font-dec" class="icon-btn" type="button" title="Decrease font size">A-</button>
+    <button id="font-inc" class="icon-btn" type="button" title="Increase font size">A+</button>
+    <button id="theme-toggle" class="icon-btn" type="button" title="Switch color mode">☀ Light</button>
+    <button id="focus-toggle" class="icon-btn" type="button" title="Toggle focus reading mode (F)">Focus (F)</button>
+  </div>
+</header>
+<div id="search-modal-backdrop" class="search-modal-backdrop">
+  <div class="search-modal">
+    <div class="search-modal-head">
+      <span>🔎</span>
+      <input id="search-modal-input" class="search-modal-input" type="text" placeholder="Search any topic across OS, CN, DBMS, OOP, LLD, HLD, DSA... (Esc to close)">
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</div>
+  <div class="study-shell">
+    <aside id="sidebar" class="sidebar">
+  <div class="sidebar-section-title">Switch Subject</div>
+  <div class="subject-switcher-pills"><a class="subj-chip active" href="../os/index.html" title="Operating Systems">OS</a><a class="subj-chip " href="../cn/index.html" title="Computer Networks">CN</a><a class="subj-chip " href="../dbms/index.html" title="Database Management Systems">DBMS</a><a class="subj-chip " href="../oop/index.html" title="Object-Oriented Programming">OOP</a><a class="subj-chip " href="../lld/index.html" title="Low-Level Design">LLD</a><a class="subj-chip " href="../hld/index.html" title="High-Level System Design">HLD</a><a class="subj-chip " href="../dsa/index.html" title="Data Structures &amp; Algorithms">DSA</a></div>
+  <div class="sidebar-section-title">OS Navigation</div>
+  <a class="sidebar-link" href="../index.html"><span>📚 All 7 Subjects Home</span></a>
+  <a class="sidebar-link" href="./index.html"><span>📖 OS Subject &amp; Topic Index</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=os#mcqs-section"><span>📝 OS MCQs</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=os#interview-section"><span>💬 OS Interview Qs</span></a>
+  <a class="sidebar-link" href="../diagrams.html?subject=os"><span>🎨 OS Visual Diagrams</span></a>
+  <div class="sidebar-section-title">Chapters (1–19)</div>
+  <a class="sidebar-link " href="./01-os-fundamentals.html"><span>1. OS Fundamentals</span><span class="done-dot" data-phase-dot="os:1"></span></a><a class="sidebar-link " href="./02-processes-and-threads.html"><span>2. Processes &amp; Threads</span><span class="done-dot" data-phase-dot="os:2"></span></a><a class="sidebar-link " href="./03-cpu-scheduling.html"><span>3. CPU Scheduling</span><span class="done-dot" data-phase-dot="os:3"></span></a><a class="sidebar-link " href="./04-process-synchronization.html"><span>4. Synchronization</span><span class="done-dot" data-phase-dot="os:4"></span></a><a class="sidebar-link " href="./05-deadlocks.html"><span>5. Deadlocks</span><span class="done-dot" data-phase-dot="os:5"></span></a><a class="sidebar-link " href="./06-memory-management.html"><span>6. Memory Management</span><span class="done-dot" data-phase-dot="os:6"></span></a><a class="sidebar-link " href="./07-virtual-memory.html"><span>7. Virtual Memory</span><span class="done-dot" data-phase-dot="os:7"></span></a><a class="sidebar-link " href="./08-file-systems.html"><span>8. File Systems</span><span class="done-dot" data-phase-dot="os:8"></span></a><a class="sidebar-link active" href="./09-disk-scheduling.html"><span>9. Disk &amp; RAID</span><span class="done-dot" data-phase-dot="os:9"></span></a><a class="sidebar-link " href="./10-ipc.html"><span>10. IPC</span><span class="done-dot" data-phase-dot="os:10"></span></a><a class="sidebar-link " href="./11-system-calls-and-interrupts.html"><span>11. Syscalls &amp; Interrupts</span><span class="done-dot" data-phase-dot="os:11"></span></a><a class="sidebar-link " href="./12-io-management.html"><span>12. I/O Management</span><span class="done-dot" data-phase-dot="os:12"></span></a><a class="sidebar-link " href="./13-protection-and-security.html"><span>13. Protection &amp; Security</span><span class="done-dot" data-phase-dot="os:13"></span></a><a class="sidebar-link " href="./14-linux-fundamentals.html"><span>14. Linux Fundamentals</span><span class="done-dot" data-phase-dot="os:14"></span></a><a class="sidebar-link " href="./15-advanced-os-concepts.html"><span>15. Advanced OS</span><span class="done-dot" data-phase-dot="os:15"></span></a><a class="sidebar-link " href="./16-os-comparisons.html"><span>16. All 40 Comparisons</span><span class="done-dot" data-phase-dot="os:16"></span></a><a class="sidebar-link " href="./17-interview-practice-and-scenarios.html"><span>17. Practice &amp; Scenarios</span><span class="done-dot" data-phase-dot="os:17"></span></a><a class="sidebar-link " href="./18-study-plan-and-roadmap.html"><span>18. 21-Day Study Plan</span><span class="done-dot" data-phase-dot="os:18"></span></a><a class="sidebar-link " href="./19-extra-topics-and-formulas.html"><span>19. Extra Topics &amp; Formulas</span><span class="done-dot" data-phase-dot="os:19"></span></a>
+</aside>
+    <main class="doc-main">
+      <div class="doc-header-bar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <a class="nav-pill" href="./index.html">&larr; OS Index</a>
+          <span class="badge badge-high">Priority: Medium–High</span>
+          <a class="nav-pill" href="../practice.html?subject=os&amp;phase=os:9#mcqs-section">Practice Ch.9 Qs &rarr;</a>
+        </div>
+        <button type="button" class="phase-complete-btn" data-toggle-phase="os:9">○ Mark Completed</button>
+      </div>
+      <article class="doc-content">
+        <h1 id="phase-9-disk-scheduling-and-storage-management">Phase 9: Disk Scheduling and Storage Management</h1>
+<p><strong>Priority:</strong> Medium to High   <strong>Core Goal:</strong> Understand physical disk geometry, disk access time components, all six classic disk scheduling algorithms with worked seek-distance numericals, HDD vs. SSD architectural differences, and RAID levels (0, 1, 5, 6, 10).</p>
+<hr>
+<h2 id="23-disk-scheduling-and-storage-management" class="topic-banner">23. Disk Scheduling and Storage Management<a class="heading-anchor" href="#23-disk-scheduling-and-storage-management" aria-label="Link to section">#</a></h2>
+<h3 id="disk-structure-platters-tracks-sectors-cylinders">Disk Structure (Platters, Tracks, Sectors, Cylinders)<a class="heading-anchor" href="#disk-structure-platters-tracks-sectors-cylinders" aria-label="Link to section">#</a></h3>
+<p>A traditional <strong>Hard Disk Drive (HDD)</strong> consists of mechanical spinning components:</p>
+<ul class="def-list">
+<li><strong>Platters:</strong> Rigid magnetic circular disks spinning on a central spindle (e.g., <code>5,400</code>, <code>7,200</code>, or <code>15,000 RPM</code>). Both top and bottom surfaces hold data.</li>
+<li><strong>Tracks:</strong> Concentric circular rings on each platter surface (<code>0</code> at outer edge inward to max track).</li>
+<li><strong>Sectors:</strong> Each track is divided into fixed-size arcs (historically <code>512 bytes</code>, modern <strong>Advanced Format = <code>4 KB</code></strong>) — the smallest physical read/write unit.</li>
+<li><strong>Read/Write Heads:</strong> One magnetic arm head per platter surface, all mounted on a single shared <strong>actuator arm</strong> moving together in unison.</li>
+<li><strong>Cylinder:</strong> The vertical stack of the <strong>same track number across all platter surfaces</strong>—all sectors in one cylinder can be read without moving the mechanical actuator arm!</li>
+<li><strong>LBA (Logical Block Addressing):</strong> Modern drives hide physical <code>(Cylinder, Head, Sector)</code> geometry behind a flat 1D array of logical blocks <code>0, 1, 2, ... N-1</code>, with outer tracks holding more sectors per track (<strong>Zone Bit Recording</strong>) for higher linear throughput.</li>
+</ul>
+<hr>
+<h3 id="disk-access-time-seek-time-rotational-latency-transfer-time">Disk Access Time (Seek Time, Rotational Latency, Transfer Time)<a class="heading-anchor" href="#disk-access-time-seek-time-rotational-latency-transfer-time" aria-label="Link to section">#</a></h3>
+<p>Total time to read or write a disk block equals:</p>
+<div class="math-block">T<sub><span style="font-family:var(--font-sans);font-style:normal">access</span></sub> = T<sub><span style="font-family:var(--font-sans);font-style:normal">seek</span></sub> + T<sub><span style="font-family:var(--font-sans);font-style:normal">rotation</span></sub> + T<sub><span style="font-family:var(--font-sans);font-style:normal">transfer</span></sub> + T<sub><span style="font-family:var(--font-sans);font-style:normal">controller</span></sub></div>
+<ol class="step-list">
+<li><strong>Seek Time (<span class="math-inline">T<sub><span style="font-family:var(--font-sans);font-style:normal">seek</span></sub></span>):</strong> Time required for the mechanical arm to physically move the read/write head to the target cylinder. <em>(Usually the <strong>largest bottleneck</strong>: ~3–10 ms!)</em></li>
+<li><strong>Rotational Latency (<span class="math-inline">T<sub><span style="font-family:var(--font-sans);font-style:normal">rotation</span></sub></span>):</strong> Time waiting for the spinning platter to rotate the desired sector underneath the head.<ul>
+<li><strong>Worst case:</strong> 1 full revolution <span class="math-inline">= <span class="frac"><span class="num">60</span><span class="den"><span style="font-family:var(--font-sans);font-style:normal">RPM</span></span></span><span style="font-family:var(--font-sans);font-style:normal"> seconds</span></span>.</li>
+<li><strong>Average rotational latency:</strong> <strong>Half a revolution</strong>:</li>
+</ul></li>
+</ol>
+<div class="math-block"><span style="font-family:var(--font-sans);font-style:normal">Avg </span> T<sub><span style="font-family:var(--font-sans);font-style:normal">rotation</span></sub> = <span class="frac"><span class="num">1</span><span class="den">2</span></span> &times; <span class="frac"><span class="num">60<span style="font-family:var(--font-sans);font-style:normal"> s</span></span><span class="den"><span style="font-family:var(--font-sans);font-style:normal">RPM</span></span></span> = <span class="frac"><span class="num">30,000</span><span class="den"><span style="font-family:var(--font-sans);font-style:normal">RPM</span></span></span><span style="font-family:var(--font-sans);font-style:normal"> ms</span></div>
+<ul>
+
+</ul>
+<ol>
+<li><strong>Transfer Time (<span class="math-inline">T<sub><span style="font-family:var(--font-sans);font-style:normal">transfer</span></sub></span>):</strong> Time to actually transfer the bytes once the head is over the sector:</li>
+</ol>
+<div class="math-block">T<sub><span style="font-family:var(--font-sans);font-style:normal">transfer</span></sub> = <span class="frac"><span class="num"><span style="font-family:var(--font-sans);font-style:normal">Bytes to Transfer</span></span><span class="den"><span style="font-family:var(--font-sans);font-style:normal">Transfer Rate</span></span></span></div>
+<ol>
+<li><strong>Controller Overhead:</strong> Small electronic processing delay (<code>~0.1 ms</code>).</li>
+</ol>
+<h4 id="quick-disk-access-time-numerical">Quick Disk Access Time Numerical<a class="heading-anchor" href="#quick-disk-access-time-numerical" aria-label="Link to section">#</a></h4>
+<p>A <code>10,000 RPM</code> HDD has average seek time <span class="math-inline">= 6<span style="font-family:var(--font-sans);font-style:normal"> ms</span></span> and transfer rate <span class="math-inline">= 100<span style="font-family:var(--font-sans);font-style:normal"> MB/s</span></span>. How long to read a random <code>4 KB</code> (<code>4096 B</code>) block?</p>
+<ul>
+<li><span class="math-inline">T<sub><span style="font-family:var(--font-sans);font-style:normal">seek</span></sub> = 6.00<span style="font-family:var(--font-sans);font-style:normal"> ms</span></span></li>
+<li><span class="math-inline">T<sub><span style="font-family:var(--font-sans);font-style:normal">rotation</span></sub> = <span class="frac"><span class="num">1</span><span class="den">2</span></span> &times; <span class="frac"><span class="num">60,000</span><span class="den">10,000</span></span> = 3.00<span style="font-family:var(--font-sans);font-style:normal"> ms</span></span></li>
+<li><span class="math-inline">T<sub><span style="font-family:var(--font-sans);font-style:normal">transfer</span></sub> = <span class="frac"><span class="num">4096</span><span class="den">100 &times; 10<sup>6</sup></span></span><span style="font-family:var(--font-sans);font-style:normal"> s</span> &approx; 0.04<span style="font-family:var(--font-sans);font-style:normal"> ms</span></span></li>
+<li><strong>Total Access Time</strong> <span class="math-inline">= 6.00 + 3.00 + 0.04 = <strong>9.04<span style="font-family:var(--font-sans);font-style:normal"> ms</span></strong></span>! <em>(Notice: 99.5% of time is mechanical positioning, NOT data transfer!)</em></li>
+</ul>
+<hr>
+<h3 id="disk-scheduling-objectives-and-algorithms">Disk Scheduling Objectives and Algorithms<a class="heading-anchor" href="#disk-scheduling-objectives-and-algorithms" aria-label="Link to section">#</a></h3>
+<p><strong>Objectives:</strong> Because <strong>Seek Time</strong> dominates mechanical disk access, disk scheduling reorders pending disk I/O requests in the queue to <strong>minimize total head movement</strong>, maximize <strong>I/O throughput (IOPS)</strong>, and maintain <strong>fairness (bounded wait / no starvation)</strong>.</p>
+<h4 id="fcfs-disk-scheduling">FCFS Disk Scheduling<a class="heading-anchor" href="#fcfs-disk-scheduling" aria-label="Link to section">#</a></h4>
+<ul class="def-list">
+<li><strong>Mechanism:</strong> Services disk requests strictly in arrival order.</li>
+<li><strong>Pros:</strong> Completely fair, zero starvation, simple.</li>
+<li><strong>Cons:</strong> Terrible seek performance—head zigzags wildly across the entire platter.</li>
+</ul>
+<h4 id="sstf-shortest-seek-time-first">SSTF (Shortest Seek Time First)<a class="heading-anchor" href="#sstf-shortest-seek-time-first" aria-label="Link to section">#</a></h4>
+<ul class="def-list">
+<li><strong>Mechanism:</strong> Always chooses whichever pending request is <strong>closest to the current head position</strong> (greedy nearest neighbor).</li>
+<li><strong>Pros:</strong> Dramatically reduces total head movement and increases throughput vs. FCFS.</li>
+<li><strong>Cons:</strong> <strong>Starvation possible!</strong> Requests on extreme inner/outer cylinders can wait forever if a steady stream of requests arrives near the middle cylinders. Not strictly optimal globally.</li>
+</ul>
+<h4 id="scan-elevator-algorithm">SCAN (Elevator Algorithm)<a class="heading-anchor" href="#scan-elevator-algorithm" aria-label="Link to section">#</a></h4>
+<ul class="def-list">
+<li><strong>Mechanism:</strong> Disk arm sweeps continuously from one end of the disk to the other (<code>0</code> <span class="math-inline">&harr;</span> <code>max</code>), servicing all requests in its path, <strong>touches the extreme end (<code>0</code> or <code>max</code>)</strong>, reverses direction, and sweeps back!</li>
+<li><strong>Pros:</strong> Eliminates starvation; much better throughput than FCFS.</li>
+<li><strong>Cons:</strong> Wait times are <strong>non-uniform</strong>—a request arriving just behind the moving head near the middle gets hit quickly on the return pass, whereas a request at the far end waits a full double-pass; also travels unnecessarily to empty edge cylinders (<code>0</code> or <code>max</code>) even when no requests sit there.</li>
+</ul>
+<h4 id="c-scan-circular-scan">C-SCAN (Circular SCAN)<a class="heading-anchor" href="#c-scan-circular-scan" aria-label="Link to section">#</a></h4>
+<ul class="def-list">
+<li><strong>Mechanism:</strong> Variant of SCAN providing <strong>uniform wait time</strong>: head sweeps in <strong>only one direction</strong> (e.g., toward <code>max</code>), servicing requests along the way. Upon reaching <code>max</code>, it <strong>jumps immediately all the way back to <code>0</code></strong> <em>without servicing any requests during the return sweep</em>, then sweeps upward again!</li>
+<li><strong>Pros:</strong> Treats all cylinders uniformly (eliminates the middle-cylinder bias of SCAN).</li>
+<li><strong>Cons:</strong> Slightly higher total head travel due to the empty return jump to <code>0</code>/<code>max</code>.</li>
+</ul>
+<h4 id="look-and-c-look">LOOK and C-LOOK<a class="heading-anchor" href="#look-and-c-look" aria-label="Link to section">#</a></h4>
+<ul class="def-list">
+<li><strong>LOOK:</strong> Practical improvement over SCAN—the head sweeps in one direction servicing requests, <strong>reverses immediately at the LAST pending request</strong> in that direction instead of traveling needlessly all the way to physical boundary <code>0</code> or <code>max</code>!</li>
+<li><strong>C-LOOK:</strong> Practical improvement over C-SCAN—sweeps only up to the <strong>highest pending request</strong>, jumps directly back to the <strong>lowest pending request</strong> (instead of <code>0</code> and <code>max</code>), and repeats! <em>(Usually achieves the best blend of low seek distance and uniform service!)</em></li>
+</ul>
+<hr>
+<h3 id="worked-disk-scheduling-numerical-problem">Worked Disk Scheduling Numerical Problem<a class="heading-anchor" href="#worked-disk-scheduling-numerical-problem" aria-label="Link to section">#</a></h3>
+<figure class="visual-figure"><img src="../assets/diagrams/os/09-disk-scheduling.svg" alt="Figure 9.1 — Head Seek Trajectory Comparison: SCAN vs. LOOK vs. C-LOOK" loading="lazy"><figcaption>Figure 9.1 — Head Seek Trajectory Comparison: SCAN vs. LOOK vs. C-LOOK</figcaption></figure>
+<p><strong>Problem:</strong> Disk has 200 cylinders (<code>0</code> to <code>199</code>). Request queue: <code>98, 183, 37, 122, 14, 124, 65, 67</code>   Initial head position: <strong><code>53</code></strong>, initially moving toward <strong>higher cylinders (<code>199</code>)</strong>.</p>
+<p><em>(Sorted requests for reference: <code>14, 37, 65, 67, 98, 122, 124, 183</code>.)</em></p>
+<h4 id="1-fcfs">1. FCFS<a class="heading-anchor" href="#1-fcfs" aria-label="Link to section">#</a></h4>
+<p><strong>Path:</strong> <code>53 → 98 → 183 → 37 → 122 → 14 → 124 → 65 → 67</code></p>
+<ul>
+<li>Total Head Movement: <span class="math-inline">|98 - 53| + |183 - 98| + |37 - 183| + |122 - 37| + |14 - 122| + |124 - 14| + |65 - 124| + |67 - 65|</span> <span class="math-inline">= 45 + 85 + 146 + 85 + 108 + 110 + 59 + 2 = <strong>640<span style="font-family:var(--font-sans);font-style:normal"> cylinders</span></strong></span>.</li>
+</ul>
+<h4 id="2-sstf">2. SSTF<a class="heading-anchor" href="#2-sstf" aria-label="Link to section">#</a></h4>
+<p><strong>Path:</strong> <code>53 → 65 → 67 → 37 → 14 → 98 → 122 → 124 → 183</code>   <em>(Check at <code>67</code>: <code>|67-37|=30</code> vs <code>|98-67|=31</code>, so <code>37</code> wins!)</em></p>
+<ul>
+<li>Total Head Movement: <span class="math-inline">12 + 2 + 30 + 23 + 84 + 24 + 2 + 59 = <strong>236<span style="font-family:var(--font-sans);font-style:normal"> cylinders</span></strong></span>.</li>
+</ul>
+<h4 id="3-scan-moving-up-to-199-then-down">3. SCAN (Moving Up to <code>199</code>, Then Down)<a class="heading-anchor" href="#3-scan-moving-up-to-199-then-down" aria-label="Link to section">#</a></h4>
+<p><strong>Path:</strong> <code>53 → 65 → 67 → 98 → 122 → 124 → 183 → 199 → 37 → 14</code></p>
+<ul>
+<li>Total Head Movement: <span class="math-inline">(199 - 53) + (199 - 14) = 146 + 185 = <strong>331<span style="font-family:var(--font-sans);font-style:normal"> cylinders</span></strong></span>.</li>
+</ul>
+<h4 id="4-c-scan-moving-up-to-199-jump-to-0-then-up">4. C-SCAN (Moving Up to <code>199</code>, Jump to <code>0</code>, Then Up)<a class="heading-anchor" href="#4-c-scan-moving-up-to-199-jump-to-0-then-up" aria-label="Link to section">#</a></h4>
+<p><strong>Path:</strong> <code>53 → 65 → 67 → 98 → 122 → 124 → 183 → 199 → 0 → 14 → 37</code></p>
+<ul>
+<li>Total Head Movement <em>(including empty return sweep <code>199 → 0</code>)</em>: <span class="math-inline">(199 - 53) + (199 - 0) + (37 - 0) = 146 + 199 + 37 = <strong>382<span style="font-family:var(--font-sans);font-style:normal"> cylinders</span></strong></span>. <em>(Note: Some exams exclude the return reset jump <code>199 → 0</code>, yielding <span class="math-inline">146 + 37 = 183</span>; standard textbook Silberschatz counts <code>382</code>.)</em></li>
+</ul>
+<h4 id="5-look-moving-up-to-183-then-down">5. LOOK (Moving Up to <code>183</code>, Then Down)<a class="heading-anchor" href="#5-look-moving-up-to-183-then-down" aria-label="Link to section">#</a></h4>
+<p><strong>Path:</strong> <code>53 → 65 → 67 → 98 → 122 → 124 → 183 → 37 → 14</code></p>
+<ul>
+<li>Total Head Movement: <span class="math-inline">(183 - 53) + (183 - 14) = 130 + 169 = <strong>299<span style="font-family:var(--font-sans);font-style:normal"> cylinders</span></strong></span>.</li>
+</ul>
+<h4 id="6-c-look-moving-up-to-183-jump-to-14-then-up">6. C-LOOK (Moving Up to <code>183</code>, Jump to <code>14</code>, Then Up)<a class="heading-anchor" href="#6-c-look-moving-up-to-183-jump-to-14-then-up" aria-label="Link to section">#</a></h4>
+<p><strong>Path:</strong> <code>53 → 65 → 67 → 98 → 122 → 124 → 183 → 14 → 37</code></p>
+<ul>
+<li>Total Head Movement <em>(including jump <code>183 → 14</code>)</em>: <span class="math-inline">(183 - 53) + (183 - 14) + (37 - 14) = 130 + 169 + 23 = <strong>322<span style="font-family:var(--font-sans);font-style:normal"> cylinders</span></strong></span>.</li>
+</ul>
+<div class="table-wrap"><table><thead><tr><th>Algorithm</th><th>Total Head Movement</th><th>Starvation?</th><th>Summary</th></tr></thead><tbody><tr><td><strong>FCFS</strong></td><td><strong>640</strong></td><td>No</td><td>Fair, worst seek distance</td></tr>
+<tr><td><strong>SSTF</strong></td><td><strong>236</strong></td><td><strong>Yes</strong></td><td>Best raw distance here, risks starvation</td></tr>
+<tr><td><strong>SCAN</strong></td><td><strong>331</strong></td><td>No</td><td>Travels needlessly to <code>199</code></td></tr>
+<tr><td><strong>C-SCAN</strong></td><td><strong>382</strong></td><td>No</td><td>Uniform wait, travels to <code>199</code> and <code>0</code></td></tr>
+<tr><td><strong>LOOK</strong></td><td><strong>299</strong></td><td>No</td><td>Better than SCAN (stops at <code>183</code>)</td></tr>
+<tr><td><strong>C-LOOK</strong></td><td><strong>322</strong></td><td>No</td><td>Uniform wait + avoids empty extremes</td></tr></tbody></table></div>
+<hr>
+<h3 id="hdd-vs-ssd">HDD vs. SSD<a class="heading-anchor" href="#hdd-vs-ssd" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Dimension</th><th>HDD (Hard Disk Drive)</th><th>SSD (Solid State Drive — NAND Flash)</th></tr></thead><tbody><tr><td><strong>Storage Medium</strong></td><td>Spinning magnetic platters + moving mechanical arm</td><td>Non-volatile NAND flash memory chips (zero moving parts)</td></tr>
+<tr><td><strong>Access Latency</strong></td><td><strong>5–10 ms</strong> (seek + rotation dominated)</td><td><strong>10–100 µs</strong> (~<span class="math-inline">100&times;</span>–<span class="math-inline">1000&times;</span> faster!)</td></tr>
+<tr><td><strong>Random vs. Sequential IOPS</strong></td><td>Random I/O is <span class="math-inline">100&times;</span> slower than sequential due to seeks</td><td>Uniformly fast random reads (no seek penalty!)</td></tr>
+<tr><td><strong>Throughput</strong></td><td>~100–250 MB/s (SATA HDD)</td><td>~500 MB/s (SATA) to <strong>7,000+ MB/s (NVMe PCIe Gen4/5)</strong></td></tr>
+<tr><td><strong>Write Mechanics</strong></td><td>Can overwrite individual sectors directly in place</td><td>Must <strong>erase an entire large block</strong> (e.g., MBs) before rewriting pages → <strong>Write Amplification</strong> &amp; <strong>Garbage Collection</strong>!</td></tr>
+<tr><td><strong>OS Scheduling</strong></td><td>Elevator seek algorithms (<code>SCAN</code>/<code>C-LOOK</code>) critical</td><td>Seek schedulers useless; Linux uses <strong><code>none</code> / <code>mq-deadline</code> / <code>kyber</code></strong> (simple FIFO + read prioritization)</td></tr>
+<tr><td><strong>Longevity &amp; Care</strong></td><td>Mechanical wear, shock-sensitive; needs defragmentation</td><td>Finite Program/Erase (P/E) cycles → <strong>Wear Leveling</strong> + OS <strong><code>TRIM</code></strong> command (tells SSD controller which deleted blocks are free); <strong>never defragment an SSD!</strong></td></tr></tbody></table></div>
+<blockquote class="callout-tip"><span class="callout-label">💡 Key Insight</span><p><strong>Why Traditional Disk Scheduling Is Obsolete on SSDs:</strong> Since SSDs have zero physical seek head, jumping from LBA <code>10</code> to LBA <code>50,000,000</code> takes the same microsecond latency as reading LBA <code>11</code>. NVMe SSDs instead use tens of thousands of parallel submission queues (<code>64K queues × 64K depth</code>)!</p></blockquote>
+<hr>
+<h3 id="raid-basics-levels-0-1-5-6-10">RAID Basics (Levels 0, 1, 5, 6, 10)<a class="heading-anchor" href="#raid-basics-levels-0-1-5-6-10" aria-label="Link to section">#</a></h3>
+<p><strong>RAID (Redundant Array of Independent Disks)</strong> combines multiple physical drives into a logical storage unit for <strong>higher performance (striping)</strong>, <strong>fault tolerance (mirroring / parity)</strong>, or both.</p>
+<h4 id="1-raid-0--striping-no-redundancy">1. RAID 0 — Striping (No Redundancy)<a class="heading-anchor" href="#1-raid-0--striping-no-redundancy" aria-label="Link to section">#</a></h4>
+<ul class="def-list">
+<li>Splits blocks round-robin across <span class="math-inline">N</span> disks (<code>Block 0 → Disk 0</code>, <code>Block 1 → Disk 1</code>, ...).</li>
+<li><strong>Usable Capacity:</strong> <span class="math-inline">100%</span> (<span class="math-inline">N &times; <span style="font-family:var(--font-sans);font-style:normal">Disk Size</span></span>).</li>
+<li><strong>Fault Tolerance:</strong> <strong>0 drives!</strong> (Actually <em>more</em> fragile than a single disk: if <em>any</em> 1 disk fails, the entire array is destroyed!)</li>
+<li><strong>Use Case:</strong> Temporary scratch disks, video editing caches where speed beats durability.</li>
+</ul>
+<h4 id="2-raid-1--mirroring">2. RAID 1 — Mirroring<a class="heading-anchor" href="#2-raid-1--mirroring" aria-label="Link to section">#</a></h4>
+<ul class="def-list">
+<li>Writes identical duplicate copies of every block to pairs of disks (<span class="math-inline">N=2</span> disks hold identical data).</li>
+<li><strong>Usable Capacity:</strong> <span class="math-inline">50%</span> (<span class="math-inline">N/2</span>).</li>
+<li><strong>Fault Tolerance:</strong> Survives <strong>1 disk failure</strong> per mirror pair cleanly; instant recovery; reads can run in parallel across both mirrors (fast reads, single write speed).</li>
+</ul>
+<h4 id="3-raid-5--striping-with-distributed-parity-min-3-disks">3. RAID 5 — Striping with Distributed Parity (Min 3 Disks)<a class="heading-anchor" href="#3-raid-5--striping-with-distributed-parity-min-3-disks" aria-label="Link to section">#</a></h4>
+<ul class="def-list">
+<li>Stripes data across <span class="math-inline">N</span> disks and stores <strong>1 XOR parity block per stripe</strong>, rotating which disk holds parity across stripes (avoiding a dedicated parity bottleneck disk!).</li>
+<li><strong>How Recovery Works:</strong> <code>D1 ⊕ D2 ⊕ P = 0</code>, so if <code>D2</code> dies, <code>D2 = D1 ⊕ P</code> reconstructs lost data!</li>
+<li><strong>Usable Capacity:</strong> <span class="math-inline">(N - 1) / N</span> (1 disk worth of parity overhead).</li>
+<li><strong>Fault Tolerance:</strong> Survives <strong>any 1 disk failure</strong>.</li>
+<li><strong>Trade-off (&quot;RAID 5 Write Penalty&quot;):</strong> Updating 1 small block requires <strong>4 I/Os</strong> (Read old data, Read old parity, Compute XOR, Write new data, Write new parity), and rebuilding huge TB drives under failure stresses surviving drives (risking a second drive failure!).</li>
+</ul>
+<h4 id="4-raid-6--striping-with-double-distributed-parity-min-4-disks">4. RAID 6 — Striping with Double Distributed Parity (Min 4 Disks)<a class="heading-anchor" href="#4-raid-6--striping-with-double-distributed-parity-min-4-disks" aria-label="Link to section">#</a></h4>
+<ul class="def-list">
+<li>Uses two independent parity blocks (<code>P</code> + <code>Q</code>, Reed-Solomon / Galois math) distributed across stripes.</li>
+<li><strong>Usable Capacity:</strong> <span class="math-inline">(N - 2) / N</span>.</li>
+<li><strong>Fault Tolerance:</strong> Survives <strong>any 2 simultaneous disk failures!</strong> Essential for massive enterprise HDDs where rebuild takes days.</li>
+</ul>
+<h4 id="5-raid-10-raid-10--striped-mirrors-min-4-disks">5. RAID 10 (RAID 1+0) — Striped Mirrors (Min 4 Disks)<a class="heading-anchor" href="#5-raid-10-raid-10--striped-mirrors-min-4-disks" aria-label="Link to section">#</a></h4>
+<ul class="def-list">
+<li>First creates mirrored pairs (<strong>RAID 1</strong>), then stripes data across those pairs (<strong>RAID 0</strong>).</li>
+<li><strong>Usable Capacity:</strong> <span class="math-inline">50%</span>.</li>
+<li><strong>Fault Tolerance:</strong> Survives <strong>at least 1 disk failure</strong> (and up to <span class="math-inline">N/2</span> failures as long as both disks of the <em>same</em> mirror pair don&#x27;t die!).</li>
+<li><strong>Pros:</strong> Blazing fast reads/writes (zero parity calculation penalty!), ultra-fast rebuild (just copy mirror!). Gold standard for production <strong>databases</strong>.</li>
+</ul>
+<h4 id="raid-levels-comparison-table">RAID Levels Comparison Table<a class="heading-anchor" href="#raid-levels-comparison-table" aria-label="Link to section">#</a></h4>
+<div class="table-wrap"><table><thead><tr><th>RAID Level</th><th>Min Disks</th><th>Technique</th><th>Usable Capacity</th><th>Max Drive Failures</th><th>Read / Write Speed</th><th>Ideal Use Case</th></tr></thead><tbody><tr><td><strong>RAID 0</strong></td><td>2</td><td>Striping</td><td><span class="math-inline">100%</span> (<span class="math-inline">N</span>)</td><td><strong>0</strong></td><td>Very Fast R / Very Fast W</td><td>Non-critical scratch/temp</td></tr>
+<tr><td><strong>RAID 1</strong></td><td>2</td><td>Mirroring</td><td><span class="math-inline">50%</span> (<span class="math-inline">N/2</span>)</td><td><strong>1</strong> (per mirror)</td><td>Fast R / Normal W</td><td>OS boot drives, small critical data</td></tr>
+<tr><td><strong>RAID 5</strong></td><td>3</td><td>Single Distributed Parity</td><td><span class="math-inline">(N-1)/N</span></td><td><strong>1</strong></td><td>Fast R / Slower Small W</td><td>Read-heavy file/backup servers</td></tr>
+<tr><td><strong>RAID 6</strong></td><td>4</td><td>Double Distributed Parity</td><td><span class="math-inline">(N-2)/N</span></td><td><strong>2</strong></td><td>Fast R / Slowest W</td><td>Large archive arrays, huge HDDs</td></tr>
+<tr><td><strong>RAID 10</strong></td><td>4</td><td>Mirrors Striped</td><td><span class="math-inline">50%</span> (<span class="math-inline">N/2</span>)</td><td><strong>1 per mirror</strong></td><td><strong>Very Fast R &amp; Fast W</strong></td><td><strong>Databases &amp; high-IOPS apps</strong></td></tr></tbody></table></div>
+      
+<section class="topic-mcq-section" id="mcqs-topic-23" data-mcq-topic="os-23" data-mcq-title="23. Disk Scheduling and Storage Management"></section>
+      </article>
+      <nav class="pager-nav">
+        <a class="pager-card prev" href="./08-file-systems.html"><span class="pager-label">&larr; Previous</span><span class="pager-title">8. File Systems</span></a>
+        <a class="pager-card next" href="./10-ipc.html"><span class="pager-label">Next &rarr;</span><span class="pager-title">10. IPC</span></a>
+      </nav>
+    </main>
+    <aside class="toc-rail">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-list">
+        <li class="toc-h2"><a href="#23-disk-scheduling-and-storage-management">23. Disk Scheduling and Storage Management</a></li>
+<li class="toc-h3"><a href="#disk-structure-platters-tracks-sectors-cylinders">Disk Structure (Platters, Tracks, Sectors, Cylinders)</a></li>
+<li class="toc-h3"><a href="#disk-access-time-seek-time-rotational-latency-transfer-time">Disk Access Time (Seek Time, Rotational Latency, Transfer Time)</a></li>
+<li class="toc-h3"><a href="#disk-scheduling-objectives-and-algorithms">Disk Scheduling Objectives and Algorithms</a></li>
+<li class="toc-h3"><a href="#worked-disk-scheduling-numerical-problem">Worked Disk Scheduling Numerical Problem</a></li>
+<li class="toc-h3"><a href="#hdd-vs-ssd">HDD vs. SSD</a></li>
+<li class="toc-h3"><a href="#raid-basics-levels-0-1-5-6-10">RAID Basics (Levels 0, 1, 5, 6, 10)</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-23">📝 Practice MCQs (23)</a></li>
+      </ul>
+    </aside>
+  </div>
+  <script src="../assets/search-index.js"></script>
+  <script src="../assets/data/mcqs-os.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

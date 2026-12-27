@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 2: Binary Search Patterns &amp; Sorting Algorithms | Data Structures &amp; Algorithms | SDE Mastery Book</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-root-prefix="../" data-subject="dsa">
+  <div id="read-progress"></div>
+<header class="topbar">
+  <div class="topbar-left">
+    <button id='menu-toggle' class='icon-btn menu-toggle' type='button'>☰ Menu</button>
+    <a class="brand" href="../index.html">
+      <span class="brand-badge">CS</span>
+      <span>SDE Mastery Book</span>
+    </a>
+    <nav class="topbar-nav">
+      <a class="nav-pill " href="../index.html">All 7 Subjects</a>
+      <a class="nav-pill " href="../dsa/index.html">DSA Index</a>
+      <a class="nav-pill " href="../practice.html?subject=dsa">Practice Bank</a>
+      <a class="nav-pill hide-mobile " href="../diagrams.html?subject=dsa">Visual Diagrams</a>
+      <a class="nav-pill hide-mobile " href="../revision.html">Revision Hub</a>
+    </nav>
+  </div>
+  <div class="topbar-controls">
+    <button id="search-open-btn" class="icon-btn" type="button" title="Quick Search Across All 7 Subjects (Ctrl+K or /)">Search (/)</button>
+    <button id="font-dec" class="icon-btn" type="button" title="Decrease font size">A-</button>
+    <button id="font-inc" class="icon-btn" type="button" title="Increase font size">A+</button>
+    <button id="theme-toggle" class="icon-btn" type="button" title="Switch color mode">☀ Light</button>
+    <button id="focus-toggle" class="icon-btn" type="button" title="Toggle focus reading mode (F)">Focus (F)</button>
+  </div>
+</header>
+<div id="search-modal-backdrop" class="search-modal-backdrop">
+  <div class="search-modal">
+    <div class="search-modal-head">
+      <span>🔎</span>
+      <input id="search-modal-input" class="search-modal-input" type="text" placeholder="Search any topic across OS, CN, DBMS, OOP, LLD, HLD, DSA... (Esc to close)">
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</div>
+  <div class="study-shell">
+    <aside id="sidebar" class="sidebar">
+  <div class="sidebar-section-title">Switch Subject</div>
+  <div class="subject-switcher-pills"><a class="subj-chip " href="../os/index.html" title="Operating Systems">OS</a><a class="subj-chip " href="../cn/index.html" title="Computer Networks">CN</a><a class="subj-chip " href="../dbms/index.html" title="Database Management Systems">DBMS</a><a class="subj-chip " href="../oop/index.html" title="Object-Oriented Programming">OOP</a><a class="subj-chip " href="../lld/index.html" title="Low-Level Design">LLD</a><a class="subj-chip " href="../hld/index.html" title="High-Level System Design">HLD</a><a class="subj-chip active" href="../dsa/index.html" title="Data Structures &amp; Algorithms">DSA</a></div>
+  <div class="sidebar-section-title">DSA Navigation</div>
+  <a class="sidebar-link" href="../index.html"><span>📚 All 7 Subjects Home</span></a>
+  <a class="sidebar-link" href="./index.html"><span>📖 DSA Subject &amp; Topic Index</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=dsa#mcqs-section"><span>📝 DSA MCQs</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=dsa#interview-section"><span>💬 DSA Interview Qs</span></a>
+  <a class="sidebar-link" href="../diagrams.html?subject=dsa"><span>🎨 DSA Visual Diagrams</span></a>
+  <div class="sidebar-section-title">Chapters (1–10)</div>
+  <a class="sidebar-link " href="./01-complexity-arrays-and-strings.html"><span>1. Complexity, Arrays &amp; Strings</span><span class="done-dot" data-phase-dot="dsa:1"></span></a><a class="sidebar-link active" href="./02-binary-search-and-sorting.html"><span>2. Binary Search &amp; Sorting</span><span class="done-dot" data-phase-dot="dsa:2"></span></a><a class="sidebar-link " href="./03-linked-lists-stacks-and-queues.html"><span>3. Linked Lists, Stacks &amp; Queues</span><span class="done-dot" data-phase-dot="dsa:3"></span></a><a class="sidebar-link " href="./04-hashing-recursion-and-backtracking.html"><span>4. Hashing, Recursion &amp; Backtracking</span><span class="done-dot" data-phase-dot="dsa:4"></span></a><a class="sidebar-link " href="./05-trees-bst-and-heaps.html"><span>5. Trees, BST &amp; Heaps</span><span class="done-dot" data-phase-dot="dsa:5"></span></a><a class="sidebar-link " href="./06-greedy-and-intervals.html"><span>6. Greedy &amp; Intervals</span><span class="done-dot" data-phase-dot="dsa:6"></span></a><a class="sidebar-link " href="./07-graphs-and-shortest-paths.html"><span>7. Graphs, Dijkstra, MST &amp; DSU</span><span class="done-dot" data-phase-dot="dsa:7"></span></a><a class="sidebar-link " href="./08-dynamic-programming.html"><span>8. Dynamic Programming Patterns</span><span class="done-dot" data-phase-dot="dsa:8"></span></a><a class="sidebar-link " href="./09-tries-bits-advanced-ds-and-math.html"><span>9. Tries, Range Trees, Bits &amp; Math</span><span class="done-dot" data-phase-dot="dsa:9"></span></a><a class="sidebar-link " href="./10-dsa-patterns-java-cheatsheet-and-roadmap.html"><span>10. 20 Patterns, Java &amp; 12-Week Plan</span><span class="done-dot" data-phase-dot="dsa:10"></span></a>
+</aside>
+    <main class="doc-main">
+      <div class="doc-header-bar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <a class="nav-pill" href="./index.html">&larr; DSA Index</a>
+          <span class="badge badge-vhigh">Priority: P0 — Must Know</span>
+          <a class="nav-pill" href="../practice.html?subject=dsa&amp;phase=dsa:2#mcqs-section">Practice Ch.2 Qs &rarr;</a>
+        </div>
+        <button type="button" class="phase-complete-btn" data-toggle-phase="dsa:2">○ Mark Completed</button>
+      </div>
+      <article class="doc-content">
+        <h1 id="chapter-2-binary-search-patterns-sorting-algorithms">Chapter 2: Binary Search Patterns &amp; Sorting Algorithms</h1>
+<p><strong>Priority:</strong> P0 — Must Know &nbsp;&bull;&nbsp; <strong>Core Goal:</strong> Write bug-free boundary Binary Searches on the first try and apply divide-and-conquer / bucket sorting cleanly.</p>
+<hr>
+<h2 id="dsa-4-binary-search-patterns" class="topic-banner">4. Binary Search Variants &amp; Binary Search on Answer<a class="heading-anchor" href="#dsa-4-binary-search-patterns" aria-label="Link to section">#</a></h2><figure class="visual-figure"><img src="../assets/diagrams/dsa/04-binary-search-on-answer.svg" alt="Diagram 2.1 — Binary Search Monotonic Feasibility Domain (FFFTTTT) for Minimize-Max / Maximize-Min Problems" loading="lazy"><figcaption>Diagram 2.1 — Binary Search Monotonic Feasibility Domain (FFFTTTT) for Minimize-Max / Maximize-Min Problems</figcaption></figure><ul class="def-list"><li><strong>Bug-Free Midpoint &amp; Boundary Rules:</strong> Always compute <code>mid = lo + (hi - lo) / 2</code> to prevent 32-bit signed overflow! To find <strong>Lower Bound (first index &ge; target)</strong>, maintain <code>ans = n</code>: if <code>nums[mid] &gt;= target</code>, record <code>ans = mid; hi = mid - 1</code> (search left for earlier hits!); else <code>lo = mid + 1</code>. Subtract <code>upperBound - lowerBound</code> for instant <code>O(log N)</code> occurrence count!</li><li><strong>Rotated Sorted Arrays &amp; Matrix Search:</strong> On every split <code>mid</code> in a non-duplicate rotated array, <strong>AT LEAST ONE half (<code>lo..mid</code> OR <code>mid..hi</code>) is strictly sorted!</strong> Check whether <code>target</code> sits inside the sorted half; discard the other half (<code>O(log N)</code>; with duplicates shrink bounds when <code>a[lo]==a[mid]==a[hi]</code>). Search row-and-col sorted 2D Matrix using flat <code>1D index -> (mid/cols, mid%cols)</code> in <code>O(log(M*N))</code> (or top-right staircase <code>O(M+N)</code>!). Also check <strong>Peak Element</strong> (climb uphill toward <code>nums[mid+1] &gt; nums[mid]</code>) &amp; <strong>Single Element</strong> (pair even/odd index parity!).</li><li><strong>Binary Search on Answer (<code>Minimize the Maximum</code> / <code>Maximize the Minimum</code>):</strong> Whenever a feasibility predicate <code>canFinish(guess)</code> is monotonic (<code>false..false, true..true</code>), binary search directly over <code>[minPossible, maxPossible]</code>! Classics: <strong>Koko Eating Bananas</strong>, <strong>Capacity to Ship Packages Within D Days</strong>, <strong>Min Days for M Bouquets</strong>, <strong>Allocate Minimum Pages / Split Array Largest Sum</strong>, <strong>Aggressive Cows</strong> (maximize minimum stall spacing!).</li><li><strong>Hard Classic — Median of Two Sorted Arrays (<code>O(log(min(M, N)))</code>):</strong> Binary search partition count <code>cut1</code> on the smaller array; <code>cut2 = (M + N + 1)/2 - cut1</code>; valid partition when <code>left1 &lt;= right2 &amp;&amp; left2 &lt;= right1</code>!</li></ul><div class="code-wrap"><div class="code-toolbar"><span>JAVA</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-cmt">// Binary Search on Answer Template — Allocate Min Pages / Split Array Largest Sum</span>
+<span class="tok-type">int</span> splitArray(<span class="tok-type">int</span>[] nums, <span class="tok-type">int</span> k) {
+    <span class="tok-type">int</span> lo = <span class="tok-num">0</span>, hi = <span class="tok-num">0</span>;
+    <span class="tok-kw">for</span> (<span class="tok-type">int</span> x : nums) { lo = Math.max(lo, x); hi += x; } <span class="tok-cmt">// Min cap = max item; max cap = sum</span>
+    <span class="tok-type">int</span> ans = hi;
+    <span class="tok-kw">while</span> (lo &lt;= hi) {
+        <span class="tok-type">int</span> mid = lo + (hi - lo) / <span class="tok-num">2</span>;
+        <span class="tok-kw">if</span> (canPartition(nums, k, mid)) { ans = mid; hi = mid - <span class="tok-num">1</span>; } <span class="tok-cmt">// Feasible -&gt; try smaller!</span>
+        <span class="tok-kw">else</span> lo = mid + <span class="tok-num">1</span>;
+    }
+    <span class="tok-kw">return</span> ans;
+}
+<span class="tok-type">boolean</span> canPartition(<span class="tok-type">int</span>[] nums, <span class="tok-type">int</span> k, <span class="tok-type">int</span> maxSum) {
+    <span class="tok-type">int</span> groups = <span class="tok-num">1</span>, cur = <span class="tok-num">0</span>;
+    <span class="tok-kw">for</span> (<span class="tok-type">int</span> x : nums) {
+        <span class="tok-kw">if</span> (cur + x &gt; maxSum) { groups++; cur = x; } <span class="tok-kw">else</span> cur += x;
+    }
+    <span class="tok-kw">return</span> groups &lt;= k;
+}</code></pre></div><section class="topic-mcq-section" id="mcqs-topic-dsa-4" data-mcq-topic="dsa-4" data-mcq-title="4. Binary Search Variants &amp; Search on Answer"></section><hr><h2 id="dsa-5-sorting-and-divide-conquer" class="topic-banner">5. Sorting Algorithms, Stability, QuickSelect &amp; Inversion Counting<a class="heading-anchor" href="#dsa-5-sorting-and-divide-conquer" aria-label="Link to section">#</a></h2><figure class="visual-figure"><img src="../assets/diagrams/dsa/05-merge-quick-sort-trace.svg" alt="Diagram 2.2 — Merge Sort Guaranteed O(N log N) Stability vs. Quick Sort In-Place Pivot Partitioning" loading="lazy"><figcaption>Diagram 2.2 — Merge Sort Guaranteed O(N log N) Stability vs. Quick Sort In-Place Pivot Partitioning</figcaption></figure><div class="table-wrap"><table><thead><tr><th>Algorithm</th><th>Best / Avg / Worst Time</th><th>Aux Space</th><th>Stable?</th><th>Key Interview Fact</th></tr></thead><tbody><tr><td>Bubble / Insertion / Selection</td><td><code>O(N<sup>2</sup>)</code> worst (<code>O(N)</code> Insertion best)</td><td><code>O(1)</code></td><td>Bubble/Ins: Yes; Sel: No</td><td>Insertion beats Merge Sort on tiny (<code>N&lt;=32</code>) or nearly sorted arrays (<strong>TimSort</strong>!)</td></tr><tr><td><strong>Merge Sort</strong></td><td><strong><code>O(N log N)</code> ALWAYS</strong></td><td><code>O(N)</code> (<code>O(log N)</code> LL)</td><td><strong>Yes</strong></td><td>Guaranteed worst-case, best for Linked Lists &amp; <strong>Count Inversions / Reverse Pairs</strong>!</td></tr><tr><td><strong>Quick Sort</strong></td><td>Avg <code>O(N log N)</code> / Worst <code>O(N<sup>2</sup>)</code></td><td><code>O(log N)</code> stack</td><td>No</td><td>Best cache locality; randomize pivot; basis for <strong><code>O(N)</code> avg QuickSelect</strong>!</td></tr><tr><td>Heap Sort</td><td><code>O(N log N)</code> ALWAYS</td><td><code>O(1)</code></td><td>No</td><td>In-place guaranteed <code>O(N log N)</code> without auxiliary array buffer</td></tr><tr><td>Counting / Radix / Bucket</td><td><code>O(N + K)</code> / <code>O(d(N + B))</code></td><td><code>O(N + K)</code></td><td>Yes</td><td>Breaks <code>&Omega;(N log N)</code> comparison lower bound for bounded integers (<code>Sort Colors</code>, <code>Top K Freq</code>)!</td></tr></tbody></table></div><ul class="def-list"><li><strong>Custom Comparators Pitfall:</strong> In Java, NEVER write <code>(a, b) -&gt; a - b</code> on large values (e.g. <code>Integer.MIN_VALUE - 10</code> overflows silently to positive!)—ALWAYS use <code>Integer.compare(a, b)</code>! For <strong>Largest Number</strong> (<code>[3, 30] -> "330"</code>), sort strings descending by <code>(b + a).compareTo(a + b)</code>!</li><li><strong>Divide &amp; Conquer Counting (Inversions &amp; Reverse Pairs):</strong> During Merge Sort's merge step on sorted halves <code>L</code> and <code>R</code>, whenever <code>L[i] &gt; R[j]</code>, ALL remaining <code>(mid - i + 1)</code> elements in <code>L</code> also form inversions with <code>R[j]</code> in <code>O(1)</code>!</li></ul><section class="topic-mcq-section" id="mcqs-topic-dsa-5" data-mcq-topic="dsa-5" data-mcq-title="5. Sorting Algorithms, Stability &amp; QuickSelect"></section>
+      </article>
+      <nav class="pager-nav">
+        <a class="pager-card prev" href="./01-complexity-arrays-and-strings.html"><span class="pager-label">&larr; Previous</span><span class="pager-title">1. Complexity, Arrays &amp; Strings</span></a>
+        <a class="pager-card next" href="./03-linked-lists-stacks-and-queues.html"><span class="pager-label">Next &rarr;</span><span class="pager-title">3. Linked Lists, Stacks &amp; Queues</span></a>
+      </nav>
+    </main>
+    <aside class="toc-rail">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-list">
+        <li class="toc-h2"><a href="#dsa-4-binary-search-patterns">4. Binary Search Variants &amp; Binary Search on Answer</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-dsa-4">📝 Practice MCQs (4)</a></li>
+<li class="toc-h2"><a href="#dsa-5-sorting-and-divide-conquer">5. Sorting Algorithms, Stability, QuickSelect &amp; Inversion Counting</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-dsa-5">📝 Practice MCQs (5)</a></li>
+      </ul>
+    </aside>
+  </div>
+  <script src="../assets/search-index.js"></script>
+  <script src="../assets/data/mcqs-dsa.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

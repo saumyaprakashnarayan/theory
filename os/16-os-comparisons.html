@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phase 16: 40 OS Comparison Questions | Operating Systems | SDE Mastery Book</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-root-prefix="../" data-subject="os">
+  <div id="read-progress"></div>
+<header class="topbar">
+  <div class="topbar-left">
+    <button id='menu-toggle' class='icon-btn menu-toggle' type='button'>☰ Menu</button>
+    <a class="brand" href="../index.html">
+      <span class="brand-badge">CS</span>
+      <span>SDE Mastery Book</span>
+    </a>
+    <nav class="topbar-nav">
+      <a class="nav-pill " href="../index.html">All 7 Subjects</a>
+      <a class="nav-pill " href="../os/index.html">OS Index</a>
+      <a class="nav-pill " href="../practice.html?subject=os">Practice Bank</a>
+      <a class="nav-pill hide-mobile " href="../diagrams.html?subject=os">Visual Diagrams</a>
+      <a class="nav-pill hide-mobile " href="../revision.html">Revision Hub</a>
+    </nav>
+  </div>
+  <div class="topbar-controls">
+    <button id="search-open-btn" class="icon-btn" type="button" title="Quick Search Across All 7 Subjects (Ctrl+K or /)">Search (/)</button>
+    <button id="font-dec" class="icon-btn" type="button" title="Decrease font size">A-</button>
+    <button id="font-inc" class="icon-btn" type="button" title="Increase font size">A+</button>
+    <button id="theme-toggle" class="icon-btn" type="button" title="Switch color mode">☀ Light</button>
+    <button id="focus-toggle" class="icon-btn" type="button" title="Toggle focus reading mode (F)">Focus (F)</button>
+  </div>
+</header>
+<div id="search-modal-backdrop" class="search-modal-backdrop">
+  <div class="search-modal">
+    <div class="search-modal-head">
+      <span>🔎</span>
+      <input id="search-modal-input" class="search-modal-input" type="text" placeholder="Search any topic across OS, CN, DBMS, OOP, LLD, HLD, DSA... (Esc to close)">
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</div>
+  <div class="study-shell">
+    <aside id="sidebar" class="sidebar">
+  <div class="sidebar-section-title">Switch Subject</div>
+  <div class="subject-switcher-pills"><a class="subj-chip active" href="../os/index.html" title="Operating Systems">OS</a><a class="subj-chip " href="../cn/index.html" title="Computer Networks">CN</a><a class="subj-chip " href="../dbms/index.html" title="Database Management Systems">DBMS</a><a class="subj-chip " href="../oop/index.html" title="Object-Oriented Programming">OOP</a><a class="subj-chip " href="../lld/index.html" title="Low-Level Design">LLD</a><a class="subj-chip " href="../hld/index.html" title="High-Level System Design">HLD</a><a class="subj-chip " href="../dsa/index.html" title="Data Structures &amp; Algorithms">DSA</a></div>
+  <div class="sidebar-section-title">OS Navigation</div>
+  <a class="sidebar-link" href="../index.html"><span>📚 All 7 Subjects Home</span></a>
+  <a class="sidebar-link" href="./index.html"><span>📖 OS Subject &amp; Topic Index</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=os#mcqs-section"><span>📝 OS MCQs</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=os#interview-section"><span>💬 OS Interview Qs</span></a>
+  <a class="sidebar-link" href="../diagrams.html?subject=os"><span>🎨 OS Visual Diagrams</span></a>
+  <div class="sidebar-section-title">Chapters (1–19)</div>
+  <a class="sidebar-link " href="./01-os-fundamentals.html"><span>1. OS Fundamentals</span><span class="done-dot" data-phase-dot="os:1"></span></a><a class="sidebar-link " href="./02-processes-and-threads.html"><span>2. Processes &amp; Threads</span><span class="done-dot" data-phase-dot="os:2"></span></a><a class="sidebar-link " href="./03-cpu-scheduling.html"><span>3. CPU Scheduling</span><span class="done-dot" data-phase-dot="os:3"></span></a><a class="sidebar-link " href="./04-process-synchronization.html"><span>4. Synchronization</span><span class="done-dot" data-phase-dot="os:4"></span></a><a class="sidebar-link " href="./05-deadlocks.html"><span>5. Deadlocks</span><span class="done-dot" data-phase-dot="os:5"></span></a><a class="sidebar-link " href="./06-memory-management.html"><span>6. Memory Management</span><span class="done-dot" data-phase-dot="os:6"></span></a><a class="sidebar-link " href="./07-virtual-memory.html"><span>7. Virtual Memory</span><span class="done-dot" data-phase-dot="os:7"></span></a><a class="sidebar-link " href="./08-file-systems.html"><span>8. File Systems</span><span class="done-dot" data-phase-dot="os:8"></span></a><a class="sidebar-link " href="./09-disk-scheduling.html"><span>9. Disk &amp; RAID</span><span class="done-dot" data-phase-dot="os:9"></span></a><a class="sidebar-link " href="./10-ipc.html"><span>10. IPC</span><span class="done-dot" data-phase-dot="os:10"></span></a><a class="sidebar-link " href="./11-system-calls-and-interrupts.html"><span>11. Syscalls &amp; Interrupts</span><span class="done-dot" data-phase-dot="os:11"></span></a><a class="sidebar-link " href="./12-io-management.html"><span>12. I/O Management</span><span class="done-dot" data-phase-dot="os:12"></span></a><a class="sidebar-link " href="./13-protection-and-security.html"><span>13. Protection &amp; Security</span><span class="done-dot" data-phase-dot="os:13"></span></a><a class="sidebar-link " href="./14-linux-fundamentals.html"><span>14. Linux Fundamentals</span><span class="done-dot" data-phase-dot="os:14"></span></a><a class="sidebar-link " href="./15-advanced-os-concepts.html"><span>15. Advanced OS</span><span class="done-dot" data-phase-dot="os:15"></span></a><a class="sidebar-link active" href="./16-os-comparisons.html"><span>16. All 40 Comparisons</span><span class="done-dot" data-phase-dot="os:16"></span></a><a class="sidebar-link " href="./17-interview-practice-and-scenarios.html"><span>17. Practice &amp; Scenarios</span><span class="done-dot" data-phase-dot="os:17"></span></a><a class="sidebar-link " href="./18-study-plan-and-roadmap.html"><span>18. 21-Day Study Plan</span><span class="done-dot" data-phase-dot="os:18"></span></a><a class="sidebar-link " href="./19-extra-topics-and-formulas.html"><span>19. Extra Topics &amp; Formulas</span><span class="done-dot" data-phase-dot="os:19"></span></a>
+</aside>
+    <main class="doc-main">
+      <div class="doc-header-bar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <a class="nav-pill" href="./index.html">&larr; OS Index</a>
+          <span class="badge badge-vhigh">Priority: Very High</span>
+          <a class="nav-pill" href="../practice.html?subject=os&amp;phase=os:16#mcqs-section">Practice Ch.16 Qs &rarr;</a>
+        </div>
+        <button type="button" class="phase-complete-btn" data-toggle-phase="os:16">○ Mark Completed</button>
+      </div>
+      <article class="doc-content">
+        <h1 id="phase-16-frequently-asked-os-comparison-questions-all-40-comparisons">Phase 16: Frequently Asked OS Comparison Questions (All 40 Comparisons)</h1>
+<p><strong>Priority:</strong> Very High — Rapid Revision Cheat Sheet   <strong>Core Goal:</strong> Prepare crisp, accurate, nuanced answers for all <strong>40 high-frequency comparison questions</strong> directly tested in technical interviews.</p>
+<hr>
+<h2 id="quick-navigation-1-to-40">Quick Navigation (1 to 40)<a class="heading-anchor" href="#quick-navigation-1-to-40" aria-label="Link to section">#</a></h2>
+<ul class="def-list">
+<li><strong>Core &amp; Architecture:</strong> <a href="#1-process-vs-thread">1. Process vs Thread</a> | <a href="#2-program-vs-process">2. Program vs Process</a> | <a href="#3-user-mode-vs-kernel-mode">3. User Mode vs Kernel Mode</a> | <a href="#4-user-space-vs-kernel-space">4. User Space vs Kernel Space</a> | <a href="#5-multiprogramming-vs-multitasking">5. Multiprogramming vs Multitasking</a> | <a href="#6-multitasking-vs-multiprocessing">6. Multitasking vs Multiprocessing</a> | <a href="#7-concurrency-vs-parallelism">7. Concurrency vs Parallelism</a> | <a href="#34-monolithic-kernel-vs-microkernel">34. Monolithic vs Microkernel</a> | <a href="#35-virtual-machine-vs-container">35. VM vs Container</a> | <a href="#40-zombie-process-vs-orphan-process">40. Zombie vs Orphan Process</a></li>
+<li><strong>Scheduling &amp; Sync:</strong> <a href="#8-preemptive-vs-non-preemptive-scheduling">8. Preemptive vs Non-Preemptive</a> | <a href="#9-sjf-vs-srtf">9. SJF vs SRTF</a> | <a href="#10-fcfs-vs-round-robin">10. FCFS vs Round Robin</a> | <a href="#11-mutex-vs-semaphore">11. Mutex vs Semaphore</a> | <a href="#12-binary-semaphore-vs-counting-semaphore">12. Binary vs Counting Semaphore</a> | <a href="#13-deadlock-vs-starvation">13. Deadlock vs Starvation</a> | <a href="#14-deadlock-vs-livelock">14. Deadlock vs Livelock</a> | <a href="#15-deadlock-prevention-vs-avoidance">15. Prevention vs Avoidance</a> | <a href="#37-spinlock-vs-mutex">37. Spinlock vs Mutex</a> | <a href="#38-mutex-vs-read-write-lock">38. Mutex vs RW Lock</a> | <a href="#39-thread-pool-vs-creating-threads-repeatedly">39. Thread Pool vs New Threads</a></li>
+<li><strong>Memory &amp; Virtual Memory:</strong> <a href="#16-paging-vs-segmentation">16. Paging vs Segmentation</a> | <a href="#17-logical-vs-physical-address">17. Logical vs Physical Address</a> | <a href="#18-internal-vs-external-fragmentation">18. Internal vs External Frag</a> | <a href="#19-virtual-memory-vs-physical-memory">19. Virtual vs Physical Memory</a> | <a href="#20-page-fault-vs-tlb-miss">20. Page Fault vs TLB Miss</a> | <a href="#21-fifo-vs-lru-page-replacement">21. FIFO vs LRU</a> | <a href="#22-lru-vs-optimal-page-replacement">22. LRU vs Optimal</a> | <a href="#23-swapping-vs-paging">23. Swapping vs Paging</a> | <a href="#24-static-linking-vs-dynamic-linking">24. Static vs Dynamic Linking</a></li>
+<li><strong>System Calls, I/O, IPC &amp; Storage:</strong> <a href="#25-system-call-vs-function-call">25. System Call vs Function Call</a> | <a href="#26-interrupt-vs-exception">26. Interrupt vs Exception</a> | <a href="#27-polling-vs-interrupts">27. Polling vs Interrupts</a> | <a href="#28-buffering-vs-caching">28. Buffering vs Caching</a> | <a href="#29-blocking-vs-non-blocking-io">29. Blocking vs Non-Blocking I/O</a> | <a href="#30-synchronous-vs-asynchronous-io">30. Sync vs Async I/O</a> | <a href="#31-pipe-vs-named-pipe">31. Pipe vs Named Pipe</a> | <a href="#32-shared-memory-vs-message-passing">32. Shared Memory vs Message Passing</a> | <a href="#33-hard-link-vs-symbolic-link">33. Hard Link vs Symbolic Link</a> | <a href="#36-hdd-vs-ssd">36. HDD vs SSD</a></li>
+</ul>
+<hr>
+<h3 id="1-process-vs-thread">1. Process vs. Thread<a class="heading-anchor" href="#1-process-vs-thread" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Aspect</th><th>Process</th><th>Thread</th></tr></thead><tbody><tr><td><strong>Definition</strong></td><td>Independent executing program with private resources</td><td>Lightweight execution unit inside a process</td></tr>
+<tr><td><strong>Address Space</strong></td><td>Own isolated virtual address space (own <code>CR3</code>)</td><td>Shares parent process&#x27;s address space (Code, Heap, Globals, FDs)</td></tr>
+<tr><td><strong>Private State</strong></td><td>Everything</td><td>Thread ID, PC, CPU Registers, Private Stack, TLS</td></tr>
+<tr><td><strong>Communication &amp; Switch</strong></td><td>Requires IPC; expensive context switch (TLB/MMU)</td><td>Direct shared memory; fast switch (same address space)</td></tr>
+<tr><td><strong>Isolation</strong></td><td>One crash is isolated to that process</td><td>One thread segfault crashes the <strong>entire process</strong></td></tr></tbody></table></div>
+<p><em>Deep dive:</em> <a href="./02-processes-and-threads.html#process-vs-thread-comparison">Phase 2: Process vs. Thread</a></p>
+<hr>
+<h3 id="2-program-vs-process">2. Program vs. Process<a class="heading-anchor" href="#2-program-vs-process" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Aspect</th><th>Program</th><th>Process</th></tr></thead><tbody><tr><td><strong>Nature</strong></td><td>Passive static binary file on disk</td><td>Active dynamic instance running in RAM/CPU</td></tr>
+<tr><td><strong>Lifespan</strong></td><td>Persistent until deleted</td><td>Temporary (runtime duration)</td></tr>
+<tr><td><strong>Resources</strong></td><td>Disk space only</td><td>CPU time, virtual RAM, PCB, PID, open FDs</td></tr>
+<tr><td><strong>Cardinality</strong></td><td>1 executable file</td><td>Many concurrent processes can run from the same program</td></tr></tbody></table></div>
+<hr>
+<h3 id="3-user-mode-vs-kernel-mode">3. User Mode vs. Kernel Mode<a class="heading-anchor" href="#3-user-mode-vs-kernel-mode" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Aspect</th><th>User Mode (Ring 3)</th><th>Kernel Mode (Ring 0)</th></tr></thead><tbody><tr><td><strong>Privileges</strong></td><td>Restricted; non-privileged instructions only</td><td>Full hardware control; privileged instructions allowed</td></tr>
+<tr><td><strong>Memory Access</strong></td><td>Own isolated user-space virtual memory only</td><td>Entire system RAM &amp; hardware control registers</td></tr>
+<tr><td><strong>Crash Scope</strong></td><td>Terminates only the offending process</td><td>System-wide <strong>Kernel Panic / BSOD</strong></td></tr></tbody></table></div>
+<hr>
+<h3 id="4-user-space-vs-kernel-space">4. User Space vs. Kernel Space<a class="heading-anchor" href="#4-user-space-vs-kernel-space" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Aspect</th><th>User Space</th><th>Kernel Space</th></tr></thead><tbody><tr><td><strong>What Lives Here?</strong></td><td>User apps, libraries (<code>glibc</code>), user stacks &amp; heaps</td><td>OS kernel binary, page tables, <code>task_struct</code>, device drivers</td></tr>
+<tr><td><strong>Protection</strong></td><td>Accessible in Ring 3 &amp; Ring 0</td><td>Protected via PTE Supervisor bit (Ring 0 only!)</td></tr>
+<tr><td><strong>Per-Process?</strong></td><td>Unique private mapping per process</td><td>Shared kernel mapping across all processes (protected)</td></tr></tbody></table></div>
+<hr>
+<h3 id="5-multiprogramming-vs-multitasking">5. Multiprogramming vs. Multitasking<a class="heading-anchor" href="#5-multiprogramming-vs-multitasking" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Aspect</th><th>Multiprogramming</th><th>Multitasking</th></tr></thead><tbody><tr><td><strong>Core Mechanism</strong></td><td>Switch CPU only when running job <strong>blocks on I/O</strong> (typically non-preemptive)</td><td>Rapid <strong>preemptive time-slicing</strong> via timer interrupts</td></tr>
+<tr><td><strong>Primary Goal</strong></td><td>Maximize <strong>CPU utilization</strong></td><td>Minimize <strong>interactive response time</strong></td></tr>
+<tr><td><strong>User Experience</strong></td><td>Poor interactivity (CPU job can hog core)</td><td>Smooth simultaneous responsiveness across apps</td></tr></tbody></table></div>
+<hr>
+<h3 id="6-multitasking-vs-multiprocessing">6. Multitasking vs. Multiprocessing<a class="heading-anchor" href="#6-multitasking-vs-multiprocessing" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Aspect</th><th>Multitasking</th><th>Multiprocessing</th></tr></thead><tbody><tr><td><strong>Hardware Needed</strong></td><td>Can run on a <strong>single CPU core</strong></td><td>Requires <strong>2+ physical CPUs or cores</strong></td></tr>
+<tr><td><strong>Execution Style</strong></td><td>Concurrent interleaving via rapid context switches</td><td>True hardware <strong>parallel</strong> execution at the exact same instant</td></tr></tbody></table></div>
+<hr>
+<h3 id="7-concurrency-vs-parallelism">7. Concurrency vs. Parallelism<a class="heading-anchor" href="#7-concurrency-vs-parallelism" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Aspect</th><th>Concurrency</th><th>Parallelism</th></tr></thead><tbody><tr><td><strong>Meaning</strong></td><td><em>Structuring</em> multiple tasks to make progress over overlapping time intervals</td><td><em>Executing</em> multiple computations at the exact same physical instant</td></tr>
+<tr><td><strong>Hardware</strong></td><td>Possible on <strong>1 core</strong> (via time-slicing / event loops)</td><td>Strictly requires <strong>multiple cores / SIMD hardware</strong></td></tr></tbody></table></div>
+<hr>
+<h3 id="8-preemptive-vs-non-preemptive-scheduling">8. Preemptive vs. Non-Preemptive Scheduling<a class="heading-anchor" href="#8-preemptive-vs-non-preemptive-scheduling" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Aspect</th><th>Preemptive</th><th>Non-Preemptive</th></tr></thead><tbody><tr><td><strong>Interleaving</strong></td><td>OS can forcibly suspend a running job on timer tick or higher-prio arrival</td><td>Job keeps CPU until it finishes or voluntarily blocks on I/O</td></tr>
+<tr><td><strong>Responsiveness &amp; Overhead</strong></td><td>Great interactive latency; higher context-switch &amp; locking complexity</td><td>Lower overhead; terrible responsiveness if long job runs</td></tr>
+<tr><td><strong>Examples</strong></td><td>SRTF, Round Robin, Preemptive Priority, MLFQ</td><td>FCFS, SJF, HRRN</td></tr></tbody></table></div>
+<hr>
+<h3 id="9-sjf-vs-srtf">9. SJF vs. SRTF<a class="heading-anchor" href="#9-sjf-vs-srtf" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Aspect</th><th>SJF (Shortest Job First)</th><th>SRTF (Shortest Remaining Time First)</th></tr></thead><tbody><tr><td><strong>Preemption</strong></td><td><strong>Non-preemptive</strong></td><td><strong>Preemptive</strong> version of SJF</td></tr>
+<tr><td><strong>Decision Metric</strong></td><td>Total CPU burst of ready jobs when CPU becomes free</td><td><strong>Remaining burst</strong> checked whenever any new job arrives</td></tr>
+<tr><td><strong>Average Waiting Time</strong></td><td>Optimal among <em>non-preemptive</em> schedulers</td><td><strong>Globally optimal</strong> (lowest possible AWT overall)</td></tr></tbody></table></div>
+<hr>
+<h3 id="10-fcfs-vs-round-robin">10. FCFS vs. Round Robin<a class="heading-anchor" href="#10-fcfs-vs-round-robin" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Aspect</th><th>FCFS</th><th>Round Robin</th></tr></thead><tbody><tr><td><strong>Preemptive?</strong></td><td>No</td><td>Yes (after time quantum <span class="math-inline">q</span>)</td></tr>
+<tr><td><strong>Response Time</strong></td><td>Poor (Convoy Effect behind long jobs)</td><td>Excellent bounded response time</td></tr>
+<tr><td><strong>Context Switches</strong></td><td>Minimal (only at completion/I/O)</td><td>Higher (depends on quantum <span class="math-inline">q</span>)</td></tr></tbody></table></div>
+<hr>
+<h3 id="11-mutex-vs-semaphore">11. Mutex vs. Semaphore<a class="heading-anchor" href="#11-mutex-vs-semaphore" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Aspect</th><th>Mutex</th><th>Semaphore</th></tr></thead><tbody><tr><td><strong>Purpose</strong></td><td>Mutual exclusion lock guarding a critical section</td><td>Signaling mechanism &amp; integer resource counter (<span class="math-inline">N</span> slots)</td></tr>
+<tr><td><strong>Ownership</strong></td><td><strong>Strict thread ownership:</strong> only locking thread can unlock</td><td><strong>No ownership:</strong> any thread can call <code>signal()</code>/<code>V()</code></td></tr>
+<tr><td><strong>Priority Inheritance</strong></td><td>Supported by OS mutexes</td><td>Generally unsupported</td></tr></tbody></table></div>
+<hr>
+<h3 id="12-binary-semaphore-vs-counting-semaphore">12. Binary Semaphore vs. Counting Semaphore<a class="heading-anchor" href="#12-binary-semaphore-vs-counting-semaphore" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Aspect</th><th>Binary Semaphore</th><th>Counting Semaphore</th></tr></thead><tbody><tr><td><strong>Value Domain</strong></td><td>Strictly <strong><code>0</code> or <code>1</code></strong></td><td>Any non-negative integer (<code>0..N</code>, or negative for wait queue size)</td></tr>
+<tr><td><strong>Use Case</strong></td><td>Mutual exclusion or simple 1-to-1 event signaling</td><td>Managing pool of <span class="math-inline">N</span> identical resources (DB connections, empty slots)</td></tr></tbody></table></div>
+<hr>
+<h3 id="13-deadlock-vs-starvation">13. Deadlock vs. Starvation<a class="heading-anchor" href="#13-deadlock-vs-starvation" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Aspect</th><th>Deadlock</th><th>Starvation</th></tr></thead><tbody><tr><td><strong>Process State</strong></td><td><strong>Blocked/Sleeping forever</strong></td><td><strong>Ready</strong> in queue, repeatedly bypassed</td></tr>
+<tr><td><strong>Self-Resolution</strong></td><td><strong>Impossible</strong> without external kill/preemption</td><td><strong>Possible</strong> via <strong>Aging</strong> or load dropping</td></tr>
+<tr><td><strong>Cause</strong></td><td>All 4 Coffman conditions (mutual exclusion, hold &amp; wait, no preemption, circular wait)</td><td>Unfair priority / shortest-job scheduling bias</td></tr></tbody></table></div>
+<hr>
+<h3 id="14-deadlock-vs-livelock">14. Deadlock vs. Livelock<a class="heading-anchor" href="#14-deadlock-vs-livelock" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Aspect</th><th>Deadlock</th><th>Livelock</th></tr></thead><tbody><tr><td><strong>Thread Activity</strong></td><td><strong>Frozen / Sleeping</strong> (0% CPU)</td><td><strong>Actively running</strong> and changing states constantly (can burn CPU!)</td></tr>
+<tr><td><strong>Progress</strong></td><td>Zero permanently</td><td>Zero useful progress despite active retries</td></tr>
+<tr><td><strong>Fix</strong></td><td>Lock ordering / resource preemption</td><td>Randomized exponential backoff</td></tr></tbody></table></div>
+<hr>
+<h3 id="15-deadlock-prevention-vs-avoidance">15. Deadlock Prevention vs. Avoidance<a class="heading-anchor" href="#15-deadlock-prevention-vs-avoidance" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Aspect</th><th>Deadlock Prevention</th><th>Deadlock Avoidance</th></tr></thead><tbody><tr><td><strong>Mechanism</strong></td><td>Statically enforces structural rules breaking 1 of 4 Coffman conditions (e.g., lock ordering)</td><td>Dynamically examines every request with Banker&#x27;s Algorithm / RAG to stay in a <strong>Safe State</strong></td></tr>
+<tr><td><strong>Advance Knowledge</strong></td><td>None needed on max quantities</td><td>Requires declaring <strong><code>Max</code> future demands</strong> up front</td></tr>
+<tr><td><strong>Practicality</strong></td><td>Widely used (lock ordering)</td><td>Rarely used in general OSes due to runtime overhead &amp; unknown <code>Max</code></td></tr></tbody></table></div>
+<hr>
+<h3 id="16-paging-vs-segmentation">16. Paging vs. Segmentation<a class="heading-anchor" href="#16-paging-vs-segmentation" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Aspect</th><th>Paging</th><th>Segmentation</th></tr></thead><tbody><tr><td><strong>Division</strong></td><td>Fixed-size physical <strong>frames</strong> &amp; logical <strong>pages</strong></td><td>Variable-size logical <strong>segments</strong> (code, heap, stack)</td></tr>
+<tr><td><strong>Programmer View</strong></td><td>Transparent / invisible</td><td>Matches logical program structure</td></tr>
+<tr><td><strong>Fragmentation</strong></td><td><strong>Internal fragmentation</strong> (zero external)</td><td><strong>External fragmentation</strong> (zero internal)</td></tr>
+<tr><td><strong>Address Check</strong></td><td>Bit-split <code>&lt;p, d&gt;</code>; only valid/permission bits</td><td><code>&lt;s, d&gt;</code>; must check <code>d &lt; Limit</code></td></tr></tbody></table></div>
+<hr>
+<h3 id="17-logical-vs-physical-address">17. Logical vs. Physical Address<a class="heading-anchor" href="#17-logical-vs-physical-address" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Aspect</th><th>Logical (Virtual) Address</th><th>Physical Address</th></tr></thead><tbody><tr><td><strong>Generated By</strong></td><td>CPU / program instructions</td><td>MMU hardware translation</td></tr>
+<tr><td><strong>Scope</strong></td><td>Process-private virtual space</td><td>Actual hardware DRAM bus location</td></tr></tbody></table></div>
+<hr>
+<h3 id="18-internal-vs-external-fragmentation">18. Internal vs. External Fragmentation<a class="heading-anchor" href="#18-internal-vs-external-fragmentation" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Aspect</th><th>Internal Fragmentation</th><th>External Fragmentation</th></tr></thead><tbody><tr><td><strong>Where Wasted?</strong></td><td>Unused space <strong>inside</strong> an allocated block/page</td><td>Scattered unused <strong>holes between</strong> allocated blocks</td></tr>
+<tr><td><strong>Example</strong></td><td>1 KB data inside a 4 KB page (3 KB wasted inside)</td><td>Two separate 200 KB holes cannot satisfy one 350 KB contiguous request</td></tr>
+<tr><td><strong>Occurs In</strong></td><td>Fixed partitions, Paging</td><td>Variable contiguous allocation, Segmentation</td></tr></tbody></table></div>
+<hr>
+<h3 id="19-virtual-memory-vs-physical-memory">19. Virtual Memory vs. Physical Memory<a class="heading-anchor" href="#19-virtual-memory-vs-physical-memory" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Aspect</th><th>Virtual Memory</th><th>Physical Memory</th></tr></thead><tbody><tr><td><strong>Definition</strong></td><td>OS/MMU abstraction allowing address space <span class="math-inline">&gt;</span> RAM</td><td>Real DRAM hardware chips</td></tr>
+<tr><td><strong>Backing Store</strong></td><td>RAM + Disk/Swap (via demand paging)</td><td>Hardware DRAM only</td></tr>
+<tr><td><strong>Performance</strong></td><td>RAM speed on hits; milliseconds on major page faults</td><td>Always fast nanosecond DRAM access</td></tr></tbody></table></div>
+<hr>
+<h3 id="20-page-fault-vs-tlb-miss">20. Page Fault vs. TLB Miss<a class="heading-anchor" href="#20-page-fault-vs-tlb-miss" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Aspect</th><th>Page Fault</th><th>TLB Miss</th></tr></thead><tbody><tr><td><strong>Meaning</strong></td><td>Page is <strong>NOT in RAM</strong> (or illegal access) — <code>Valid = 0</code> in PTE</td><td>Translation <code>(page → frame)</code> isn&#x27;t cached in <strong>TLB</strong> (page <em>may already be in RAM!</em>)</td></tr>
+<tr><td><strong>Handler</strong></td><td>Expensive OS kernel trap + potential <strong>millisecond disk I/O</strong></td><td>Fast hardware/OS page table walk in RAM (<strong>nanoseconds</strong>, 0 disk I/O if valid!)</td></tr></tbody></table></div>
+<hr>
+<h3 id="21-fifo-vs-lru-page-replacement">21. FIFO vs. LRU Page Replacement<a class="heading-anchor" href="#21-fifo-vs-lru-page-replacement" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Aspect</th><th>FIFO</th><th>LRU</th></tr></thead><tbody><tr><td><strong>Eviction Rule</strong></td><td>Oldest loaded page in RAM</td><td>Least recently referenced page</td></tr>
+<tr><td><strong>Belady&#x27;s Anomaly?</strong></td><td><strong>Yes!</strong> More frames can cause more faults</td><td><strong>No</strong> (satisfies Stack Property)</td></tr>
+<tr><td><strong>Cost vs. Accuracy</strong></td><td><span class="math-inline">O(1)</span> trivial queue, ignores hot pages</td><td>Better hit rates (temporal locality), high exact hardware cost (approximated via Clock)</td></tr></tbody></table></div>
+<hr>
+<h3 id="22-lru-vs-optimal-page-replacement">22. LRU vs. Optimal Page Replacement<a class="heading-anchor" href="#22-lru-vs-optimal-page-replacement" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Aspect</th><th>LRU</th><th>Optimal (OPT)</th></tr></thead><tbody><tr><td><strong>Direction of Knowledge</strong></td><td>Looks <strong>backward</strong> at past accesses</td><td>Looks <strong>forward</strong> at future accesses</td></tr>
+<tr><td><strong>Implementability</strong></td><td>Practical (exact or Clock approximation)</td><td><strong>Impossible online</strong> (cannot predict future branches/inputs)</td></tr>
+<tr><td><strong>Page Fault Rate</strong></td><td>Very good</td><td><strong>Theoretical global minimum</strong></td></tr></tbody></table></div>
+<hr>
+<h3 id="23-swapping-vs-paging">23. Swapping vs. Paging<a class="heading-anchor" href="#23-swapping-vs-paging" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Aspect</th><th>Swapping (Traditional)</th><th>Paging (Demand Paging)</th></tr></thead><tbody><tr><td><strong>Granularity</strong></td><td>Moves an <strong>entire process</strong> between RAM and disk</td><td>Moves individual fixed-size <strong>pages</strong> (<code>4 KB</code>) lazily</td></tr>
+<tr><td><strong>Cost &amp; Modern Usage</strong></td><td>Very slow bulk I/O; used only under severe thrashing</td><td>Fast fine-grained virtual memory in all modern OSes</td></tr></tbody></table></div>
+<hr>
+<h3 id="24-static-linking-vs-dynamic-linking">24. Static Linking vs. Dynamic Linking<a class="heading-anchor" href="#24-static-linking-vs-dynamic-linking" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Aspect</th><th>Static Linking</th><th>Dynamic Linking</th></tr></thead><tbody><tr><td><strong>When Linked?</strong></td><td>Build/compile time (copied into executable)</td><td>Load time or runtime (<code>ld.so</code> maps <code>.so</code>/<code>.dll</code>)</td></tr>
+<tr><td><strong>Binary &amp; RAM Size</strong></td><td>Large binary; duplicate library RAM per process</td><td>Tiny binary; <strong>all processes share 1 physical RAM copy!</strong></td></tr>
+<tr><td><strong>Updates &amp; Portability</strong></td><td>Zero missing DLL dependencies; must recompile to patch libs</td><td>Easy security patching of <code>.so</code>; risks version mismatches</td></tr></tbody></table></div>
+<hr>
+<h3 id="25-system-call-vs-function-call">25. System Call vs. Function Call<a class="heading-anchor" href="#25-system-call-vs-function-call" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Aspect</th><th>System Call</th><th>Function Call</th></tr></thead><tbody><tr><td><strong>Mode Transition</strong></td><td>User Mode (Ring 3) <span class="math-inline">&harr;</span> Kernel Mode (Ring 0)</td><td>Remains strictly in User Mode</td></tr>
+<tr><td><strong>Overhead</strong></td><td>High (~100–500+ ns, mode/stack switch, validation)</td><td>Tiny (~1–5 ns)</td></tr>
+<tr><td><strong>Examples</strong></td><td><code>read()</code>, <code>fork()</code>, <code>mmap()</code></td><td><code>strlen()</code>, <code>memcpy()</code>, <code>abs()</code></td></tr></tbody></table></div>
+<hr>
+<h3 id="26-interrupt-vs-exception">26. Interrupt vs. Exception<a class="heading-anchor" href="#26-interrupt-vs-exception" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Aspect</th><th>Hardware Interrupt</th><th>CPU Exception</th></tr></thead><tbody><tr><td><strong>Source &amp; Timing</strong></td><td><strong>External hardware device</strong> (asynchronous to code)</td><td><strong>CPU instruction itself</strong> (synchronous)</td></tr>
+<tr><td><strong>Examples</strong></td><td>Timer tick, keyboard, NIC packet, disk DMA done</td><td>Page fault, divide-by-zero, invalid opcode, <code>syscall</code> trap</td></tr></tbody></table></div>
+<hr>
+<h3 id="27-polling-vs-interrupts">27. Polling vs. Interrupts<a class="heading-anchor" href="#27-polling-vs-interrupts" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Aspect</th><th>Polling</th><th>Interrupts</th></tr></thead><tbody><tr><td><strong>CPU Usage (Idle/Low)</strong></td><td>Wastes CPU looping on status register</td><td>Zero idle waste (CPU runs other tasks until IRQ)</td></tr>
+<tr><td><strong>High Throughput Load</strong></td><td>Predictable batching (no IRQ storm)</td><td>Risk of interrupt livelock at extreme packet rates (fixed by <strong>NAPI hybrid</strong>)</td></tr></tbody></table></div>
+<hr>
+<h3 id="28-buffering-vs-caching">28. Buffering vs. Caching<a class="heading-anchor" href="#28-buffering-vs-caching" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Aspect</th><th>Buffering</th><th>Caching</th></tr></thead><tbody><tr><td><strong>Purpose</strong></td><td>Stage <strong>in-transit data</strong> across speed/size mismatches</td><td>Store fast <strong>duplicate copy</strong> of existing data for reuse</td></tr>
+<tr><td><strong>Data Uniqueness</strong></td><td>Often holds the <strong>only copy</strong> until flushed</td><td>Always a <strong>copy</strong> of data stored authoritatively elsewhere</td></tr></tbody></table></div>
+<hr>
+<h3 id="29-blocking-vs-non-blocking-io">29. Blocking vs. Non-Blocking I/O<a class="heading-anchor" href="#29-blocking-vs-non-blocking-io" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Aspect</th><th>Blocking I/O</th><th>Non-Blocking I/O (<code>O_NONBLOCK</code>)</th></tr></thead><tbody><tr><td><strong>Immediate Return?</strong></td><td><strong>No:</strong> thread sleeps until data is ready &amp; copied</td><td><strong>Yes:</strong> returns <code>-1</code> (<code>EAGAIN</code>) immediately if data isn&#x27;t ready yet</td></tr>
+<tr><td><strong>Thread Usage</strong></td><td>1 thread per blocked socket/stream</td><td>1 thread multiplexes thousands of sockets (paired with <code>epoll</code>)</td></tr></tbody></table></div>
+<hr>
+<h3 id="30-synchronous-vs-asynchronous-io">30. Synchronous vs. Asynchronous I/O<a class="heading-anchor" href="#30-synchronous-vs-asynchronous-io" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Aspect</th><th>Synchronous I/O</th><th>Asynchronous I/O (<code>io_uring</code>, IOCP)</th></tr></thead><tbody><tr><td><strong>Who Transfers Data?</strong></td><td>Calling thread waits on/performs transfer (<code>read()</code>, <code>epoll_wait()</code> + <code>read()</code>)</td><td>Kernel handles <strong>both wait AND copy to user buffer</strong> completely in background</td></tr>
+<tr><td><strong>Completion Notification</strong></td><td>App learns readiness, then reads</td><td>App gets notified <strong>after I/O is 100% finished in user memory</strong></td></tr></tbody></table></div>
+<hr>
+<h3 id="31-pipe-vs-named-pipe">31. Pipe vs. Named Pipe<a class="heading-anchor" href="#31-pipe-vs-named-pipe" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Aspect</th><th>Anonymous Pipe (<code>pipe()</code>)</th><th>Named Pipe / FIFO (<code>mkfifo</code>)</th></tr></thead><tbody><tr><td><strong>Process Relationship</strong></td><td>Strictly <strong>related processes</strong> (parent/child via <code>fork()</code>)</td><td><strong>Unrelated processes</strong> opening the same filesystem path</td></tr>
+<tr><td><strong>Lifetime</strong></td><td>Destroyed when all FDs close</td><td>Path entry persists on filesystem until <code>unlink</code> (data still stays in kernel RAM!)</td></tr></tbody></table></div>
+<hr>
+<h3 id="32-shared-memory-vs-message-passing">32. Shared Memory vs. Message Passing<a class="heading-anchor" href="#32-shared-memory-vs-message-passing" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Aspect</th><th>Shared Memory</th><th>Message Passing</th></tr></thead><tbody><tr><td><strong>Speed &amp; Copying</strong></td><td><strong>Fastest</strong> (zero-copy after setup; no kernel syscalls per write)</td><td>Slower (copies <code>User → Kernel → User</code> per message)</td></tr>
+<tr><td><strong>Synchronization</strong></td><td><strong>Programmer must synchronize</strong> (mutex/semaphore)</td><td>Kernel handles internal queue safety automatically</td></tr>
+<tr><td><strong>Distributed Use</strong></td><td>Single machine only</td><td>Easily extends over networks / RPC / clusters</td></tr></tbody></table></div>
+<hr>
+<h3 id="33-hard-link-vs-symbolic-link">33. Hard Link vs. Symbolic Link<a class="heading-anchor" href="#33-hard-link-vs-symbolic-link" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Aspect</th><th>Hard Link (<code>ln</code>)</th><th>Symbolic / Soft Link (<code>ln -s</code>)</th></tr></thead><tbody><tr><td><strong>Inode</strong></td><td><strong>Same inode number</strong> as target</td><td><strong>Separate new inode</strong> storing path string</td></tr>
+<tr><td><strong>Original Deleted?</strong></td><td>Data survives intact via remaining link (<code>link_count &gt; 0</code>)</td><td><strong>Breaks (Dangling symlink)</strong></td></tr>
+<tr><td><strong>Cross-FS / Directories?</strong></td><td>Neither allowed</td><td><strong>Both allowed</strong></td></tr></tbody></table></div>
+<hr>
+<h3 id="34-monolithic-kernel-vs-microkernel">34. Monolithic Kernel vs. Microkernel<a class="heading-anchor" href="#34-monolithic-kernel-vs-microkernel" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Aspect</th><th>Monolithic Kernel</th><th>Microkernel</th></tr></thead><tbody><tr><td><strong>Kernel Contents</strong></td><td>Scheduler, VM, VFS, Net, Drivers all in Ring 0</td><td>Only IPC, basic scheduling, low-level VM in Ring 0; drivers/FS in user space</td></tr>
+<tr><td><strong>Speed vs. Isolation</strong></td><td><strong>Fastest</strong> (direct calls), driver crash kills whole OS</td><td><strong>Strongest fault isolation</strong>, slower due to IPC context switches</td></tr>
+<tr><td><strong>Examples</strong></td><td>Linux, FreeBSD</td><td>QNX, seL4, L4, Minix 3</td></tr></tbody></table></div>
+<hr>
+<h3 id="35-virtual-machine-vs-container">35. Virtual Machine vs. Container<a class="heading-anchor" href="#35-virtual-machine-vs-container" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Aspect</th><th>Virtual Machine (VM)</th><th>Container (Docker)</th></tr></thead><tbody><tr><td><strong>Abstraction</strong></td><td>Hardware virtualization (hypervisor + full Guest OS)</td><td>OS-level virtualization (Namespaces + <code>cgroups</code> sharing Host Kernel)</td></tr>
+<tr><td><strong>Startup &amp; Footprint</strong></td><td>Seconds–minutes; Gigabytes of RAM/disk</td><td>Milliseconds; Megabytes</td></tr>
+<tr><td><strong>Isolation Boundary</strong></td><td>Hardware VT-x boundary (<strong>stronger</strong>; mixed OSes possible)</td><td>Shared Host Kernel boundary (Linux container needs Linux kernel)</td></tr></tbody></table></div>
+<hr>
+<h3 id="36-hdd-vs-ssd">36. HDD vs. SSD<a class="heading-anchor" href="#36-hdd-vs-ssd" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Aspect</th><th>HDD</th><th>SSD (NAND Flash)</th></tr></thead><tbody><tr><td><strong>Mechanics &amp; Latency</strong></td><td>Spinning platters + moving arm (<code>5–10 ms</code>)</td><td>Pure semiconductor chips (<code>10–100 µs</code>, ~<span class="math-inline">100&times;</span> faster!)</td></tr>
+<tr><td><strong>Random IOPS &amp; Care</strong></td><td>Poor random I/O; needs elevator scheduling + defrag</td><td>Fast random reads; needs <strong>Wear Leveling &amp; <code>TRIM</code></strong>, <strong>never defrag!</strong></td></tr></tbody></table></div>
+<hr>
+<h3 id="37-spinlock-vs-mutex">37. Spinlock vs. Mutex<a class="heading-anchor" href="#37-spinlock-vs-mutex" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Aspect</th><th>Spinlock</th><th>Mutex</th></tr></thead><tbody><tr><td><strong>Wait Behavior</strong></td><td><strong>Busy-waits</strong> burning 100% CPU in a tight atomic loop</td><td><strong>Sleeps</strong> (<code>WAITING</code> state, 0% CPU while blocked)</td></tr>
+<tr><td><strong>Ideal For</strong></td><td>Multi-core <strong>ultra-short</strong> critical sections &amp; <strong>kernel interrupt handlers</strong></td><td>Longer critical sections, I/O waits, or single-core CPUs</td></tr></tbody></table></div>
+<hr>
+<h3 id="38-mutex-vs-read-write-lock">38. Mutex vs. Read-Write Lock<a class="heading-anchor" href="#38-mutex-vs-read-write-lock" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Aspect</th><th>Mutex</th><th>Read-Write Lock (<code>shared_mutex</code>)</th></tr></thead><tbody><tr><td><strong>Concurrency</strong></td><td>Strictly <strong>1 thread</strong> at a time (even if all only read!)</td><td><strong>Many concurrent readers</strong> OR <strong>1 exclusive writer</strong></td></tr>
+<tr><td><strong>When Better?</strong></td><td>Balanced/write-heavy workloads (lower lock metadata overhead)</td><td><strong>Read-heavy</strong> caches/configs (<code>&gt;80–90%</code> reads)</td></tr></tbody></table></div>
+<hr>
+<h3 id="39-thread-pool-vs-creating-threads-repeatedly">39. Thread Pool vs. Creating Threads Repeatedly<a class="heading-anchor" href="#39-thread-pool-vs-creating-threads-repeatedly" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Aspect</th><th>Thread Pool</th><th>Creating Threads Per Request</th></tr></thead><tbody><tr><td><strong>Overhead</strong></td><td>Zero per-task OS thread creation/stack teardown</td><td>Repeated <code>clone()</code>, stack <code>mmap</code>, and teardown on every request</td></tr>
+<tr><td><strong>Stability Under Spike</strong></td><td>Bounded worker count + queued tasks prevents <strong>OOM / thrashing</strong></td><td>10,000 requests = 10,000 threads = <strong>scheduler &amp; RAM collapse!</strong></td></tr></tbody></table></div>
+<hr>
+<h3 id="40-zombie-process-vs-orphan-process">40. Zombie Process vs. Orphan Process<a class="heading-anchor" href="#40-zombie-process-vs-orphan-process" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Aspect</th><th>Zombie Process (<code>Z</code>)</th><th>Orphan Process</th></tr></thead><tbody><tr><td><strong>Status</strong></td><td><strong>Already terminated</strong>, waiting for parent&#x27;s <code>wait()</code></td><td><strong>Still alive/running</strong>, whose parent exited first</td></tr>
+<tr><td><strong>Resolution</strong></td><td>Parent calls <code>wait()</code>/<code>waitpid()</code> (cannot <code>kill -9</code> a zombie!)</td><td>Immediately <strong>adopted (reparented) by <code>PID 1</code> (<code>init</code>/<code>systemd</code>)</strong></td></tr></tbody></table></div>
+      
+<section class="topic-mcq-section" id="mcqs-phase-16" data-mcq-topic="os-p16" data-mcq-title="Phase 16: 40 Core OS Comparisons"></section>
+      </article>
+      <nav class="pager-nav">
+        <a class="pager-card prev" href="./15-advanced-os-concepts.html"><span class="pager-label">&larr; Previous</span><span class="pager-title">15. Advanced OS</span></a>
+        <a class="pager-card next" href="./17-interview-practice-and-scenarios.html"><span class="pager-label">Next &rarr;</span><span class="pager-title">17. Practice &amp; Scenarios</span></a>
+      </nav>
+    </main>
+    <aside class="toc-rail">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-list">
+        <li class="toc-h2"><a href="#quick-navigation-1-to-40">Quick Navigation (1 to 40)</a></li>
+<li class="toc-h3"><a href="#1-process-vs-thread">1. Process vs. Thread</a></li>
+<li class="toc-h3"><a href="#2-program-vs-process">2. Program vs. Process</a></li>
+<li class="toc-h3"><a href="#3-user-mode-vs-kernel-mode">3. User Mode vs. Kernel Mode</a></li>
+<li class="toc-h3"><a href="#4-user-space-vs-kernel-space">4. User Space vs. Kernel Space</a></li>
+<li class="toc-h3"><a href="#5-multiprogramming-vs-multitasking">5. Multiprogramming vs. Multitasking</a></li>
+<li class="toc-h3"><a href="#6-multitasking-vs-multiprocessing">6. Multitasking vs. Multiprocessing</a></li>
+<li class="toc-h3"><a href="#7-concurrency-vs-parallelism">7. Concurrency vs. Parallelism</a></li>
+<li class="toc-h3"><a href="#8-preemptive-vs-non-preemptive-scheduling">8. Preemptive vs. Non-Preemptive Scheduling</a></li>
+<li class="toc-h3"><a href="#9-sjf-vs-srtf">9. SJF vs. SRTF</a></li>
+<li class="toc-h3"><a href="#10-fcfs-vs-round-robin">10. FCFS vs. Round Robin</a></li>
+<li class="toc-h3"><a href="#11-mutex-vs-semaphore">11. Mutex vs. Semaphore</a></li>
+<li class="toc-h3"><a href="#12-binary-semaphore-vs-counting-semaphore">12. Binary Semaphore vs. Counting Semaphore</a></li>
+<li class="toc-h3"><a href="#13-deadlock-vs-starvation">13. Deadlock vs. Starvation</a></li>
+<li class="toc-h3"><a href="#14-deadlock-vs-livelock">14. Deadlock vs. Livelock</a></li>
+<li class="toc-h3"><a href="#15-deadlock-prevention-vs-avoidance">15. Deadlock Prevention vs. Avoidance</a></li>
+<li class="toc-h3"><a href="#16-paging-vs-segmentation">16. Paging vs. Segmentation</a></li>
+<li class="toc-h3"><a href="#17-logical-vs-physical-address">17. Logical vs. Physical Address</a></li>
+<li class="toc-h3"><a href="#18-internal-vs-external-fragmentation">18. Internal vs. External Fragmentation</a></li>
+<li class="toc-h3"><a href="#19-virtual-memory-vs-physical-memory">19. Virtual Memory vs. Physical Memory</a></li>
+<li class="toc-h3"><a href="#20-page-fault-vs-tlb-miss">20. Page Fault vs. TLB Miss</a></li>
+<li class="toc-h3"><a href="#21-fifo-vs-lru-page-replacement">21. FIFO vs. LRU Page Replacement</a></li>
+<li class="toc-h3"><a href="#22-lru-vs-optimal-page-replacement">22. LRU vs. Optimal Page Replacement</a></li>
+<li class="toc-h3"><a href="#23-swapping-vs-paging">23. Swapping vs. Paging</a></li>
+<li class="toc-h3"><a href="#24-static-linking-vs-dynamic-linking">24. Static Linking vs. Dynamic Linking</a></li>
+<li class="toc-h3"><a href="#25-system-call-vs-function-call">25. System Call vs. Function Call</a></li>
+<li class="toc-h3"><a href="#26-interrupt-vs-exception">26. Interrupt vs. Exception</a></li>
+<li class="toc-h3"><a href="#27-polling-vs-interrupts">27. Polling vs. Interrupts</a></li>
+<li class="toc-h3"><a href="#28-buffering-vs-caching">28. Buffering vs. Caching</a></li>
+<li class="toc-h3"><a href="#29-blocking-vs-non-blocking-io">29. Blocking vs. Non-Blocking I/O</a></li>
+<li class="toc-h3"><a href="#30-synchronous-vs-asynchronous-io">30. Synchronous vs. Asynchronous I/O</a></li>
+<li class="toc-h3"><a href="#31-pipe-vs-named-pipe">31. Pipe vs. Named Pipe</a></li>
+<li class="toc-h3"><a href="#32-shared-memory-vs-message-passing">32. Shared Memory vs. Message Passing</a></li>
+<li class="toc-h3"><a href="#33-hard-link-vs-symbolic-link">33. Hard Link vs. Symbolic Link</a></li>
+<li class="toc-h3"><a href="#34-monolithic-kernel-vs-microkernel">34. Monolithic Kernel vs. Microkernel</a></li>
+<li class="toc-h3"><a href="#35-virtual-machine-vs-container">35. Virtual Machine vs. Container</a></li>
+<li class="toc-h3"><a href="#36-hdd-vs-ssd">36. HDD vs. SSD</a></li>
+<li class="toc-h3"><a href="#37-spinlock-vs-mutex">37. Spinlock vs. Mutex</a></li>
+<li class="toc-h3"><a href="#38-mutex-vs-read-write-lock">38. Mutex vs. Read-Write Lock</a></li>
+<li class="toc-h3"><a href="#39-thread-pool-vs-creating-threads-repeatedly">39. Thread Pool vs. Creating Threads Repeatedly</a></li>
+<li class="toc-h3"><a href="#40-zombie-process-vs-orphan-process">40. Zombie Process vs. Orphan Process</a></li>
+<li class="toc-h3"><a href="#mcqs-phase-16">📝 Practice MCQs (Phase 16: 40 Core OS Comparisons)</a></li>
+      </ul>
+    </aside>
+  </div>
+  <script src="../assets/search-index.js"></script>
+  <script src="../assets/data/mcqs-os.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

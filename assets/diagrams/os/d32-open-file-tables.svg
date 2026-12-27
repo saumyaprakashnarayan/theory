@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 225" width="100%" style="max-width:820px;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="820" height="225" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  
+    <text x="410" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">3-Tier Open-File Tables: fork()/dup2() Shared Offset vs. Separate open()</text>
+    <rect x="34" y="48" width="170" height="72" rx="8" fill="#e0e7ff" stroke="#4f46e5"/><text x="119" y="68" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3730a3">Process A FD Table</text><text x="119" y="88" text-anchor="middle" font-size="10.5">0, 1, 2 • FD 3 →</text>
+    <rect x="34" y="132" width="170" height="74" rx="8" fill="#ccfbf1" stroke="#0d9488"/><text x="119" y="152" text-anchor="middle" font-size="11.5" font-weight="700" fill="#115e59">Process B FD Table</text><text x="119" y="172" text-anchor="middle" font-size="10.5">FD 3 (fork) →</text><text x="119" y="190" text-anchor="middle" font-size="10.5">FD 4 (open) →</text>
+
+    <rect x="280" y="48" width="230" height="72" rx="8" fill="#fef3c7" stroke="#d97706"/><text x="395" y="68" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">Open-File Entry #1 (Ref=2)</text><text x="395" y="88" text-anchor="middle" font-size="10.5">Shared Offset: 1024 | O_RDWR</text>
+    <rect x="280" y="132" width="230" height="74" rx="8" fill="#fef3c7" stroke="#d97706"/><text x="395" y="152" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">Open-File Entry #2 (Ref=1)</text><text x="395" y="172" text-anchor="middle" font-size="10.5">Independent Offset: 0 | O_RDONLY</text>
+
+    <rect x="590" y="86" width="190" height="82" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="685" y="116" text-anchor="middle" font-size="12.5" font-weight="700" fill="#166534">In-Memory Inode #42</text><text x="685" y="138" text-anchor="middle" font-size="10.5" fill="#15803d">Size, Perms, Block Ptrs</text>
+
+    <line x1="204" y1="88" x2="276" y2="82" stroke="#4f46e5" stroke-width="2" marker-end="url(#arr)"/>
+    <line x1="204" y1="166" x2="276" y2="96" stroke="#0d9488" stroke-width="2" marker-end="url(#arr-teal)"/>
+    <line x1="204" y1="186" x2="276" y2="172" stroke="#4f46e5" stroke-width="2" marker-end="url(#arr)"/>
+    <line x1="510" y1="86" x2="586" y2="118" stroke="#0d9488" stroke-width="2" marker-end="url(#arr-teal)"/>
+    <line x1="510" y1="168" x2="586" y2="138" stroke="#0d9488" stroke-width="2" marker-end="url(#arr-teal)"/>
+    
+</svg>

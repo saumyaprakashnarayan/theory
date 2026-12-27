@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 7: Graphs, Topological Sort, Shortest Paths, DSU &amp; MST | Data Structures &amp; Algorithms | SDE Mastery Book</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-root-prefix="../" data-subject="dsa">
+  <div id="read-progress"></div>
+<header class="topbar">
+  <div class="topbar-left">
+    <button id='menu-toggle' class='icon-btn menu-toggle' type='button'>☰ Menu</button>
+    <a class="brand" href="../index.html">
+      <span class="brand-badge">CS</span>
+      <span>SDE Mastery Book</span>
+    </a>
+    <nav class="topbar-nav">
+      <a class="nav-pill " href="../index.html">All 7 Subjects</a>
+      <a class="nav-pill " href="../dsa/index.html">DSA Index</a>
+      <a class="nav-pill " href="../practice.html?subject=dsa">Practice Bank</a>
+      <a class="nav-pill hide-mobile " href="../diagrams.html?subject=dsa">Visual Diagrams</a>
+      <a class="nav-pill hide-mobile " href="../revision.html">Revision Hub</a>
+    </nav>
+  </div>
+  <div class="topbar-controls">
+    <button id="search-open-btn" class="icon-btn" type="button" title="Quick Search Across All 7 Subjects (Ctrl+K or /)">Search (/)</button>
+    <button id="font-dec" class="icon-btn" type="button" title="Decrease font size">A-</button>
+    <button id="font-inc" class="icon-btn" type="button" title="Increase font size">A+</button>
+    <button id="theme-toggle" class="icon-btn" type="button" title="Switch color mode">☀ Light</button>
+    <button id="focus-toggle" class="icon-btn" type="button" title="Toggle focus reading mode (F)">Focus (F)</button>
+  </div>
+</header>
+<div id="search-modal-backdrop" class="search-modal-backdrop">
+  <div class="search-modal">
+    <div class="search-modal-head">
+      <span>🔎</span>
+      <input id="search-modal-input" class="search-modal-input" type="text" placeholder="Search any topic across OS, CN, DBMS, OOP, LLD, HLD, DSA... (Esc to close)">
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</div>
+  <div class="study-shell">
+    <aside id="sidebar" class="sidebar">
+  <div class="sidebar-section-title">Switch Subject</div>
+  <div class="subject-switcher-pills"><a class="subj-chip " href="../os/index.html" title="Operating Systems">OS</a><a class="subj-chip " href="../cn/index.html" title="Computer Networks">CN</a><a class="subj-chip " href="../dbms/index.html" title="Database Management Systems">DBMS</a><a class="subj-chip " href="../oop/index.html" title="Object-Oriented Programming">OOP</a><a class="subj-chip " href="../lld/index.html" title="Low-Level Design">LLD</a><a class="subj-chip " href="../hld/index.html" title="High-Level System Design">HLD</a><a class="subj-chip active" href="../dsa/index.html" title="Data Structures &amp; Algorithms">DSA</a></div>
+  <div class="sidebar-section-title">DSA Navigation</div>
+  <a class="sidebar-link" href="../index.html"><span>📚 All 7 Subjects Home</span></a>
+  <a class="sidebar-link" href="./index.html"><span>📖 DSA Subject &amp; Topic Index</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=dsa#mcqs-section"><span>📝 DSA MCQs</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=dsa#interview-section"><span>💬 DSA Interview Qs</span></a>
+  <a class="sidebar-link" href="../diagrams.html?subject=dsa"><span>🎨 DSA Visual Diagrams</span></a>
+  <div class="sidebar-section-title">Chapters (1–10)</div>
+  <a class="sidebar-link " href="./01-complexity-arrays-and-strings.html"><span>1. Complexity, Arrays &amp; Strings</span><span class="done-dot" data-phase-dot="dsa:1"></span></a><a class="sidebar-link " href="./02-binary-search-and-sorting.html"><span>2. Binary Search &amp; Sorting</span><span class="done-dot" data-phase-dot="dsa:2"></span></a><a class="sidebar-link " href="./03-linked-lists-stacks-and-queues.html"><span>3. Linked Lists, Stacks &amp; Queues</span><span class="done-dot" data-phase-dot="dsa:3"></span></a><a class="sidebar-link " href="./04-hashing-recursion-and-backtracking.html"><span>4. Hashing, Recursion &amp; Backtracking</span><span class="done-dot" data-phase-dot="dsa:4"></span></a><a class="sidebar-link " href="./05-trees-bst-and-heaps.html"><span>5. Trees, BST &amp; Heaps</span><span class="done-dot" data-phase-dot="dsa:5"></span></a><a class="sidebar-link " href="./06-greedy-and-intervals.html"><span>6. Greedy &amp; Intervals</span><span class="done-dot" data-phase-dot="dsa:6"></span></a><a class="sidebar-link active" href="./07-graphs-and-shortest-paths.html"><span>7. Graphs, Dijkstra, MST &amp; DSU</span><span class="done-dot" data-phase-dot="dsa:7"></span></a><a class="sidebar-link " href="./08-dynamic-programming.html"><span>8. Dynamic Programming Patterns</span><span class="done-dot" data-phase-dot="dsa:8"></span></a><a class="sidebar-link " href="./09-tries-bits-advanced-ds-and-math.html"><span>9. Tries, Range Trees, Bits &amp; Math</span><span class="done-dot" data-phase-dot="dsa:9"></span></a><a class="sidebar-link " href="./10-dsa-patterns-java-cheatsheet-and-roadmap.html"><span>10. 20 Patterns, Java &amp; 12-Week Plan</span><span class="done-dot" data-phase-dot="dsa:10"></span></a>
+</aside>
+    <main class="doc-main">
+      <div class="doc-header-bar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <a class="nav-pill" href="./index.html">&larr; DSA Index</a>
+          <span class="badge badge-vhigh">Priority: P0 — Must Know</span>
+          <a class="nav-pill" href="../practice.html?subject=dsa&amp;phase=dsa:7#mcqs-section">Practice Ch.7 Qs &rarr;</a>
+        </div>
+        <button type="button" class="phase-complete-btn" data-toggle-phase="dsa:7">○ Mark Completed</button>
+      </div>
+      <article class="doc-content">
+        <h1 id="chapter-7-graphs-topological-sort-shortest-paths-dsu-mst">Chapter 7: Graphs, Topological Sort, Shortest Paths, DSU &amp; MST</h1>
+<p><strong>Priority:</strong> P0 — Must Know &nbsp;&bull;&nbsp; <strong>Core Goal:</strong> Pick exact shortest-path, topological, cycle-detection, and DSU graph templates in seconds without off-by-one bugs.</p>
+<hr>
+<h2 id="dsa-14-graph-traversals-cycles-topo" class="topic-banner">14. Graph Traversal, Cycle Detection, Bipartite &amp; Topological Sort<a class="heading-anchor" href="#dsa-14-graph-traversals-cycles-topo" aria-label="Link to section">#</a></h2><figure class="visual-figure"><img src="../assets/diagrams/dsa/11-graph-bfs-dfs-topo.svg" alt="Diagram 7.1 — Graph BFS Level Wavefront vs. DFS Recursion &amp;amp; Kahn&#x27;s Topological Indegree Order" loading="lazy"><figcaption>Diagram 7.1 — Graph BFS Level Wavefront vs. DFS Recursion &amp;amp; Kahn&#x27;s Topological Indegree Order</figcaption></figure><ul class="def-list"><li><strong>Representations:</strong> Adjacency List (<code>List&lt;List&lt;int[]&gt;&gt;</code>, <code>O(V + E)</code> RAM—default for sparse graphs) vs Adjacency Matrix (<code>O(V^2)</code>—only for dense small graphs &amp; Floyd-Warshall).</li><li><strong>Grid / Multi-Source BFS &amp; DFS:</strong> Treat 2D Grids (<code>Number of Islands</code>, <code>Flood Fill</code>, <code>01 Matrix</code>, <code>Rotten Oranges</code>) directly as graphs via 4 directional shifts <code>dirs = {{1,0},{-1,0},{0,1},{0,-1}}</code>. <em>CRITICAL:</em> Mark <code>visited[nr][nc] = true</code> <strong>WHEN ENQUEUING</strong>, NOT when polling (otherwise duplicates explode queues!).</li><li><strong>Bipartite Check (<code>Is Graph Bipartite?</code>):</strong> 2-Color with <code>0/1</code>; an undirected graph is Bipartite iff it contains <strong>ZERO Odd-Length Cycles</strong>!</li><li><strong>Cycle Detection Contrast:</strong><br>&bull; <em>Undirected Graph:</em> BFS/DFS detects a cycle iff hitting an already visited neighbor that is <strong>NOT my immediate <code>parent</code></strong>, OR Union-Find detects <code>find(u) == find(v)</code>!<br>&bull; <em>Directed Graph:</em> Checking <code>!= parent</code> FAILS! Must distinguish <em>Currently on Active DFS Call Stack</em> (<code>state == 1 / VISITING</code>) from <em>Already Finished Safe Branch</em> (<code>state == 2 / VISITED</code>). Hitting a <code>VISITING</code> ancestor confirms a directed cycle!</li><li><strong>Topological Sort (DAG Linear Ordering):</strong> <strong>Kahn's Algorithm (BFS)</strong> seeds <code>indegree == 0</code> nodes into Queue, decrements neighbors on pop; if output size <code>&lt; V</code>, a cycle blocked remaining vertices (<strong>Course Schedule I/II, Alien Dictionary</strong>)! <strong>DFS Topo</strong> pushes completed nodes onto a stack post-children and pops reversed.</li></ul><section class="topic-mcq-section" id="mcqs-topic-dsa-14" data-mcq-topic="dsa-14" data-mcq-title="14. Graph BFS/DFS, Cycles &amp; Kahn's Topological Sort"></section><hr><h2 id="dsa-15-shortest-paths-dsu-mst-tarjan" class="topic-banner">15. Shortest Paths, Disjoint Set Union (DSU), MST &amp; Tarjan Bridges<a class="heading-anchor" href="#dsa-15-shortest-paths-dsu-mst-tarjan" aria-label="Link to section">#</a></h2><figure class="visual-figure"><img src="../assets/diagrams/dsa/12-dijkstra-mst-dsu.svg" alt="Diagram 7.2 — Dijkstra Min-Heap Relaxation vs. Union-Find Path Compression &amp;amp; Kruskal MST" loading="lazy"><figcaption>Diagram 7.2 — Dijkstra Min-Heap Relaxation vs. Union-Find Path Compression &amp;amp; Kruskal MST</figcaption></figure><div class="table-wrap"><table><thead><tr><th>Shortest Path Algorithm</th><th>Edge Weight Constraint</th><th>Time Complexity</th><th>Core Technique / Pitfall</th></tr></thead><tbody><tr><td>BFS Queue</td><td>Unweighted (all <code>w == 1</code>)</td><td><code>O(V + E)</code></td><td>Level-order guarantee</td></tr><tr><td><strong>0-1 BFS (Deque)</strong></td><td>Strictly <code>w &isin; {0, 1}</code></td><td><code>O(V + E)</code></td><td>Push <code>0</code>-edge neighbors to <code>addFirst()</code>, <code>1</code>-edge to <code>addLast()</code>!</td></tr><tr><td>DAG Topo Relaxation</td><td>DAG (Negative edges allowed!)</td><td><code>O(V + E)</code></td><td>Relax edges strictly in Topological order—faster than Dijkstra!</td></tr><tr><td><strong>Dijkstra's (Min-Heap)</strong></td><td><strong>Non-Negative (<code>w &ge; 0</code>) ONLY</strong></td><td><code>O((V + E) log V)</code></td><td>Skip stale heap entries <code>if (d &gt; dist[u]) continue;</code>! Fails greedy on negative weights!</td></tr><tr><td><strong>Bellman-Ford</strong></td><td>Negative edges OK! Detects neg cycles</td><td><code>O(V &middot; E)</code></td><td>Relax ALL <code>E</code> edges <code>V - 1</code> times; an <code>N</code>-th pass change proves a negative cycle!</td></tr><tr><td><strong>Floyd-Warshall</strong></td><td>All-Pairs, Neg edges OK</td><td><code>O(V<sup>3</sup>)</code></td><td><code>dp[i][j] = min(dp[i][j], dp[i][k] + dp[k][j])</code> (<code>k</code> loop MUST be outermost!)</td></tr></tbody></table></div><ul class="def-list"><li><strong>Disjoint Set Union (DSU / Union-Find — Amortized <code>O(&alpha;(N)) &approx; O(1)</code>):</strong> Combines <strong>Path Compression</strong> (<code>parent[x] = find(parent[x])</code>) + <strong>Union by Rank / Size</strong> cleanly solving dynamic connectivity, redundant connections, Accounts Merge, and <strong>Kruskal's MST</strong> (sort edges ascending by weight &rarr; add via DSU if disjoint until <code>V - 1</code> edges). <strong>Prim's MST</strong> grows outward cleanly via Min-Heap (<code>O(E log V)</code>—great on dense graphs!).</li><li><strong>Tarjan Bridges, Articulation Points &amp; SCCs:</strong> Track <code>tin[u]</code> (discovery time) &amp; <code>low[u]</code> (lowest reachable ancestor via back-edge). Edge <code>(u, v)</code> is a <strong>Critical Bridge</strong> iff <code>low[v] &gt; tin[u]</code> (child cannot climb back up around <code>(u, v)</code> without crossing it!). Find <strong>Strongly Connected Components (SCCs)</strong> in directed graphs using <strong>Kosaraju's 2-Pass DFS</strong> (finish-time stack + transposed reversed edges) or Tarjan single pass.</li></ul><div class="code-wrap"><div class="code-toolbar"><span>JAVA</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-cmt">// Disjoint Set Union (Path Compression + Size) + Dijkstra Lazy-Pop Guard</span>
+<span class="tok-kw">class</span> DSU {
+    <span class="tok-type">int</span>[] parent, size;
+    DSU(<span class="tok-type">int</span> n) {
+        parent = <span class="tok-kw">new</span> <span class="tok-type">int</span>[n]; size = <span class="tok-kw">new</span> <span class="tok-type">int</span>[n];
+        <span class="tok-kw">for</span> (<span class="tok-type">int</span> i = <span class="tok-num">0</span>; i &lt; n; i++) { parent[i] = i; size[i] = <span class="tok-num">1</span>; }
+    }
+    <span class="tok-type">int</span> find(<span class="tok-type">int</span> x) { <span class="tok-kw">return</span> parent[x] == x ? x : (parent[x] = find(parent[x])); }
+    <span class="tok-type">boolean</span> union(<span class="tok-type">int</span> a, <span class="tok-type">int</span> b) {
+        <span class="tok-type">int</span> ra = find(a), rb = find(b);
+        <span class="tok-kw">if</span> (ra == rb) <span class="tok-kw">return</span> false;
+        <span class="tok-kw">if</span> (size[ra] &lt; size[rb]) { <span class="tok-type">int</span> t = ra; ra = rb; rb = t; }
+        parent[rb] = ra; size[ra] += size[rb];
+        <span class="tok-kw">return</span> true;
+    }
+}</code></pre></div><section class="topic-mcq-section" id="mcqs-topic-dsa-15" data-mcq-topic="dsa-15" data-mcq-title="15. Shortest Paths, DSU, MST &amp; Tarjan Bridges"></section>
+      </article>
+      <nav class="pager-nav">
+        <a class="pager-card prev" href="./06-greedy-and-intervals.html"><span class="pager-label">&larr; Previous</span><span class="pager-title">6. Greedy &amp; Intervals</span></a>
+        <a class="pager-card next" href="./08-dynamic-programming.html"><span class="pager-label">Next &rarr;</span><span class="pager-title">8. Dynamic Programming Patterns</span></a>
+      </nav>
+    </main>
+    <aside class="toc-rail">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-list">
+        <li class="toc-h2"><a href="#dsa-14-graph-traversals-cycles-topo">14. Graph Traversal, Cycle Detection, Bipartite &amp; Topological Sort</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-dsa-14">📝 Practice MCQs (14)</a></li>
+<li class="toc-h2"><a href="#dsa-15-shortest-paths-dsu-mst-tarjan">15. Shortest Paths, Disjoint Set Union (DSU), MST &amp; Tarjan Bridges</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-dsa-15">📝 Practice MCQs (15)</a></li>
+      </ul>
+    </aside>
+  </div>
+  <script src="../assets/search-index.js"></script>
+  <script src="../assets/data/mcqs-dsa.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

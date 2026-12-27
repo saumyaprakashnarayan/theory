@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 355" width="100%" style="max-width:860px;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="860" height="355" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="430" y="28" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0f172a">LLD Case Studies: Rate Limiter Algorithms &amp; O(1) LRU Cache</text>
+  <rect x="25" y="52" width="395" height="285" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+<text x="222" y="76" text-anchor="middle" font-size="11.8" font-weight="700" fill="#92400e">Rate Limiter (Strategy: Token Bucket / Sliding Log)</text>
+<rect x="45" y="96" width="355" height="86" rx="9" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+  <text x="222.5" y="118.8" text-anchor="middle" font-size="10.8" font-weight="700" fill="#3730a3">Token Bucket (Allows Bursts Safely)</text>
+  <text x="222.5" y="135.6" text-anchor="middle" font-size="9.3" fill="#334155">Bucket capacity = B tokens; refills at rate R/sec</text>
+  <text x="222.5" y="148.9" text-anchor="middle" font-size="9.3" fill="#334155">On request: lock/CAS lazy refill -&gt; if tokens &gt;= 1, consume 1</text>
+  <text x="222.5" y="162.2" text-anchor="middle" font-size="9.3" fill="#334155">Else return HTTP 429 Too Many Requests!</text>
+<rect x="45" y="198" width="355" height="118" rx="9" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="222.5" y="236.8" text-anchor="middle" font-size="10.8" font-weight="700" fill="#115e59">Sliding Window Log / Counter</text>
+  <text x="222.5" y="253.6" text-anchor="middle" font-size="9.3" fill="#334155">Stores timestamps in Queue / Redis ZSET</text>
+  <text x="222.5" y="266.9" text-anchor="middle" font-size="9.3" fill="#334155">Evicts entries older than (now - windowSize)</text>
+  <text x="222.5" y="280.2" text-anchor="middle" font-size="9.3" fill="#334155">Exact limit per userId/IP without boundary spikes!</text>
+<rect x="440" y="52" width="395" height="285" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+<text x="637" y="76" text-anchor="middle" font-size="11.8" font-weight="700" fill="#166534">O(1) Thread-Safe LRU Cache (HashMap + DLL)</text>
+<rect x="460" y="96" width="165" height="96" rx="9" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+  <text x="542.5" y="123.5" text-anchor="middle" font-size="10.8" font-weight="700" fill="#075985">HashMap&lt;K, Node&gt;</text>
+  <text x="542.5" y="140.3" text-anchor="middle" font-size="9.5" fill="#334155">key1 -&gt; Node1</text>
+  <text x="542.5" y="153.8" text-anchor="middle" font-size="9.5" fill="#334155">key2 -&gt; Node2</text>
+  <text x="542.5" y="167.3" text-anchor="middle" font-size="9.5" fill="#334155">O(1) exact lookup!</text>
+<rect x="645" y="96" width="170" height="96" rx="9" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="730.0" y="123.5" text-anchor="middle" font-size="10.8" font-weight="700" fill="#166534">Doubly Linked List</text>
+  <text x="730.0" y="140.3" text-anchor="middle" font-size="9.5" fill="#334155">HEAD &lt;-&gt; MRU ...</text>
+  <text x="730.0" y="153.8" text-anchor="middle" font-size="9.5" fill="#334155">... &lt;-&gt; LRU &lt;-&gt; TAIL</text>
+  <text x="730.0" y="167.3" text-anchor="middle" font-size="9.5" fill="#334155">O(1) moveToFront()</text>
+<line x1="625" y1="144" x2="643" y2="144" stroke="#16a34a" stroke-width="2" marker-end="url(#arr-green)"/>
+<rect x="460" y="210" width="355" height="106" rx="9" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+  <text x="637.5" y="242.8" text-anchor="middle" font-size="10.8" font-weight="700" fill="#334155">Operations in Strict O(1) Time</text>
+  <text x="637.5" y="259.6" text-anchor="middle" font-size="9.3" fill="#334155">get(k): Lookup Map -&gt; move Node to HEAD</text>
+  <text x="637.5" y="272.9" text-anchor="middle" font-size="9.3" fill="#334155">put(k,v): If full, evict TAIL.prev -&gt; remove from Map</text>
+  <text x="637.5" y="286.2" text-anchor="middle" font-size="9.3" fill="#334155">Thread Safety: ReentrantReadWriteLock around get/put</text>
+</svg>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit 2: Physical Layer, Error Detection, MAC, ARP &amp; Ethernet | Computer Networks | SDE Mastery Book</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-root-prefix="../" data-subject="cn">
+  <div id="read-progress"></div>
+<header class="topbar">
+  <div class="topbar-left">
+    <button id='menu-toggle' class='icon-btn menu-toggle' type='button'>☰ Menu</button>
+    <a class="brand" href="../index.html">
+      <span class="brand-badge">CS</span>
+      <span>SDE Mastery Book</span>
+    </a>
+    <nav class="topbar-nav">
+      <a class="nav-pill " href="../index.html">All 7 Subjects</a>
+      <a class="nav-pill " href="../cn/index.html">CN Index</a>
+      <a class="nav-pill " href="../practice.html?subject=cn">Practice Bank</a>
+      <a class="nav-pill hide-mobile " href="../diagrams.html?subject=cn">Visual Diagrams</a>
+      <a class="nav-pill hide-mobile " href="../revision.html">Revision Hub</a>
+    </nav>
+  </div>
+  <div class="topbar-controls">
+    <button id="search-open-btn" class="icon-btn" type="button" title="Quick Search Across All 7 Subjects (Ctrl+K or /)">Search (/)</button>
+    <button id="font-dec" class="icon-btn" type="button" title="Decrease font size">A-</button>
+    <button id="font-inc" class="icon-btn" type="button" title="Increase font size">A+</button>
+    <button id="theme-toggle" class="icon-btn" type="button" title="Switch color mode">☀ Light</button>
+    <button id="focus-toggle" class="icon-btn" type="button" title="Toggle focus reading mode (F)">Focus (F)</button>
+  </div>
+</header>
+<div id="search-modal-backdrop" class="search-modal-backdrop">
+  <div class="search-modal">
+    <div class="search-modal-head">
+      <span>🔎</span>
+      <input id="search-modal-input" class="search-modal-input" type="text" placeholder="Search any topic across OS, CN, DBMS, OOP, LLD, HLD, DSA... (Esc to close)">
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</div>
+  <div class="study-shell">
+    <aside id="sidebar" class="sidebar">
+  <div class="sidebar-section-title">Switch Subject</div>
+  <div class="subject-switcher-pills"><a class="subj-chip " href="../os/index.html" title="Operating Systems">OS</a><a class="subj-chip active" href="../cn/index.html" title="Computer Networks">CN</a><a class="subj-chip " href="../dbms/index.html" title="Database Management Systems">DBMS</a><a class="subj-chip " href="../oop/index.html" title="Object-Oriented Programming">OOP</a><a class="subj-chip " href="../lld/index.html" title="Low-Level Design">LLD</a><a class="subj-chip " href="../hld/index.html" title="High-Level System Design">HLD</a><a class="subj-chip " href="../dsa/index.html" title="Data Structures &amp; Algorithms">DSA</a></div>
+  <div class="sidebar-section-title">CN Navigation</div>
+  <a class="sidebar-link" href="../index.html"><span>📚 All 7 Subjects Home</span></a>
+  <a class="sidebar-link" href="./index.html"><span>📖 CN Subject &amp; Topic Index</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=cn#mcqs-section"><span>📝 CN MCQs</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=cn#interview-section"><span>💬 CN Interview Qs</span></a>
+  <a class="sidebar-link" href="../diagrams.html?subject=cn"><span>🎨 CN Visual Diagrams</span></a>
+  <div class="sidebar-section-title">Chapters (1–10)</div>
+  <a class="sidebar-link " href="./01-network-fundamentals.html"><span>1. Fundamentals &amp; OSI/TCP-IP</span><span class="done-dot" data-phase-dot="cn:1"></span></a><a class="sidebar-link active" href="./02-physical-and-data-link.html"><span>2. Physical &amp; Data Link Layer</span><span class="done-dot" data-phase-dot="cn:2"></span></a><a class="sidebar-link " href="./03-network-layer-ip-subnetting.html"><span>3. IP Addressing &amp; Subnetting</span><span class="done-dot" data-phase-dot="cn:3"></span></a><a class="sidebar-link " href="./04-network-protocols-and-routing.html"><span>4. DHCP, NAT, ICMP &amp; Routing</span><span class="done-dot" data-phase-dot="cn:4"></span></a><a class="sidebar-link " href="./05-transport-layer-tcp-udp.html"><span>5. TCP, UDP &amp; Congestion Control</span><span class="done-dot" data-phase-dot="cn:5"></span></a><a class="sidebar-link " href="./06-application-layer-http-dns.html"><span>6. HTTP, HTTPS/TLS &amp; DNS</span><span class="done-dot" data-phase-dot="cn:6"></span></a><a class="sidebar-link " href="./07-network-security.html"><span>7. Network Security &amp; Attacks</span><span class="done-dot" data-phase-dot="cn:7"></span></a><a class="sidebar-link " href="./08-practical-web-networking.html"><span>8. Web, Sockets &amp; Distributed Net</span><span class="done-dot" data-phase-dot="cn:8"></span></a><a class="sidebar-link " href="./09-cn-troubleshooting-and-qa.html"><span>9. Troubleshooting &amp; 45 Q&amp;As</span><span class="done-dot" data-phase-dot="cn:9"></span></a><a class="sidebar-link " href="./10-cn-comparisons-and-roadmap.html"><span>10. Revision &amp; 10-Day Plan</span><span class="done-dot" data-phase-dot="cn:10"></span></a>
+</aside>
+    <main class="doc-main">
+      <div class="doc-header-bar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <a class="nav-pill" href="./index.html">&larr; CN Index</a>
+          <span class="badge badge-high">Priority: High</span>
+          <a class="nav-pill" href="../practice.html?subject=cn&amp;phase=cn:2#mcqs-section">Practice Ch.2 Qs &rarr;</a>
+        </div>
+        <button type="button" class="phase-complete-btn" data-toggle-phase="cn:2">○ Mark Completed</button>
+      </div>
+      <article class="doc-content">
+        <h1 id="unit-2-physical-layer-error-detection-mac-arp-ethernet">Unit 2: Physical Layer, Error Detection, MAC, ARP &amp; Ethernet</h1>
+<p><strong>Priority:</strong> High &nbsp;&bull;&nbsp; <strong>Core Goal:</strong> Understand how physical signals carry bits, how statistical packet switching scales, and how Layer 2 guarantees reliable hop-by-hop frame delivery.</p>
+<hr>
+
+<h2 id="3-physical-layer" class="topic-banner">3. Physical Layer, Switching &amp; Multiplexing<a class="heading-anchor" href="#3-physical-layer" aria-label="Link to section">#</a></h2>
+
+<div class="topic-prereq-bar"><p><strong>Why it exists:</strong> Data cannot teleport—every byte must modulate electrical voltage, laser light, or radio waves across a shared physical medium. <strong>How it works:</strong> Encoding schemes represent 0s/1s, switching architectures decide whether to reserve dedicated circuits or interleave packets, and multiplexing shares one physical fiber across thousands of streams. <strong>When it matters:</strong> Explains why packet switching dominates the Internet while optical WDM powers undersea cables.</p><div class="topic-prereq-list"><span class="prereq-pill">Prereq: 1. Network Fundamentals &amp; Latency/Bandwidth</span></div></div>
+
+<h3 id="signals-transmission-modes-and-media">Signals, Transmission Modes &amp; Physical Media<a class="heading-anchor" href="#signals-transmission-modes-and-media" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Analog vs. Digital Signals:</strong> Analog signals vary continuously in amplitude/frequency/phase (human voice, RF carriers); any repeater amplifies accumulated noise along with the signal. Digital signals use discrete voltage levels (<code>0</code> and <code>1</code> square waves), letting repeaters cleanly <strong>regenerate</strong> crisp square pulses over thousands of hops with ultra-low error rates.</li>
+<li><strong>Transmission Modes:</strong>
+  <ul>
+  <li><strong>Simplex:</strong> Strictly unidirectional forever (keyboard &rarr; host, FM broadcast radio, GPS satellite beacon).</li>
+  <li><strong>Half Duplex:</strong> Bidirectional, but only <em>one</em> party can transmit at any instant (walkie-talkies, legacy Ethernet hubs, <strong>Wi-Fi radio channels</strong>!).</li>
+  <li><strong>Full Duplex:</strong> Simultaneous bidirectional transmission over separate send/receive pairs or optical wavelengths (modern switched Ethernet, cellular FDD).</li>
+  </ul>
+</li>
+<li><strong>Guided (Wired) vs. Unguided (Wireless) Media:</strong>
+  <div class="table-wrap"><table><thead><tr><th>Medium</th><th>Signal Physics</th><th>Max Practical Range &amp; Characteristics</th></tr></thead><tbody><tr><td><strong>Twisted Pair Copper (Cat6/Cat6a)</strong></td><td>Differential voltage pairs twisted to cancel EMI</td><td>100 meters at 1–10 Gbps; cheap, easy LAN cabling</td></tr><tr><td><strong>Coaxial Cable</strong></td><td>Copper core + braided metallic shield</td><td>Up to ~500m–km (DOCSIS cable broadband); better shielding than UTP</td></tr><tr><td><strong>Fiber Optic (Single/Multi-Mode)</strong></td><td>Total internal reflection of laser/LED pulses in silica glass</td><td>10–100+ km (single-mode); immune to EMI, Tbps capacity via WDM, hard to tap</td></tr><tr><td><strong>Unguided (Wi-Fi / 5G / Microwave / IR)</strong></td><td>Electromagnetic RF / millimeter-wave radiation</td><td>Mobility without wires; shared half-duplex airtime, weather/wall attenuation, interference</td></tr></tbody></table></div>
+</li>
+</ul>
+
+<h3 id="switching-techniques-and-multiplexing">Circuit, Packet &amp; Message Switching + Multiplexing<a class="heading-anchor" href="#switching-techniques-and-multiplexing" aria-label="Link to section">#</a></h3>
+<figure class="visual-figure"><img src="../assets/diagrams/cn/04-switching-methods.svg" alt="Diagram 2.1 — Circuit vs. Packet vs. Message Switching &amp; Physical Multiplexing (FDM, TDM, WDM)" loading="lazy"><figcaption>Diagram 2.1 — Circuit vs. Packet vs. Message Switching &amp; Physical Multiplexing (FDM, TDM, WDM)</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th>Switching Method</th><th>Connection Setup</th><th>How Resources Are Allocated</th><th>Strengths &amp; Weaknesses</th></tr></thead><tbody><tr><td><strong>Circuit Switching</strong></td><td>Connection-oriented (Dedicated end-to-end circuit)</td><td>Reserves fixed TDM/FDM slice along all switches before data starts (PSTN voice).</td><td>Zero jitter, guaranteed rate; <strong>wastes 100% of reserved bandwidth during silence</strong>; setup delay.</td></tr><tr><td><strong>Packet Switching</strong></td><td>Connectionless (Datagram) or Virtual Circuit</td><td>Slices data into bounded packets (~1.5 KB) queued &amp; interleaved dynamically per hop.</td><td>Maximizes utilization via <strong>statistical multiplexing</strong>; routes around failures; variable queueing jitter.</td></tr><tr><td><strong>Message Switching</strong></td><td>Store-and-Forward</td><td>Buffers entire unsplit file/message onto disk/RAM at each hop before forwarding.</td><td>No size limit, zero setup; huge storage footprint and severe hop-by-hop latency.</td></tr></tbody></table></div>
+<ul class="def-list">
+<li><strong>Connection-Oriented vs. Connectionless:</strong> Connection-oriented communication sets up state on endpoints/switches before data flows (TCP, ATM virtual circuits); connectionless communication sends self-contained datagrams immediately with full destination addresses in every packet (IP, UDP).</li>
+<li><strong>Multiplexing (Sharing One Physical Link):</strong>
+  <ul>
+  <li><strong>FDM (Frequency Division Multiplexing):</strong> Splits total spectrum into separate frequency bands separated by guard bands (FM radio, cable TV).</li>
+  <li><strong>TDM (Time Division Multiplexing):</strong> Gives each channel a repeating microsecond time slot (T1/E1 lines; <em>Statistical TDM</em> skips silent users dynamically!).</li>
+  <li><strong>WDM / DWDM (Wavelength Division Multiplexing):</strong> Sends 80–160+ distinct laser colors simultaneously down a single glass fiber strand—pushing tens of Terabits/sec across oceans!</li>
+  </ul>
+</li>
+</ul>
+
+<div class="worked-card"><h4 id="worked-example-statistical-multiplexing-why-packet-switching-wins">Worked Example: Statistical Multiplexing (Why Packet Switching Wins)<a class="heading-anchor" href="#worked-example-statistical-multiplexing-why-packet-switching-wins" aria-label="Link to section">#</a></h4>
+<p><strong>Scenario:</strong> You own a single <code>10 Mbps</code> link. Each user requires <code>1 Mbps</code> when actively transferring data, but web users are bursty—only active <strong>10%</strong> of the time.</p>
+<ul class="def-list">
+<li><strong>Under Circuit Switching:</strong> Each user reserves a dedicated 1 Mbps slot even while reading a webpage for 54 seconds. Maximum supported users = <code>10 Mbps / 1 Mbps = <strong>10 users</strong></code>!</li>
+<li><strong>Under Packet Switching:</strong> With <code>35</code> users sharing the 10 Mbps pipe, average demand is <code>3.5 Mbps</code>. Using binomial probability, the chance that &gt;10 out of 35 independent users burst at the exact same millisecond is <code>&lt; 0.04%</code>! Packet switching supports <strong>3.5&times; more users</strong> on the exact same cable!</li>
+</ul>
+</div>
+
+<div class="pros-cons-grid"><div class="pros-box"><h4 id="packet-switching-wired-links">✓ Packet Switching &amp; Wired Links<a class="heading-anchor" href="#packet-switching-wired-links" aria-label="Link to section">#</a></h4><ul><li><strong>Packet Switching:</strong> Shares idle bandwidth efficiently across bursty traffic, resilient to link cuts (dynamic rerouting), zero pre-call setup delay.</li><li><strong>Wired Fiber/Ethernet:</strong> Predictable full-duplex multi-Gbps rates, near-zero interference, physically harder to eavesdrop.</li></ul></div><div class="cons-box"><h4 id="trade-offs-wireless-limits">✗ Trade-Offs &amp; Wireless Limits<a class="heading-anchor" href="#trade-offs-wireless-limits" aria-label="Link to section">#</a></h4><ul><li><strong>Packet Switching:</strong> Congestion queueing introduces variable jitter and rare packet drops requiring Transport recovery (TCP/QUIC).</li><li><strong>Wireless RF:</strong> Shared half-duplex spectrum degrades sharply under walls, multi-user contention, and hidden nodes.</li></ul></div></div>
+
+<blockquote class="callout-warn"><span class="callout-label">⚠ Common Misconceptions — Physical Layer &amp; Switching</span><ul><li><strong>Misconception:</strong> "Modern Wi-Fi is full duplex because I can download and upload simultaneously." <strong>Truth:</strong> Standard Wi-Fi is <strong>half-duplex</strong> (at any microsecond, either the AP or one client transmits on that channel—rapidly alternating gives the illusion of simultaneity!).</li><li><strong>Misconception:</strong> "Circuit switching is faster than packet switching for web browsing." <strong>Truth:</strong> Circuit switching wastes an entire RTT on call setup before sending 1 byte and locks capacity while idle.</li></ul></blockquote>
+
+<details class="qa-card"><summary id="cn-qa-3-1"><span><span class="qa-tag">Conceptual</span>Contrast FDM, TDM, and WDM with concrete real-world examples.</span></summary><div class="qa-card-body"><p><strong>FDM</strong> partitions frequency spectrum simultaneously (FM radio stations 98.1 vs 101.5 MHz). <strong>TDM</strong> partitions time into rotating slots over one medium (cellular GSM / T1 lines). <strong>WDM/DWDM</strong> is optical FDM—transmitting dozens of independent laser wavelengths simultaneously through one single-mode optical fiber.</p></div></details>
+<details class="qa-card"><summary id="cn-qa-3-2"><span><span class="qa-tag qa-tag-scenario">Scenario</span>Why does a multi-hop file transfer over Packet Switching complete much faster than Message Switching?</span></summary><div class="qa-card-body"><p><strong>Pipelining!</strong> In Message Switching, Router 1 must receive 100% of a 100 MB file before sending byte 1 to Router 2 (total time = <code>N_hops &times; file_time</code>). In Packet Switching, as soon as the first 1,500-byte packet arrives at Router 1, it forwards immediately while Packet 2 is still arriving—overlapping transmission across all hops!</p></div></details>
+<details class="qa-card"><summary id="cn-qa-3-3"><span><span class="qa-tag qa-tag-trap">Tricky Follow-up</span>Can Packet Switching be connection-oriented?</span></summary><div class="qa-card-body"><p>Yes! Packet switching refers to splitting data into packets and statistical multiplexing, not whether state exists. Protocols like <strong>MPLS</strong> and legacy <strong>ATM / Frame Relay</strong> establish Virtual Circuits (connection-oriented packet switching) so packets share labels along a pre-computed path.</p></div></details>
+
+<div class="quick-revision-box"><h4 id="quick-revision-notes-key-takeaways">📝 Quick Revision Notes &amp; Key Takeaways<a class="heading-anchor" href="#quick-revision-notes-key-takeaways" aria-label="Link to section">#</a></h4><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem">Fast Memory Checklist:</p><ul style="margin:0 0 12px"><li>Modes: Simplex (1-way), Half Duplex (alternating, e.g., Wi-Fi), Full Duplex (simultaneous, e.g., switched Ethernet).</li><li>Switching: Circuit reserves fixed slices (zero jitter, wastes idle); Packet interleaves statistically (Internet).</li><li>Multiplexing: FDM (frequency), TDM (time slots), WDM (laser colors in optical fiber).</li></ul><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem;color:var(--success)">Critical Interview Takeaways:</p><ul style="margin:0"><li>Digital repeaters regenerate clean 0/1 levels instead of amplifying analog line noise.</li><li>Packet pipelining across routers makes end-to-end large transfers dramatically faster than store-and-forward message switching.</li></ul></div>
+
+<section class="topic-mcq-section" id="mcqs-topic-cn-3" data-mcq-topic="cn-3" data-mcq-title="3. Physical Layer &amp; Switching"></section>
+
+<hr>
+<h2 id="4-data-link-layer" class="topic-banner">4. Data Link Layer: Framing, Errors, MAC, ARP &amp; Ethernet<a class="heading-anchor" href="#4-data-link-layer" aria-label="Link to section">#</a></h2>
+
+<div class="topic-prereq-bar"><p><strong>Why it exists:</strong> The Physical Layer blindly pushes raw 0s/1s with no concept of frame boundaries, corrupted bits, or multiple computers sharing a wire. <strong>How it works:</strong> Layer 2 wraps packets into delimited frames, detects bit flips via CRC-32, addresses local NICs by 48-bit MAC, resolves IPs via ARP, and coordinates medium access. <strong>When it matters:</strong> Explains how L2 switches build forwarding tables, why ARP spoofing happens, and why Wi-Fi differs from wired Ethernet.</p><div class="topic-prereq-list"><span class="prereq-pill">Prereq: 3. Physical Layer &amp; Half vs Full Duplex</span></div></div>
+
+<h3 id="five-responsibilities-of-dll">Five Core Responsibilities of the Data Link Layer<a class="heading-anchor" href="#five-responsibilities-of-dll" aria-label="Link to section">#</a></h3>
+<ol class="step-list">
+<li><strong>Framing:</strong> Marks start/end of frames amidst a continuous bit stream using byte-count fields, byte stuffing (escape bytes like PPP <code>0x7D</code>), or bit stuffing (inserting <code>0</code> after five consecutive <code>1</code>s in HDLC so flag <code>01111110</code> never collides with payload!).</li>
+<li><strong>Physical Addressing (MAC):</strong> Identifies exact source and next-hop NIC hardware on the current local link segment.</li>
+<li><strong>Error Detection &amp; Correction:</strong> Appends redundant parity/checksum/CRC bits to catch or heal electrical/wireless corruption.</li>
+<li><strong>Flow Control:</strong> Prevents a fast sender from flooding a slow receiver's NIC ring buffer on point-to-point links.</li>
+<li><strong>Media Access Control (MAC Sublayer):</strong> Arbitrates who speaks on shared cables/airspace (CSMA/CD, CSMA/CA).</li>
+</ol>
+
+<h3 id="error-detection-and-correction">Error Detection vs. Error Correction (Worked Math!)<a class="heading-anchor" href="#error-detection-and-correction" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Parity Check:</strong> Adds 1 bit making total <code>1</code>s even (or odd). Catches all odd-bit flips (1, 3, 5...) in <code>O(1)</code> hardware, completely misses 2-bit flips, cannot correct errors.</li>
+<li><strong>1's-Complement Checksum (IP/TCP/UDP):</strong> Splits payload into 16-bit words, adds them with wrap-around carry, and takes bitwise NOT. Fast in software, catches most errors, fails if two words cancel symmetrically.</li>
+<li><strong>CRC (Cyclic Redundancy Check — Ethernet CRC-32):</strong> Treats frame bits as a binary polynomial <code>M(x)</code>, appends <code>r</code> zero bits (degree of generator <code>G(x)</code>), divides modulo-2 (XOR without borrow), and appends the <code>r</code>-bit remainder! Hardware shift registers compute CRC-32 at 400 Gbps and catch 100% of single-bit, double-bit, odd-bit, and burst errors up to length <code>r</code>!</li>
+<li><strong>Hamming Code (Forward Error Correction):</strong> Places parity bits at bit indices that are powers of 2 (<code>1, 2, 4, 8...</code>). Each parity bit checks indices whose binary representation has that bit set. On receive, recomputing parities yields a binary <strong>syndrome</strong> directly naming the exact flipped bit index—allowing instant <strong>1-bit correction without retransmission</strong> (ECC Server RAM, deep-space links)!</li>
+<li><strong>Detection vs. Correction Trade-Off:</strong> Reliable low-BER fiber/copper uses cheap <strong>Detection (CRC) + Retransmission</strong>; high-latency or simplex links (satellites, ECC memory, QR codes, 5G PHY) use <strong>Forward Error Correction (FEC)</strong> because waiting 500 ms+ for a retransmit is unacceptable.</li>
+</ul>
+
+<div class="worked-card"><h4 id="worked-math-crc-modulo-2-division-hamming74-single-bit-correction">Worked Math: CRC Modulo-2 Division &amp; Hamming(7,4) Single-Bit Correction<a class="heading-anchor" href="#worked-math-crc-modulo-2-division-hamming74-single-bit-correction" aria-label="Link to section">#</a></h4>
+<p><strong>Part A — CRC Example:</strong> Data = <code>1101</code>, Generator <code>G = 1011</code> (degree 3 &rarr; append <code>3</code> zeros &rarr; <code>1101000</code>).</p>
+<pre><code>  1101000  &divide;  1011 (XOR at each leading 1):
+^ 1011     &rarr;  01100
+  ^1011    &rarr;   01110
+   ^1011   &rarr;    01010
+    ^1011  &rarr;     0001  &larr; 3-bit Remainder = 001!
+Transmitted Frame = 1101 + 001 = <strong>1101001</strong>. Receiver divides 1101001 by 1011 &rarr; Remainder = <strong>000</strong> (Valid!).</code></pre>
+<p><strong>Part B — Hamming(7,4) Example:</strong> Encode 4 data bits <code>D = 1011</code> into 7 positions (1-indexed: parity at <code>1,2,4</code>; data at <code>3,5,6,7</code> = <code>1,0,1,1</code>):</p>
+<ul>
+<li><code>P1</code> checks indices <code>1,3,5,7</code> (<code>_,1,0,1</code>) &rarr; needs even parity &rarr; <code>P1 = 0</code>.</li>
+<li><code>P2</code> checks indices <code>2,3,6,7</code> (<code>_,1,1,1</code>) &rarr; needs even parity &rarr; <code>P2 = 1</code>.</li>
+<li><code>P4</code> checks indices <code>4,5,6,7</code> (<code>_,0,1,1</code>) &rarr; needs even parity &rarr; <code>P4 = 0</code>.</li>
+<li>Transmitted 7-bit codeword = <code>0 1 1 0 0 1 1</code>. Suppose noise flips bit #6 &rarr; received <code>0 1 1 0 0 <strong>0</strong> 1</code>!</li>
+<li>Receiver checks <code>P4,P2,P1</code> parities: <code>P4</code> fails (1), <code>P2</code> fails (1), <code>P1</code> passes (0) &rarr; Syndrome = <code>110_2 = <strong>6</strong></code>! Flip bit #6 back to <code>1</code> &rarr; <strong>repaired without retransmission</strong>!</li>
+</ul>
+</div>
+
+<h3 id="mac-addressing-and-arp">MAC Addresses, Traffic Types &amp; ARP Mechanics<a class="heading-anchor" href="#mac-addressing-and-arp" aria-label="Link to section">#</a></h3>
+<figure class="visual-figure"><img src="../assets/diagrams/cn/05-arp-ethernet-domains.svg" alt="Diagram 2.2 — ARP Resolution Flow &amp; Collision vs. Broadcast Domains (Hub, Switch, Router)" loading="lazy"><figcaption>Diagram 2.2 — ARP Resolution Flow &amp; Collision vs. Broadcast Domains (Hub, Switch, Router)</figcaption></figure>
+<ul class="def-list">
+<li><strong>MAC Address Anatomy (48 bits / 6 bytes):</strong> Written as six hex octets (e.g., <code>00:1A:2B:3C:4D:5E</code>). Upper 24 bits = <strong>OUI</strong> (Organizationally Unique Identifier assigned by IEEE to Intel/Apple/Broadcom); lower 24 bits = NIC serial ID. Bit 0 of first byte = 0 (Unicast) or 1 (Multicast); Bit 1 = 0 (Globally Unique) or 1 (Locally Administered, e.g., VMs/containers/iOS Private Wi-Fi!).</li>
+<li><strong>MAC vs. IP Address:</strong> IP is your <em>logical routing address</em> (where you sit in network topology—used end-to-end across routers). MAC is your <em>physical link-layer identity</em> (used strictly hop-by-hop on the current Ethernet/Wi-Fi LAN!).</li>
+<li><strong>Unicast vs. Multicast vs. Broadcast:</strong> Unicast targets 1 specific NIC; Multicast targets subscribed group listeners (IPv4 multicast maps to <code>01:00:5E:...</code>); Broadcast hits every NIC in the LAN (<code>FF:FF:FF:FF:FF:FF</code>).</li>
+<li><strong>ARP (Address Resolution Protocol) Step-by-Step:</strong>
+  <ol>
+  <li>Host A (<code>192.168.1.10</code>) wants to send to local IP <code>192.168.1.25</code> (or Default Gateway <code>192.168.1.1</code> if off-subnet!).</li>
+  <li>Host A checks its OS <strong>ARP cache</strong>. Miss?</li>
+  <li>Host A sends an <strong>ARP Request</strong> inside an Ethernet Broadcast frame (<code>Dst MAC = FF:FF:FF:FF:FF:FF</code>, EtherType <code>0x0806</code>): <em>"Who has 192.168.1.25? Tell 192.168.1.10 (AA:AA:...)"</em>.</li>
+  <li>Every host on the LAN receives the broadcast; only <code>192.168.1.25</code> sends a <strong>unicast ARP Reply</strong> back to <code>AA:AA:...</code> with its MAC <code>BB:BB:...</code>.</li>
+  <li>Host A stores <code>192.168.1.25 &rarr; BB:BB:...</code> in ARP cache (typically expiring in 60–300s) and transmits the waiting IP packet!</li>
+  </ol>
+</li>
+<li><strong>Gratuitous ARP &amp; ARP Spoofing:</strong> A host booting up sends a <em>Gratuitous ARP</em> ("Who has MY own IP?") to detect duplicate IP conflicts or update switch tables during failover. Because ARP is stateless and unauthenticated, a rogue LAN machine can send fake unsolicited ARP Replies claiming <em>"I am the router 192.168.1.1!"</em> (<strong>ARP Spoofing / Cache Poisoning</strong>) to hijack LAN traffic as MITM—mitigated on enterprise switches via <strong>DAI (Dynamic ARP Inspection)</strong> + DHCP Snooping.</li>
+</ul>
+
+<div class="code-wrap"><div class="code-toolbar"><span>BASH</span><button type="button" class="copy-btn">Copy</button></div><pre><code>$ ip neigh show
+<span class="tok-num">192.168</span>.<span class="tok-num">1.1</span> dev eth0 lladdr 8c:3b:ad:<span class="tok-num">12</span>:<span class="tok-num">44</span>:<span class="tok-num">01</span> REACHABLE   <span class="tok-cmt"># Default Gateway MAC cached!</span>
+<span class="tok-num">192.168</span>.<span class="tok-num">1.42</span> dev eth0 lladdr a4:<span class="tok-num">83</span>:e7:9b:<span class="tok-num">10</span>:c2 STALE
+<span class="tok-num">192.168</span>.<span class="tok-num">1.99</span> dev eth0 FAILED                              <span class="tok-cmt"># ARP Request got no Reply</span>
+
+$ bridge fdb show dev eth0 | head -n <span class="tok-num">4</span>
+8c:3b:ad:<span class="tok-num">12</span>:<span class="tok-num">44</span>:<span class="tok-num">01</span> vlan <span class="tok-num">1</span> master br0 permanent
+a4:<span class="tok-num">83</span>:e7:9b:<span class="tok-num">10</span>:c2 vlan <span class="tok-num">1</span> master br0</code></pre></div>
+
+<h3 id="ethernet-csma-domains-and-devices">Ethernet Frame, CSMA/CD vs. CSMA/CA &amp; Hub vs. Bridge vs. Switch<a class="heading-anchor" href="#ethernet-csma-domains-and-devices" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>IEEE 802.3 Ethernet Frame Layout:</strong> <code>[Preamble 7B (10101010)] + [SFD 1B (10101011)] + [Dst MAC 6B] + [Src MAC 6B] + [802.1Q VLAN 4B optional] + [EtherType 2B] + [Payload 46–1500B] + [FCS/CRC-32 4B]</code>. Minimum frame = <strong>64 bytes</strong> (excluding Preamble) so a transmitter on classic 10 Mbps coax finishes hearing a worst-case collision before stopping!</li>
+<li><strong>ALOHA (Pure &amp; Slotted — Early Random Access):</strong> Pure ALOHA transmits anytime (max 18.4% efficiency due to collisions); Slotted ALOHA aligns sends to fixed time slots (36.8%)—laying the foundation for CSMA!</li>
+<li><strong>CSMA/CD (Collision Detection — Legacy Half-Duplex Wired Ethernet):</strong> Listen before transmit (Carrier Sense). If two hosts transmit simultaneously, signal amplitude spikes (Collision Detect); both send a 32-bit Jam Signal and wait <code>k &times; 51.2 &mu;s</code> where <code>k &isin; [0, 2^min(n,10) - 1]</code> (<strong>Binary Exponential Backoff</strong>) up to 16 attempts! Obsolete in modern full-duplex switched Ethernet (zero collisions!).</li>
+<li><strong>CSMA/CA (Collision Avoidance — Wireless Wi-Fi 802.11):</strong> Wireless radios cannot hear distant collisions while blasting RF power and suffer the <strong>Hidden Terminal Problem</strong> (Client A and Client C can't hear each other behind a wall, yet collide at Access Point B!). Fix: Listen for idle medium (DIFS) + random backoff timer + optional <strong>RTS/CTS</strong> (Request/Clear to Send reserving airtime via NAV timer) + mandatory L2 link-layer ACK after SIFS!</li>
+<li><strong>Collision Domain vs. Broadcast Domain &amp; L1/L2/L3 Devices:</strong>
+  <div class="table-wrap"><table><thead><tr><th>Device</th><th>OSI Layer</th><th>Forwarding Mechanism</th><th>Collision Domains</th><th>Broadcast Domains</th></tr></thead><tbody><tr><td><strong>Hub / Repeater</strong></td><td>Layer 1</td><td>Blind electrical signal copy out all other ports (half-duplex)</td><td><strong>1 shared</strong> (heavy collisions)</td><td><strong>1 shared</strong></td></tr><tr><td><strong>Bridge / L2 Switch</strong></td><td>Layer 2</td><td>Learns <code>Src MAC &rarr; Port</code> in CAM table; forwards unicast cleanly; floods unknown/broadcast</td><td><strong>N (1 per port!)</strong> (0 collisions on full-duplex)</td><td><strong>1 shared</strong> (split only by VLANs/Routers!)</td></tr><tr><td><strong>Router</strong></td><td>Layer 3</td><td>Matches Dst IP via routing table; blocks L2 broadcasts completely</td><td><strong>1 per port</strong></td><td><strong>1 per interface/subnet</strong> (splits BDs!)</td></tr></tbody></table></div>
+</li>
+</ul>
+
+<div class="pros-cons-grid"><div class="pros-box"><h4 id="crc-switched-ethernet">✓ CRC &amp; Switched Ethernet<a class="heading-anchor" href="#crc-switched-ethernet" aria-label="Link to section">#</a></h4><ul><li><strong>CRC + Retransmission (Ethernet/TCP):</strong> Minimal overhead (4 bytes per 1500B frame = 0.26%), handles arbitrary burst errors effortlessly when BER is low.</li><li><strong>L2 Switching:</strong> Hardware ASIC wire-speed CAM lookup, eliminates collisions completely via per-port full-duplex links.</li></ul></div><div class="cons-box"><h4 id="l2-limitations-trade-offs">✗ L2 Limitations &amp; Trade-Offs<a class="heading-anchor" href="#l2-limitations-trade-offs" aria-label="Link to section">#</a></h4><ul><li><strong>CRC Alone:</strong> Only detects errors—cannot recover without upper-layer retransmission (and drops frames silently!).</li><li><strong>Flat L2 Switching:</strong> Still floods ARP broadcasts across all ports unless partitioned into VLANs or L3 subnets; loops cause broadcast storms without STP!</li></ul></div></div>
+
+<blockquote class="callout-warn"><span class="callout-label">⚠ Common Misconceptions — Data Link Layer</span><ul><li><strong>Misconception:</strong> "When an Ethernet switch detects a bad CRC checksum, it sends a NACK asking the sender to retransmit." <strong>Truth:</strong> Switches and NICs <strong>silently drop</strong> corrupted frames! Reliability/retransmission is left to higher layers like TCP or Wi-Fi 802.11 L2 ACKs.</li><li><strong>Misconception:</strong> "A Switch stops broadcast storms." <strong>Truth:</strong> Switches split <em>collision</em> domains per port, NOT broadcast domains—switches deliberately flood <code>FF:FF:FF:FF:FF:FF</code> broadcasts out every port in the VLAN!</li></ul></blockquote>
+
+<details class="qa-card"><summary id="cn-qa-4-1"><span><span class="qa-tag">Conceptual</span>Why do we need MAC addresses if IP addresses already exist?</span></summary><div class="qa-card-body"><p><strong>IP addresses</strong> are logical, topology-dependent identifiers used to route end-to-end across networks, while <strong>MAC addresses</strong> are hardware-bound identifiers used for physical hop-by-hop delivery across the local link. Moreover, a newly booted host has no IP yet and relies on its burned-in MAC address during DHCP discovery to receive its IP lease!</p></div></details>
+<details class="qa-card"><summary id="cn-qa-4-2"><span><span class="qa-tag qa-tag-scenario">Scenario</span>How does an L2 Switch learn MAC addresses, and what happens if two machines on the same switch share an identical MAC?</span></summary><div class="qa-card-body"><p>Whenever a frame arrives on Port <code>P</code>, the switch records <code>Source MAC &rarr; Port P</code> in its CAM table. If Destination MAC is known, it forwards strictly to that single port; otherwise it floods all other ports. If two hosts on Ports 1 and 4 clone the exact same MAC, the switch's CAM table continuously flaps between Port 1 and Port 4 (<em>MAC flapping</em>), misdelivering traffic and breaking TCP sessions!</p></div></details>
+<details class="qa-card"><summary id="cn-qa-4-3"><span><span class="qa-tag qa-tag-trap">Tricky Follow-up</span>Explain how ARP works and why ARP Spoofing (Poisoning) is possible on a LAN.</span></summary><div class="qa-card-body"><p>To send an Ethernet frame to a local IP, the host broadcasts an ARP Request (<code>FF:FF:FF:FF:FF:FF</code>); the owner replies unicast with its MAC. Because ARP has <strong>zero authentication</strong> and hosts blindly update their ARP cache whenever an ARP Reply arrives, an attacker on the LAN can send forged gratuitous ARP replies claiming <em>'I am the gateway's IP'</em>, intercepting all traffic (MITM).</p></div></details>
+<details class="qa-card"><summary id="cn-qa-4-4"><span><span class="qa-tag qa-tag-company">Product Company</span>Why does Wi-Fi (CSMA/CA) suffer the Hidden Terminal Problem while wired Ethernet (CSMA/CD) does not?</span></summary><div class="qa-card-body"><p>On a shared copper wire, all nodes share roughly equal electrical reach and can sense simultaneous signals immediately while transmitting. In wireless RF, Node A and Node C may be separated by a wall (unable to hear each other's carrier sense) while both remain within range of Access Point B—causing collisions at B that neither A nor C can detect directly! RTS/CTS + mandatory L2 ACKs solve this.</p></div></details>
+
+<div class="quick-revision-box"><h4 id="quick-revision-notes-key-takeaways-2">📝 Quick Revision Notes &amp; Key Takeaways<a class="heading-anchor" href="#quick-revision-notes-key-takeaways-2" aria-label="Link to section">#</a></h4><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem">Fast Memory Checklist:</p><ul style="margin:0 0 12px"><li>Error Check: Parity (1-bit), Checksum (16-bit 1's comp), CRC-32 (polynomial burst detection), Hamming (1-bit correction via power-of-2 parities).</li><li>MAC (48-bit L2 physical hop-by-hop) vs IP (32/128-bit L3 logical end-to-end).</li><li>ARP Request = Broadcast; ARP Reply = Unicast. Switch learns Src MAC from incoming frames.</li><li>Hub = 1 CD / 1 BD; Switch = N CDs / 1 BD; Router = splits BOTH CD and BD.</li></ul><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem;color:var(--success)">Critical Interview Takeaways:</p><ul style="margin:0"><li>Ethernet drops CRC-corrupted frames silently—TCP/app handles retransmission.</li><li>CSMA/CD detects collisions on half-duplex wire (obsolete on full-duplex switches); CSMA/CA avoids collisions on wireless Wi-Fi.</li></ul></div>
+
+<section class="topic-mcq-section" id="mcqs-topic-cn-4" data-mcq-topic="cn-4" data-mcq-title="4. Data Link Layer, MAC, ARP &amp; Ethernet"></section>
+
+      </article>
+      <nav class="pager-nav">
+        <a class="pager-card prev" href="./01-network-fundamentals.html"><span class="pager-label">&larr; Previous</span><span class="pager-title">1. Fundamentals &amp; OSI/TCP-IP</span></a>
+        <a class="pager-card next" href="./03-network-layer-ip-subnetting.html"><span class="pager-label">Next &rarr;</span><span class="pager-title">3. IP Addressing &amp; Subnetting</span></a>
+      </nav>
+    </main>
+    <aside class="toc-rail">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-list">
+        <li class="toc-h2"><a href="#3-physical-layer">3. Physical Layer, Switching &amp; Multiplexing</a></li>
+<li class="toc-h3"><a href="#signals-transmission-modes-and-media">Signals, Transmission Modes &amp; Physical Media</a></li>
+<li class="toc-h3"><a href="#switching-techniques-and-multiplexing">Circuit, Packet &amp; Message Switching + Multiplexing</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-cn-3">📝 Practice MCQs (3)</a></li>
+<li class="toc-h2"><a href="#4-data-link-layer">4. Data Link Layer: Framing, Errors, MAC, ARP &amp; Ethernet</a></li>
+<li class="toc-h3"><a href="#five-responsibilities-of-dll">Five Core Responsibilities of the Data Link Layer</a></li>
+<li class="toc-h3"><a href="#error-detection-and-correction">Error Detection vs. Error Correction (Worked Math!)</a></li>
+<li class="toc-h3"><a href="#mac-addressing-and-arp">MAC Addresses, Traffic Types &amp; ARP Mechanics</a></li>
+<li class="toc-h3"><a href="#ethernet-csma-domains-and-devices">Ethernet Frame, CSMA/CD vs. CSMA/CA &amp; Hub vs. Bridge vs. Switch</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-cn-4">📝 Practice MCQs (4)</a></li>
+      </ul>
+    </aside>
+  </div>
+  <script src="../assets/search-index.js"></script>
+  <script src="../assets/data/mcqs-cn.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

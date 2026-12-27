@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 5: Binary Trees, Binary Search Trees &amp; Heaps | Data Structures &amp; Algorithms | SDE Mastery Book</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-root-prefix="../" data-subject="dsa">
+  <div id="read-progress"></div>
+<header class="topbar">
+  <div class="topbar-left">
+    <button id='menu-toggle' class='icon-btn menu-toggle' type='button'>☰ Menu</button>
+    <a class="brand" href="../index.html">
+      <span class="brand-badge">CS</span>
+      <span>SDE Mastery Book</span>
+    </a>
+    <nav class="topbar-nav">
+      <a class="nav-pill " href="../index.html">All 7 Subjects</a>
+      <a class="nav-pill " href="../dsa/index.html">DSA Index</a>
+      <a class="nav-pill " href="../practice.html?subject=dsa">Practice Bank</a>
+      <a class="nav-pill hide-mobile " href="../diagrams.html?subject=dsa">Visual Diagrams</a>
+      <a class="nav-pill hide-mobile " href="../revision.html">Revision Hub</a>
+    </nav>
+  </div>
+  <div class="topbar-controls">
+    <button id="search-open-btn" class="icon-btn" type="button" title="Quick Search Across All 7 Subjects (Ctrl+K or /)">Search (/)</button>
+    <button id="font-dec" class="icon-btn" type="button" title="Decrease font size">A-</button>
+    <button id="font-inc" class="icon-btn" type="button" title="Increase font size">A+</button>
+    <button id="theme-toggle" class="icon-btn" type="button" title="Switch color mode">☀ Light</button>
+    <button id="focus-toggle" class="icon-btn" type="button" title="Toggle focus reading mode (F)">Focus (F)</button>
+  </div>
+</header>
+<div id="search-modal-backdrop" class="search-modal-backdrop">
+  <div class="search-modal">
+    <div class="search-modal-head">
+      <span>🔎</span>
+      <input id="search-modal-input" class="search-modal-input" type="text" placeholder="Search any topic across OS, CN, DBMS, OOP, LLD, HLD, DSA... (Esc to close)">
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</div>
+  <div class="study-shell">
+    <aside id="sidebar" class="sidebar">
+  <div class="sidebar-section-title">Switch Subject</div>
+  <div class="subject-switcher-pills"><a class="subj-chip " href="../os/index.html" title="Operating Systems">OS</a><a class="subj-chip " href="../cn/index.html" title="Computer Networks">CN</a><a class="subj-chip " href="../dbms/index.html" title="Database Management Systems">DBMS</a><a class="subj-chip " href="../oop/index.html" title="Object-Oriented Programming">OOP</a><a class="subj-chip " href="../lld/index.html" title="Low-Level Design">LLD</a><a class="subj-chip " href="../hld/index.html" title="High-Level System Design">HLD</a><a class="subj-chip active" href="../dsa/index.html" title="Data Structures &amp; Algorithms">DSA</a></div>
+  <div class="sidebar-section-title">DSA Navigation</div>
+  <a class="sidebar-link" href="../index.html"><span>📚 All 7 Subjects Home</span></a>
+  <a class="sidebar-link" href="./index.html"><span>📖 DSA Subject &amp; Topic Index</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=dsa#mcqs-section"><span>📝 DSA MCQs</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=dsa#interview-section"><span>💬 DSA Interview Qs</span></a>
+  <a class="sidebar-link" href="../diagrams.html?subject=dsa"><span>🎨 DSA Visual Diagrams</span></a>
+  <div class="sidebar-section-title">Chapters (1–10)</div>
+  <a class="sidebar-link " href="./01-complexity-arrays-and-strings.html"><span>1. Complexity, Arrays &amp; Strings</span><span class="done-dot" data-phase-dot="dsa:1"></span></a><a class="sidebar-link " href="./02-binary-search-and-sorting.html"><span>2. Binary Search &amp; Sorting</span><span class="done-dot" data-phase-dot="dsa:2"></span></a><a class="sidebar-link " href="./03-linked-lists-stacks-and-queues.html"><span>3. Linked Lists, Stacks &amp; Queues</span><span class="done-dot" data-phase-dot="dsa:3"></span></a><a class="sidebar-link " href="./04-hashing-recursion-and-backtracking.html"><span>4. Hashing, Recursion &amp; Backtracking</span><span class="done-dot" data-phase-dot="dsa:4"></span></a><a class="sidebar-link active" href="./05-trees-bst-and-heaps.html"><span>5. Trees, BST &amp; Heaps</span><span class="done-dot" data-phase-dot="dsa:5"></span></a><a class="sidebar-link " href="./06-greedy-and-intervals.html"><span>6. Greedy &amp; Intervals</span><span class="done-dot" data-phase-dot="dsa:6"></span></a><a class="sidebar-link " href="./07-graphs-and-shortest-paths.html"><span>7. Graphs, Dijkstra, MST &amp; DSU</span><span class="done-dot" data-phase-dot="dsa:7"></span></a><a class="sidebar-link " href="./08-dynamic-programming.html"><span>8. Dynamic Programming Patterns</span><span class="done-dot" data-phase-dot="dsa:8"></span></a><a class="sidebar-link " href="./09-tries-bits-advanced-ds-and-math.html"><span>9. Tries, Range Trees, Bits &amp; Math</span><span class="done-dot" data-phase-dot="dsa:9"></span></a><a class="sidebar-link " href="./10-dsa-patterns-java-cheatsheet-and-roadmap.html"><span>10. 20 Patterns, Java &amp; 12-Week Plan</span><span class="done-dot" data-phase-dot="dsa:10"></span></a>
+</aside>
+    <main class="doc-main">
+      <div class="doc-header-bar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <a class="nav-pill" href="./index.html">&larr; DSA Index</a>
+          <span class="badge badge-vhigh">Priority: P0 — Must Know</span>
+          <a class="nav-pill" href="../practice.html?subject=dsa&amp;phase=dsa:5#mcqs-section">Practice Ch.5 Qs &rarr;</a>
+        </div>
+        <button type="button" class="phase-complete-btn" data-toggle-phase="dsa:5">○ Mark Completed</button>
+      </div>
+      <article class="doc-content">
+        <h1 id="chapter-5-binary-trees-binary-search-trees-heaps">Chapter 5: Binary Trees, Binary Search Trees &amp; Heaps</h1>
+<p><strong>Priority:</strong> P0 — Must Know &nbsp;&bull;&nbsp; <strong>Core Goal:</strong> Master recursive post-order return invariants on trees, BST min/max range enforcement, and Two-Heap / Top-K heap streaming.</p>
+<hr>
+<h2 id="dsa-10-binary-trees-mastery" class="topic-banner">10. Binary Trees: Traversals, LCA, Views, Diameter &amp; Serialization<a class="heading-anchor" href="#dsa-10-binary-trees-mastery" aria-label="Link to section">#</a></h2><figure class="visual-figure"><img src="../assets/diagrams/dsa/09-binary-tree-traversals-bst.svg" alt="Diagram 5.1 — Pre/In/Post DFS vs. BFS Levels &amp;amp; Binary Search Tree Search/Inorder Invariant" loading="lazy"><figcaption>Diagram 5.1 — Pre/In/Post DFS vs. BFS Levels &amp;amp; Binary Search Tree Search/Inorder Invariant</figcaption></figure><ul class="def-list"><li><strong>Terminology &amp; Traversals:</strong> <em>Full</em> (0 or 2 kids), <em>Complete</em> (levels filled left-to-right &rarr; Heap array!), <em>Perfect</em> (<code>2^(h+1)-1</code> nodes), <em>Balanced</em> (<code>|hL - hR| &le; 1</code>). Traversals: <strong>Pre/In/Post DFS</strong> (<code>O(N)</code> time, <code>O(H)</code> recursion/explicit stack; <strong>Morris Threading</strong> links inorder predecessor temporarily for true <code>O(1)</code> extra space!) and <strong>BFS Queue</strong> for Level Order &amp; Zigzag Levels.</li><li><strong>Bottom-Up Post-Order Patterns (Compute once in <code>O(N)</code>!):</strong><br>&bull; <strong>Diameter / Balanced Check / Max Path Sum:</strong> Return ONE downward arm length/height to parent (<code>return Math.max(L, R) + node.val</code> clamped <code>&gt;= 0</code>), while simultaneously updating a global/class <code>maxResult</code> across curved path <code>L + R + node.val</code>! Returning <code>-1</code> immediately on height imbalance cuts Balanced Check cleanly to <code>O(N)</code> instead of <code>O(N^2)</code>!<br>&bull; <strong>Lowest Common Ancestor (LCA):</strong> If <code>root == null || root == p || root == q</code> return <code>root</code>; recurse left &amp; right; if BOTH non-null &rArr; current <code>root</code> is LCA! Otherwise propagate the non-null child up!<br>&bull; <strong>Tree Views &amp; Boundaries:</strong> Right/Left View tracks first/last node per BFS depth; <strong>Top &amp; Bottom Views</strong> assign <code>(col = -1/+1)</code> via BFS Queue + <code>TreeMap&lt;col, val&gt;</code> (Top records first hit per col; Bottom overwrites with latest); <strong>Boundary Traversal</strong> collects Left-boundary top-down + Leaves left-to-right + Right-boundary bottom-up.<br>&bull; <strong>Reconstruct, Serialize &amp; Flatten:</strong> Build cleanly from <code>Preorder + Inorder</code> (<code>HashMap</code> root index lookup makes it <code>O(N)</code>) or <code>Postorder + Inorder</code>. <strong>Serialize/Deserialize</strong> via Preorder with <code>"null"</code> markers (<code>"1,2,N,N,3,N,N"</code>) preserves exact topology! <strong>Nodes at Distance K</strong> builds a <code>Map&lt;Node, Parent&gt;</code> first then runs BFS outward! <strong>Max Width</strong> assigns heap-style indices resetting <code>idx - levelMin</code> per BFS level preventing overflow!</li></ul><div class="code-wrap"><div class="code-toolbar"><span>JAVA</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-cmt">// Binary Tree Maximum Path Sum &amp; LCA in Clean Post-Order O(N)</span>
+<span class="tok-type">int</span> maxPath = <span class="tok-type">Integer</span>.MIN_VALUE;
+<span class="tok-type">int</span> maxGain(TreeNode node) {
+    <span class="tok-kw">if</span> (node == null) <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+    <span class="tok-type">int</span> left  = Math.max(<span class="tok-num">0</span>, maxGain(node.left));  <span class="tok-cmt">// Ignore negative subpaths cleanly!</span>
+    <span class="tok-type">int</span> right = Math.max(<span class="tok-num">0</span>, maxGain(node.right));
+    maxPath = Math.max(maxPath, left + right + node.val); <span class="tok-cmt">// Curve through node</span>
+    <span class="tok-kw">return</span> node.val + Math.max(left, right);              <span class="tok-cmt">// Single straight arm upward</span>
+}
+
+TreeNode lca(TreeNode root, TreeNode p, TreeNode q) {
+    <span class="tok-kw">if</span> (root == null || root == p || root == q) <span class="tok-kw">return</span> root;
+    TreeNode l = lca(root.left, p, q), r = lca(root.right, p, q);
+    <span class="tok-kw">if</span> (l != null &amp;&amp; r != null) <span class="tok-kw">return</span> root;
+    <span class="tok-kw">return</span> l != null ? l : r;
+}</code></pre></div><section class="topic-mcq-section" id="mcqs-topic-dsa-10" data-mcq-topic="dsa-10" data-mcq-title="10. Binary Trees: Traversals, LCA, Path Sum &amp; Views"></section><hr><h2 id="dsa-11-bst-and-heaps" class="topic-banner">11. Binary Search Trees (BST) &amp; Binary Heaps (Priority Queues)<a class="heading-anchor" href="#dsa-11-bst-and-heaps" aria-label="Link to section">#</a></h2><figure class="visual-figure"><img src="../assets/diagrams/dsa/10-binary-heap-array.svg" alt="Diagram 5.2 — Contiguous Array Binary Min-Heap Mapping, O(N) Heapify &amp;amp; Two-Heap Stream Median" loading="lazy"><figcaption>Diagram 5.2 — Contiguous Array Binary Min-Heap Mapping, O(N) Heapify &amp;amp; Two-Heap Stream Median</figcaption></figure><ul class="def-list"><li><strong>BST Invariant &amp; Essential Solutions (<code>Inorder == Sorted Ascending!</code>):</strong><br>&bull; <strong>Validate BST Pitfall:</strong> Checking <code>left.val &lt; root.val &lt; right.val</code> alone FAILS (<code>[5, 4, 6, null, null, 3, 7]</code> puts <code>3</code> in right subtree of <code>5</code>!). Pass strict <code>(minBound, maxBound)</code> range bounds down using <code>long</code> (<code>Long.MIN_VALUE, Long.MAX_VALUE</code>)!<br>&bull; <strong>Delete Node (<code>O(H)</code>):</strong> Found node with 2 children? Replace value with its <strong>Inorder Successor</strong> (leftmost node in right subtree), then delete that successor recursively.<br>&bull; <strong>LCA in BST (<code>O(H)</code>):</strong> If both <code>p, q &lt; root</code> walk left; if both <code>&gt; root</code> walk right; otherwise split node IS LCA!<br>&bull; <strong>Kth Smallest / Recover Swapped BST / Iterator:</strong> Inorder traversal yields ascending sorted order natively! For <strong>BST Iterator</strong> (<code>next(), hasNext()</code> in <code>O(H)</code> RAM), push all left spine nodes onto a stack and push right-child's left spine on pop! Build BST from <strong>Preorder</strong> in <code>O(N)</code> passing upper bound!</li><li><strong>Binary Heaps (<code>PriorityQueue</code>):</strong> Complete binary tree stored inside a zero-pointer array (<code>left=2i+1, right=2i+2, parent=(i-1)/2</code>). <code>push/pop</code> cost <code>O(log N)</code>, <code>peek</code> <code>O(1)</code>. <strong>Bottom-up Floyd <code>heapify</code> builds a heap in linear <code>O(N)</code> time</strong> (because most nodes sit near bottom leaves with height 0–1!).</li><li><strong>Top 9 Heap Patterns:</strong> <strong>Kth Largest Element</strong> (maintain Min-Heap of fixed size <code>K</code> &rarr; <code>O(N log K)</code>), <strong>Merge K Sorted Lists</strong> (<code>Min-Heap</code> of K active list heads &rarr; <code>O(N log K)</code>), <strong>Median from Data Stream</strong> (<code>Max-Heap</code> lower half + <code>Min-Heap</code> upper half balanced within size <code>&le; 1</code>), <strong>Top K Frequent / K Closest Points</strong>, <strong>Connect Ropes Minimum Cost</strong> (always merge 2 smallest), <strong>Task Scheduler</strong> (Greedy Max-Heap + cooldown queue), and <strong>Reorganize String</strong> (always pop top-2 frequent chars!).</li></ul><section class="topic-mcq-section" id="mcqs-topic-dsa-11" data-mcq-topic="dsa-11" data-mcq-title="11. Binary Search Trees &amp; Priority Queues / Heaps"></section>
+      </article>
+      <nav class="pager-nav">
+        <a class="pager-card prev" href="./04-hashing-recursion-and-backtracking.html"><span class="pager-label">&larr; Previous</span><span class="pager-title">4. Hashing, Recursion &amp; Backtracking</span></a>
+        <a class="pager-card next" href="./06-greedy-and-intervals.html"><span class="pager-label">Next &rarr;</span><span class="pager-title">6. Greedy &amp; Intervals</span></a>
+      </nav>
+    </main>
+    <aside class="toc-rail">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-list">
+        <li class="toc-h2"><a href="#dsa-10-binary-trees-mastery">10. Binary Trees: Traversals, LCA, Views, Diameter &amp; Serialization</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-dsa-10">📝 Practice MCQs (10)</a></li>
+<li class="toc-h2"><a href="#dsa-11-bst-and-heaps">11. Binary Search Trees (BST) &amp; Binary Heaps (Priority Queues)</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-dsa-11">📝 Practice MCQs (11)</a></li>
+      </ul>
+    </aside>
+  </div>
+  <script src="../assets/search-index.js"></script>
+  <script src="../assets/data/mcqs-dsa.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

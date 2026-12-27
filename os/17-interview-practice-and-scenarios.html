@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phase 17: Practice &amp; Practical Scenarios | Operating Systems | SDE Mastery Book</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-root-prefix="../" data-subject="os">
+  <div id="read-progress"></div>
+<header class="topbar">
+  <div class="topbar-left">
+    <button id='menu-toggle' class='icon-btn menu-toggle' type='button'>☰ Menu</button>
+    <a class="brand" href="../index.html">
+      <span class="brand-badge">CS</span>
+      <span>SDE Mastery Book</span>
+    </a>
+    <nav class="topbar-nav">
+      <a class="nav-pill " href="../index.html">All 7 Subjects</a>
+      <a class="nav-pill " href="../os/index.html">OS Index</a>
+      <a class="nav-pill " href="../practice.html?subject=os">Practice Bank</a>
+      <a class="nav-pill hide-mobile " href="../diagrams.html?subject=os">Visual Diagrams</a>
+      <a class="nav-pill hide-mobile " href="../revision.html">Revision Hub</a>
+    </nav>
+  </div>
+  <div class="topbar-controls">
+    <button id="search-open-btn" class="icon-btn" type="button" title="Quick Search Across All 7 Subjects (Ctrl+K or /)">Search (/)</button>
+    <button id="font-dec" class="icon-btn" type="button" title="Decrease font size">A-</button>
+    <button id="font-inc" class="icon-btn" type="button" title="Increase font size">A+</button>
+    <button id="theme-toggle" class="icon-btn" type="button" title="Switch color mode">☀ Light</button>
+    <button id="focus-toggle" class="icon-btn" type="button" title="Toggle focus reading mode (F)">Focus (F)</button>
+  </div>
+</header>
+<div id="search-modal-backdrop" class="search-modal-backdrop">
+  <div class="search-modal">
+    <div class="search-modal-head">
+      <span>🔎</span>
+      <input id="search-modal-input" class="search-modal-input" type="text" placeholder="Search any topic across OS, CN, DBMS, OOP, LLD, HLD, DSA... (Esc to close)">
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</div>
+  <div class="study-shell">
+    <aside id="sidebar" class="sidebar">
+  <div class="sidebar-section-title">Switch Subject</div>
+  <div class="subject-switcher-pills"><a class="subj-chip active" href="../os/index.html" title="Operating Systems">OS</a><a class="subj-chip " href="../cn/index.html" title="Computer Networks">CN</a><a class="subj-chip " href="../dbms/index.html" title="Database Management Systems">DBMS</a><a class="subj-chip " href="../oop/index.html" title="Object-Oriented Programming">OOP</a><a class="subj-chip " href="../lld/index.html" title="Low-Level Design">LLD</a><a class="subj-chip " href="../hld/index.html" title="High-Level System Design">HLD</a><a class="subj-chip " href="../dsa/index.html" title="Data Structures &amp; Algorithms">DSA</a></div>
+  <div class="sidebar-section-title">OS Navigation</div>
+  <a class="sidebar-link" href="../index.html"><span>📚 All 7 Subjects Home</span></a>
+  <a class="sidebar-link" href="./index.html"><span>📖 OS Subject &amp; Topic Index</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=os#mcqs-section"><span>📝 OS MCQs</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=os#interview-section"><span>💬 OS Interview Qs</span></a>
+  <a class="sidebar-link" href="../diagrams.html?subject=os"><span>🎨 OS Visual Diagrams</span></a>
+  <div class="sidebar-section-title">Chapters (1–19)</div>
+  <a class="sidebar-link " href="./01-os-fundamentals.html"><span>1. OS Fundamentals</span><span class="done-dot" data-phase-dot="os:1"></span></a><a class="sidebar-link " href="./02-processes-and-threads.html"><span>2. Processes &amp; Threads</span><span class="done-dot" data-phase-dot="os:2"></span></a><a class="sidebar-link " href="./03-cpu-scheduling.html"><span>3. CPU Scheduling</span><span class="done-dot" data-phase-dot="os:3"></span></a><a class="sidebar-link " href="./04-process-synchronization.html"><span>4. Synchronization</span><span class="done-dot" data-phase-dot="os:4"></span></a><a class="sidebar-link " href="./05-deadlocks.html"><span>5. Deadlocks</span><span class="done-dot" data-phase-dot="os:5"></span></a><a class="sidebar-link " href="./06-memory-management.html"><span>6. Memory Management</span><span class="done-dot" data-phase-dot="os:6"></span></a><a class="sidebar-link " href="./07-virtual-memory.html"><span>7. Virtual Memory</span><span class="done-dot" data-phase-dot="os:7"></span></a><a class="sidebar-link " href="./08-file-systems.html"><span>8. File Systems</span><span class="done-dot" data-phase-dot="os:8"></span></a><a class="sidebar-link " href="./09-disk-scheduling.html"><span>9. Disk &amp; RAID</span><span class="done-dot" data-phase-dot="os:9"></span></a><a class="sidebar-link " href="./10-ipc.html"><span>10. IPC</span><span class="done-dot" data-phase-dot="os:10"></span></a><a class="sidebar-link " href="./11-system-calls-and-interrupts.html"><span>11. Syscalls &amp; Interrupts</span><span class="done-dot" data-phase-dot="os:11"></span></a><a class="sidebar-link " href="./12-io-management.html"><span>12. I/O Management</span><span class="done-dot" data-phase-dot="os:12"></span></a><a class="sidebar-link " href="./13-protection-and-security.html"><span>13. Protection &amp; Security</span><span class="done-dot" data-phase-dot="os:13"></span></a><a class="sidebar-link " href="./14-linux-fundamentals.html"><span>14. Linux Fundamentals</span><span class="done-dot" data-phase-dot="os:14"></span></a><a class="sidebar-link " href="./15-advanced-os-concepts.html"><span>15. Advanced OS</span><span class="done-dot" data-phase-dot="os:15"></span></a><a class="sidebar-link " href="./16-os-comparisons.html"><span>16. All 40 Comparisons</span><span class="done-dot" data-phase-dot="os:16"></span></a><a class="sidebar-link active" href="./17-interview-practice-and-scenarios.html"><span>17. Practice &amp; Scenarios</span><span class="done-dot" data-phase-dot="os:17"></span></a><a class="sidebar-link " href="./18-study-plan-and-roadmap.html"><span>18. 21-Day Study Plan</span><span class="done-dot" data-phase-dot="os:18"></span></a><a class="sidebar-link " href="./19-extra-topics-and-formulas.html"><span>19. Extra Topics &amp; Formulas</span><span class="done-dot" data-phase-dot="os:19"></span></a>
+</aside>
+    <main class="doc-main">
+      <div class="doc-header-bar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <a class="nav-pill" href="./index.html">&larr; OS Index</a>
+          <span class="badge badge-vhigh">Priority: Very High</span>
+          <a class="nav-pill" href="../practice.html?subject=os&amp;phase=os:17#mcqs-section">Practice Ch.17 Qs &rarr;</a>
+        </div>
+        <button type="button" class="phase-complete-btn" data-toggle-phase="os:17">○ Mark Completed</button>
+      </div>
+      <article class="doc-content">
+        <h1 id="phase-17-os-interview-problem-solving-practice--practical-scenarios">Phase 17: OS Interview Problem-Solving Practice &amp; Practical Scenarios</h1>
+<p><strong>Priority:</strong> Very High   <strong>Core Goal:</strong> Bridge theory and hands-on engineering interviews—with quick navigation to worked numericals (CPU Scheduling, Deadlocks, Memory/Page Replacement) plus complete code/debugging exercises and <strong>all 10 Practical OS Scenarios</strong> answered step by step.</p>
+<hr>
+<h2 id="a-cpu-scheduling-practice-hub" class="practice-banner-h2">A. CPU Scheduling Practice Hub<a class="heading-anchor" href="#a-cpu-scheduling-practice-hub" aria-label="Link to section">#</a></h2>
+<p>All worked numericals and Gantt charts on a unified process dataset are solved step-by-step in Phase 3:</p>
+<ul>
+<li><a href="./03-cpu-scheduling.html#master-process-set-comparison">FCFS, SJF, SRTF, Preemptive &amp; Non-Preemptive Priority, Round Robin, and HRRN Comparison</a></li>
+<li><a href="./03-cpu-scheduling.html#convoy-effect-numerical-demonstration">Convoy Effect Numerical Proof</a></li>
+<li><a href="./03-cpu-scheduling.html#real-time-scheduling-numerical">Real-Time Scheduling Numerical (RMS vs. EDF)</a></li>
+</ul>
+<hr>
+<h2 id="b-synchronization-practice-and-coding-exercises">B. Synchronization Practice and Coding Exercises<a class="heading-anchor" href="#b-synchronization-practice-and-coding-exercises" aria-label="Link to section">#</a></h2>
+<p>All classical synchronization problems with full semaphore/CV code and starvation/deadlock analysis are in Phase 4:</p>
+<ul>
+<li><a href="./04-process-synchronization.html#1-producer-consumer-bounded-buffer-problem">Producer-Consumer / Bounded Buffer</a></li>
+<li><a href="./04-process-synchronization.html#2-readers-writers-problem">Readers-Writers Problem (Readers Preference vs. Fair)</a></li>
+<li><a href="./04-process-synchronization.html#3-dining-philosophers-problem">Dining Philosophers Problem (Deadlock &amp; 4 Solutions)</a></li>
+<li><a href="./04-process-synchronization.html#4-sleeping-barber-problem">Sleeping Barber Problem</a></li>
+</ul>
+<hr>
+<h3 id="identify-race-conditions-in-shared-variable-code">Identify Race Conditions in Shared-Variable Code<a class="heading-anchor" href="#identify-race-conditions-in-shared-variable-code" aria-label="Link to section">#</a></h3>
+<p><strong>Spot ALL bugs in this classic multithreaded snippet:</strong></p>
+<div class="code-wrap"><div class="code-toolbar"><span>C</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-cmt">// Shared state:</span>
+<span class="tok-type">int</span> balance = <span class="tok-num">1000</span>;
+<span class="tok-type">bool</span> initialized = <span class="tok-kw">false</span>;
+<span class="tok-type">Config</span> *cfg = <span class="tok-kw">NULL</span>;
+
+<span class="tok-type">void</span> *worker(<span class="tok-type">void</span> *arg) {
+    <span class="tok-cmt">// BUG 1: Check-Then-Act Race (Double-Checked Locking Broken!)</span>
+    <span class="tok-kw">if</span> (!initialized) {
+        cfg = load_config();
+        initialized = <span class="tok-kw">true</span>;
+    }
+    <span class="tok-cmt">// BUG 2: Non-atomic Read-Modify-Write Race!</span>
+    balance += <span class="tok-num">100</span>;
+    <span class="tok-kw">return</span> <span class="tok-kw">NULL</span>;
+}</code></pre></div>
+<p><strong>Why It Breaks:</strong></p>
+<ol class="step-list">
+<li><strong>Check-Then-Act Race:</strong> Two threads simultaneously see <code>initialized == false</code>, both invoke <code>load_config()</code> leaking one <code>Config</code> object, AND even worse, compiler/CPU memory reordering can write <code>initialized = true</code> <em>before</em> <code>load_config()</code> finishes initializing fields—causing a third thread to dereference a partially initialized <code>cfg</code>! <em>(Fix: <code>pthread_once</code> / <code>std::call_once</code> / mutex.)</em></li>
+<li><strong>Read-Modify-Write Race:</strong> <code>balance += 100</code> compiles to <code>LOAD → ADD 100 → STORE</code>. Interleaved threads overwrite each other&#x27;s additions, leaving <code>balance = 1100</code> instead of <code>1200</code>! <em>(Fix: Mutex or <code>std::atomic&lt;int&gt;</code>.)</em></li>
+</ol>
+<hr>
+<h3 id="implement-a-thread-safe-counter">Implement a Thread-Safe Counter<a class="heading-anchor" href="#implement-a-thread-safe-counter" aria-label="Link to section">#</a></h3>
+<p>How to build a thread-safe counter—and scale it across 64 CPU cores:</p>
+<div class="code-wrap"><div class="code-toolbar"><span>CPP</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-cmt">// Approach 1: Mutex (Good for general multi-field invariants, slower under heavy contention)</span>
+<span class="tok-kw">class</span> MutexCounter {
+    <span class="tok-type">std</span>::mutex mu_;
+    <span class="tok-type">long</span> <span class="tok-type">long</span> count_ = <span class="tok-num">0</span>;
+<span class="tok-kw">public</span>:
+    <span class="tok-type">void</span> inc() {
+        <span class="tok-type">std</span>::lock_guard&lt;<span class="tok-type">std</span>::mutex&gt; lock(mu_);
+        ++count_;
+    }
+    <span class="tok-type">long</span> <span class="tok-type">long</span> get() {
+        <span class="tok-type">std</span>::lock_guard&lt;<span class="tok-type">std</span>::mutex&gt; lock(mu_);
+        <span class="tok-kw">return</span> count_;
+    }
+};
+
+<span class="tok-cmt">// Approach 2: Lock-Free Hardware Atomic (Wait-free on x86 `LOCK XADD`, ~10x faster than Mutex!)</span>
+<span class="tok-kw">class</span> AtomicCounter {
+    <span class="tok-type">std</span>::atomic&lt;<span class="tok-type">long</span> <span class="tok-type">long</span>&gt; count_{<span class="tok-num">0</span>};
+<span class="tok-kw">public</span>:
+    <span class="tok-type">void</span> inc() { count_.fetch_add(<span class="tok-num">1</span>, <span class="tok-type">std</span>::memory_order_relaxed); }
+    <span class="tok-type">long</span> <span class="tok-type">long</span> get() <span class="tok-kw">const</span> { <span class="tok-kw">return</span> count_.load(<span class="tok-type">std</span>::memory_order_relaxed); }
+};
+
+<span class="tok-cmt">// Approach 3: Sharded / Per-Core Counter (Zero Cache-Line Bouncing at 64+ Cores!)</span>
+<span class="tok-kw">struct</span> <span class="tok-kw">alignas</span>(<span class="tok-num">64</span>) PaddedSlot {  <span class="tok-cmt">// alignas(64) prevents False Sharing!</span>
+    <span class="tok-type">std</span>::atomic&lt;<span class="tok-type">long</span> <span class="tok-type">long</span>&gt; val{<span class="tok-num">0</span>};
+};</code></pre></div>
+<p><em>Interview Insight:</em> Even Approach 2 (<code>AtomicCounter</code>) hits <strong>cache-line bouncing (MESI invalidations)</strong> if 64 cores hammer one <code>atomic</code> every nanosecond! Padding per-thread/per-core slots with <code>alignas(64)</code> and summing on <code>get()</code> scales linearly!</p>
+<hr>
+<h3 id="explain-deadlock-in-a-multithreaded-program">Explain Deadlock in a Multithreaded Program<a class="heading-anchor" href="#explain-deadlock-in-a-multithreaded-program" aria-label="Link to section">#</a></h3>
+<p><strong>Classic Bank Transfer Deadlock:</strong></p>
+<div class="code-wrap"><div class="code-toolbar"><span>CPP</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-type">void</span> transfer(<span class="tok-type">Account</span> &amp;from, <span class="tok-type">Account</span> &amp;to, <span class="tok-type">int</span> amount) {
+    <span class="tok-type">std</span>::lock_guard&lt;<span class="tok-type">std</span>::mutex&gt; lock1(from.mu);
+    <span class="tok-type">std</span>::lock_guard&lt;<span class="tok-type">std</span>::mutex&gt; lock2(to.mu);
+    from.balance -= amount;
+    to.balance += amount;
+}</code></pre></div>
+<p>If Thread 1 runs <code>transfer(AccA, AccB, 50)</code> while Thread 2 runs <code>transfer(AccB, AccA, 20)</code> concurrently:</p>
+<ol class="step-list">
+<li>Thread 1 acquires <code>AccA.mu</code>, Thread 2 acquires <code>AccB.mu</code>.</li>
+<li>Thread 1 blocks waiting for <code>AccB.mu</code>; Thread 2 blocks waiting for <code>AccA.mu</code> (<strong>Circular Wait + Hold &amp; Wait + No Preemption + Mutual Exclusion</strong>).</li>
+</ol>
+<ul>
+<li><strong>Exact Fix:</strong> Break Circular Wait via <strong>Total Lock Ordering</strong> (lock smaller memory address / account ID first) or <code>std::scoped_lock(from.mu, to.mu)</code> (which uses deadlock-avoidance locking under the hood!):</li>
+</ul>
+<div class="code-wrap"><div class="code-toolbar"><span>CPP</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-type">void</span> safe_transfer(<span class="tok-type">Account</span> &amp;from, <span class="tok-type">Account</span> &amp;to, <span class="tok-type">int</span> amount) {
+    <span class="tok-kw">if</span> (&amp;from == &amp;to) <span class="tok-kw">return</span>;
+    <span class="tok-type">std</span>::scoped_lock lock(from.mu, to.mu); <span class="tok-cmt">// Deadlock-free acquisition!</span>
+    from.balance -= amount;
+    to.balance += amount;
+}</code></pre></div>
+<hr>
+<h2 id="c-deadlocks-practice-hub" class="practice-banner-h2">C. Deadlocks Practice Hub<a class="heading-anchor" href="#c-deadlocks-practice-hub" aria-label="Link to section">#</a></h2>
+<p>Solved step-by-step in Phase 5:</p>
+<ul>
+<li><a href="./05-deadlocks.html#problem-1-cycle-in-rag-with-vs-without-multi-instance-deadlock">Resource Allocation Graph Cycle With vs. Without Deadlock</a></li>
+<li><a href="./05-deadlocks.html#problem-2-bankers-algorithm-safe-sequence-and-resource-requests">Banker&#x27;s Algorithm Safe Sequence &amp; Resource-Request Evaluation</a></li>
+<li><a href="./05-deadlocks.html#problem-3-multi-instance-deadlock-detection">Multi-Instance Deadlock Detection Example</a></li>
+<li><a href="./05-deadlocks.html#prevention-vs-avoidance-vs-detection-comparison">Prevention vs. Avoidance vs. Detection Comparison</a></li>
+</ul>
+<hr>
+<h2 id="d-memory-management-practice-hub" class="practice-banner-h2">D. Memory Management Practice Hub<a class="heading-anchor" href="#d-memory-management-practice-hub" aria-label="Link to section">#</a></h2>
+<p>Solved step-by-step in Phases 6 and 7:</p>
+<ul>
+<li><a href="./06-memory-management.html#problem-1-first-fit-best-fit-worst-fit-next-fit">First Fit, Best Fit, Worst Fit, Next Fit Allocation Problem</a></li>
+<li><a href="./06-memory-management.html#problem-2-paging-bit-level-address-translation">Paging Bit-Level Address Translation</a></li>
+<li><a href="./06-memory-management.html#problem-3-tlb-effective-access-time-eat">TLB Effective Access Time (1-Level &amp; 4-Level)</a></li>
+<li><a href="./06-memory-management.html#problem-4-segmentation-translation">Segmentation Address Translation &amp; Segfault Check</a></li>
+<li><a href="./07-virtual-memory.html#problem-1-fifo-vs-lru-vs-optimal-comparison">FIFO vs. LRU vs. Optimal Page Replacement Trace</a></li>
+<li><a href="./07-virtual-memory.html#problem-2-proof-of-beladys-anomaly">Belady&#x27;s Anomaly Full Proof (3 vs. 4 Frames)</a></li>
+<li><a href="./07-virtual-memory.html#problem-3-second-chance-clock-algorithm-trace">Second Chance / Clock Algorithm Trace</a></li>
+</ul>
+<hr>
+<h2 id="e-ten-practical-os-scenarios" class="qa-banner-h2">E. Ten Practical OS Scenarios<a class="heading-anchor" href="#e-ten-practical-os-scenarios" aria-label="Link to section">#</a></h2>
+<details class="qa-card" open><summary id="1-what-happens-when-you-execute-a-program">1. What Happens When You Execute a Program?</summary><div class="qa-card-body">
+<p><em>(e.g., Typing <code>./my_app</code> in <code>bash</code>)</em></p>
+<ol class="step-list">
+<li><strong>Shell Parsing &amp; Lookup:</strong> <code>bash</code> parses the command, checks aliases/builtins, and locates <code>./my_app</code>.</li>
+<li><strong><code>fork()</code>:</strong> <code>bash</code> forks a child clone using Copy-on-Write page tables.</li>
+<li><strong><code>execve(&quot;./my_app&quot;, ...)</code>:</strong> Child enters kernel mode; kernel checks execute permissions (<code>x</code>), reads the <strong>ELF binary header</strong>, wipes the child&#x27;s old <code>bash</code> virtual mappings, and sets up fresh <code>vm_area_struct</code> regions for Text (read-exec), Data/BSS (read-write, zero-filled), Heap, and Stack (with CLI args &amp; env vars).</li>
+<li><strong>Dynamic Linker (<code>ld-linux.so</code>):</strong> Kernel sees the ELF <code>PT_INTERP</code> header and maps the dynamic linker, which maps shared libraries (<code>libc.so</code>, etc.) into memory via <code>mmap()</code>.</li>
+<li><strong>Lazy Demand Paging:</strong> Initially, almost zero program pages are loaded into physical RAM! As execution starts at <code>_start</code> → C runtime init → <code>main()</code>, touching each unmapped page triggers quick demand-paging faults that load <code>4 KB</code> code pages from the binary on disk (or Page Cache) into RAM.</li>
+<li><strong>Exit:</strong> <code>main()</code> returns → <code>exit()</code> flushes stdio buffers → <code>_exit()</code> releases FDs/memory and notifies parent <code>bash</code> waiting in <code>waitpid()</code>.</li>
+</ol>
+</div></details>
+<hr>
+<details class="qa-card" open><summary id="2-what-happens-when-you-open-a-file">2. What Happens When You Open a File?</summary><div class="qa-card-body">
+<p><em>(e.g., <code>int fd = open(&quot;/home/user/data.txt&quot;, O_RDONLY);</code>)</em></p>
+<ol class="step-list">
+<li>User process calls <code>glibc</code> <code>open()</code> wrapper → executes <code>syscall</code> (<code>openat</code>) entering Ring 0.</li>
+<li><strong>VFS Path Resolution:</strong> Kernel walks path components starting from root <code>/</code> (or CWD for relative paths), consulting the fast in-memory <strong>Dentry Cache (dcache)</strong> and <strong>Inode Cache</strong> (falling back to disk reads on cache misses) until finding <code>data.txt</code>&#x27;s <strong>Inode</strong>.</li>
+<li><strong>Authorization:</strong> Kernel verifies process EUID/EGID against the inode&#x27;s RWX permission bits and requested open flags (<code>O_RDONLY</code> / <code>O_RDWR</code>), plus parent directory execute (<code>x</code>) permissions.</li>
+<li><strong>Kernel Open-File Bookkeeping:</strong><ul>
+<li>Allocates a new entry in the <strong>System-Wide Open-File Table</strong> storing <code>offset = 0</code>, access flags, and a pointer to the in-memory inode.</li>
+<li>Finds the lowest unused slot in the <strong>Per-Process File Descriptor Table</strong> (e.g., <code>3</code>, since <code>0/1/2</code> are stdin/stdout/stderr) and points it to that open-file entry.</li>
+</ul></li>
+<li>Returns integer <code>3</code> to user space. Future <code>read(3, ...)</code> calls skip path resolution entirely!</li>
+</ol>
+</div></details>
+<hr>
+<details class="qa-card" open><summary id="3-what-happens-when-a-process-accesses-invalid-memory">3. What Happens When a Process Accesses Invalid Memory?</summary><div class="qa-card-body">
+<p><em>(e.g., Dereferencing <code>NULL</code>, out-of-bounds pointer, or writing to Read-Only string literal)</em></p>
+<ol class="step-list">
+<li>CPU issues a load/store to the virtual address (e.g., <code>0x0</code>).</li>
+<li>MMU looks up the TLB and Page Table: either the PTE has <strong><code>Valid = 0</code></strong> (unmapped hole) OR <strong><code>Write</code> permission = 0</strong> (writing to read-only Text/const page).</li>
+<li>Hardware triggers a <strong>Page Fault Exception</strong> switching CPU to Kernel Mode (<code>do_page_fault</code>).</li>
+<li>Kernel checks the process&#x27;s registered virtual memory map (<code>vm_area_struct</code> / VMA tree):<ul>
+<li>Is <code>0x0</code> inside a valid VMA? <strong>No!</strong> (Or if writing to a read-only VMA that isn&#x27;t marked Copy-on-Write: <strong>Permission Violation!</strong>)</li>
+</ul></li>
+<li>Kernel sends <strong><code>SIGSEGV</code> (Segmentation Fault)</strong> to the offending thread.</li>
+<li>Unless the process registered a custom <code>SIGSEGV</code> signal handler, the kernel terminates the process immediately, optionally dumps a <code>core</code> file for debugging, frees all RAM/FDs, and notifies its waiting parent (<code>WIFSIGNALED</code>).</li>
+</ol>
+</div></details>
+<hr>
+<details class="qa-card" open><summary id="4-what-happens-when-a-program-runs-out-of-memory">4. What Happens When a Program Runs Out of Memory?</summary><div class="qa-card-body">
+<p><em>(Two different levels: single allocation vs. entire system RAM exhaustion!)</em></p>
+<ol class="step-list">
+<li><strong>Virtual Allocation Failure (<code>malloc</code> returns <code>NULL</code>):</strong><ul>
+<li>On 32-bit systems hitting the 3–4 GB virtual ceiling, or when hitting <code>ulimit -v</code> / <code>RLIMIT_AS</code>, or <code>vm.overcommit_memory = 2</code> (strict commit check), <code>mmap()</code>/<code>brk()</code> returns <code>-ENOMEM</code> and <code>malloc()</code> returns <strong><code>NULL</code></strong> (dereferencing it crashes with <code>SIGSEGV</code>).</li>
+</ul></li>
+<li><strong>Physical RAM Exhaustion (System-Wide Memory Pressure):</strong><ul>
+<li>Linux normally allows <strong>overcommit</strong> (<code>malloc</code> succeeds virtually), allocating physical frames only on first write (demand paging).</li>
+<li>When physical frames run low, <code>kswapd</code> first <strong>drops clean Page Cache</strong> pages and shrinks kernel slab caches, then <strong>swaps out</strong> cold anonymous pages to disk/zram.</li>
+<li>If RAM <em>and</em> swap are both exhausted and zero frames can be reclaimed, the kernel triggers the <strong>Linux OOM Killer</strong>: computes <code>oom_score</code> across processes (heavy RAM consumers score highest unless protected by <code>oom_score_adj = -1000</code>) and kills the chosen victim with <code>SIGKILL</code> to restore enough free frames for the OS to survive! <em>(In Docker/Kubernetes, hitting a container&#x27;s <code>cgroup</code> memory limit invokes a <strong>container-scoped OOM kill</strong> inside that pod without harming the host!)</em></li>
+</ul></li>
+</ol>
+</div></details>
+<hr>
+<details class="qa-card" open><summary id="5-what-happens-when-you-create-a-thread">5. What Happens When You Create a Thread?</summary><div class="qa-card-body">
+<p><em>(e.g., Calling <code>pthread_create()</code>)</em></p>
+<ol class="step-list">
+<li>User-space threading library (<code>glibc</code> NPTL) allocates a new <strong>user stack</strong> for the thread via <code>mmap()</code> (commonly 2–8 MB virtual, lazily faulted) plus a non-accessible <strong>Guard Page</strong> at the bottom of the stack to catch stack overflows (<code>SIGSEGV</code>).</li>
+<li>Allocates a Thread-Local Storage (TLS) block and thread control metadata.</li>
+<li>Invokes Linux <strong><code>clone()</code></strong> syscall with flags <code>CLONE_VM | CLONE_FS | CLONE_FILES | CLONE_SIGHAND | CLONE_THREAD</code>.</li>
+<li>Kernel allocates a new <strong><code>task_struct</code></strong> (with a unique kernel TID, shared TGID = process PID, and fresh kernel stack) that <strong>points to the parent process&#x27;s existing <code>mm_struct</code> (page tables) and open-file tables</strong> rather than copying them!</li>
+<li>Places the new thread onto a CPU Ready Queue; scheduler picks it up to start executing the thread entry function concurrently!</li>
+</ol>
+</div></details>
+<hr>
+<details class="qa-card" open><summary id="6-what-happens-when-a-process-calls-fork">6. What Happens When a Process Calls <code>fork()</code>?</summary><div class="qa-card-body">
+<ol class="step-list">
+<li>Calling process enters Kernel Mode via <code>fork()</code> / <code>clone(SIGCHLD)</code>.</li>
+<li>Kernel allocates a new PID and duplicates the parent&#x27;s <code>task_struct</code> (PCB), open File Descriptor table (incrementing refcounts on shared System-Wide Open-File Table entries so offsets stay shared!), signal dispositions, and current working directory.</li>
+<li><strong>Copy-on-Write Memory Setup:</strong> Instead of copying physical RAM frames, the kernel clones only the page table structures pointing to the <strong>same physical frames</strong>, marks writable PTEs <strong>Read-Only + COW</strong> in both parent and child, and flushes affected TLB entries.</li>
+<li>Enqueues the child <code>task_struct</code> onto the Ready Queue.</li>
+<li>Returns <strong>child&#x27;s PID</strong> to the parent and <strong><code>0</code></strong> to the child—both resume independently right after <code>fork()</code>!</li>
+</ol>
+</div></details>
+<hr>
+<details class="qa-card" open><summary id="7-what-happens-when-two-threads-update-the-same-variable">7. What Happens When Two Threads Update the Same Variable?</summary><div class="qa-card-body">
+<p><em>(e.g., <code>counter++</code> without locks)</em></p>
+<ol class="step-list">
+<li>Each thread reads <code>counter</code> into a CPU register (<code>LOAD</code>), increments it (<code>ADD</code>), and writes it back (<code>STORE</code>).</li>
+<li>Because these 3 instructions are <strong>not atomic</strong>, two threads interleaving across time-slices (or executing simultaneously on 2 cores!) both load the same initial value <code>V</code>, increment to <code>V+1</code>, and store <code>V+1</code>—<strong>silently losing one update (Data Race)</strong>.</li>
+<li>Furthermore, even if one core reads while another writes without memory ordering/atomics, <strong>CPU store buffers and L1 caches</strong> mean one thread can read stale cached values or partial torn writes!</li>
+<li><strong>Fix:</strong> Protect with a <strong>Mutex</strong> (for multi-step/compound updates) or <strong>Atomic operation</strong> (<code>std::atomic&lt;int&gt;::fetch_add</code>) so the CPU executes an indivisible <code>LOCK XADD</code> coherent across all cores.</li>
+</ol>
+</div></details>
+<hr>
+<details class="qa-card" open><summary id="8-how-would-you-prevent-deadlocks-in-a-multithreaded-application">8. How Would You Prevent Deadlocks in a Multithreaded Application?</summary><div class="qa-card-body">
+<p>Use practical, production-proven engineering patterns targeting the 4 Coffman conditions:</p>
+<ol class="step-list">
+<li><strong>Enforce Global Lock Ordering (Breaks Circular Wait — #1 Practice!):</strong> Assign a strict total order to locks (e.g., Lock A always before Lock B; for dynamic objects like two Bank Accounts, lock by ascending ID or memory address!).</li>
+<li><strong>Acquire Multiple Locks Atomically (<code>std::scoped_lock(m1, m2)</code>):</strong> Uses deadlock-avoidance <code>try_lock</code> + backoff internally.</li>
+<li><strong>Use RAII Lock Guards (<code>std::lock_guard</code> / <code>unique_lock</code> / <code>with lock:</code>):</strong> Guarantees locks are <strong>never</strong> left locked when returning early or throwing exceptions!</li>
+<li><strong>Use Timeouts (<code>try_lock_for</code>):</strong> Avoid unbounded blocking when talking to external subsystems; back off and retry with jitter if timeout expires.</li>
+<li><strong>Keep Critical Sections Minimal &amp; Lock-Free Where Possible:</strong> Never invoke external callbacks, RPCs, or blocking I/O <em>while holding a mutex</em> (prevents unexpected lock inversion!).</li>
+<li><strong>Detect Early in Testing:</strong> Enable <strong>ThreadSanitizer (TSan)</strong> lock-order inversion checks (<code>-fsanitize=thread</code>) or lockdep in CI!</li>
+</ol>
+</div></details>
+<hr>
+<details class="qa-card" open><summary id="9-why-can-adding-more-threads-make-a-program-slower">9. Why Can Adding More Threads Make a Program Slower?</summary><div class="qa-card-body">
+<p>Doubling threads past CPU core count (or even before!) frequently <em>degrades</em> throughput due to:</p>
+<ol class="step-list">
+<li><strong>Context Switching Overhead:</strong> Once runnable threads exceed physical cores, OS spends excessive time saving/restoring registers and thrashing CPU L1/L2 caches and TLB.</li>
+<li><strong>Lock Contention &amp; Serialization (Amdahl&#x27;s Law):</strong> More threads pile up waiting on the same mutex—increasing convoying, wakeups, and cache-line bouncing while serializing execution.</li>
+<li><strong>False Sharing:</strong> Threads on separate cores modify unrelated fields packed inside the same 64-byte cache line, triggering continuous MESI cache invalidations.</li>
+<li><strong>Memory Bandwidth &amp; Cache Thrashing:</strong> Multiple threads saturate shared L3 cache and DRAM channels, evicting each other&#x27;s working sets.</li>
+<li><strong>Thread Creation &amp; Stack RAM Overhead:</strong> Spawning thousands of threads burns gigabytes of stack RAM and triggers page faults/scheduling overhead.</li>
+</ol>
+</div></details>
+<hr>
+<details class="qa-card" open><summary id="10-how-can-a-system-run-multiple-applications-when-physical-memory-is-limited">10. How Can a System Run Multiple Applications When Physical Memory Is Limited?</summary><div class="qa-card-body">
+<p>Modern OSes run 50 GB of combined programs comfortably inside 8 GB or 16 GB of physical RAM using six cooperating techniques:</p>
+<ol class="step-list">
+<li><strong>Virtual Memory &amp; Demand Paging:</strong> Loads only the active <strong>4 KB pages</strong> currently needed by each process (its <strong>working set</strong>), leaving cold error-handling/initialization code unloaded on disk.</li>
+<li><strong>Page Replacement &amp; Swapping:</strong> Evicts inactive anonymous pages to disk swap (or compressed <code>zram</code>) and reclaims clean Page Cache frames whenever active apps need RAM.</li>
+<li><strong>Shared Memory for Code &amp; Libraries (<code>libc.so</code>):</strong> Dozens of processes share <strong>one single physical RAM copy</strong> of read-only executable text and dynamic libraries!</li>
+<li><strong>Copy-on-Write (<code>fork</code>):</strong> Child processes share parent RAM frames until modified.</li>
+<li><strong>Demand-Zero Pages:</strong> Freshly <code>malloc</code>/<code>calloc</code>ed arrays aren&#x27;t backed by physical frames until actually written to!</li>
+<li><strong>Kernel Memory Deduplication / Compression (KSM / zswap):</strong> Merges identical pages (e.g., across VMs) or compresses cold pages in RAM instead of hitting slow disk.</li>
+</ol>
+</div></details>
+      
+<section class="topic-mcq-section" id="mcqs-phase-17" data-mcq-topic="os-p17" data-mcq-title="Phase 17: Interview Practice &amp; 10 Scenarios"></section>
+      </article>
+      <nav class="pager-nav">
+        <a class="pager-card prev" href="./16-os-comparisons.html"><span class="pager-label">&larr; Previous</span><span class="pager-title">16. All 40 Comparisons</span></a>
+        <a class="pager-card next" href="./18-study-plan-and-roadmap.html"><span class="pager-label">Next &rarr;</span><span class="pager-title">18. 21-Day Study Plan</span></a>
+      </nav>
+    </main>
+    <aside class="toc-rail">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-list">
+        <li class="toc-h2"><a href="#a-cpu-scheduling-practice-hub">A. CPU Scheduling Practice Hub</a></li>
+<li class="toc-h2"><a href="#b-synchronization-practice-and-coding-exercises">B. Synchronization Practice and Coding Exercises</a></li>
+<li class="toc-h3"><a href="#identify-race-conditions-in-shared-variable-code">Identify Race Conditions in Shared-Variable Code</a></li>
+<li class="toc-h3"><a href="#implement-a-thread-safe-counter">Implement a Thread-Safe Counter</a></li>
+<li class="toc-h3"><a href="#explain-deadlock-in-a-multithreaded-program">Explain Deadlock in a Multithreaded Program</a></li>
+<li class="toc-h2"><a href="#c-deadlocks-practice-hub">C. Deadlocks Practice Hub</a></li>
+<li class="toc-h2"><a href="#d-memory-management-practice-hub">D. Memory Management Practice Hub</a></li>
+<li class="toc-h2"><a href="#e-ten-practical-os-scenarios">E. Ten Practical OS Scenarios</a></li>
+<li class="toc-h3"><a href="#mcqs-phase-17">📝 Practice MCQs (Phase 17: Interview Practice &amp; 10 Scenarios)</a></li>
+      </ul>
+    </aside>
+  </div>
+  <script src="../assets/search-index.js"></script>
+  <script src="../assets/data/mcqs-os.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

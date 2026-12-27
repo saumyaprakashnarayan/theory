@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 4: Hashing Internals, Recursion &amp; Backtracking Mastery | Data Structures &amp; Algorithms | SDE Mastery Book</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-root-prefix="../" data-subject="dsa">
+  <div id="read-progress"></div>
+<header class="topbar">
+  <div class="topbar-left">
+    <button id='menu-toggle' class='icon-btn menu-toggle' type='button'>☰ Menu</button>
+    <a class="brand" href="../index.html">
+      <span class="brand-badge">CS</span>
+      <span>SDE Mastery Book</span>
+    </a>
+    <nav class="topbar-nav">
+      <a class="nav-pill " href="../index.html">All 7 Subjects</a>
+      <a class="nav-pill " href="../dsa/index.html">DSA Index</a>
+      <a class="nav-pill " href="../practice.html?subject=dsa">Practice Bank</a>
+      <a class="nav-pill hide-mobile " href="../diagrams.html?subject=dsa">Visual Diagrams</a>
+      <a class="nav-pill hide-mobile " href="../revision.html">Revision Hub</a>
+    </nav>
+  </div>
+  <div class="topbar-controls">
+    <button id="search-open-btn" class="icon-btn" type="button" title="Quick Search Across All 7 Subjects (Ctrl+K or /)">Search (/)</button>
+    <button id="font-dec" class="icon-btn" type="button" title="Decrease font size">A-</button>
+    <button id="font-inc" class="icon-btn" type="button" title="Increase font size">A+</button>
+    <button id="theme-toggle" class="icon-btn" type="button" title="Switch color mode">☀ Light</button>
+    <button id="focus-toggle" class="icon-btn" type="button" title="Toggle focus reading mode (F)">Focus (F)</button>
+  </div>
+</header>
+<div id="search-modal-backdrop" class="search-modal-backdrop">
+  <div class="search-modal">
+    <div class="search-modal-head">
+      <span>🔎</span>
+      <input id="search-modal-input" class="search-modal-input" type="text" placeholder="Search any topic across OS, CN, DBMS, OOP, LLD, HLD, DSA... (Esc to close)">
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</div>
+  <div class="study-shell">
+    <aside id="sidebar" class="sidebar">
+  <div class="sidebar-section-title">Switch Subject</div>
+  <div class="subject-switcher-pills"><a class="subj-chip " href="../os/index.html" title="Operating Systems">OS</a><a class="subj-chip " href="../cn/index.html" title="Computer Networks">CN</a><a class="subj-chip " href="../dbms/index.html" title="Database Management Systems">DBMS</a><a class="subj-chip " href="../oop/index.html" title="Object-Oriented Programming">OOP</a><a class="subj-chip " href="../lld/index.html" title="Low-Level Design">LLD</a><a class="subj-chip " href="../hld/index.html" title="High-Level System Design">HLD</a><a class="subj-chip active" href="../dsa/index.html" title="Data Structures &amp; Algorithms">DSA</a></div>
+  <div class="sidebar-section-title">DSA Navigation</div>
+  <a class="sidebar-link" href="../index.html"><span>📚 All 7 Subjects Home</span></a>
+  <a class="sidebar-link" href="./index.html"><span>📖 DSA Subject &amp; Topic Index</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=dsa#mcqs-section"><span>📝 DSA MCQs</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=dsa#interview-section"><span>💬 DSA Interview Qs</span></a>
+  <a class="sidebar-link" href="../diagrams.html?subject=dsa"><span>🎨 DSA Visual Diagrams</span></a>
+  <div class="sidebar-section-title">Chapters (1–10)</div>
+  <a class="sidebar-link " href="./01-complexity-arrays-and-strings.html"><span>1. Complexity, Arrays &amp; Strings</span><span class="done-dot" data-phase-dot="dsa:1"></span></a><a class="sidebar-link " href="./02-binary-search-and-sorting.html"><span>2. Binary Search &amp; Sorting</span><span class="done-dot" data-phase-dot="dsa:2"></span></a><a class="sidebar-link " href="./03-linked-lists-stacks-and-queues.html"><span>3. Linked Lists, Stacks &amp; Queues</span><span class="done-dot" data-phase-dot="dsa:3"></span></a><a class="sidebar-link active" href="./04-hashing-recursion-and-backtracking.html"><span>4. Hashing, Recursion &amp; Backtracking</span><span class="done-dot" data-phase-dot="dsa:4"></span></a><a class="sidebar-link " href="./05-trees-bst-and-heaps.html"><span>5. Trees, BST &amp; Heaps</span><span class="done-dot" data-phase-dot="dsa:5"></span></a><a class="sidebar-link " href="./06-greedy-and-intervals.html"><span>6. Greedy &amp; Intervals</span><span class="done-dot" data-phase-dot="dsa:6"></span></a><a class="sidebar-link " href="./07-graphs-and-shortest-paths.html"><span>7. Graphs, Dijkstra, MST &amp; DSU</span><span class="done-dot" data-phase-dot="dsa:7"></span></a><a class="sidebar-link " href="./08-dynamic-programming.html"><span>8. Dynamic Programming Patterns</span><span class="done-dot" data-phase-dot="dsa:8"></span></a><a class="sidebar-link " href="./09-tries-bits-advanced-ds-and-math.html"><span>9. Tries, Range Trees, Bits &amp; Math</span><span class="done-dot" data-phase-dot="dsa:9"></span></a><a class="sidebar-link " href="./10-dsa-patterns-java-cheatsheet-and-roadmap.html"><span>10. 20 Patterns, Java &amp; 12-Week Plan</span><span class="done-dot" data-phase-dot="dsa:10"></span></a>
+</aside>
+    <main class="doc-main">
+      <div class="doc-header-bar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <a class="nav-pill" href="./index.html">&larr; DSA Index</a>
+          <span class="badge badge-vhigh">Priority: P0 — Must Know</span>
+          <a class="nav-pill" href="../practice.html?subject=dsa&amp;phase=dsa:4#mcqs-section">Practice Ch.4 Qs &rarr;</a>
+        </div>
+        <button type="button" class="phase-complete-btn" data-toggle-phase="dsa:4">○ Mark Completed</button>
+      </div>
+      <article class="doc-content">
+        <h1 id="chapter-4-hashing-internals-recursion-backtracking-mastery">Chapter 4: Hashing Internals, Recursion &amp; Backtracking Mastery</h1>
+<p><strong>Priority:</strong> P0 — Must Know &nbsp;&bull;&nbsp; <strong>Core Goal:</strong> Design O(N) hash-lookup solutions and write clean Choose-Explore-Unchoose backtracking engines with smart pruning.</p>
+<hr>
+<h2 id="dsa-8-hashing-patterns" class="topic-banner">8. Hash Table Mechanics &amp; High-Yield Hashing Patterns<a class="heading-anchor" href="#dsa-8-hashing-patterns" aria-label="Link to section">#</a></h2><ul class="def-list"><li><strong>Hash Internals:</strong> Maps arbitrary keys via deterministic <code>hash(key) % buckets</code>. <strong>Separate Chaining</strong> chains bucket collisions (Java <code>HashMap</code> auto-upgrades chains &ge; 8 items to Balanced Red-Black Trees preventing <code>O(N)</code> DoS chains!). <strong>Open Addressing</strong> probes inline (<code>Linear</code>, <code>Quadratic</code>, <code>Double Hashing</code>) using tombstones on deletion and resizes when Load Factor <code>&gt; 0.70–0.75</code>.</li><li><strong>Essential <code>O(N)</code> Hashing Patterns:</strong><br>&bull; <strong>Two Sum / Zero-Sum Subarrays:</strong> Check complementary <code>map.containsKey(target - x)</code> in single pass.<br>&bull; <strong>Subarray Sum Equals K (Works with Negatives!):</strong> Store <code>Map&lt;PrefixSum, Count&gt;</code> initialized with <code>{0: 1}</code>; at each prefix <code>p</code>, add <code>map.getOrDefault(p - k, 0)</code>. Same trick solves <strong>Subarrays with XOR = K</strong>!<br>&bull; <strong>Longest Consecutive Sequence (<code>O(N)</code>):</strong> Put all numbers into a <code>HashSet</code>; start counting <code>num+1, num+2...</code> <em>ONLY if <code>!(set.contains(num - 1))</code></em> so every number visits at most twice!<br>&bull; <strong>Top K Frequent (<code>O(N)</code> Bucket Sort!):</strong> Count frequencies in Map &rarr; place items into frequency array <code>buckets[freq]</code> &rarr; scan top-down collecting <code>K</code> items without sorting! Also know <strong>Distinct Elements in K-Window</strong> (<code>Map&lt;val, count&gt;</code> increment enter, decrement/remove exit).</li></ul><section class="topic-mcq-section" id="mcqs-topic-dsa-8" data-mcq-topic="dsa-8" data-mcq-title="8. Hashing Internals &amp; O(N) Map/Set Patterns"></section><hr><h2 id="dsa-9-recursion-and-backtracking" class="topic-banner">9. Recursion Call Stack &amp; Complete Backtracking Pattern Guide<a class="heading-anchor" href="#dsa-9-recursion-and-backtracking" aria-label="Link to section">#</a></h2><figure class="visual-figure"><img src="../assets/diagrams/dsa/08-recursion-backtracking-tree.svg" alt="Diagram 4.1 — Recursion Search Tree: Subsets vs. Permutations vs. N-Queens Branch Pruning" loading="lazy"><figcaption>Diagram 4.1 — Recursion Search Tree: Subsets vs. Permutations vs. N-Queens Branch Pruning</figcaption></figure><ul class="def-list"><li><strong>The Universal Backtracking Template (<code>Choose &rarr; Explore &rarr; Unchoose</code>):</strong> Track current partial path. At base case (size reached / target == 0), append a <strong>new copy</strong> (<code>new ArrayList&lt;&gt;(path)</code>—never append <code>path</code> reference directly or mutations erase past results!).</li><li><strong>Distinguishing Choice Shapes Cleanly:</strong><br>&bull; <strong>Subsets / Combinations (<code>O(N * 2^N)</code>):</strong> Pass <code>startIdx</code> forward so we never revisit earlier items (<code>i + 1</code> for single use like <strong>Combination Sum II / Subsets</strong>; <code>i</code> for unlimited reuse like <strong>Combination Sum I</strong>!).<br>&bull; <strong>Duplicate Skipping Rule (Subsets II / Comb Sum II / Permutations II):</strong> Sort input first! Inside the loop at depth level, execute <code>if (i &gt; start &amp;&amp; nums[i] == nums[i-1]) continue;</code> (never pick the identical sibling at the SAME level!).<br>&bull; <strong>Permutations (<code>O(N * N!)</code>):</strong> Loop <code>0..n-1</code> tracking <code>boolean[] used</code>!<br>&bull; <strong>Constraint Pruning Grids:</strong> <strong>N-Queens</strong> tracks O(1) boolean bitmasks/arrays for <code>cols</code>, <code>diag1 (r-c+n)</code>, <code>diag2 (r+c)</code>. <strong>Sudoku Solver</strong> checks row/col/3x3 box validity and returns <code>true</code> immediately on first complete fill! <strong>Word Search</strong> marks <code>board[r][c] = '#'</code> in-place while exploring 4 directions and restores char on backtrack! Same blueprint cleanly solves <strong>Generate Parentheses</strong> (<code>open &lt; n, close &lt; open</code>), <strong>Palindrome Partitioning</strong>, <strong>Rat in Maze</strong>, and <strong>Graph M-Coloring</strong>.</li></ul><div class="code-wrap"><div class="code-toolbar"><span>JAVA</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-cmt">// Deduplicated Subsets II / Combination Sum II Backtracking Skeleton</span>
+<span class="tok-kw">void</span> backtrack(<span class="tok-type">int</span>[] nums, <span class="tok-type">int</span> start, <span class="tok-type">int</span> target, java.util.<span class="tok-type">List</span>&lt;<span class="tok-type">Integer</span>&gt; path, java.util.<span class="tok-type">List</span>&lt;java.util.<span class="tok-type">List</span>&lt;<span class="tok-type">Integer</span>&gt;&gt; res) {
+    <span class="tok-kw">if</span> (target == <span class="tok-num">0</span>) { res.add(<span class="tok-kw">new</span> java.util.<span class="tok-type">ArrayList</span>&lt;&gt;(path)); <span class="tok-kw">return</span>; } <span class="tok-cmt">// Must copy path!</span>
+    <span class="tok-kw">for</span> (<span class="tok-type">int</span> i = start; i &lt; nums.length &amp;&amp; nums[i] &lt;= target; i++) {
+        <span class="tok-kw">if</span> (i &gt; start &amp;&amp; nums[i] == nums[i - <span class="tok-num">1</span>]) <span class="tok-kw">continue</span>; <span class="tok-cmt">// Skip duplicate sibling branch cleanly</span>
+        path.add(nums[i]);
+        backtrack(nums, i + <span class="tok-num">1</span>, target - nums[i], path, res);
+        path.remove(path.size() - <span class="tok-num">1</span>); <span class="tok-cmt">// Unchoose (Undo)</span>
+    }
+}</code></pre></div><section class="topic-mcq-section" id="mcqs-topic-dsa-9" data-mcq-topic="dsa-9" data-mcq-title="9. Recursion &amp; Backtracking Search Trees"></section>
+      </article>
+      <nav class="pager-nav">
+        <a class="pager-card prev" href="./03-linked-lists-stacks-and-queues.html"><span class="pager-label">&larr; Previous</span><span class="pager-title">3. Linked Lists, Stacks &amp; Queues</span></a>
+        <a class="pager-card next" href="./05-trees-bst-and-heaps.html"><span class="pager-label">Next &rarr;</span><span class="pager-title">5. Trees, BST &amp; Heaps</span></a>
+      </nav>
+    </main>
+    <aside class="toc-rail">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-list">
+        <li class="toc-h2"><a href="#dsa-8-hashing-patterns">8. Hash Table Mechanics &amp; High-Yield Hashing Patterns</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-dsa-8">📝 Practice MCQs (8)</a></li>
+<li class="toc-h2"><a href="#dsa-9-recursion-and-backtracking">9. Recursion Call Stack &amp; Complete Backtracking Pattern Guide</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-dsa-9">📝 Practice MCQs (9)</a></li>
+      </ul>
+    </aside>
+  </div>
+  <script src="../assets/search-index.js"></script>
+  <script src="../assets/data/mcqs-dsa.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

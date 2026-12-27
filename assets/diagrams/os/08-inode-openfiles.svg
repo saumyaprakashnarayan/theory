@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 340" width="100%" style="max-width:860px;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="860" height="340" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="430" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Unix Inode Multi-Level Index &amp; 3-Tier Open-File Tables</text>
+  <!-- Left: Inode Structure -->
+  <rect x="24" y="48" width="380" height="270" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="214" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Unix Inode Structure (No Filename Inside!)</text>
+  <rect x="44" y="88" width="145" height="205" rx="8" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.5"/>
+  <text x="116" y="108" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3730a3">Inode Metadata</text>
+  <text x="116" y="126" text-anchor="middle" font-size="10" fill="#4338ca">Mode, UID/GID, Size</text>
+  <text x="116" y="142" text-anchor="middle" font-size="10" fill="#4338ca">Timestamps, nlink</text>
+  <line x1="52" y1="154" x2="180" y2="154" stroke="#6366f1"/>
+  <text x="116" y="172" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e1b4b">12 Direct Ptrs</text>
+  <text x="116" y="200" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">Single Indirect</text>
+  <text x="116" y="232" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">Double Indirect</text>
+  <text x="116" y="266" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">Triple Indirect</text>
+
+  <rect x="235" y="146" width="145" height="34" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="307" y="167" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">Data Blocks (48 KB)</text>
+  <rect x="235" y="186" width="145" height="32" rx="6" fill="#ccfbf1" stroke="#0d9488"/>
+  <text x="307" y="206" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">Ptr Blk → Data (4 MB)</text>
+  <rect x="235" y="224" width="145" height="32" rx="6" fill="#fef3c7" stroke="#d97706"/>
+  <text x="307" y="244" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">2-Hop Tree (4 GB)</text>
+  <rect x="235" y="262" width="145" height="32" rx="6" fill="#fee2e2" stroke="#dc2626"/>
+  <text x="307" y="282" text-anchor="middle" font-size="10" font-weight="700" fill="#991b1b">3-Hop Tree (4 TB)</text>
+
+  <line x1="189" y1="166" x2="231" y2="163" stroke="#16a34a" stroke-width="1.6" marker-end="url(#arr-teal)"/>
+  <line x1="189" y1="196" x2="231" y2="202" stroke="#0d9488" stroke-width="1.6" marker-end="url(#arr-teal)"/>
+  <line x1="189" y1="229" x2="231" y2="238" stroke="#4f46e5" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="189" y1="263" x2="231" y2="276" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arr-red)"/>
+
+  <!-- Right: 3-Tier Open File Tables -->
+  <rect x="422" y="48" width="414" height="270" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="629" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">3-Tier Open-File Tables (fork() &amp; open())</text>
+  <rect x="440" y="92" width="106" height="86" rx="8" fill="#e0e7ff" stroke="#4f46e5"/>
+  <text x="493" y="112" text-anchor="middle" font-size="11" font-weight="700" fill="#3730a3">Proc A FDs</text>
+  <text x="493" y="132" text-anchor="middle" font-size="10" fill="#4338ca">0, 1, 2 (std)</text>
+  <text x="493" y="154" text-anchor="middle" font-size="10.5" font-weight="700" fill="#3730a3">FD 3 →</text>
+
+  <rect x="440" y="198" width="106" height="94" rx="8" fill="#ccfbf1" stroke="#0d9488"/>
+  <text x="493" y="218" text-anchor="middle" font-size="11" font-weight="700" fill="#115e59">Proc B FDs</text>
+  <text x="493" y="242" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">FD 3 (fork) →</text>
+  <text x="493" y="268" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">FD 4 (open) →</text>
+
+  <rect x="578" y="96" width="126" height="82" rx="8" fill="#fef3c7" stroke="#d97706"/>
+  <text x="641" y="116" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">Open-File Entry #1</text>
+  <text x="641" y="136" text-anchor="middle" font-size="10" fill="#78350f">Offset = 1024</text>
+  <text x="641" y="152" text-anchor="middle" font-size="10" fill="#78350f">Mode = O_RDWR</text>
+  <text x="641" y="168" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">RefCount = 2</text>
+
+  <rect x="578" y="204" width="126" height="82" rx="8" fill="#fef3c7" stroke="#d97706"/>
+  <text x="641" y="224" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">Open-File Entry #2</text>
+  <text x="641" y="244" text-anchor="middle" font-size="10" fill="#78350f">Offset = 0 (Indep!)</text>
+  <text x="641" y="260" text-anchor="middle" font-size="10" fill="#78350f">Mode = O_RDONLY</text>
+  <text x="641" y="276" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">RefCount = 1</text>
+
+  <rect x="734" y="144" width="88" height="90" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="778" y="174" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">In-Memory</text>
+  <text x="778" y="192" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">Inode #42</text>
+  <text x="778" y="212" text-anchor="middle" font-size="9.5" fill="#15803d">(data.txt)</text>
+
+  <line x1="546" y1="150" x2="574" y2="136" stroke="#4f46e5" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="546" y1="238" x2="574" y2="152" stroke="#0d9488" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+  <line x1="546" y1="264" x2="574" y2="246" stroke="#4f46e5" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="704" y1="138" x2="730" y2="176" stroke="#0d9488" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+  <line x1="704" y1="244" x2="730" y2="205" stroke="#0d9488" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+
+</svg>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit 10: CN Revision Comparisons, 15 Must-Know Concepts &amp; 10-Day Plan | Computer Networks | SDE Mastery Book</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-root-prefix="../" data-subject="cn">
+  <div id="read-progress"></div>
+<header class="topbar">
+  <div class="topbar-left">
+    <button id='menu-toggle' class='icon-btn menu-toggle' type='button'>☰ Menu</button>
+    <a class="brand" href="../index.html">
+      <span class="brand-badge">CS</span>
+      <span>SDE Mastery Book</span>
+    </a>
+    <nav class="topbar-nav">
+      <a class="nav-pill " href="../index.html">All 7 Subjects</a>
+      <a class="nav-pill " href="../cn/index.html">CN Index</a>
+      <a class="nav-pill " href="../practice.html?subject=cn">Practice Bank</a>
+      <a class="nav-pill hide-mobile " href="../diagrams.html?subject=cn">Visual Diagrams</a>
+      <a class="nav-pill hide-mobile " href="../revision.html">Revision Hub</a>
+    </nav>
+  </div>
+  <div class="topbar-controls">
+    <button id="search-open-btn" class="icon-btn" type="button" title="Quick Search Across All 7 Subjects (Ctrl+K or /)">Search (/)</button>
+    <button id="font-dec" class="icon-btn" type="button" title="Decrease font size">A-</button>
+    <button id="font-inc" class="icon-btn" type="button" title="Increase font size">A+</button>
+    <button id="theme-toggle" class="icon-btn" type="button" title="Switch color mode">☀ Light</button>
+    <button id="focus-toggle" class="icon-btn" type="button" title="Toggle focus reading mode (F)">Focus (F)</button>
+  </div>
+</header>
+<div id="search-modal-backdrop" class="search-modal-backdrop">
+  <div class="search-modal">
+    <div class="search-modal-head">
+      <span>🔎</span>
+      <input id="search-modal-input" class="search-modal-input" type="text" placeholder="Search any topic across OS, CN, DBMS, OOP, LLD, HLD, DSA... (Esc to close)">
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</div>
+  <div class="study-shell">
+    <aside id="sidebar" class="sidebar">
+  <div class="sidebar-section-title">Switch Subject</div>
+  <div class="subject-switcher-pills"><a class="subj-chip " href="../os/index.html" title="Operating Systems">OS</a><a class="subj-chip active" href="../cn/index.html" title="Computer Networks">CN</a><a class="subj-chip " href="../dbms/index.html" title="Database Management Systems">DBMS</a><a class="subj-chip " href="../oop/index.html" title="Object-Oriented Programming">OOP</a><a class="subj-chip " href="../lld/index.html" title="Low-Level Design">LLD</a><a class="subj-chip " href="../hld/index.html" title="High-Level System Design">HLD</a><a class="subj-chip " href="../dsa/index.html" title="Data Structures &amp; Algorithms">DSA</a></div>
+  <div class="sidebar-section-title">CN Navigation</div>
+  <a class="sidebar-link" href="../index.html"><span>📚 All 7 Subjects Home</span></a>
+  <a class="sidebar-link" href="./index.html"><span>📖 CN Subject &amp; Topic Index</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=cn#mcqs-section"><span>📝 CN MCQs</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=cn#interview-section"><span>💬 CN Interview Qs</span></a>
+  <a class="sidebar-link" href="../diagrams.html?subject=cn"><span>🎨 CN Visual Diagrams</span></a>
+  <div class="sidebar-section-title">Chapters (1–10)</div>
+  <a class="sidebar-link " href="./01-network-fundamentals.html"><span>1. Fundamentals &amp; OSI/TCP-IP</span><span class="done-dot" data-phase-dot="cn:1"></span></a><a class="sidebar-link " href="./02-physical-and-data-link.html"><span>2. Physical &amp; Data Link Layer</span><span class="done-dot" data-phase-dot="cn:2"></span></a><a class="sidebar-link " href="./03-network-layer-ip-subnetting.html"><span>3. IP Addressing &amp; Subnetting</span><span class="done-dot" data-phase-dot="cn:3"></span></a><a class="sidebar-link " href="./04-network-protocols-and-routing.html"><span>4. DHCP, NAT, ICMP &amp; Routing</span><span class="done-dot" data-phase-dot="cn:4"></span></a><a class="sidebar-link " href="./05-transport-layer-tcp-udp.html"><span>5. TCP, UDP &amp; Congestion Control</span><span class="done-dot" data-phase-dot="cn:5"></span></a><a class="sidebar-link " href="./06-application-layer-http-dns.html"><span>6. HTTP, HTTPS/TLS &amp; DNS</span><span class="done-dot" data-phase-dot="cn:6"></span></a><a class="sidebar-link " href="./07-network-security.html"><span>7. Network Security &amp; Attacks</span><span class="done-dot" data-phase-dot="cn:7"></span></a><a class="sidebar-link " href="./08-practical-web-networking.html"><span>8. Web, Sockets &amp; Distributed Net</span><span class="done-dot" data-phase-dot="cn:8"></span></a><a class="sidebar-link " href="./09-cn-troubleshooting-and-qa.html"><span>9. Troubleshooting &amp; 45 Q&amp;As</span><span class="done-dot" data-phase-dot="cn:9"></span></a><a class="sidebar-link active" href="./10-cn-comparisons-and-roadmap.html"><span>10. Revision &amp; 10-Day Plan</span><span class="done-dot" data-phase-dot="cn:10"></span></a>
+</aside>
+    <main class="doc-main">
+      <div class="doc-header-bar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <a class="nav-pill" href="./index.html">&larr; CN Index</a>
+          <span class="badge badge-vhigh">Priority: Very High</span>
+          <a class="nav-pill" href="../practice.html?subject=cn&amp;phase=cn:10#mcqs-section">Practice Ch.10 Qs &rarr;</a>
+        </div>
+        <button type="button" class="phase-complete-btn" data-toggle-phase="cn:10">○ Mark Completed</button>
+      </div>
+      <article class="doc-content">
+        <h1 id="unit-10-cn-revision-comparisons-15-must-know-concepts-10-day-plan">Unit 10: CN Revision Comparisons, 15 Must-Know Concepts &amp; 10-Day Plan</h1>
+<p><strong>Priority:</strong> Very High &nbsp;&bull;&nbsp; <strong>Core Goal:</strong> Provide a rapid high-yield CN revision handbook right before SDE-1/SDE-2 and Backend interviews.</p>
+<hr>
+
+<h2 id="master-cn-comparison-tables" class="topic-banner">Master CN Comparison Tables (Rapid Revision)<a class="heading-anchor" href="#master-cn-comparison-tables" aria-label="Link to section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Comparison</th><th>High-Signal Interview Distinctions</th></tr></thead><tbody><tr><td><strong>OSI vs. TCP/IP</strong></td><td>OSI = 7 theoretical layers (separates Session L5 &amp; Presentation L6); TCP/IP = 4 practical layers (Application merges 5–7, Link merges 1–2).</td></tr><tr><td><strong>MAC vs. IP Address</strong></td><td>MAC = 48-bit physical hop-by-hop link address (rewritten by routers per hop); IP = 32/128-bit logical end-to-end address.</td></tr><tr><td><strong>Hub vs. Switch vs. Router</strong></td><td>Hub = L1 (1 CD, 1 BD); Switch = L2 (N CDs, 1 BD); Router = L3 (splits BOTH CD &amp; BD, decrements TTL).</td></tr><tr><td><strong>IPv4 vs. IPv6</strong></td><td>IPv4 = 32-bit, needs NAT, variable 20–60B header + checksum, ARP/Broadcast. IPv6 = 128-bit, eliminates NAT, fixed 40B header, zero broadcast, SLAAC, NDP.</td></tr><tr><td><strong>RIP vs. OSPF vs. BGP</strong></td><td>RIP = Distance Vector (Bellman-Ford, max 15 hops); OSPF = Link State (Dijkstra SPF, intra-AS); BGP = Path Vector over TCP 179 (inter-AS policy &amp; Anycast).</td></tr><tr><td><strong>TCP vs. UDP vs. QUIC</strong></td><td>TCP = reliable ordered stream, 20B+ header, kernel HOL; UDP = 8B connectionless datagrams; QUIC = reliable independent multiplexed streams + TLS 1.3 over UDP.</td></tr><tr><td><strong>Flow Control vs. Congestion Control</strong></td><td>Flow Control (<code>rwnd</code>) protects <em>one receiver</em> buffer; Congestion Control (<code>cwnd</code>) protects <em>shared network routers</em>. In-flight &le; <code>min(cwnd, rwnd)</code>.</td></tr><tr><td><strong>CUBIC vs. BBR</strong></td><td>CUBIC inflates window until router queues overflow &amp; drop (causes Bufferbloat); BBR paces at <code>BtlBw &times; RTprop</code> keeping queues shallow.</td></tr><tr><td><strong><code>SYN Queue</code> vs. <code>Accept Queue</code></strong></td><td>SYN Queue holds half-open <code>SYN_RCVD</code> sockets (protected by SYN Cookies); Accept Queue holds <code>ESTABLISHED</code> sockets awaiting <code>accept()</code> (<code>somaxconn</code>).</td></tr><tr><td><strong>HTTP/1.1 vs. HTTP/2 vs. HTTP/3</strong></td><td>1.1 = text Keep-Alive (6 TCP sockets); 2 = binary multiplexed streams on 1 TCP (TCP HOL remains); 3 = QUIC/UDP (zero TCP HOL + 0-RTT TLS 1.3).</td></tr><tr><td><strong><code>no-cache</code> vs. <code>no-store</code></strong></td><td><code>no-cache</code> stores response but MUST revalidate via <code>ETag</code> (<code>304</code>); <code>no-store</code> forbids storing any copy anywhere.</td></tr><tr><td><strong>GET vs. POST / PUT vs. PATCH</strong></td><td>GET = safe idempotent read; POST = non-idempotent create; PUT = idempotent full replacement; PATCH = partial update.</td></tr><tr><td><strong>Cookies vs. Sessions vs. JWT</strong></td><td>Cookie = browser-stored (auto-sent, needs <code>HttpOnly/Secure/SameSite</code>); Session = Redis/DB server state; JWT = stateless signed <code>Bearer</code> token (immune to CSRF).</td></tr><tr><td><strong>Blocking vs. Non-Blocking vs. <code>epoll</code></strong></td><td>Blocking wastes 1 thread/conn; Non-blocking spin burns 100% CPU; <code>epoll</code> wakes 1 thread in <code>O(1)</code> ONLY for ready FDs (<code>io_uring</code> = true async).</td></tr><tr><td><strong>WebSockets vs. SSE vs. Long Polling</strong></td><td>Long Poll = hold HTTP GET; SSE = 1-way Server&rarr;Client HTTP stream (LLM tokens); WebSocket = full-duplex upgraded TCP socket.</td></tr><tr><td><strong>Forward vs. Reverse Proxy vs. LB vs. CDN</strong></td><td>Forward shields <em>clients</em>; Reverse shields/caches <em>origin</em>; LB spreads load across pool (RR/Least-Conn); CDN caches globally at edge PoPs.</td></tr><tr><td><strong>REST vs. gRPC</strong></td><td>REST = JSON/HTTP (public web APIs); gRPC = binary Protobuf + HTTP/2 bidirectional streaming (2–10&times; faster microservice RPC).</td></tr><tr><td><strong>IDS vs. IPS &amp; Stateless vs. Stateful FW</strong></td><td>IDS alerts passively; IPS drops inline. Stateless FW inspects packets individually; Stateful FW tracks active connection tables.</td></tr><tr><td><strong>At-Most vs. At-Least vs. Effectively-Once</strong></td><td>At-Most = drop OK; At-Least = retries can duplicate; Effectively-Once = At-Least-Once + Idempotency Keys!</td></tr></tbody></table></div>
+
+<h2 id="15-must-know-sde-concepts" class="topic-banner">15 Must-Know CN Concepts for Backend / SDE Interviews<a class="heading-anchor" href="#15-must-know-sde-concepts" aria-label="Link to section">#</a></h2>
+<ol class="step-list">
+<li><a href="./01-network-fundamentals.html#2-network-models"><strong>OSI &amp; TCP/IP Models</strong></a> — exact layer duties, PDUs (Data/Segment/Packet/Frame/Bits), and Router vs Switch encapsulation behavior.</li>
+<li><a href="./05-transport-layer-tcp-udp.html#10-udp-and-quic"><strong>TCP vs. UDP</strong></a> — stream vs datagram boundaries, overhead, DNS/QUIC/WebRTC/VoIP/Gaming trade-offs.</li>
+<li><a href="./05-transport-layer-tcp-udp.html#tcp-three-way-handshake"><strong>TCP 3-Way Handshake &amp; Kernel Queues</strong></a> — ISNs, half-open rejection, lost 3rd ACK, SYN Queue vs Accept Queue &amp; SYN Cookies.</li>
+<li><a href="./05-transport-layer-tcp-udp.html#tcp-four-way-termination"><strong>TCP 4-Way Termination</strong></a> — half-close, <code>TIME_WAIT</code> port exhaustion vs <code>CLOSE_WAIT</code> socket leaks, Nagle + Delayed ACK clash.</li>
+<li><a href="./05-transport-layer-tcp-udp.html#11-tcp-flow-control-and-congestion-control"><strong>Flow Control vs. Congestion Control</strong></a> — <code>rwnd</code> vs <code>cwnd</code>, Sliding Window, Slow Start, AIMD, 3 Dup ACKs vs Timeout, BBR.</li>
+<li><a href="./06-application-layer-http-dns.html#14-dns-domain-name-system"><strong>DNS Resolution</strong></a> — recursive resolver &rarr; Root &rarr; TLD &rarr; Authoritative NS, TTL caching, A vs CNAME, DoH/DoT.</li>
+<li><a href="./08-practical-web-networking.html#18-how-the-internet-works-and-sockets"><strong>"What happens when you type a URL?" + <code>epoll</code></strong></a> — complete L7 &rarr; L1 &rarr; Server &rarr; Render trace + non-blocking multiplexed I/O.</li>
+<li><a href="./06-application-layer-http-dns.html#13-https-and-ssl-tls"><strong>HTTP vs. HTTPS</strong></a> — CIA triad, MitM prevention, HSTS, edge termination vs mTLS.</li>
+<li><a href="./06-application-layer-http-dns.html#tls-13-handshake-step-by-step"><strong>TLS 1.3 Handshake</strong></a> — CA chain verification, 1-RTT KeyShare, asymmetric auth + symmetric AES speed, ECDHE PFS.</li>
+<li><a href="./06-application-layer-http-dns.html#http-versions-and-hol-blocking"><strong>HTTP/1.1 vs. HTTP/2 vs. HTTP/3 + Caching</strong></a> — Keep-Alive, Multiplexing, HOL blocking, QUIC, <code>Cache-Control</code> &amp; <code>ETag</code> <code>304</code>.</li>
+<li><a href="./02-physical-and-data-link.html#mac-addressing-and-arp"><strong>IP vs. MAC Address</strong></a> — logical end-to-end vs physical hop-by-hop, plus IPv4 vs IPv6 (SLAAC, fixed 40B header).</li>
+<li><a href="./04-network-protocols-and-routing.html#7-important-network-layer-protocols"><strong>ARP, DHCP (DORA) &amp; NAT (PAT)</strong></a> — how LANs resolve MACs, lease IPs, and multiplex thousands of private ports behind 1 WAN IP.</li>
+<li><a href="./08-practical-web-networking.html#cookies-sessions-cors-and-csrf"><strong>Cookies vs. Sessions vs. JWT</strong></a> — state placement, <code>HttpOnly</code>, <code>SameSite</code>, revocation vs stateless scaling.</li>
+<li><a href="./08-practical-web-networking.html#cookies-sessions-cors-and-csrf"><strong>CORS &amp; Same-Origin Policy</strong></a> — <code>OPTIONS</code> preflight headers, credentials + wildcard trap, CSRF defense.</li>
+<li><a href="./08-practical-web-networking.html#realtime-web-proxies-lb-cdn"><strong>Load Balancers, Reverse Proxies, CDNs &amp; Resilience</strong></a> — L4/L7 routing, Connection Pooling, Backoff + Jitter, Circuit Breakers, Idempotency.</li>
+</ol>
+
+<h2 id="10-day-cn-study-plan" class="topic-banner">Recommended Priority Matrix &amp; 10-Day Study Roadmap<a class="heading-anchor" href="#10-day-cn-study-plan" aria-label="Link to section">#</a></h2>
+
+<h3 id="cn-interview-priority-matrix">SDE Interview Priority &amp; Target Depth Matrix<a class="heading-anchor" href="#cn-interview-priority-matrix" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Topic</th><th>Interview Priority</th><th>Recommended Study Depth</th></tr></thead><tbody><tr><td>OSI &amp; TCP/IP Models</td><td>Very High</td><td>Detailed (layers, PDUs, encapsulation, router vs switch)</td></tr><tr><td>TCP vs. UDP (+ QUIC)</td><td>Very High</td><td>Detailed (header bytes, boundary vs stream, real apps)</td></tr><tr><td>TCP Handshake, Teardown &amp; Kernel Queues</td><td>Very High</td><td>Detailed (ISNs, SYN/Accept queues, Nagle, TIME_WAIT)</td></tr><tr><td>TCP Flow &amp; Congestion Control</td><td>High</td><td>Detailed (rwnd/cwnd, Slow Start, AIMD, SACK, BBR)</td></tr><tr><td>IP Addressing (IPv4 &amp; IPv6)</td><td>High</td><td>Moderate (RFC 1918, CIDR, why IPv6/SLAAC/40B header)</td></tr><tr><td>DNS</td><td>Very High</td><td>Detailed (recursive/iterative, records, TTL, DNSSEC/DoH)</td></tr><tr><td>HTTP &amp; HTTPS + Caching</td><td>Very High</td><td>Detailed (methods, status codes, Cache-Control, ETag 304)</td></tr><tr><td>SSL/TLS</td><td>Very High</td><td>Detailed (TLS 1.3 1-RTT, CA chain, PFS, hybrid crypto)</td></tr><tr><td>HTTP Versions (1.1 / 2 / 3)</td><td>High</td><td>Detailed (Keep-Alive, Multiplexing, HOL blocking, QUIC)</td></tr><tr><td>ARP, DHCP, NAT / PAT</td><td>High</td><td>Moderate (DORA, PAT table mechanics, ARP broadcast/reply)</td></tr><tr><td>Routing (RIP, OSPF, BGP)</td><td>Medium</td><td>Basic–Moderate (LPM, Distance Vector vs Link State vs BGP)</td></tr><tr><td>Subnetting</td><td>Medium</td><td>Numericals (CIDR math, VLSM, Wildcard, Supernetting)</td></tr><tr><td>Network Security</td><td>High</td><td>Moderate (CIA, SYN flood/cookies, MITM, Firewalls, Zero Trust)</td></tr><tr><td>Socket Programming &amp; I/O Models</td><td>High</td><td>Moderate (syscall lifecycle, blocking vs non-blocking vs epoll)</td></tr><tr><td>CORS, Cookies, Sessions, CSRF</td><td>Very High</td><td>Detailed (preflight OPTIONS, SameSite, HttpOnly, JWT)</td></tr><tr><td>WebSockets, SSE &amp; Long Polling</td><td>High</td><td>Moderate (101 upgrade, unidirectional vs bidirectional)</td></tr><tr><td>CDN, Reverse Proxy &amp; Load Balancing</td><td>Very High</td><td>Detailed (L4/L7, RR/Least-Conn, Edge caching, Anycast)</td></tr><tr><td>Distributed Systems Networking</td><td>High</td><td>Moderate (gRPC, Kafka, Backoff+Jitter, Circuit Breaker, Idempotency)</td></tr><tr><td>Network Troubleshooting</td><td>Medium</td><td>Practical (<code>ping, traceroute, ss, dig, curl, tcpdump</code>)</td></tr></tbody></table></div>
+
+<h3 id="ten-day-study-schedule">Structured 10-Day CN Study Plan<a class="heading-anchor" href="#ten-day-study-schedule" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Day</th><th>Chapters &amp; Topics</th><th>Priority</th></tr></thead><tbody><tr><td>Day 1</td><td>Unit 1: Network Fundamentals, Topologies, Latency/BDP, OSI &amp; TCP/IP Models</td><td>Very High</td></tr><tr><td>Day 2</td><td>Unit 2: Physical Layer, Error Detection (CRC/Hamming), MAC, ARP &amp; Ethernet</td><td>High</td></tr><tr><td>Day 3</td><td>Unit 3A: IPv4/IPv6 Addressing &amp; Subnetting / VLSM / Supernetting Numericals</td><td>High (Numericals)</td></tr><tr><td>Day 4</td><td>Unit 3B: DHCP DORA, NAT/PAT, ICMP (ping/traceroute) &amp; Routing (RIP/OSPF/BGP)</td><td>High</td></tr><tr><td>Day 5</td><td>Unit 4A: TCP 3-Way Handshake, Kernel Queues, Nagle, 4-Way Teardown &amp; UDP/QUIC</td><td>Very High</td></tr><tr><td>Day 6</td><td>Unit 4B: Sliding Window, Flow Control vs. Congestion Control (Slow Start, AIMD, BBR)</td><td>Very High</td></tr><tr><td>Day 7</td><td>Unit 5A: HTTP Methods, Status Codes, Caching/ETag, HTTP/1–3, HTTPS &amp; TLS 1.3</td><td>Very High</td></tr><tr><td>Day 8</td><td>Unit 5B: DNS Resolution, Records &amp; FTP/SMTP/POP3/IMAP/SSH/NTP/WebSocket/gRPC</td><td>Very High</td></tr><tr><td>Day 9</td><td>Unit 7–8: URL Flow, Sockets/epoll, CORS, Cookies/Sessions, Reverse Proxy, CDN, LB &amp; Kafka</td><td>Very High</td></tr><tr><td>Day 10</td><td>Unit 6 &amp; 9: Security Attacks/Zero Trust, Linux Commands (ss/dig/tcpdump) &amp; 45 Q&amp;As</td><td>High</td></tr></tbody></table></div>
+
+<div class="key-takeaways">
+<h4 id="the-5-questions-to-master-every-networking-concept">🎯 The 5 Questions to Master Every Networking Concept<a class="heading-anchor" href="#the-5-questions-to-master-every-networking-concept" aria-label="Link to section">#</a></h4>
+<p>Don't memorize definitions blindly—for every protocol or mechanism, ensure you can explain: <strong>(1) What problem does it solve? (2) Why is it needed? (3) How does it work internally? (4) What happens if it fails? (5) Where is it used in real systems?</strong></p>
+</div>
+
+      </article>
+      <nav class="pager-nav">
+        <a class="pager-card prev" href="./09-cn-troubleshooting-and-qa.html"><span class="pager-label">&larr; Previous</span><span class="pager-title">9. Troubleshooting &amp; 45 Q&amp;As</span></a>
+        <div></div>
+      </nav>
+    </main>
+    <aside class="toc-rail">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-list">
+        <li class="toc-h2"><a href="#master-cn-comparison-tables">Master CN Comparison Tables (Rapid Revision)</a></li>
+<li class="toc-h2"><a href="#15-must-know-sde-concepts">15 Must-Know CN Concepts for Backend / SDE Interviews</a></li>
+<li class="toc-h2"><a href="#10-day-cn-study-plan">Recommended Priority Matrix &amp; 10-Day Study Roadmap</a></li>
+<li class="toc-h3"><a href="#cn-interview-priority-matrix">SDE Interview Priority &amp; Target Depth Matrix</a></li>
+<li class="toc-h3"><a href="#ten-day-study-schedule">Structured 10-Day CN Study Plan</a></li>
+      </ul>
+    </aside>
+  </div>
+  <script src="../assets/search-index.js"></script>
+  <script src="../assets/data/mcqs-cn.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

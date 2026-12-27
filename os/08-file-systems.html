@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phase 8: File Systems | Operating Systems | SDE Mastery Book</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-root-prefix="../" data-subject="os">
+  <div id="read-progress"></div>
+<header class="topbar">
+  <div class="topbar-left">
+    <button id='menu-toggle' class='icon-btn menu-toggle' type='button'>☰ Menu</button>
+    <a class="brand" href="../index.html">
+      <span class="brand-badge">CS</span>
+      <span>SDE Mastery Book</span>
+    </a>
+    <nav class="topbar-nav">
+      <a class="nav-pill " href="../index.html">All 7 Subjects</a>
+      <a class="nav-pill " href="../os/index.html">OS Index</a>
+      <a class="nav-pill " href="../practice.html?subject=os">Practice Bank</a>
+      <a class="nav-pill hide-mobile " href="../diagrams.html?subject=os">Visual Diagrams</a>
+      <a class="nav-pill hide-mobile " href="../revision.html">Revision Hub</a>
+    </nav>
+  </div>
+  <div class="topbar-controls">
+    <button id="search-open-btn" class="icon-btn" type="button" title="Quick Search Across All 7 Subjects (Ctrl+K or /)">Search (/)</button>
+    <button id="font-dec" class="icon-btn" type="button" title="Decrease font size">A-</button>
+    <button id="font-inc" class="icon-btn" type="button" title="Increase font size">A+</button>
+    <button id="theme-toggle" class="icon-btn" type="button" title="Switch color mode">☀ Light</button>
+    <button id="focus-toggle" class="icon-btn" type="button" title="Toggle focus reading mode (F)">Focus (F)</button>
+  </div>
+</header>
+<div id="search-modal-backdrop" class="search-modal-backdrop">
+  <div class="search-modal">
+    <div class="search-modal-head">
+      <span>🔎</span>
+      <input id="search-modal-input" class="search-modal-input" type="text" placeholder="Search any topic across OS, CN, DBMS, OOP, LLD, HLD, DSA... (Esc to close)">
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</div>
+  <div class="study-shell">
+    <aside id="sidebar" class="sidebar">
+  <div class="sidebar-section-title">Switch Subject</div>
+  <div class="subject-switcher-pills"><a class="subj-chip active" href="../os/index.html" title="Operating Systems">OS</a><a class="subj-chip " href="../cn/index.html" title="Computer Networks">CN</a><a class="subj-chip " href="../dbms/index.html" title="Database Management Systems">DBMS</a><a class="subj-chip " href="../oop/index.html" title="Object-Oriented Programming">OOP</a><a class="subj-chip " href="../lld/index.html" title="Low-Level Design">LLD</a><a class="subj-chip " href="../hld/index.html" title="High-Level System Design">HLD</a><a class="subj-chip " href="../dsa/index.html" title="Data Structures &amp; Algorithms">DSA</a></div>
+  <div class="sidebar-section-title">OS Navigation</div>
+  <a class="sidebar-link" href="../index.html"><span>📚 All 7 Subjects Home</span></a>
+  <a class="sidebar-link" href="./index.html"><span>📖 OS Subject &amp; Topic Index</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=os#mcqs-section"><span>📝 OS MCQs</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=os#interview-section"><span>💬 OS Interview Qs</span></a>
+  <a class="sidebar-link" href="../diagrams.html?subject=os"><span>🎨 OS Visual Diagrams</span></a>
+  <div class="sidebar-section-title">Chapters (1–19)</div>
+  <a class="sidebar-link " href="./01-os-fundamentals.html"><span>1. OS Fundamentals</span><span class="done-dot" data-phase-dot="os:1"></span></a><a class="sidebar-link " href="./02-processes-and-threads.html"><span>2. Processes &amp; Threads</span><span class="done-dot" data-phase-dot="os:2"></span></a><a class="sidebar-link " href="./03-cpu-scheduling.html"><span>3. CPU Scheduling</span><span class="done-dot" data-phase-dot="os:3"></span></a><a class="sidebar-link " href="./04-process-synchronization.html"><span>4. Synchronization</span><span class="done-dot" data-phase-dot="os:4"></span></a><a class="sidebar-link " href="./05-deadlocks.html"><span>5. Deadlocks</span><span class="done-dot" data-phase-dot="os:5"></span></a><a class="sidebar-link " href="./06-memory-management.html"><span>6. Memory Management</span><span class="done-dot" data-phase-dot="os:6"></span></a><a class="sidebar-link " href="./07-virtual-memory.html"><span>7. Virtual Memory</span><span class="done-dot" data-phase-dot="os:7"></span></a><a class="sidebar-link active" href="./08-file-systems.html"><span>8. File Systems</span><span class="done-dot" data-phase-dot="os:8"></span></a><a class="sidebar-link " href="./09-disk-scheduling.html"><span>9. Disk &amp; RAID</span><span class="done-dot" data-phase-dot="os:9"></span></a><a class="sidebar-link " href="./10-ipc.html"><span>10. IPC</span><span class="done-dot" data-phase-dot="os:10"></span></a><a class="sidebar-link " href="./11-system-calls-and-interrupts.html"><span>11. Syscalls &amp; Interrupts</span><span class="done-dot" data-phase-dot="os:11"></span></a><a class="sidebar-link " href="./12-io-management.html"><span>12. I/O Management</span><span class="done-dot" data-phase-dot="os:12"></span></a><a class="sidebar-link " href="./13-protection-and-security.html"><span>13. Protection &amp; Security</span><span class="done-dot" data-phase-dot="os:13"></span></a><a class="sidebar-link " href="./14-linux-fundamentals.html"><span>14. Linux Fundamentals</span><span class="done-dot" data-phase-dot="os:14"></span></a><a class="sidebar-link " href="./15-advanced-os-concepts.html"><span>15. Advanced OS</span><span class="done-dot" data-phase-dot="os:15"></span></a><a class="sidebar-link " href="./16-os-comparisons.html"><span>16. All 40 Comparisons</span><span class="done-dot" data-phase-dot="os:16"></span></a><a class="sidebar-link " href="./17-interview-practice-and-scenarios.html"><span>17. Practice &amp; Scenarios</span><span class="done-dot" data-phase-dot="os:17"></span></a><a class="sidebar-link " href="./18-study-plan-and-roadmap.html"><span>18. 21-Day Study Plan</span><span class="done-dot" data-phase-dot="os:18"></span></a><a class="sidebar-link " href="./19-extra-topics-and-formulas.html"><span>19. Extra Topics &amp; Formulas</span><span class="done-dot" data-phase-dot="os:19"></span></a>
+</aside>
+    <main class="doc-main">
+      <div class="doc-header-bar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <a class="nav-pill" href="./index.html">&larr; OS Index</a>
+          <span class="badge badge-high">Priority: High</span>
+          <a class="nav-pill" href="../practice.html?subject=os&amp;phase=os:8#mcqs-section">Practice Ch.8 Qs &rarr;</a>
+        </div>
+        <button type="button" class="phase-complete-btn" data-toggle-phase="os:8">○ Mark Completed</button>
+      </div>
+      <article class="doc-content">
+        <h1 id="phase-8-file-systems">Phase 8: File Systems</h1>
+<p><strong>Priority:</strong> High   <strong>Core Goal:</strong> Understand file abstractions, directories, hard vs. symbolic links, Unix inodes (including max file size calculations), file allocation methods (contiguous, linked/FAT, indexed), free-space management, open-file tables, page cache, and journaling crash recovery.</p>
+<hr>
+<h2 id="21-file-system-fundamentals" class="topic-banner">21. File System Fundamentals<a class="heading-anchor" href="#21-file-system-fundamentals" aria-label="Link to section">#</a></h2>
+<figure class="visual-figure"><img src="../assets/illustrations/illust-storage-io.jpg" alt="Visual Concept — Hierarchical VFS Trees Connected via DMA Pipelines to RAID &amp; NVMe Storage" loading="lazy"><figcaption>Visual Concept — Hierarchical VFS Trees Connected via DMA Pipelines to RAID &amp; NVMe Storage</figcaption></figure>
+<h3 id="what-is-a-file-system-file-attributes-and-operations">What is a File System, File Attributes, and Operations<a class="heading-anchor" href="#what-is-a-file-system-file-attributes-and-operations" aria-label="Link to section">#</a></h3>
+<p>A <strong>file</strong> is a named, persistent collection of related bytes stored on non-volatile storage. A <strong>File System</strong> is the OS subsystem that provides long-term structured storage, turning raw linear arrays of disk blocks into files, directories, permissions, and crash-safe metadata.</p>
+<p><strong>Common File Attributes (Metadata):</strong></p>
+<ul class="def-list">
+<li><strong>Name:</strong> Human-readable filename (note: stored in the <em>directory</em>, not the Unix inode!).</li>
+<li><strong>Identifier (Inode Number):</strong> Unique integer ID used internally by the FS.</li>
+<li><strong>Type:</strong> Regular file, directory, symbolic link, FIFO/named pipe, socket, block/char device.</li>
+<li><strong>Location:</strong> Pointers to physical disk blocks/extents.</li>
+<li><strong>Size:</strong> Current byte length (<code>st_size</code>) and allocated disk blocks (<code>st_blocks</code>).</li>
+<li><strong>Protection &amp; Ownership:</strong> Owner UID, Group GID, RWX permissions.</li>
+<li><strong>Timestamps:</strong> Access time (<code>atime</code>), Data modification time (<code>mtime</code>), Metadata/Inode change time (<code>ctime</code>), Birth/creation time (<code>btime</code>).</li>
+<li><strong>Link Count:</strong> Number of directory hard links pointing to this file.</li>
+</ul>
+<p><strong>Core File Operations:</strong> <code>create</code>, <code>open</code>, <code>read</code>, <code>write</code>, <code>lseek</code> (reposition read/write offset), <code>close</code>, <code>truncate</code>, <code>unlink</code> (delete directory link), <code>stat</code> (read metadata).</p>
+<hr>
+<h3 id="file-descriptors-and-file-permissions">File Descriptors and File Permissions<a class="heading-anchor" href="#file-descriptors-and-file-permissions" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>File Descriptor (FD):</strong> A small non-negative integer returned by <code>open()</code>, <code>socket()</code>, or <code>pipe()</code> that acts as a process-local index into that process&#x27;s <strong>File Descriptor Table</strong>.<ul>
+<li>Every POSIX process starts with three standard FDs: <code>0 = stdin</code>, <code>1 = stdout</code>, <code>2 = stderr</code>.</li>
+</ul></li>
+<li><strong>Unix File Permissions:</strong> Three scopes—<strong>User/Owner (<code>u</code>)</strong>, <strong>Group (<code>g</code>)</strong>, <strong>Others (<code>o</code>)</strong>—each with <strong>Read (<code>4</code>)</strong>, <strong>Write (<code>2</code>)</strong>, <strong>Execute (<code>1</code>)</strong>:<ul>
+<li><em>For a File:</em> <code>r</code> = read contents, <code>w</code> = modify contents, <code>x</code> = run as executable/script.</li>
+<li><em>For a Directory:</em> <code>r</code> = list filenames inside (<code>ls</code>), <code>w</code> = create/delete/rename entries inside (even if you don&#x27;t own the target file!), <code>x</code> = traverse/cd into (<code>access files by known name</code>).</li>
+<li><em>Special Bits:</em> <strong>SetUID (<code>4000</code>)</strong> runs executable with file owner&#x27;s UID (e.g., <code>/usr/bin/passwd</code>); <strong>SetGID (<code>2000</code>)</strong> inherits group; <strong>Sticky Bit (<code>1000</code>)</strong> on <code>/tmp</code> ensures only file owner/root can delete files inside a shared writable dir!</li>
+</ul></li>
+</ul>
+<hr>
+<h3 id="file-access-methods">File Access Methods<a class="heading-anchor" href="#file-access-methods" aria-label="Link to section">#</a></h3>
+<ol class="step-list">
+<li><strong>Sequential Access:</strong> Bytes/records are read or written strictly in order from start to finish (<code>read()</code> advances current file offset automatically; classic for logs, streams, tapes).</li>
+<li><strong>Direct (Random) Access:</strong> File is viewed as numbered blocks/bytes; application jumps directly to any offset <code>N</code> in <span class="math-inline">O(1)</span> using <code>lseek(fd, offset, SEEK_SET)</code> or <code>pread()</code> (critical for databases!).</li>
+<li><strong>Indexed Access:</strong> Built atop direct access—maintains a sorted <strong>index</strong> mapping keys (e.g., employee ID) to block offsets so records can be looked up directly without linear scanning (e.g., ISAM, B+ Trees).</li>
+</ol>
+<hr>
+<h3 id="directory-structures">Directory Structures<a class="heading-anchor" href="#directory-structures" aria-label="Link to section">#</a></h3>
+<p>A <strong>directory</strong> is simply a special file mapping human-readable <strong>filenames <span class="math-inline">&rarr;</span> Inode numbers (or FCB pointers)</strong>.</p>
+<ol class="step-list">
+<li><strong>Single-Level Directory:</strong> All files in one flat global namespace. <em>Fatal flaw:</em> Two users/programs cannot both name a file <code>main.c</code>!</li>
+<li><strong>Two-Level Directory:</strong> Separate directory per user (<code>/alice/main.c</code>, <code>/bob/main.c</code>), solving name collisions across users, <em>but</em> lacks sub-organization per user.</li>
+<li><strong>Tree-Structured Directory (Standard OS Model):</strong> Arbitrary nested hierarchy rooted at <code>/</code>. Supports <strong>Absolute Paths</strong> (<code>/home/alice/notes.md</code>) and <strong>Relative Paths</strong> (<code>./notes.md</code> from Current Working Directory).</li>
+<li><strong>Acyclic-Graph Directory:</strong> Extends trees to allow <strong>shared files or directories</strong> (via Hard Links or Symbolic Links) without loops!<ul>
+<li><em>Challenge:</em> Deleting a shared file cannot free its blocks until <strong>all links vanish</strong> (tracked via reference counter <code>link_count</code>; dangling symlinks possible).</li>
+</ul></li>
+<li><strong>General Graph Directory:</strong> Permits cycles (e.g., symlinks pointing to parent directories). Requires <strong>cycle-avoidance</strong> during traversal (<code>find</code> tracks visited <code>(dev, inode)</code>) or garbage collection to avoid infinite loops and leaked cyclic islands.</li>
+</ol>
+<hr>
+<h3 id="file-sharing-hard-links-vs-symbolic-links">File Sharing: Hard Links vs. Symbolic Links<a class="heading-anchor" href="#file-sharing-hard-links-vs-symbolic-links" aria-label="Link to section">#</a></h3>
+<figure class="visual-figure"><img src="../assets/diagrams/os/d31-hard-vs-soft-link.svg" alt="Diagram 8.1 — Hard Link (Shared Inode) vs. Symbolic Link (Path String)" loading="lazy"><figcaption>Diagram 8.1 — Hard Link (Shared Inode) vs. Symbolic Link (Path String)</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th>Feature</th><th>Hard Link (<code>ln a b</code>)</th><th>Symbolic / Soft Link (<code>ln -s a b</code>)</th></tr></thead><tbody><tr><td><strong>Inode</strong></td><td>Shares the <strong>exact same Inode</strong> as original file</td><td>Gets its <strong>own brand-new Inode</strong></td></tr>
+<tr><td><strong>Contents</strong></td><td>Points directly to file&#x27;s inode &amp; data blocks</td><td>Stores a <strong>text path string</strong> pointing to target name</td></tr>
+<tr><td><strong>Deleting Original (<code>rm a</code>)</strong></td><td>File data <strong>SURVIVES!</strong> <code>link_count</code> drops from 2 to 1; <code>b</code> still works normally!</td><td>Link breaks (<strong>Dangling Link</strong>) because path <code>a</code> no longer resolves!</td></tr>
+<tr><td><strong>Cross Filesystem / Partitions?</strong></td><td><strong>No</strong> (inode numbers are only unique within one filesystem!)</td><td><strong>Yes!</strong> (Because it just stores a path string)</td></tr>
+<tr><td><strong>Can Link Directories?</strong></td><td><strong>No</strong> (banned in POSIX to prevent cycles that break reference counting!)</td><td><strong>Yes</strong></td></tr>
+<tr><td><strong>Permissions / Size</strong></td><td>Identical size &amp; permissions as original</td><td>Link&#x27;s own tiny size (length of target path string)</td></tr></tbody></table></div>
+<hr>
+<h3 id="file-metadata-and-inodes-in-unix-and-linux">File Metadata and Inodes in Unix and Linux<a class="heading-anchor" href="#file-metadata-and-inodes-in-unix-and-linux" aria-label="Link to section">#</a></h3>
+<figure class="visual-figure"><img src="../assets/diagrams/os/08-inode-openfiles.svg" alt="Figure 8.1 — Unix Inode Multi-Level Index Pointers &amp; 3-Tier Open-File Tables" loading="lazy"><figcaption>Figure 8.1 — Unix Inode Multi-Level Index Pointers &amp; 3-Tier Open-File Tables</figcaption></figure>
+<p>An <strong>Inode (Index Node)</strong> is the on-disk metadata structure describing one file in Unix/Linux filesystems (ext2/ext3/ext4, XFS). <strong>Every file has one unique inode number (<code>ls -i</code>, <code>stat</code>).</strong></p>
+<p><strong>What an Inode Stores:</strong></p>
+<ul>
+<li>File type &amp; permissions (<code>mode</code>)</li>
+<li>Link count (<code>nlink</code>)</li>
+<li>Owner UID &amp; Group GID</li>
+<li>Size in bytes &amp; block count</li>
+<li>Timestamps (<code>atime</code>, <code>mtime</code>, <code>ctime</code>)</li>
+<li><strong>Block Pointers (Multi-Level Indexed Layout):</strong><ul>
+<li><strong>12 Direct Pointers:</strong> Point directly to the first 12 data blocks (instant 1-hop access for small files!).</li>
+<li><strong>1 Single Indirect Pointer:</strong> Points to an index block full of direct block pointers.</li>
+<li><strong>1 Double Indirect Pointer:</strong> Points to a block of single indirect pointers.</li>
+<li><strong>1 Triple Indirect Pointer:</strong> Points to a block of double indirect pointers.</li>
+</ul></li>
+</ul>
+<p><em>(Crucially: <strong>Filename is NOT stored inside the Inode!</strong> Filenames live in the parent Directory&#x27;s <code>(name, inode#)</code> entry so one inode can have multiple names via hard links!)</em></p>
+<h4 id="classic-inode-maximum-file-size-calculation">Classic Inode Maximum File Size Calculation!<a class="heading-anchor" href="#classic-inode-maximum-file-size-calculation" aria-label="Link to section">#</a></h4>
+<p>Suppose Block Size <span class="math-inline">= 4<span style="font-family:var(--font-sans);font-style:normal"> KB</span> = 4096<span style="font-family:var(--font-sans);font-style:normal"> B</span></span>, and each block pointer is <span class="math-inline">4<span style="font-family:var(--font-sans);font-style:normal"> B</span></span>:</p>
+<ul class="def-list">
+<li>Pointers per index block <span class="math-inline">= <span class="frac"><span class="num">4096</span><span class="den">4</span></span> = <strong>1024</strong> = 2<sup>10</sup></span> pointers.</li>
+<li><strong>Direct (12):</strong> <span class="math-inline">12 &times; 4<span style="font-family:var(--font-sans);font-style:normal"> KB</span> = 48<span style="font-family:var(--font-sans);font-style:normal"> KB</span></span></li>
+<li><strong>Single Indirect:</strong> <span class="math-inline">1024 &times; 4<span style="font-family:var(--font-sans);font-style:normal"> KB</span> = 4<span style="font-family:var(--font-sans);font-style:normal"> MB</span></span></li>
+<li><strong>Double Indirect:</strong> <span class="math-inline">1024<sup>2</sup> &times; 4<span style="font-family:var(--font-sans);font-style:normal"> KB</span> = 4<span style="font-family:var(--font-sans);font-style:normal"> GB</span></span></li>
+<li><strong>Triple Indirect:</strong> <span class="math-inline">1024<sup>3</sup> &times; 4<span style="font-family:var(--font-sans);font-style:normal"> KB</span> = 4<span style="font-family:var(--font-sans);font-style:normal"> TB</span></span></li>
+<li><strong>Total Max File Size:</strong> <span class="math-inline">48<span style="font-family:var(--font-sans);font-style:normal"> KB</span> + 4<span style="font-family:var(--font-sans);font-style:normal"> MB</span> + 4<span style="font-family:var(--font-sans);font-style:normal"> GB</span> + 4<span style="font-family:var(--font-sans);font-style:normal"> TB</span> &approx; <strong>4.004<span style="font-family:var(--font-sans);font-style:normal"> TB</span></strong></span>! <em>(And modern <code>ext4</code> replaces deep indirect pointer trees with <strong>Extents</strong>—<code>(start_block, length)</code> ranges—drastically cutting metadata size for large files!)</em></li>
+</ul>
+<hr>
+<h3 id="file-allocation-methods-contiguous-linked-indexed">File Allocation Methods (Contiguous, Linked, Indexed)<a class="heading-anchor" href="#file-allocation-methods-contiguous-linked-indexed" aria-label="Link to section">#</a></h3>
+<p>How does a filesystem map a file&#x27;s logical blocks <code>0, 1, 2, ...</code> to physical disk blocks?</p>
+<h4 id="1-contiguous-allocation">1. Contiguous Allocation<a class="heading-anchor" href="#1-contiguous-allocation" aria-label="Link to section">#</a></h4>
+<ul>
+<li>Every file occupies one <strong>contiguous run</strong> of blocks <code>(start_block, length)</code>.</li>
+<li><em>Pros:</em> Blazing fast sequential &amp; direct random access (<code>start + i</code>); minimal seek time on HDD.</li>
+<li><em>Cons:</em> Severe <strong>external fragmentation</strong> (compaction needed); <strong>cannot easily grow a file</strong> if the adjacent block is occupied! <em>(Revived cleanly as <strong>extents</strong> in ext4/NTFS/XFS for chunks of blocks.)</em></li>
+</ul>
+<h4 id="2-linked-allocation-and-fat">2. Linked Allocation (and FAT)<a class="heading-anchor" href="#2-linked-allocation-and-fat" aria-label="Link to section">#</a></h4>
+<ul>
+<li>Each block holds data plus a <strong>pointer to the next block</strong> (<code>block 9 → block 16 → block 1 → ... → -1</code>). Directory stores only <code>(start, end)</code>.</li>
+<li><em>Pros:</em> <strong>Zero external fragmentation</strong>; files grow effortlessly anywhere.</li>
+<li><em>Cons:</em><ul>
+<li><strong>Terrible random access:</strong> Reading block 1,000 requires reading blocks <code>0..999</code> sequentially from disk!</li>
+<li>Pointer overhead inside every block (e.g., 4 B out of 512 B breaks power-of-2 alignment).</li>
+<li>Reliability: One corrupted pointer breaks the whole remaining chain!</li>
+</ul></li>
+<li><strong>FAT (File Allocation Table) Improvement:</strong> Moves all next-block pointers out of data blocks into <strong>one dedicated table cached in RAM</strong>! Random access traverses RAM pointers instead of doing disk seeks! (Still used on USB drives/SD cards/UEFI ESP.)</li>
+</ul>
+<h4 id="3-indexed-allocation">3. Indexed Allocation<a class="heading-anchor" href="#3-indexed-allocation" aria-label="Link to section">#</a></h4>
+<ul>
+<li>Each file has an <strong>Index Block</strong> (or multi-level Unix Inode tree) listing the physical block numbers of all data blocks <code>Index[i] = disk_block</code>.</li>
+<li><em>Pros:</em> Supports <strong>fast direct random access</strong> without external fragmentation!</li>
+<li><em>Cons:</em> Pointer/index block overhead for tiny 100-byte files (mitigated by storing tiny inline data inside the inode or combining direct + indirect blocks).</li>
+</ul>
+<div class="table-wrap"><table><thead><tr><th>Method</th><th>Random Access</th><th>Sequential Speed</th><th>External Frag?</th><th>Easy Growth?</th></tr></thead><tbody><tr><td><strong>Contiguous</strong></td><td><span class="math-inline">O(1)</span> (<code>start + i</code>)</td><td>Fastest</td><td><strong>Yes (severe)</strong></td><td>Hard</td></tr>
+<tr><td><strong>Linked</strong></td><td><span class="math-inline">O(N)</span> disk reads</td><td>Slow (seeks)</td><td>No</td><td>Easy</td></tr>
+<tr><td><strong>FAT</strong></td><td><span class="math-inline">O(N)</span> in RAM (fast)</td><td>Good</td><td>No</td><td>Easy</td></tr>
+<tr><td><strong>Indexed (Inode)</strong></td><td><span class="math-inline">O(1)</span> (1–3 hops)</td><td>Good (especially extents)</td><td>No</td><td>Easy</td></tr></tbody></table></div>
+<hr>
+<h3 id="free-space-management">Free-Space Management<a class="heading-anchor" href="#free-space-management" aria-label="Link to section">#</a></h3>
+<p>How does the FS track unallocated disk blocks?</p>
+<ol class="step-list">
+<li><strong>Bit Vector / Bitmap:</strong> 1 bit per disk block (<code>1 = free</code>, <code>0 = allocated</code>, or vice versa). Compact (<code>1 TB / 4 KB = 256M bits = 32 MB</code>), fast bit-scan CPU instructions (<code>BSF</code>/<code>TZCNT</code>) find contiguous free extents easily!</li>
+<li><strong>Linked Free List:</strong> Links all free blocks together (<code>free_head → block 2 → block 5...</code>). Zero extra bitmap RAM, <em>but</em> traversing free blocks requires disk reads (though only head block is needed for single-block alloc).</li>
+<li><strong>Grouping:</strong> First free block holds addresses of <span class="math-inline">N</span> free blocks, last address points to another block of <span class="math-inline">N</span> addresses.</li>
+<li><strong>Counting (Extent Free Lists):</strong> Stores <code>(first_free_block, count_of_contiguous_free_blocks)</code>—ultra-compact when free space comes in large contiguous chunks!</li>
+</ol>
+<hr>
+<h3 id="file-system-mounting-and-vfs">File System Mounting and VFS<a class="heading-anchor" href="#file-system-mounting-and-vfs" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Mounting (<code>mount /dev/sda2 /mnt/data</code>):</strong> Attaches a filesystem stored on a partition/device onto an existing empty directory (<strong>mount point</strong>) in the unified root tree <code>/</code>.</li>
+<li><strong>Virtual File System (VFS):</strong> An object-oriented abstraction layer in the Linux kernel exposing unified operations (<code>open</code>, <code>read</code>, <code>write</code>, <code>readdir</code>) across completely different filesystems (<code>ext4</code>, <code>XFS</code>, <code>Btrfs</code>, <code>FAT32</code>, <code>NFS</code>, <code>/proc</code>) through standard interfaces (<code>super_operations</code>, <code>inode_operations</code>, <code>file_operations</code>, <code>dentry_operations</code>).</li>
+</ul>
+<hr>
+<h3 id="journaling-file-systems-and-crash-recovery">Journaling File Systems and Crash Recovery<a class="heading-anchor" href="#journaling-file-systems-and-crash-recovery" aria-label="Link to section">#</a></h3>
+<p><strong>Problem Without Journaling:</strong> Creating or appending a file requires updating <strong>multiple disk structures</strong> (allocate block in free bitmap, update inode block pointers &amp; size, add directory entry). If <strong>power fails mid-operation</strong>, disk metadata becomes <strong>corrupted/inconsistent</strong> (e.g., an allocated block isn&#x27;t in any inode, or an inode points to garbage!). Running <code>fsck</code> on boot must scan the <em>entire</em> multi-terabyte disk, taking hours!</p>
+<p><strong>How Journaling (Write-Ahead Logging — WAL) Solves This:</strong></p>
+<ol class="step-list">
+<li><strong>Log Intent First:</strong> Before modifying real filesystem structures in place, write a <strong>transaction record</strong> describing the changes into a circular on-disk log called the <strong>Journal</strong>, followed by a commit record.</li>
+<li><strong>Checkpoint:</strong> Apply the changes to the actual filesystem locations (bitmap, inode, directory).</li>
+<li><strong>Free Journal Entry:</strong> Mark transaction complete.</li>
+<li><strong>On Crash Recovery:</strong> On reboot, the OS only replays committed transactions from the tiny Journal (<code>seconds</code> instead of hours!) and discards uncommitted partial transactions—guaranteeing structural metadata consistency!</li>
+</ol>
+<p><strong>Journaling Modes (e.g., <code>ext3</code>/<code>ext4</code>):</strong></p>
+<ul class="def-list">
+<li><strong><code>journal</code> (Full Data Journaling):</strong> Logs <em>both</em> metadata and file data (safest, slowest—writes data twice!).</li>
+<li><strong><code>ordered</code> (Default in ext4):</strong> Logs <em>only metadata</em>, but guarantees file data blocks are flushed to disk <em>before</em> committing the metadata transaction (prevents stale garbage appearing in newly extended files!).</li>
+<li><strong><code>writeback</code>:</strong> Logs only metadata with no ordering guarantee for data (fastest, slight risk of old/zeroed data on crash).</li>
+</ul>
+<p><em>(Modern <strong>Copy-on-Write (COW)</strong> filesystems like <strong>ZFS</strong> and <strong>Btrfs</strong> never overwrite live blocks in place—they write new blocks and atomically swing a root tree pointer, achieving crash consistency without a separate journal!)</em></p>
+<section class="topic-mcq-section" id="mcqs-topic-21" data-mcq-topic="os-21" data-mcq-title="21. File System Fundamentals"></section>
+
+<hr>
+<h2 id="22-file-system-implementation" class="topic-banner">22. File-System Implementation<a class="heading-anchor" href="#22-file-system-implementation" aria-label="Link to section">#</a></h2>
+<h3 id="layered-file-system-architecture-and-on-disk-structures">Layered File-System Architecture and On-Disk Structures<a class="heading-anchor" href="#layered-file-system-architecture-and-on-disk-structures" aria-label="Link to section">#</a></h3>
+<p><strong>Layered Architecture:</strong> <code>Application → Logical File System (permissions, directories, FCB) → File-Organization Module (logical block → physical block + free space) → Basic File System (generic block I/O + buffers) → I/O Control (device drivers) → Disk Hardware</code></p>
+<p><strong>On-Disk Structures (Per Partition):</strong></p>
+<h4 id="file-control-block-fcb-superblock-fat-and-directory-entries">File Control Block (FCB), Superblock, FAT, and Directory Entries<a class="heading-anchor" href="#file-control-block-fcb-superblock-fat-and-directory-entries" aria-label="Link to section">#</a></h4>
+<ol class="step-list">
+<li><strong>Boot Control Block (Super/Boot Sector):</strong> First block(s); contains boot code if partition is bootable (empty otherwise).</li>
+<li><strong>Volume Control Block / Superblock:</strong> Master partition metadata—block size, total blocks, free block count, inode count, journal location, FS magic number (<code>0xEF53</code> for ext4). <em>(Replicated across block groups so a single corrupted sector doesn&#x27;t kill the whole disk!)</em></li>
+<li><strong>Directory Structure:</strong> Maps filenames to inode numbers.</li>
+<li><strong>File Control Block (FCB) / Inode Table:</strong> Array of inodes storing per-file metadata, FAT chain entries (in FAT filesystems), and block pointers.</li>
+</ol>
+<hr>
+<h3 id="in-memory-open-file-tables-and-file-descriptor-tables">In-Memory Open-File Tables and File Descriptor Tables<a class="heading-anchor" href="#in-memory-open-file-tables-and-file-descriptor-tables" aria-label="Link to section">#</a></h3>
+<p>When processes open files, the kernel maintains <strong>three linked tables</strong> (two in memory + inode cache):</p>
+<figure class="visual-figure"><img src="../assets/diagrams/os/d32-open-file-tables.svg" alt="Diagram 8.2 — 3-Tier Open-File Tables (fork()/dup2() vs. Independent open())" loading="lazy"><figcaption>Diagram 8.2 — 3-Tier Open-File Tables (fork()/dup2() vs. Independent open())</figcaption></figure>
+<ul>
+<li><strong>Why this 3-tier split matters (Top Interview Question!):</strong><ul>
+<li>If Process A and Process B independently call <code>open(&quot;file.txt&quot;)</code>, each gets its <strong>own</strong> entry in the System-Wide Open-File Table → <strong>independent file offsets (<code>lseek</code> in A does not move B&#x27;s cursor)</strong>, pointing to the <strong>same</strong> cached Inode!</li>
+<li>If Process A calls <code>fork()</code> or <code>dup2()</code>, parent/child (or duplicated FDs) share the <strong>same</strong> System-Wide Open-File Table entry → <strong>shared file offset (<code>lseek</code> or <code>write</code> advances the cursor for both!)</strong>, which is why shell redirection <code>cmd &gt; out.txt 2&gt;&amp;1</code> interleaves stdout and stderr cleanly without overwriting each other!</li>
+</ul></li>
+</ul>
+<hr>
+<h3 id="buffering-caching-and-the-unified-page-cache">Buffering, Caching, and the Unified Page Cache<a class="heading-anchor" href="#buffering-caching-and-the-unified-page-cache" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Unified Page Cache:</strong> Modern Linux merges disk block caching and virtual memory file-mapping into <strong>one unified Page Cache</strong> in unused RAM!<ul>
+<li><code>read()</code>: Checks Page Cache first (<code>~100 ns</code> RAM hit!) before ever hitting SSD/HDD (<code>~100 µs–10 ms</code>).</li>
+<li><code>write()</code>: Usually <strong>Write-Back Cached</strong>—writes into RAM Page Cache (marking pages dirty) and returns immediately; background kernel flush threads (<code>pdflush</code>/<code>bdi-flush</code>) write dirty pages to disk asynchronously.</li>
+<li><strong>Durability Caveat (<code>fflush()</code> vs <code>fsync()</code>):</strong> <code>fflush()</code> only pushes C library user-space <code>stdio</code> buffers into the OS kernel&#x27;s Page Cache (still lost on power failure!). Only <strong><code>fsync(fd)</code></strong> forces the OS kernel to flush dirty Page Cache + metadata all the way to physical non-volatile storage!</li>
+</ul></li>
+<li><strong>Read-Ahead (Prefetching):</strong> When reading sequentially, the kernel speculatively loads upcoming blocks into Page Cache before the application asks for them.</li>
+</ul>
+<section class="topic-mcq-section" id="mcqs-topic-22" data-mcq-topic="os-22" data-mcq-title="22. File-System Implementation"></section>
+
+<hr>
+<h2 id="phase-8-interview-questions-and-model-answers" class="qa-banner-h2">Phase 8 Interview Questions and Model Answers<a class="heading-anchor" href="#phase-8-interview-questions-and-model-answers" aria-label="Link to section">#</a></h2>
+<details class="qa-card" open><summary id="1-what-is-an-inode">1. What is an inode?</summary><div class="qa-card-body">
+<p>An <strong>inode (index node)</strong> is the Unix/Linux on-disk metadata structure uniquely representing a file or directory. It stores file type, permissions, owner UID/GID, byte size, timestamps (<code>atime</code>/<code>mtime</code>/<code>ctime</code>), hard-link count, and direct/indirect pointers (or extents) to disk data blocks. Crucially, an inode does <strong>not</strong> store the filename—filenames live in directory entries mapping <code>(filename → inode#)</code>.</p>
+</div></details>
+<details class="qa-card" open><summary id="2-what-is-the-difference-between-a-hard-link-and-a-symbolic-link">2. What is the difference between a hard link and a symbolic link?</summary><div class="qa-card-body">
+<p>A <strong>hard link</strong> is another directory entry pointing directly to the <strong>same inode number</strong> (sharing data blocks and incrementing <code>link_count</code>); deleting the original name leaves the data accessible through the hard link, though hard links cannot cross filesystems or link directories. A <strong>symbolic (soft) link</strong> is a separate file with its <strong>own inode</strong> storing a text path string to the target; it works across filesystems and for directories, but breaks into a dangling link if the original target is deleted or moved.</p>
+</div></details>
+<details class="qa-card" open><summary id="3-what-happens-when-a-file-is-opened">3. What happens when a file is opened?</summary><div class="qa-card-body">
+<p>(1) Process calls <code>open(path, flags)</code> trapping into Kernel Mode via VFS. (2) Kernel resolves path components step-by-step through directory entries (cached in the <strong>dentry cache</strong>) down to the target <strong>inode</strong>. (3) Kernel checks permissions against process UID/GID and opens flags (<code>O_RDONLY</code>/<code>O_RDWR</code>). (4) Kernel loads/references the inode in the in-memory inode table, allocates a new <strong>System-Wide Open-File Table entry</strong> storing file offset <code>0</code> and flags, inserts a pointer into the lowest free slot of the process&#x27;s <strong>Per-Process FD Table</strong>, and returns that integer <strong>File Descriptor</strong> (e.g., <code>3</code>) to user space.</p>
+</div></details>
+<details class="qa-card" open><summary id="4-what-is-the-difference-between-a-file-descriptor-and-an-inode">4. What is the difference between a file descriptor and an inode?</summary><div class="qa-card-body">
+<p>An <strong>inode</strong> is the persistent <strong>on-disk metadata object</strong> representing the underlying file itself (size, permissions, disk blocks). A <strong>file descriptor</strong> is a <strong>per-process integer handle</strong> (<code>0, 1, 2, 3...</code>) representing an <em>active open session</em> to a file (or pipe/socket), tracking transient per-open state like the current read/write cursor offset and open mode. Ten processes opening the same file get ten distinct file descriptors pointing to one shared inode.</p>
+</div></details>
+<details class="qa-card" open><summary id="5-what-happens-when-a-file-is-deleted-unlink">5. What happens when a file is deleted (<code>unlink</code>)?</summary><div class="qa-card-body">
+<p>(1) The kernel removes the <code>(filename, inode#)</code> entry from its parent directory and decrements the inode&#x27;s <strong><code>link_count</code></strong>. (2) <strong>If <code>link_count &gt; 0</code></strong>, the file data stays untouched because other hard links still point to it. (3) <strong>If <code>link_count == 0</code></strong>, the kernel checks whether any running process still holds an <strong>open file descriptor</strong> to that inode:</p>
+<ul>
+
+</ul>
+</div></details>
+<details class="qa-card" open><summary id="6-what-is-journaling">6. What is journaling?</summary><div class="qa-card-body">
+<p>Journaling is a crash-recovery technique (Write-Ahead Logging) where the file system writes intended metadata changes (and optionally data) to a sequential circular <strong>journal log</strong> before applying them to live disk structures. If power fails mid-operation, the OS simply replays or rolls back incomplete transactions in the journal upon reboot in seconds—preventing metadata corruption and eliminating hours-long full-disk <code>fsck</code> scans.</p>
+</div></details>
+<details class="qa-card" open><summary id="7-what-is-the-difference-between-a-file-system-and-a-database">7. What is the difference between a file system and a database?</summary><div class="qa-card-body">
+<p>A <strong>file system</strong> manages unstructured byte-stream files organized hierarchically in directories, optimized for sequential/block I/O, OS-level permissions, and basic crash safety of directory/inode metadata. A <strong>database (DBMS)</strong> sits <em>above</em> filesystems (or raw disks) and manages structured schemas/relations with <strong>ACID transactions</strong>, fine-grained row/table concurrency control (MVCC/2PL), complex query optimization (<code>SQL</code>, indexes like B+ Trees), and rich integrity constraints across multi-step operations.</p>
+</div></details>
+      </article>
+      <nav class="pager-nav">
+        <a class="pager-card prev" href="./07-virtual-memory.html"><span class="pager-label">&larr; Previous</span><span class="pager-title">7. Virtual Memory</span></a>
+        <a class="pager-card next" href="./09-disk-scheduling.html"><span class="pager-label">Next &rarr;</span><span class="pager-title">9. Disk &amp; RAID</span></a>
+      </nav>
+    </main>
+    <aside class="toc-rail">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-list">
+        <li class="toc-h2"><a href="#21-file-system-fundamentals">21. File System Fundamentals</a></li>
+<li class="toc-h3"><a href="#what-is-a-file-system-file-attributes-and-operations">What is a File System, File Attributes, and Operations</a></li>
+<li class="toc-h3"><a href="#file-descriptors-and-file-permissions">File Descriptors and File Permissions</a></li>
+<li class="toc-h3"><a href="#file-access-methods">File Access Methods</a></li>
+<li class="toc-h3"><a href="#directory-structures">Directory Structures</a></li>
+<li class="toc-h3"><a href="#file-sharing-hard-links-vs-symbolic-links">File Sharing: Hard Links vs. Symbolic Links</a></li>
+<li class="toc-h3"><a href="#file-metadata-and-inodes-in-unix-and-linux">File Metadata and Inodes in Unix and Linux</a></li>
+<li class="toc-h3"><a href="#file-allocation-methods-contiguous-linked-indexed">File Allocation Methods (Contiguous, Linked, Indexed)</a></li>
+<li class="toc-h3"><a href="#free-space-management">Free-Space Management</a></li>
+<li class="toc-h3"><a href="#file-system-mounting-and-vfs">File System Mounting and VFS</a></li>
+<li class="toc-h3"><a href="#journaling-file-systems-and-crash-recovery">Journaling File Systems and Crash Recovery</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-21">📝 Practice MCQs (21)</a></li>
+<li class="toc-h2"><a href="#22-file-system-implementation">22. File-System Implementation</a></li>
+<li class="toc-h3"><a href="#layered-file-system-architecture-and-on-disk-structures">Layered File-System Architecture and On-Disk Structures</a></li>
+<li class="toc-h3"><a href="#in-memory-open-file-tables-and-file-descriptor-tables">In-Memory Open-File Tables and File Descriptor Tables</a></li>
+<li class="toc-h3"><a href="#buffering-caching-and-the-unified-page-cache">Buffering, Caching, and the Unified Page Cache</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-22">📝 Practice MCQs (22)</a></li>
+<li class="toc-h2"><a href="#phase-8-interview-questions-and-model-answers">Phase 8 Interview Questions and Model Answers</a></li>
+      </ul>
+    </aside>
+  </div>
+  <script src="../assets/search-index.js"></script>
+  <script src="../assets/data/mcqs-os.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phase 10: Inter-Process Communication (IPC) | Operating Systems | SDE Mastery Book</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-root-prefix="../" data-subject="os">
+  <div id="read-progress"></div>
+<header class="topbar">
+  <div class="topbar-left">
+    <button id='menu-toggle' class='icon-btn menu-toggle' type='button'>☰ Menu</button>
+    <a class="brand" href="../index.html">
+      <span class="brand-badge">CS</span>
+      <span>SDE Mastery Book</span>
+    </a>
+    <nav class="topbar-nav">
+      <a class="nav-pill " href="../index.html">All 7 Subjects</a>
+      <a class="nav-pill " href="../os/index.html">OS Index</a>
+      <a class="nav-pill " href="../practice.html?subject=os">Practice Bank</a>
+      <a class="nav-pill hide-mobile " href="../diagrams.html?subject=os">Visual Diagrams</a>
+      <a class="nav-pill hide-mobile " href="../revision.html">Revision Hub</a>
+    </nav>
+  </div>
+  <div class="topbar-controls">
+    <button id="search-open-btn" class="icon-btn" type="button" title="Quick Search Across All 7 Subjects (Ctrl+K or /)">Search (/)</button>
+    <button id="font-dec" class="icon-btn" type="button" title="Decrease font size">A-</button>
+    <button id="font-inc" class="icon-btn" type="button" title="Increase font size">A+</button>
+    <button id="theme-toggle" class="icon-btn" type="button" title="Switch color mode">☀ Light</button>
+    <button id="focus-toggle" class="icon-btn" type="button" title="Toggle focus reading mode (F)">Focus (F)</button>
+  </div>
+</header>
+<div id="search-modal-backdrop" class="search-modal-backdrop">
+  <div class="search-modal">
+    <div class="search-modal-head">
+      <span>🔎</span>
+      <input id="search-modal-input" class="search-modal-input" type="text" placeholder="Search any topic across OS, CN, DBMS, OOP, LLD, HLD, DSA... (Esc to close)">
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</div>
+  <div class="study-shell">
+    <aside id="sidebar" class="sidebar">
+  <div class="sidebar-section-title">Switch Subject</div>
+  <div class="subject-switcher-pills"><a class="subj-chip active" href="../os/index.html" title="Operating Systems">OS</a><a class="subj-chip " href="../cn/index.html" title="Computer Networks">CN</a><a class="subj-chip " href="../dbms/index.html" title="Database Management Systems">DBMS</a><a class="subj-chip " href="../oop/index.html" title="Object-Oriented Programming">OOP</a><a class="subj-chip " href="../lld/index.html" title="Low-Level Design">LLD</a><a class="subj-chip " href="../hld/index.html" title="High-Level System Design">HLD</a><a class="subj-chip " href="../dsa/index.html" title="Data Structures &amp; Algorithms">DSA</a></div>
+  <div class="sidebar-section-title">OS Navigation</div>
+  <a class="sidebar-link" href="../index.html"><span>📚 All 7 Subjects Home</span></a>
+  <a class="sidebar-link" href="./index.html"><span>📖 OS Subject &amp; Topic Index</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=os#mcqs-section"><span>📝 OS MCQs</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=os#interview-section"><span>💬 OS Interview Qs</span></a>
+  <a class="sidebar-link" href="../diagrams.html?subject=os"><span>🎨 OS Visual Diagrams</span></a>
+  <div class="sidebar-section-title">Chapters (1–19)</div>
+  <a class="sidebar-link " href="./01-os-fundamentals.html"><span>1. OS Fundamentals</span><span class="done-dot" data-phase-dot="os:1"></span></a><a class="sidebar-link " href="./02-processes-and-threads.html"><span>2. Processes &amp; Threads</span><span class="done-dot" data-phase-dot="os:2"></span></a><a class="sidebar-link " href="./03-cpu-scheduling.html"><span>3. CPU Scheduling</span><span class="done-dot" data-phase-dot="os:3"></span></a><a class="sidebar-link " href="./04-process-synchronization.html"><span>4. Synchronization</span><span class="done-dot" data-phase-dot="os:4"></span></a><a class="sidebar-link " href="./05-deadlocks.html"><span>5. Deadlocks</span><span class="done-dot" data-phase-dot="os:5"></span></a><a class="sidebar-link " href="./06-memory-management.html"><span>6. Memory Management</span><span class="done-dot" data-phase-dot="os:6"></span></a><a class="sidebar-link " href="./07-virtual-memory.html"><span>7. Virtual Memory</span><span class="done-dot" data-phase-dot="os:7"></span></a><a class="sidebar-link " href="./08-file-systems.html"><span>8. File Systems</span><span class="done-dot" data-phase-dot="os:8"></span></a><a class="sidebar-link " href="./09-disk-scheduling.html"><span>9. Disk &amp; RAID</span><span class="done-dot" data-phase-dot="os:9"></span></a><a class="sidebar-link active" href="./10-ipc.html"><span>10. IPC</span><span class="done-dot" data-phase-dot="os:10"></span></a><a class="sidebar-link " href="./11-system-calls-and-interrupts.html"><span>11. Syscalls &amp; Interrupts</span><span class="done-dot" data-phase-dot="os:11"></span></a><a class="sidebar-link " href="./12-io-management.html"><span>12. I/O Management</span><span class="done-dot" data-phase-dot="os:12"></span></a><a class="sidebar-link " href="./13-protection-and-security.html"><span>13. Protection &amp; Security</span><span class="done-dot" data-phase-dot="os:13"></span></a><a class="sidebar-link " href="./14-linux-fundamentals.html"><span>14. Linux Fundamentals</span><span class="done-dot" data-phase-dot="os:14"></span></a><a class="sidebar-link " href="./15-advanced-os-concepts.html"><span>15. Advanced OS</span><span class="done-dot" data-phase-dot="os:15"></span></a><a class="sidebar-link " href="./16-os-comparisons.html"><span>16. All 40 Comparisons</span><span class="done-dot" data-phase-dot="os:16"></span></a><a class="sidebar-link " href="./17-interview-practice-and-scenarios.html"><span>17. Practice &amp; Scenarios</span><span class="done-dot" data-phase-dot="os:17"></span></a><a class="sidebar-link " href="./18-study-plan-and-roadmap.html"><span>18. 21-Day Study Plan</span><span class="done-dot" data-phase-dot="os:18"></span></a><a class="sidebar-link " href="./19-extra-topics-and-formulas.html"><span>19. Extra Topics &amp; Formulas</span><span class="done-dot" data-phase-dot="os:19"></span></a>
+</aside>
+    <main class="doc-main">
+      <div class="doc-header-bar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <a class="nav-pill" href="./index.html">&larr; OS Index</a>
+          <span class="badge badge-high">Priority: High</span>
+          <a class="nav-pill" href="../practice.html?subject=os&amp;phase=os:10#mcqs-section">Practice Ch.10 Qs &rarr;</a>
+        </div>
+        <button type="button" class="phase-complete-btn" data-toggle-phase="os:10">○ Mark Completed</button>
+      </div>
+      <article class="doc-content">
+        <h1 id="phase-10-inter-process-communication-ipc">Phase 10: Inter-Process Communication (IPC)</h1>
+<p><strong>Priority:</strong> High   <strong>Core Goal:</strong> Master shared memory vs. message passing, direct vs. indirect communication, synchronous vs. asynchronous IPC, and every major IPC mechanism (pipes, FIFOs, message queues, shared memory, mmap, signals, Unix/network sockets, and RPC).</p>
+<hr>
+<h2 id="24-ipc-fundamentals" class="topic-banner">24. IPC Fundamentals<a class="heading-anchor" href="#24-ipc-fundamentals" aria-label="Link to section">#</a></h2>
+<h3 id="what-is-ipc-and-why-it-is-needed">What is IPC and Why It Is Needed<a class="heading-anchor" href="#what-is-ipc-and-why-it-is-needed" aria-label="Link to section">#</a></h3>
+<p>Because the OS strictly <strong>isolates each process&#x27;s virtual address space</strong>, Process A cannot simply read or write Process B&#x27;s variables directly. <strong>Inter-Process Communication (IPC)</strong> provides kernel-managed mechanisms allowing independent processes to exchange data and synchronize execution.</p>
+<p><strong>Why Processes Need IPC:</strong></p>
+<ol class="step-list">
+<li><strong>Information Sharing:</strong> Multiple workers sharing a database cache, config state, or clipboard.</li>
+<li><strong>Computation Speedup:</strong> Breaking a massive job into parallel cooperating worker processes across CPU cores.</li>
+<li><strong>Modularity &amp; Privilege Separation:</strong> Splitting an app into isolated processes (e.g., Chrome tabs, Nginx master + workers, <code>sshd</code> privilege-separated processes) that talk over narrow IPC channels.</li>
+<li><strong>Convenience &amp; Pipelines:</strong> Composing independent Unix tools (<code>ps aux | grep nginx | wc -l</code>).</li>
+</ol>
+<hr>
+<h3 id="shared-memory-vs-message-passing">Shared Memory vs. Message Passing<a class="heading-anchor" href="#shared-memory-vs-message-passing" aria-label="Link to section">#</a></h3>
+<p>Every IPC mechanism reduces to one of two foundational architectural models:</p>
+<figure class="visual-figure"><img src="../assets/diagrams/os/d33-shm-vs-msg.svg" alt="Diagram 10.1 — Shared Memory vs. Message Passing IPC Models" loading="lazy"><figcaption>Diagram 10.1 — Shared Memory vs. Message Passing IPC Models</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th>Aspect</th><th>Shared Memory</th><th>Message Passing</th></tr></thead><tbody><tr><td><strong>Kernel Involvement</strong></td><td>Setup only (<code>shm_open</code> + <code>mmap</code>); <strong>zero kernel syscalls per read/write!</strong></td><td>Kernel mediates <strong>every</strong> <code>send()</code> and <code>receive()</code></td></tr>
+<tr><td><strong>Data Copying</strong></td><td><strong>Zero-copy</strong> between processes (direct RAM writes)</td><td><strong>Two copies</strong> typically (<code>User A → Kernel → User B</code>)</td></tr>
+<tr><td><strong>Synchronization</strong></td><td><strong>Application&#x27;s responsibility</strong> (must use mutexes/semaphores!)</td><td><strong>Kernel handles buffer synchronization</strong> automatically</td></tr>
+<tr><td><strong>Best Use Case</strong></td><td>Large bulk data, video frames, high-throughput shared caches</td><td>Small control messages, microservices, distributed nodes</td></tr>
+<tr><td><strong>Risk</strong></td><td>Race conditions &amp; corrupted memory if one process crashes mid-write</td><td>Higher syscall/copy latency per message</td></tr></tbody></table></div>
+<hr>
+<h3 id="direct-vs-indirect-communication-and-buffering">Direct vs. Indirect Communication and Buffering<a class="heading-anchor" href="#direct-vs-indirect-communication-and-buffering" aria-label="Link to section">#</a></h3>
+<p>Within <strong>Message Passing</strong>, processes name each other in two ways:</p>
+<ol class="step-list">
+<li><strong>Direct Communication:</strong> Processes explicitly name the partner (<code>send(P, msg)</code>, <code>receive(Q, msg)</code>).<ul>
+<li><em>Symmetric:</em> Both sender and receiver name each other.</li>
+<li><em>Asymmetric:</em> Sender names recipient (<code>send(P, msg)</code>), receiver accepts from <em>anyone</em> (<code>receive(&amp;id, msg)</code>).</li>
+<li><em>Drawback:</em> Tight coupling—harder to swap process implementations without changing names.</li>
+</ul></li>
+<li><strong>Indirect Communication (Mailboxes / Ports):</strong> Messages go to named <strong>mailboxes/queues</strong> (<code>send(mailbox, msg)</code>, <code>receive(mailbox, msg)</code>). Allows many-to-many producers/consumers and clean decoupling.</li>
+</ol>
+<p><strong>Buffering Capacities on Message Queues:</strong></p>
+<ul class="def-list">
+<li><strong>Zero Capacity (<code>max = 0</code>):</strong> Sender blocks until receiver explicitly executes <code>receive()</code> (<strong>Rendezvous</strong>).</li>
+<li><strong>Bounded Capacity (<code>max = N</code>):</strong> Sender proceeds while <code>&lt; N</code> messages sit in the queue; blocks when full.</li>
+<li><strong>Unbounded Capacity:</strong> Sender never blocks (subject to kernel memory limits).</li>
+</ul>
+<hr>
+<h3 id="blocking-vs-non-blocking-and-synchronous-vs-asynchronous-ipc">Blocking vs. Non-Blocking and Synchronous vs. Asynchronous IPC<a class="heading-anchor" href="#blocking-vs-non-blocking-and-synchronous-vs-asynchronous-ipc" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Blocking (Synchronous) <code>send()</code>:</strong> Sender pauses until the message is received by destination (or copied into kernel buffer).</li>
+<li><strong>Non-Blocking (Asynchronous) <code>send()</code>:</strong> Sender puts message in queue / initiates send and returns <strong>immediately</strong>.</li>
+<li><strong>Blocking <code>receive()</code>:</strong> Receiver sleeps until a message arrives.</li>
+<li><strong>Non-Blocking <code>receive()</code>:</strong> Returns immediately with either a valid message or an empty/error status (<code>EAGAIN</code> / <code>EWOULDBLOCK</code>).</li>
+</ul>
+<hr>
+<h3 id="pipes-anonymous-and-named-pipes-fifos">Pipes (Anonymous) and Named Pipes (FIFOs)<a class="heading-anchor" href="#pipes-anonymous-and-named-pipes-fifos" aria-label="Link to section">#</a></h3>
+<figure class="visual-figure"><img src="../assets/diagrams/os/10-ipc-models.svg" alt="Figure 10.2 — Pipe FD Wiring (fork + dup2 + exec) and IPC Kernel Paths" loading="lazy"><figcaption>Figure 10.2 — Pipe FD Wiring (fork + dup2 + exec) and IPC Kernel Paths</figcaption></figure>
+<h4 id="1-anonymous-pipes-pipeint-fd2">1. Anonymous Pipes (<code>pipe(int fd[2])</code>)<a class="heading-anchor" href="#1-anonymous-pipes-pipeint-fd2" aria-label="Link to section">#</a></h4>
+<ul class="def-list">
+<li>Unidirectional <strong>kernel FIFO byte stream</strong> (<code>fd[0]</code> = read end, <code>fd[1]</code> = write end; typical kernel buffer <code>64 KB</code>).</li>
+<li><strong>Scope:</strong> Only between <strong>related processes</strong> sharing a common ancestor (parent calls <code>pipe()</code>, then <code>fork()</code>, parent closes unused read/write end and child closes the opposite end!).</li>
+<li><strong>Behavior:</strong><ul>
+<li>Writing to a pipe whose read end is closed triggers <strong><code>SIGPIPE</code></strong> (or <code>EPIPE</code>).</li>
+<li>Reading from an empty pipe whose all write ends are closed returns <strong>EOF (<code>0</code>)</strong>; if write ends remain open, <code>read()</code> blocks until bytes arrive.</li>
+<li>Writes <span class="math-inline">&le; <span style="font-family:var(--font-sans);font-style:normal">PIPE_BUF</span></span> (<code>4096 B</code> on Linux) are guaranteed <strong>atomic</strong> (never interleaved between concurrent writers).</li>
+</ul></li>
+<li><strong>Shell Example:</strong> <code>ls -l | grep txt</code> creates a pipe, forks two children, uses <code>dup2()</code> to wire <code>ls</code>&#x27;s <code>stdout</code> (<code>1</code>) to <code>fd[1]</code> and <code>grep</code>&#x27;s <code>stdin</code> (<code>0</code>) to <code>fd[0]</code>!</li>
+</ul>
+<h4 id="2-named-pipes--fifos-mkfifotmpmyfifo-0666">2. Named Pipes / FIFOs (<code>mkfifo(&quot;/tmp/myfifo&quot;, 0666)</code>)<a class="heading-anchor" href="#2-named-pipes--fifos-mkfifotmpmyfifo-0666" aria-label="Link to section">#</a></h4>
+<ul>
+<li>Creates a special <strong>filesystem path</strong> representing a pipe.</li>
+<li><strong>Scope:</strong> Any <strong>unrelated processes</strong> with file permissions can open <code>/tmp/myfifo</code> (one for <code>O_RDONLY</code>, one for <code>O_WRONLY</code>) and exchange a unidirectional byte stream (note: data flows in kernel memory, <strong>not</strong> written to disk!).</li>
+</ul>
+<hr>
+<h3 id="message-queues">Message Queues<a class="heading-anchor" href="#message-queues" aria-label="Link to section">#</a></h3>
+<p>Unlike raw byte-stream pipes, <strong>Message Queues</strong> (<code>mq_open</code>/<code>mq_send</code>/<code>mq_receive</code> in POSIX; <code>msgget</code>/<code>msgsnd</code>/<code>msgrcv</code> in System V) preserve <strong>discrete message boundaries</strong>!</p>
+<ul class="def-list">
+<li>If Process A sends <code>&quot;hello&quot;</code> and <code>&quot;world&quot;</code>, Process B receives <strong>two distinct messages</strong> (<code>&quot;hello&quot;</code>, then <code>&quot;world&quot;</code>), never merged into <code>&quot;helloworld&quot;</code>.</li>
+<li><strong>Priority / Typing:</strong> POSIX message queues support <strong>message priorities</strong> (higher-priority messages jump ahead in the queue); SysV queues let receivers filter by <code>long mtype</code>!</li>
+<li><strong>Persistence:</strong> Survive even after the sending process exits (kernel-resident until explicitly unlinked or reboot).</li>
+</ul>
+<hr>
+<h3 id="shared-memory-segments-and-memory-mapped-files">Shared-Memory Segments and Memory-Mapped Files<a class="heading-anchor" href="#shared-memory-segments-and-memory-mapped-files" aria-label="Link to section">#</a></h3>
+<h4 id="1-shared-memory-segments-posix-shm_open--mmap-or-sysv-shmget--shmat">1. Shared-Memory Segments (POSIX <code>shm_open</code> + <code>mmap</code>, or SysV <code>shmget</code> + <code>shmat</code>)<a class="heading-anchor" href="#1-shared-memory-segments-posix-shm_open--mmap-or-sysv-shmget--shmat" aria-label="Link to section">#</a></h4>
+<ul>
+<li>Creates an in-memory object (e.g., <code>/dev/shm/my_buf</code> backed by <code>tmpfs</code>) mapped into multiple processes&#x27; virtual address spaces.</li>
+<li>Multiple processes read/write via raw pointers at full DRAM bandwidth (<code>tens of GB/s</code>), coordinated by shared-memory <strong>process-shared mutexes/semaphores</strong> (<code>PTHREAD_PROCESS_SHARED</code> or <code>sem_open</code>).</li>
+</ul>
+<h4 id="2-memory-mapped-files-mmapmap_shared">2. Memory-Mapped Files (<code>mmap(MAP_SHARED)</code>)<a class="heading-anchor" href="#2-memory-mapped-files-mmapmap_shared" aria-label="Link to section">#</a></h4>
+<ul>
+<li>Maps an ordinary disk file into multiple processes&#x27; virtual memory simultaneously.</li>
+<li>All mapping processes view the <strong>exact same kernel Page Cache pages</strong>! Changes written to memory become immediately visible to sibling processes and are persisted lazily (or via <code>msync()</code>) to disk.</li>
+</ul>
+<hr>
+<h3 id="signals">Signals<a class="heading-anchor" href="#signals" aria-label="Link to section">#</a></h3>
+<p><strong>Signals</strong> are asynchronous <strong>software interrupts</strong> notifying a process that an event occurred—they carry <strong>no payload</strong> (just a signal number, or a tiny integer/pointer via <code>sigqueue</code>), making them an event-notification IPC rather than data transfer.</p>
+<div class="table-wrap"><table><thead><tr><th>Signal</th><th>Number</th><th>Default Action</th><th>Meaning &amp; Use</th></tr></thead><tbody><tr><td><code>SIGINT</code></td><td>2</td><td>Terminate</td><td>Interrupt from keyboard (<code>Ctrl+C</code>)</td></tr>
+<tr><td><code>SIGKILL</code></td><td>9</td><td>Terminate</td><td>Immediate kill; <strong>CANNOT be caught, blocked, or ignored!</strong></td></tr>
+<tr><td><code>SIGSEGV</code></td><td>11</td><td>Terminate + Core</td><td>Segmentation fault (invalid memory access)</td></tr>
+<tr><td><code>SIGPIPE</code></td><td>13</td><td>Terminate</td><td>Write to broken pipe / closed socket</td></tr>
+<tr><td><code>SIGTERM</code></td><td>15</td><td>Terminate</td><td>Graceful termination request (catchable for cleanup!)</td></tr>
+<tr><td><code>SIGCHLD</code></td><td>17</td><td>Ignore</td><td>Sent to parent when child stops/exits (triggers <code>waitpid()</code>)</td></tr>
+<tr><td><code>SIGSTOP</code></td><td>19</td><td>Stop</td><td>Pause process (<strong>CANNOT be caught or ignored!</strong>)</td></tr>
+<tr><td><code>SIGCONT</code></td><td>18</td><td>Continue</td><td>Resume stopped process</td></tr></tbody></table></div>
+<blockquote class="callout-warn"><span class="callout-label">⚠ Watch Out / Trap</span><p><strong>Signal-Safety Trap:</strong> Signal handlers interrupt execution asynchronously mid-function! Never call non-reentrant functions like <code>malloc()</code>, <code>printf()</code>, or acquire regular locks inside a signal handler—use only <strong>async-signal-safe</strong> functions (<code>write()</code>, <code>_exit()</code>) or set a <code>volatile sig_atomic_t</code> flag!</p></blockquote>
+<hr>
+<h3 id="sockets-unix-domain-sockets-vs-network-sockets">Sockets (Unix Domain Sockets vs. Network Sockets)<a class="heading-anchor" href="#sockets-unix-domain-sockets-vs-network-sockets" aria-label="Link to section">#</a></h3>
+<p>A <strong>Socket</strong> is a <strong>bidirectional</strong> communication endpoint used for local or network IPC.</p>
+<ol class="step-list">
+<li><strong>Unix Domain Sockets (<code>AF_UNIX</code> / <code>AF_LOCAL</code>):</strong><ul>
+<li>Identified by a filesystem path (e.g., <code>/var/run/docker.sock</code>, PostgreSQL <code>/tmp/.s.PGSQL.5432</code>) or abstract socket namespace.</li>
+<li><strong>Why Prefer <code>AF_UNIX</code> Over <code>127.0.0.1</code> TCP Loopback Locally?</strong><ul>
+<li><strong>Bypasses the entire TCP/IP networking stack</strong> (no IP headers, checksums, TCP congestion control, routing tables, or slow-start!).</li>
+<li>Achieves much higher throughput and lower microsecond latency.</li>
+<li>Supports unique kernel capabilities like <strong>passing open File Descriptors between unrelated processes</strong> (<code>SCM_RIGHTS</code>) and verifying peer UID/PID (<code>SO_PEERCRED</code>)!</li>
+</ul></li>
+</ul></li>
+<li><strong>Network Sockets (<code>AF_INET</code> / <code>AF_INET6</code>):</strong><ul>
+<li>Identified by <code>(IP Address, Port)</code> using TCP (<code>SOCK_STREAM</code>, reliable byte stream) or UDP (<code>SOCK_DGRAM</code>, unreliable datagrams). Works both across hosts and locally.</li>
+</ul></li>
+</ol>
+<hr>
+<h3 id="remote-procedure-call-rpc">Remote Procedure Call (RPC)<a class="heading-anchor" href="#remote-procedure-call-rpc" aria-label="Link to section">#</a></h3>
+<p><strong>RPC</strong> abstracts IPC across processes or remote machines to look like an ordinary local function call (used heavily in microservices via <strong>gRPC</strong>, Thrift, SunRPC):</p>
+<figure class="visual-figure"><img src="../assets/diagrams/os/d34-rpc-flow.svg" alt="Diagram 10.3 — Remote Procedure Call (RPC) Stub &amp; Marshaling Pipeline" loading="lazy"><figcaption>Diagram 10.3 — Remote Procedure Call (RPC) Stub &amp; Marshaling Pipeline</figcaption></figure>
+<ul class="def-list">
+<li><strong>Advantages:</strong> Clean typed APIs (<code>Protobuf</code> IDL), language-agnostic cross-machine communication.</li>
+<li><strong>Hidden Distributed Pitfalls (Why RPC != Local Call!):</strong> Network partitions, arbitrary latency, partial failures (did the server crash <em>before</em> executing or <em>after</em> executing before replying?), requiring <strong>timeouts, retries, idempotency, and at-most-once / at-least-once semantics</strong>.</li>
+</ul>
+<hr>
+<h3 id="comprehensive-comparison-of-ipc-mechanisms">Comprehensive Comparison of IPC Mechanisms<a class="heading-anchor" href="#comprehensive-comparison-of-ipc-mechanisms" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>IPC Mechanism</th><th>Direction</th><th>Scope</th><th>Data Unit</th><th>Speed</th><th>Synchronization &amp; Notes</th></tr></thead><tbody><tr><td><strong>Anonymous Pipe</strong></td><td>Unidirectional</td><td>Related processes</td><td>Byte stream</td><td>Fast</td><td>Kernel sync; breaks with <code>SIGPIPE</code> if reader closes</td></tr>
+<tr><td><strong>Named Pipe (FIFO)</strong></td><td>Unidirectional</td><td>Unrelated (local)</td><td>Byte stream</td><td>Fast</td><td>Filesystem entry; data stays in kernel buffer</td></tr>
+<tr><td><strong>Message Queue</strong></td><td>Unidirectional / Multi</td><td>Unrelated (local)</td><td>Discrete messages</td><td>Moderate-Fast</td><td>Preserves message boundaries &amp; priorities</td></tr>
+<tr><td><strong>Shared Memory</strong></td><td>Bidirectional</td><td>Unrelated (local)</td><td>Raw memory</td><td><strong>Fastest</strong> (Zero-copy!)</td><td><strong>Manual sync required</strong> (mutex/semaphore)</td></tr>
+<tr><td><strong>Memory-Mapped File</strong></td><td>Bidirectional</td><td>Unrelated (local)</td><td>Raw memory</td><td><strong>Fastest</strong></td><td>Backed by file + Page Cache; persistent</td></tr>
+<tr><td><strong>Signal</strong></td><td>Unidirectional</td><td>Local</td><td>Event # only</td><td>Instant notify</td><td>No bulk data; async interrupt semantics</td></tr>
+<tr><td><strong>Unix Domain Socket</strong></td><td>Bidirectional</td><td>Unrelated (local)</td><td>Stream or Datagrams</td><td>Very Fast</td><td>Can pass FDs (<code>SCM_RIGHTS</code>); skips TCP/IP stack</td></tr>
+<tr><td><strong>Network Socket</strong></td><td>Bidirectional</td><td>Local or Remote</td><td>Stream (TCP) / Dgram (UDP)</td><td>Moderate</td><td>Works across machines; full network stack overhead</td></tr>
+<tr><td><strong>RPC (gRPC)</strong></td><td>Request-Reply</td><td>Local or Remote</td><td>Structured objects</td><td>Moderate</td><td>Serialization + transport overhead; partial failure risk</td></tr></tbody></table></div>
+<hr>
+<h3 id="which-ipc-mechanism-is-fastest">Which IPC Mechanism Is Fastest?<a class="heading-anchor" href="#which-ipc-mechanism-is-fastest" aria-label="Link to section">#</a></h3>
+<p><strong>Shared Memory</strong> (including <code>mmap</code> <code>MAP_SHARED</code>) is the fastest IPC mechanism for transferring non-trivial amounts of data!</p>
+<p><strong>Nuanced Interview Answer:</strong></p>
+<ol class="step-list">
+<li><strong>Why it&#x27;s fastest:</strong> Once both processes map the shared pages into their address spaces, data transfer happens directly at <strong>RAM speed without system calls or kernel memory copies</strong> (whereas pipes, message queues, and sockets copy <code>User Space → Kernel Buffer → User Space</code> on every transfer!).</li>
+<li><strong>Important caveats:</strong><ul>
+<li>Shared memory <strong>still requires synchronization</strong> (futex/mutex/semaphores/atomic ring buffers). Under heavy lock contention, synchronization overhead can eat into gains.</li>
+<li>For <strong>tiny event notifications</strong> (<code>1 byte</code> wakeups), an <code>eventfd</code>, <code>pipe</code>, or <code>signal</code> has negligible copy cost anyway and avoids shared-memory lock complexity!</li>
+</ul></li>
+</ol>
+      
+<section class="topic-mcq-section" id="mcqs-topic-24" data-mcq-topic="os-24" data-mcq-title="24. IPC Fundamentals"></section>
+      </article>
+      <nav class="pager-nav">
+        <a class="pager-card prev" href="./09-disk-scheduling.html"><span class="pager-label">&larr; Previous</span><span class="pager-title">9. Disk &amp; RAID</span></a>
+        <a class="pager-card next" href="./11-system-calls-and-interrupts.html"><span class="pager-label">Next &rarr;</span><span class="pager-title">11. Syscalls &amp; Interrupts</span></a>
+      </nav>
+    </main>
+    <aside class="toc-rail">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-list">
+        <li class="toc-h2"><a href="#24-ipc-fundamentals">24. IPC Fundamentals</a></li>
+<li class="toc-h3"><a href="#what-is-ipc-and-why-it-is-needed">What is IPC and Why It Is Needed</a></li>
+<li class="toc-h3"><a href="#shared-memory-vs-message-passing">Shared Memory vs. Message Passing</a></li>
+<li class="toc-h3"><a href="#direct-vs-indirect-communication-and-buffering">Direct vs. Indirect Communication and Buffering</a></li>
+<li class="toc-h3"><a href="#blocking-vs-non-blocking-and-synchronous-vs-asynchronous-ipc">Blocking vs. Non-Blocking and Synchronous vs. Asynchronous IPC</a></li>
+<li class="toc-h3"><a href="#pipes-anonymous-and-named-pipes-fifos">Pipes (Anonymous) and Named Pipes (FIFOs)</a></li>
+<li class="toc-h3"><a href="#message-queues">Message Queues</a></li>
+<li class="toc-h3"><a href="#shared-memory-segments-and-memory-mapped-files">Shared-Memory Segments and Memory-Mapped Files</a></li>
+<li class="toc-h3"><a href="#signals">Signals</a></li>
+<li class="toc-h3"><a href="#sockets-unix-domain-sockets-vs-network-sockets">Sockets (Unix Domain Sockets vs. Network Sockets)</a></li>
+<li class="toc-h3"><a href="#remote-procedure-call-rpc">Remote Procedure Call (RPC)</a></li>
+<li class="toc-h3"><a href="#comprehensive-comparison-of-ipc-mechanisms">Comprehensive Comparison of IPC Mechanisms</a></li>
+<li class="toc-h3"><a href="#which-ipc-mechanism-is-fastest">Which IPC Mechanism Is Fastest?</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-24">📝 Practice MCQs (24)</a></li>
+      </ul>
+    </aside>
+  </div>
+  <script src="../assets/search-index.js"></script>
+  <script src="../assets/data/mcqs-os.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

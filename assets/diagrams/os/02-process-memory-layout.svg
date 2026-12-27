@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 380" width="100%" style="max-width:820px;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="820" height="380" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="410" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Virtual Address Space Layout of a Process (64-bit Linux)</text>
+  <rect x="65" y="50" width="290" height="44" rx="6" fill="#0f172a"/>
+  <text x="210" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="#f8fafc">Kernel Space (Ring 0 Only)</text>
+  <text x="210" y="85" text-anchor="middle" font-size="10" fill="#94a3b8">task_struct, page tables, drivers</text>
+
+  <rect x="65" y="102" width="290" height="46" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="210" y="122" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400e">Stack ↓ (Grows Downward)</text>
+  <text x="210" y="138" text-anchor="middle" font-size="10" fill="#78350f">Local vars, call frames (per-thread + Guard Page)</text>
+
+  <rect x="65" y="156" width="290" height="42" rx="6" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="210" y="175" text-anchor="middle" font-size="12" font-weight="700" fill="#3730a3">Memory-Mapped Region (mmap)</text>
+  <text x="210" y="190" text-anchor="middle" font-size="10" fill="#4338ca">Shared libs (.so), mmap files, large malloc (≥128KB)</text>
+
+  <rect x="65" y="206" width="290" height="44" rx="6" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="210" y="226" text-anchor="middle" font-size="12.5" font-weight="700" fill="#115e59">Heap ↑ (Grows Upward)</text>
+  <text x="210" y="241" text-anchor="middle" font-size="10" fill="#0f766e">malloc() / new via brk() / sbrk()</text>
+
+  <rect x="65" y="256" width="290" height="34" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="210" y="277" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">BSS (Uninitialized Globals → Demand-Zero)</text>
+
+  <rect x="65" y="294" width="290" height="34" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="210" y="315" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">Data (Initialized Global &amp; Static Variables)</text>
+
+  <rect x="65" y="332" width="290" height="36" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="210" y="354" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">Text (Compiled Machine Code — Read-Only)</text>
+
+  <!-- Right Side: Threads Sharing Model -->
+  <rect x="415" y="54" width="375" height="310" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="602" y="80" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">Multithreaded Process: Shared vs. Private</text>
+  <rect x="435" y="98" width="335" height="62" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="602" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">SHARED ACROSS ALL THREADS</text>
+  <text x="602" y="142" text-anchor="middle" font-size="11" fill="#15803d">Text (Code) • Data &amp; BSS • Heap • Open FDs</text>
+
+  <rect x="435" y="182" width="102" height="160" rx="8" fill="#eef2ff" stroke="#4f46e5"/>
+  <text x="486" y="206" text-anchor="middle" font-size="12" font-weight="700" fill="#3730a3">Thread 1</text>
+  <text x="486" y="232" text-anchor="middle" font-size="10.5" fill="#4338ca">Private Stack</text>
+  <text x="486" y="254" text-anchor="middle" font-size="10.5" fill="#4338ca">Registers</text>
+  <text x="486" y="276" text-anchor="middle" font-size="10.5" fill="#4338ca">Program Cnt</text>
+  <text x="486" y="298" text-anchor="middle" font-size="10.5" fill="#4338ca">TLS &amp; TID</text>
+
+  <rect x="551" y="182" width="102" height="160" rx="8" fill="#eef2ff" stroke="#4f46e5"/>
+  <text x="602" y="206" text-anchor="middle" font-size="12" font-weight="700" fill="#3730a3">Thread 2</text>
+  <text x="602" y="232" text-anchor="middle" font-size="10.5" fill="#4338ca">Private Stack</text>
+  <text x="602" y="254" text-anchor="middle" font-size="10.5" fill="#4338ca">Registers</text>
+  <text x="602" y="276" text-anchor="middle" font-size="10.5" fill="#4338ca">Program Cnt</text>
+  <text x="602" y="298" text-anchor="middle" font-size="10.5" fill="#4338ca">TLS &amp; TID</text>
+
+  <rect x="667" y="182" width="103" height="160" rx="8" fill="#eef2ff" stroke="#4f46e5"/>
+  <text x="718" y="206" text-anchor="middle" font-size="12" font-weight="700" fill="#3730a3">Thread 3</text>
+  <text x="718" y="232" text-anchor="middle" font-size="10.5" fill="#4338ca">Private Stack</text>
+  <text x="718" y="254" text-anchor="middle" font-size="10.5" fill="#4338ca">Registers</text>
+  <text x="718" y="276" text-anchor="middle" font-size="10.5" fill="#4338ca">Program Cnt</text>
+  <text x="718" y="298" text-anchor="middle" font-size="10.5" fill="#4338ca">TLS &amp; TID</text>
+
+</svg>

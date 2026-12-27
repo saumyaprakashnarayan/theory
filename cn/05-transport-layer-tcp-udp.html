@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit 4: Transport Layer — TCP, Kernel Queues, UDP, Flow &amp; Congestion Control | Computer Networks | SDE Mastery Book</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-root-prefix="../" data-subject="cn">
+  <div id="read-progress"></div>
+<header class="topbar">
+  <div class="topbar-left">
+    <button id='menu-toggle' class='icon-btn menu-toggle' type='button'>☰ Menu</button>
+    <a class="brand" href="../index.html">
+      <span class="brand-badge">CS</span>
+      <span>SDE Mastery Book</span>
+    </a>
+    <nav class="topbar-nav">
+      <a class="nav-pill " href="../index.html">All 7 Subjects</a>
+      <a class="nav-pill " href="../cn/index.html">CN Index</a>
+      <a class="nav-pill " href="../practice.html?subject=cn">Practice Bank</a>
+      <a class="nav-pill hide-mobile " href="../diagrams.html?subject=cn">Visual Diagrams</a>
+      <a class="nav-pill hide-mobile " href="../revision.html">Revision Hub</a>
+    </nav>
+  </div>
+  <div class="topbar-controls">
+    <button id="search-open-btn" class="icon-btn" type="button" title="Quick Search Across All 7 Subjects (Ctrl+K or /)">Search (/)</button>
+    <button id="font-dec" class="icon-btn" type="button" title="Decrease font size">A-</button>
+    <button id="font-inc" class="icon-btn" type="button" title="Increase font size">A+</button>
+    <button id="theme-toggle" class="icon-btn" type="button" title="Switch color mode">☀ Light</button>
+    <button id="focus-toggle" class="icon-btn" type="button" title="Toggle focus reading mode (F)">Focus (F)</button>
+  </div>
+</header>
+<div id="search-modal-backdrop" class="search-modal-backdrop">
+  <div class="search-modal">
+    <div class="search-modal-head">
+      <span>🔎</span>
+      <input id="search-modal-input" class="search-modal-input" type="text" placeholder="Search any topic across OS, CN, DBMS, OOP, LLD, HLD, DSA... (Esc to close)">
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</div>
+  <div class="study-shell">
+    <aside id="sidebar" class="sidebar">
+  <div class="sidebar-section-title">Switch Subject</div>
+  <div class="subject-switcher-pills"><a class="subj-chip " href="../os/index.html" title="Operating Systems">OS</a><a class="subj-chip active" href="../cn/index.html" title="Computer Networks">CN</a><a class="subj-chip " href="../dbms/index.html" title="Database Management Systems">DBMS</a><a class="subj-chip " href="../oop/index.html" title="Object-Oriented Programming">OOP</a><a class="subj-chip " href="../lld/index.html" title="Low-Level Design">LLD</a><a class="subj-chip " href="../hld/index.html" title="High-Level System Design">HLD</a><a class="subj-chip " href="../dsa/index.html" title="Data Structures &amp; Algorithms">DSA</a></div>
+  <div class="sidebar-section-title">CN Navigation</div>
+  <a class="sidebar-link" href="../index.html"><span>📚 All 7 Subjects Home</span></a>
+  <a class="sidebar-link" href="./index.html"><span>📖 CN Subject &amp; Topic Index</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=cn#mcqs-section"><span>📝 CN MCQs</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=cn#interview-section"><span>💬 CN Interview Qs</span></a>
+  <a class="sidebar-link" href="../diagrams.html?subject=cn"><span>🎨 CN Visual Diagrams</span></a>
+  <div class="sidebar-section-title">Chapters (1–10)</div>
+  <a class="sidebar-link " href="./01-network-fundamentals.html"><span>1. Fundamentals &amp; OSI/TCP-IP</span><span class="done-dot" data-phase-dot="cn:1"></span></a><a class="sidebar-link " href="./02-physical-and-data-link.html"><span>2. Physical &amp; Data Link Layer</span><span class="done-dot" data-phase-dot="cn:2"></span></a><a class="sidebar-link " href="./03-network-layer-ip-subnetting.html"><span>3. IP Addressing &amp; Subnetting</span><span class="done-dot" data-phase-dot="cn:3"></span></a><a class="sidebar-link " href="./04-network-protocols-and-routing.html"><span>4. DHCP, NAT, ICMP &amp; Routing</span><span class="done-dot" data-phase-dot="cn:4"></span></a><a class="sidebar-link active" href="./05-transport-layer-tcp-udp.html"><span>5. TCP, UDP &amp; Congestion Control</span><span class="done-dot" data-phase-dot="cn:5"></span></a><a class="sidebar-link " href="./06-application-layer-http-dns.html"><span>6. HTTP, HTTPS/TLS &amp; DNS</span><span class="done-dot" data-phase-dot="cn:6"></span></a><a class="sidebar-link " href="./07-network-security.html"><span>7. Network Security &amp; Attacks</span><span class="done-dot" data-phase-dot="cn:7"></span></a><a class="sidebar-link " href="./08-practical-web-networking.html"><span>8. Web, Sockets &amp; Distributed Net</span><span class="done-dot" data-phase-dot="cn:8"></span></a><a class="sidebar-link " href="./09-cn-troubleshooting-and-qa.html"><span>9. Troubleshooting &amp; 45 Q&amp;As</span><span class="done-dot" data-phase-dot="cn:9"></span></a><a class="sidebar-link " href="./10-cn-comparisons-and-roadmap.html"><span>10. Revision &amp; 10-Day Plan</span><span class="done-dot" data-phase-dot="cn:10"></span></a>
+</aside>
+    <main class="doc-main">
+      <div class="doc-header-bar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <a class="nav-pill" href="./index.html">&larr; CN Index</a>
+          <span class="badge badge-vhigh">Priority: Very High</span>
+          <a class="nav-pill" href="../practice.html?subject=cn&amp;phase=cn:5#mcqs-section">Practice Ch.5 Qs &rarr;</a>
+        </div>
+        <button type="button" class="phase-complete-btn" data-toggle-phase="cn:5">○ Mark Completed</button>
+      </div>
+      <article class="doc-content">
+        <h1 id="unit-4-transport-layer-tcp-kernel-queues-udp-flow-congestion-control">Unit 4: Transport Layer — TCP, Kernel Queues, UDP, Flow &amp; Congestion Control</h1>
+<p><strong>Priority:</strong> Very High &nbsp;&bull;&nbsp; <strong>Core Goal:</strong> Master the single highest-yield SDE networking unit: TCP state machines, Linux kernel queues/flags, UDP real-time protocols, and congestion dynamics.</p>
+<hr>
+
+<figure class="visual-figure"><img src="../assets/illustrations/illust-cn-tcp-tls.jpg" alt="Visual Concept — Protected Reliable Transport Tunnel with Sliding Window Packets &amp; Acknowledgments" loading="lazy"><figcaption>Visual Concept — Protected Reliable Transport Tunnel with Sliding Window Packets &amp; Acknowledgments</figcaption></figure>
+<h2 id="9-tcp-transmission-control-protocol" class="topic-banner">9. TCP: Connection Setup, Kernel Queues, Optimization &amp; Termination<a class="heading-anchor" href="#9-tcp-transmission-control-protocol" aria-label="Link to section">#</a></h2>
+
+<div class="topic-prereq-bar"><p><strong>Why it exists:</strong> IP only provides unreliable best-effort host-to-host packets—segments vanish, reorder, or overwhelm slow receivers. <strong>How it works:</strong> TCP allocates per-4-tuple kernel state via a 3-way handshake to deliver a reliable, ordered, flow- and congestion-controlled byte stream between process ports. <strong>When it matters:</strong> Every backend outage involving <code>CLOSE_WAIT</code> leaks, <code>TIME_WAIT</code> port exhaustion, <code>somaxconn</code> SYN drops, or mysterious 200 ms Nagle latency stalls comes straight from TCP kernel mechanics!</p><div class="topic-prereq-list"><span class="prereq-pill">Prereq: 2. OSI Transport Layer &amp; Ports</span><span class="prereq-pill">Prereq: 7. IP &amp; NAT</span></div></div>
+
+<h3 id="tcp-fundamentals">TCP Header Anatomy &amp; Core Guarantees<a class="heading-anchor" href="#tcp-fundamentals" aria-label="Link to section">#</a></h3>
+<p>Every TCP segment carries a <strong>20-byte base header</strong> (up to 60 bytes with Options):</p>
+<ul class="def-list">
+<li><strong>Source &amp; Destination Ports (16 bits each):</strong> Combined with Src/Dst IPs into the unique socket <strong>4-tuple</strong> <code>(SrcIP, SrcPort, DstIP, DstPort)</code>.</li>
+<li><strong>Sequence Number (32 bits) &amp; Acknowledgment Number (32 bits):</strong> TCP numbers every <em>byte</em> in the stream (NOT packets!). <code>Ack = N</code> means <em>"I received all bytes up through <code>N&minus;1</code> cleanly and expect byte <code>N</code> next!"</em> (Cumulative ACK).</li>
+<li><strong>Control Flags:</strong> <code>SYN</code> (sync sequence numbers), <code>ACK</code> (ack field valid), <code>FIN</code> (sender done writing), <code>RST</code> (abortive immediate reset), <code>PSH</code> (flush up to app promptly), <code>URG</code>, plus <code>ECE/CWR</code> for Explicit Congestion Notification.</li>
+<li><strong>Window Size (16 bits):</strong> Advertises receiver's free buffer space (<code>rwnd</code>), scaled up to 1 GB via the <em>Window Scale</em> option negotiated in SYN!</li>
+<li><strong>Checksum (16 bits):</strong> Mandatory error check over TCP header + payload + IP pseudo-header.</li>
+<li><strong>Byte-Stream Abstraction (Zero Message Boundaries):</strong> Calling <code>send()</code> twice (100B then 200B) does NOT guarantee the receiver gets two reads—TCP can coalesce all 300B into 1 packet or split them arbitrarily! Applications MUST frame messages via length prefixes, delimiters (<code>
+</code>), or HTTP <code>Content-Length</code>.</li>
+</ul>
+
+<figure class="visual-figure"><img src="../assets/diagrams/cn/09-tcp-handshake-termination.svg" alt="Diagram 5.1 — TCP 3-Way Handshake (Setup) &amp; 4-Way Termination (TIME_WAIT &amp; CLOSE_WAIT)" loading="lazy"><figcaption>Diagram 5.1 — TCP 3-Way Handshake (Setup) &amp; 4-Way Termination (TIME_WAIT &amp; CLOSE_WAIT)</figcaption></figure>
+
+<h3 id="tcp-three-way-handshake">TCP Three-Way Handshake (Step-by-Step)<a class="heading-anchor" href="#tcp-three-way-handshake" aria-label="Link to section">#</a></h3>
+<ol class="step-list">
+<li><strong>1. SYN (Client &rarr; Server):</strong> Client picks a cryptographically random Initial Sequence Number <code>ISN = x</code>, sends segment with <code>SYN=1, seq=x</code> (plus MSS, Window Scale, SACK options), and transitions to <code>SYN_SENT</code>.</li>
+<li><strong>2. SYN-ACK (Server &rarr; Client):</strong> Server allocates half-open request state in its <strong>SYN Queue</strong>, picks its own random <code>ISN = y</code>, and sends <code>SYN=1, ACK=1, seq=y, ack=x+1</code> (note: <code>SYN</code> consumes 1 virtual sequence number!), entering <code>SYN_RCVD</code>.</li>
+<li><strong>3. ACK (Client &rarr; Server):</strong> Client receives <code>SYN-ACK</code>, verifies <code>ack == x+1</code>, sends <code>ACK=1, seq=x+1, ack=y+1</code>, and transitions to <code>ESTABLISHED</code>! When Server receives this 3rd ACK, it promotes the connection to the <strong>Accept Queue</strong> in <code>ESTABLISHED</code>.</li>
+</ol>
+<blockquote class="callout-tip"><span class="callout-label">★ Why 3-Way Handshake? (Half-Open Prevention &amp; Lost 3rd ACK)</span><ul><li><strong>Why 3 packets instead of 2?</strong> TCP is full-duplex—BOTH sides must initialize independent sequence numbers AND confirm two-way reachability. Crucially, if a delayed duplicate <code>SYN</code> from an old crashed session arrives at the server, the server replies <code>SYN-ACK</code>, and the genuine client immediately replies <code>RST</code> instead of the server staying tricked in an open connection!</li><li><strong>Why random ISNs?</strong> Prevents off-path attackers from guessing sequence numbers to inject forged data or <code>RST</code> packets, and avoids sequence overlap with lingering packets from previous connections.</li><li><strong>What if the 3rd ACK is lost?</strong> Client enters <code>ESTABLISHED</code> and immediately sends its HTTP GET segment—which <em>already carries the <code>ACK</code> flag with <code>ack=y+1</code> piggybacked</em>, smoothly completing server setup! If client sits silent, server stays in <code>SYN_RCVD</code> and retransmits <code>SYN-ACK</code> with exponential backoff until timeout.</li><li><strong>Can TCP send data during handshake?</strong> <em>TCP Fast Open (TFO)</em> lets repeat clients embed HTTP payload inside the initial <code>SYN</code> using an encrypted server cookie (saves 1 RTT—though HTTP/3 QUIC largely supersedes TFO).</li></ul></blockquote>
+
+<h3 id="tcp-kernel-internals-and-optimization">TCP Kernel Internals &amp; Production Tuning (Queues, Nagle, Ports)<a class="heading-anchor" href="#tcp-kernel-internals-and-optimization" aria-label="Link to section">#</a></h3>
+<figure class="visual-figure"><img src="../assets/diagrams/cn/15-tcp-kernel-queues-timers.svg" alt="Diagram 5.2 — TCP Kernel Queues (SYN vs Accept), Nagle + Delayed ACK 200ms Clash &amp; TIME_WAIT" loading="lazy"><figcaption>Diagram 5.2 — TCP Kernel Queues (SYN vs Accept), Nagle + Delayed ACK 200ms Clash &amp; TIME_WAIT</figcaption></figure>
+<ul class="def-list">
+<li><strong>1. SYN Queue vs. Accept Queue (and SYN Cookies):</strong> Inside the Linux kernel, a listening socket owns <strong>two distinct queues</strong>:
+  <ul>
+  <li><strong>SYN Queue (Incomplete / Half-Open Queue):</strong> Holds connections in <code>SYN_RCVD</code> awaiting the 3rd ACK (bounded by <code>net.ipv4.tcp_max_syn_backlog</code>). Under a <strong>SYN Flood</strong>, attackers send forged SYNs and never send the 3rd ACK, filling this queue! Enabling <strong>SYN Cookies</strong> (<code>tcp_syncookies=1</code>) stops allocating SYN Queue RAM when full—instead encoding client MSS + timestamp + HMAC hash directly inside the server's 32-bit <code>SYN-ACK</code> ISN, reconstructing state statelesly only if a real 3rd ACK returns!</li>
+  <li><strong>Accept Queue (Complete Queue):</strong> Once the 3rd ACK arrives, the kernel moves the socket into <code>ESTABLISHED</code> inside the Accept Queue (bounded by <code>min(listen_backlog, net.core.somaxconn)</code>) waiting for your app (Nginx/Java/Go) to call <code>accept()</code>! If your app is slow to <code>accept()</code>, this queue overflows and the kernel silently drops incoming ACKs (or sends <code>RST</code> if <code>tcp_abort_on_overflow=1</code>), causing baffling client connection timeouts even while CPU looks fine!</li>
+  </ul>
+</li>
+<li><strong>2. Nagle's Algorithm + Delayed ACK 200 ms Clash (<code>TCP_NODELAY</code>):</strong>
+  <ul>
+  <li><strong>Nagle's Algorithm (RFC 896):</strong> Prevents tiny 1-byte Telnet keystrokes from spamming 41-byte IP+TCP packets. Rule: if any unacknowledged data is currently in flight, buffer small outgoing writes (<code>&lt; MSS</code>) until either a full MSS accumulates OR the peer's ACK returns.</li>
+  <li><strong>Delayed ACK:</strong> Receiver waits up to <strong>40–200 ms</strong> hoping to piggyback the ACK onto an outgoing application response instead of sending an empty ACK packet.</li>
+  <li><strong>The 200 ms Deadlock Clash:</strong> If a client writes an HTTP header in <code>send() #1</code> and body in <code>send() #2</code> without waiting for a response yet: Segment #1 goes out; Server waits up to 200 ms via Delayed ACK expecting a response; Client's Nagle refuses to send Segment #2 until Segment #1 is ACKed! Every single API call stalls 40–200 ms! <strong>Production Fix:</strong> Set <strong><code>TCP_NODELAY = 1</code></strong> on low-latency RPC/HTTP sockets (disables Nagle) AND coalesce writes via <code>writev()</code> / user-space buffering!</li>
+  </ul>
+</li>
+<li><strong>3. <code>SO_REUSEADDR</code> vs. <code>SO_REUSEPORT</code>:</strong> When a server process restarts while prior client connections remain in <code>TIME_WAIT</code>, <code>bind(:8080)</code> normally fails with <code>EADDRINUSE</code>! Setting <strong><code>SO_REUSEADDR</code></strong> lets the restarted process rebind immediately (while kernel still blocks identical active 4-tuples). <strong><code>SO_REUSEPORT</code></strong> lets multiple independent worker processes/threads each bind their own socket to port <code>:8080</code> so the Linux kernel hashes and distributes incoming connections directly across CPU cores without single-accept-lock contention!</li>
+<li><strong>4. <code>TIME_WAIT</code> Port Exhaustion &amp; Keep-Alive Timeouts:</strong> An outbound client/proxy opening short-lived TCP connections to one backend (<code>10.0.1.5:5432</code>) holds each closed socket's local ephemeral port in <code>TIME_WAIT</code> for <code>2 &times; MSL</code> (<strong>60s</strong> fixed in Linux). With ~28,232 ephemeral ports (<code>32768–60999</code>), churning &gt; <code>28,232 / 60 = <strong>470 new connections/sec</strong></code> exhausts all ephemeral ports (<code>EADDRNOTAVAIL</code>)! <strong>Fixes:</strong> Enable HTTP Keep-Alive &amp; DB Connection Pooling (reuse sockets!), tune <code>ip_local_port_range</code>, or let the <em>client</em> vs <em>server</em> close intelligently (never use legacy <code>tcp_tw_recycle</code>—removed in Linux 4.12 because it dropped legitimate packets behind NAT!).</li>
+</ul>
+
+<h3 id="tcp-four-way-termination">TCP 4-Way Connection Termination (<code>TIME_WAIT</code> vs. <code>CLOSE_WAIT</code>)<a class="heading-anchor" href="#tcp-four-way-termination" aria-label="Link to section">#</a></h3>
+<ol class="step-list">
+<li><strong>1. FIN (Active Closer &rarr; Passive Closer):</strong> Client finishes sending writes (calls <code>close()</code> or <code>shutdown(SHUT_WR)</code>), sends <code>FIN</code>, enters <code>FIN_WAIT_1</code>.</li>
+<li><strong>2. ACK (Passive Closer &rarr; Active Closer):</strong> Server kernel ACKs the FIN (client moves to <code>FIN_WAIT_2</code>). Server enters <strong><code>CLOSE_WAIT</code></strong>—half-closed! Server can still finish writing remaining response bytes back to client!</li>
+<li><strong>3. FIN (Passive Closer &rarr; Active Closer):</strong> Once server's application invokes <code>close()</code>, server kernel emits its own <code>FIN</code> and enters <code>LAST_ACK</code>.</li>
+<li><strong>4. ACK (Active Closer &rarr; Passive Closer):</strong> Client ACKs server's FIN and enters <strong><code>TIME_WAIT</code></strong> for <code>2 * MSL</code> (60s Linux) before freeing the 4-tuple. Server frees socket immediately upon receiving this final ACK.</li>
+</ol>
+<ul class="def-list">
+<li><strong>Why 4-way instead of 3-way?</strong> TCP is full-duplex; one direction closing its write stream does not force the peer to abort in-flight writes. (If the server has zero pending data and closes immediately, kernel may piggyback <code>FIN+ACK</code> into Step 2!)</li>
+<li><strong>What is <code>TIME_WAIT</code>?</strong> Active closer waits <code>2 * MSL</code> so: (1) if Step 4's final ACK was lost and server resends FIN, client can still re-ACK instead of sending a rude RST; (2) stray delayed packets from the old connection vanish before a new connection reuses the same 4-tuple!</li>
+<li><strong>What is <code>CLOSE_WAIT</code>?</strong> Passive closer received FIN and kernel ACKed it, waiting for its local application code to call <code>close()</code>. Seeing thousands of sockets stuck in <code>CLOSE_WAIT</code> under <code>ss -tan</code> almost always means an <strong>application bug leaking open file descriptors / HTTP response streams</strong>!</li>
+<li><strong>What if a <code>FIN</code> packet is lost?</strong> The sender starts a FIN retransmission timer and retries with exponential backoff (or forces <code>RST</code> after max retries).</li>
+</ul>
+
+<div class="worked-card"><h4 id="worked-trace-byte-level-sequence-ack-arithmetic">Worked Trace: Byte-Level Sequence &amp; ACK Arithmetic<a class="heading-anchor" href="#worked-trace-byte-level-sequence-ack-arithmetic" aria-label="Link to section">#</a></h4>
+<ol class="step-list">
+<li>Client <code>SYN</code>: <code>seq=1000</code> (consumes 1 seq). Server <code>SYN-ACK</code>: <code>seq=5000, ack=1001</code>. Client <code>ACK</code>: <code>seq=1001, ack=5001</code>.</li>
+<li>Client sends <strong>500 bytes</strong> of HTTP GET: <code>seq=1001, len=500</code> (covers bytes <code>1001..1500</code>). Server ACKs: <code>seq=5001, ack=1501</code>.</li>
+<li>Server sends two segments of 1,000B each: Seg A (<code>seq=5001, len=1000</code>) drops! Seg B (<code>seq=6001, len=1000</code>) arrives!</li>
+<li>Client buffers Seg B out-of-order and keeps replying <strong><code>ack=5001</code></strong> (Duplicate ACK + SACK block <code>6001..7001</code>!), forcing Server to retransmit ONLY Seg A (<code>seq=5001</code>); once Seg A arrives, Client's ACK jumps straight to <code><strong>ack=7001</strong></code>!</li>
+</ol>
+</div>
+
+<div class="code-wrap"><div class="code-toolbar"><span>PYTHON</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-kw">import</span> socket
+
+srv = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+<span class="tok-cmt"># 1. Allow immediate bind() even if old sockets linger in TIME_WAIT after restart:</span>
+srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, <span class="tok-num">1</span>)
+<span class="tok-cmt"># 2. Disable Nagle&#x27;s algorithm so small interactive RPC writes never stall 200ms on Delayed ACK:</span>
+srv.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, <span class="tok-num">1</span>)
+srv.bind((<span class="tok-str">&quot;0.0.0.0&quot;</span>, <span class="tok-num">8080</span>))
+<span class="tok-cmt"># 3. Kernel Accept Queue limit = min(backlog, /proc/sys/net/core/somaxconn):</span>
+srv.listen(<span class="tok-num">4096</span>)
+print(<span class="tok-str">&quot;Listening on :8080 with TCP_NODELAY + SO_REUSEADDR&quot;</span>)</code></pre></div>
+<div class="code-wrap"><div class="code-toolbar"><span>BASH</span><button type="button" class="copy-btn">Copy</button></div><pre><code>$ ss -tin state established <span class="tok-str">&#x27;( dport = :443 or sport = :443 )&#x27;</span>
+Recv-Q Send-Q Local Address:Port   Peer Address:Port
+<span class="tok-num">0</span>      <span class="tok-num">0</span>      <span class="tok-num">10.0</span>.<span class="tok-num">1.15</span>:<span class="tok-num">52314</span>      <span class="tok-num">142.250</span>.<span class="tok-num">183.14</span>:<span class="tok-num">443</span>
+     bbr wscale:<span class="tok-num">7</span>,<span class="tok-num">7</span> rto:<span class="tok-num">212</span> rtt:<span class="tok-num">11.4</span>/<span class="tok-num">2.1</span> ato:<span class="tok-num">40</span> mss:<span class="tok-num">1448</span> pmtu:<span class="tok-num">1500</span>
+     cwnd:<span class="tok-num">24</span> ssthresh:<span class="tok-num">18</span> bytes_acked:<span class="tok-num">18420</span> segs_out:<span class="tok-num">19</span> segs_in:<span class="tok-num">16</span>
+
+<span class="tok-cmt"># Check if SYN Queue or Accept Queue ever dropped connections:</span>
+$ netstat -s | grep -iE <span class="tok-str">&quot;listen|overflow|cookies&quot;</span>
+    <span class="tok-num">14</span> times the listen queue of a socket overflowed
+    <span class="tok-num">14</span> SYNs to LISTEN sockets dropped</code></pre></div>
+
+<div class="pros-cons-grid"><div class="pros-box"><h4 id="tcp-strengths">✓ TCP Strengths<a class="heading-anchor" href="#tcp-strengths" aria-label="Link to section">#</a></h4><ul><li><strong>TCP:</strong> Rock-solid byte ordering, corruption checks, automatic lost-packet recovery, self-tuning congestion &amp; flow control—works cleanly across every firewall on Earth.</li></ul></div><div class="cons-box"><h4 id="tcp-kernel-latency-costs">✗ TCP Kernel &amp; Latency Costs<a class="heading-anchor" href="#tcp-kernel-latency-costs" aria-label="Link to section">#</a></h4><ul><li><strong>TCP Penalties:</strong> 1-RTT setup delay before data, Head-of-Line blocking across multiplexed streams, kernel evolution lag, <code>TIME_WAIT</code> port churn on short-lived connections, 200ms Nagle+Delayed-ACK stalls if untuned.</li></ul></div></div>
+
+<blockquote class="callout-warn"><span class="callout-label">⚠ Common Misconceptions — TCP Internals</span><ul><li><strong>Misconception:</strong> "When <code>send()</code> / <code>socket.write()</code> returns without error, the remote server received my message." <strong>Truth:</strong> <code>send()</code> only copies bytes into your local OS kernel's <code>sk_buff</code> send buffer! The peer might crash before ACKing—only application-level ACKs confirm business processing.</li><li><strong>Misconception:</strong> "Setting <code>TCP_NODELAY</code> disables Delayed ACKs." <strong>Truth:</strong> <code>TCP_NODELAY</code> disables <strong>Nagle's Algorithm</strong> on the sender (on Linux, <code>TCP_QUICKACK</code> controls Delayed ACKs, and resets per read unless re-applied).</li><li><strong>Misconception:</strong> "<code>CLOSE_WAIT</code> piles up because of bad kernel TCP tuning." <strong>Truth:</strong> <code>CLOSE_WAIT</code> means the peer already hung up and your <strong>application code</strong> forgot to call <code>close()</code> on the socket/body stream!</li></ul></blockquote>
+
+<details class="qa-card"><summary id="cn-qa-9-1"><span><span class="qa-tag">Conceptual</span>Why does TCP need a 3-Way Handshake instead of 2-Way, and how does it prevent half-open phantom connections?</span></summary><div class="qa-card-body"><p>Because TCP is full-duplex, both sides must exchange random Initial Sequence Numbers and confirm bidirectional reachability. If a delayed stale <code>SYN(x)</code> from an old connection reaches the server in a 2-way protocol, the server immediately opens state. In TCP's 3-way handshake, the server replies <code>SYN-ACK(y, x+1)</code> and waits in <code>SYN_RCVD</code>; the genuine client recognizes it never sent <code>x</code> and shoots back an immediate <code>RST</code>, preventing phantom half-open sessions!</p></div></details>
+<details class="qa-card"><summary id="cn-qa-9-2"><span><span class="qa-tag qa-tag-scenario">Scenario</span>Your API latency telemetry shows mysterious 40 ms and 200 ms spikes on tiny JSON microservice calls despite 0.5 ms network RTT. What is happening and how do you fix it?</span></summary><div class="qa-card-body"><p>Classic <strong>Nagle's Algorithm + Delayed ACK clash</strong>! The client makes two small sequential <code>write()</code> calls (e.g., frame header then JSON body). Segment 1 leaves; the server holds its ACK up to 40–200 ms waiting to piggyback a response; Nagle blocks Segment 2 from leaving until Segment 1 is ACKed! Fix by enabling <strong><code>TCP_NODELAY = 1</code></strong> or writing the full frame in one buffered <code>writev()</code> syscall.</p></div></details>
+<details class="qa-card"><summary id="cn-qa-9-3"><span><span class="qa-tag qa-tag-trap">Tricky Follow-up</span>During a traffic spike, clients get connection timeouts even though backend CPU is 15% and <code>ss -tan</code> shows few established workers. What kernel queues should you check?</span></summary><div class="qa-card-body"><p>Inspect the <strong>SYN Queue</strong> and <strong>Accept Queue</strong> (<code>netstat -s | grep -i listen</code> and <code>ss -lnt</code> where <code>Recv-Q</code> equals <code>Send-Q</code> backlog)! If your server process isn't calling <code>accept()</code> fast enough (or <code>net.core.somaxconn</code> is stuck at a tiny default like 128/4096), the Accept Queue overflows and silently drops incoming 3rd ACKs—stalling clients despite low CPU!</p></div></details>
+<details class="qa-card"><summary id="cn-qa-9-4"><span><span class="qa-tag qa-tag-company">Product Company</span>A high-throughput API gateway makes 2,000 short-lived outbound TCP requests/sec to an internal service on port 8080 and starts failing with <code>EADDRNOTAVAIL</code>. Diagnose and fix.</span></summary><div class="qa-card-body"><p><strong><code>TIME_WAIT</code> Ephemeral Port Exhaustion!</strong> Because the gateway initiates and actively closes connections to the same <code>DestIP:8080</code>, closed sockets sit in <code>TIME_WAIT</code> for 60 seconds, holding all ~28K ephemeral ports (<code>28232 / 60 &approx; 470 req/s</code> ceiling!). Fix by enabling <strong>HTTP Keep-Alive / Connection Pooling</strong>, expanding <code>ip_local_port_range</code>, or adding multiple local source IPs/backend endpoints.</p></div></details>
+<details class="qa-card"><summary id="cn-qa-9-5"><span><span class="qa-tag qa-tag-scenario">Scenario</span>What happens if the active closer immediately crashes or if the 3rd ACK of the handshake is lost?</span></summary><div class="qa-card-body"><p>If the <strong>3rd ACK drops</strong>, the client is already <code>ESTABLISHED</code> and piggybacks the ACK on its first data packet (healing immediately), or the server retransmits <code>SYN-ACK</code>. During teardown, if the final <strong>4th ACK drops</strong>, the server in <code>LAST_ACK</code> retransmits its <code>FIN</code>—and because the client lingers in <code>TIME_WAIT</code> (<code>2*MSL</code>), it smoothly re-sends the ACK!</p></div></details>
+
+<div class="quick-revision-box"><h4 id="quick-revision-notes-key-takeaways">📝 Quick Revision Notes &amp; Key Takeaways<a class="heading-anchor" href="#quick-revision-notes-key-takeaways" aria-label="Link to section">#</a></h4><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem">Fast Memory Checklist:</p><ul style="margin:0 0 12px"><li>3-Way Setup: <code>SYN(x) &rarr; SYN-ACK(y, x+1) &rarr; ACK(y+1)</code>. 4-Way Teardown: <code>FIN &rarr; ACK (CLOSE_WAIT) &rarr; FIN &rarr; ACK (TIME_WAIT)</code>.</li><li>Kernel Queues: SYN Queue (<code>SYN_RCVD</code>, protected by SYN Cookies) &rarr; Accept Queue (<code>ESTABLISHED</code>, <code>somaxconn</code>).</li><li>Nagle + Delayed ACK = 200ms stalls &rarr; Fix with <code>TCP_NODELAY = 1</code>.</li><li><code>TIME_WAIT</code> = 2&times;MSL port hold on active closer; <code>CLOSE_WAIT</code> leak = app forgot <code>close()</code>.</li></ul><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem;color:var(--success)">Critical Interview Takeaways:</p><ul style="margin:0"><li>TCP is an unframed byte stream—applications must define framing delimiters or length prefixes.</li><li>Always use HTTP Keep-Alive &amp; connection pools to eliminate handshake RTT and <code>TIME_WAIT</code> port exhaustion.</li></ul></div>
+
+<section class="topic-mcq-section" id="mcqs-topic-cn-9" data-mcq-topic="cn-9" data-mcq-title="9. TCP Fundamentals, Handshake &amp; Termination"></section>
+
+<hr>
+<h2 id="10-udp-and-quic" class="topic-banner">10. UDP, Header Structure, Real-World Applications &amp; QUIC<a class="heading-anchor" href="#10-udp-and-quic" aria-label="Link to section">#</a></h2>
+
+<div class="topic-prereq-bar"><p><strong>Why it exists:</strong> TCP's handshake, strict byte ordering, and kernel retransmission delays hurt real-time voice, gaming, single-packet DNS lookups, and multiplexed HTTP/3 streams. <strong>How it works:</strong> UDP wraps discrete datagrams in a minimalist 8-byte header with zero setup state, preserving message boundaries and letting applications implement exactly the reliability or timeliness they want. <strong>When it matters:</strong> Knowing every UDP production domain (DNS, QUIC, WebRTC, VoIP, FPS gaming) is critical for backend &amp; system design interviews.</p><div class="topic-prereq-list"><span class="prereq-pill">Prereq: 9. TCP Handshake &amp; Head-of-Line Stalls</span></div></div>
+
+<h3 id="udp-header-and-features">UDP Header Anatomy (8 Bytes) &amp; Core Properties<a class="heading-anchor" href="#udp-header-and-features" aria-label="Link to section">#</a></h3>
+<p><strong>UDP (User Datagram Protocol)</strong> adds the bare minimum needed for process-to-process transport multiplexing atop IP:</p>
+<div class="complexity-row"><span class="metric-pill">Header: Fixed 8 Bytes</span><span class="metric-pill">Src Port: 16b</span><span class="metric-pill">Dst Port: 16b</span><span class="metric-pill">Length: 16b</span><span class="metric-pill">Checksum: 16b</span></div>
+<ul class="def-list">
+<li><strong>Connectionless (0-RTT Send):</strong> No <code>SYN</code> handshake, no kernel connection state, no <code>TIME_WAIT</code>—a client immediately fires <code>sendto()</code> and gets replies with <code>recvfrom()</code>!</li>
+<li><strong>No Delivery or Ordering Guarantees:</strong> Packets can vanish, duplicate, or arrive out of sequence; zero built-in flow control (<code>rwnd</code>) or congestion control (<code>cwnd</code>).</li>
+<li><strong>Preserves Message Boundaries:</strong> One <code>sendto(500B)</code> corresponds to one discrete <code>recvfrom()</code> datagram (never merged into an unframed stream like TCP!).</li>
+<li><strong>Checksum Protection:</strong> UDP checksum covers header + payload + IP pseudo-header (optional in IPv4, <strong>mandatory in IPv6</strong>!). Corrupted datagrams are dropped cleanly rather than passed to user space.</li>
+</ul>
+
+<h3 id="udp-real-world-applications">5 Major Real-World Applications of UDP (Why TCP Fails Each)<a class="heading-anchor" href="#udp-real-world-applications" aria-label="Link to section">#</a></h3>
+<ol class="step-list">
+<li><strong>DNS (Domain Name System — Port 53):</strong> 95% of DNS queries fit inside 1 tiny request and 1 tiny reply! Using UDP completes the lookup in <strong>1 RTT</strong> instead of paying 2+ RTTs for TCP handshake + FIN teardown—and lets resolvers serve millions of queries without allocating per-client TCP kernel buffers. (Large DNSSEC/zone transfers still fall back to TCP!)</li>
+<li><strong>HTTP/3 &amp; QUIC (Port 443):</strong> Google designed QUIC in user space over UDP because kernel TCP couples all HTTP/2 streams to one strict byte stream (1 lost packet stalls every tab resource!) and OS kernel TCP upgrades take decades. QUIC provides independent multiplexed reliable streams, built-in <strong>TLS 1.3 (1-RTT / 0-RTT)</strong>, and a 64-bit <strong>Connection ID</strong> that seamlessly survives switching from home Wi-Fi to 5G cellular without dropping connections!</li>
+<li><strong>WebRTC (Browser Video/Audio Calls &amp; DataChannels):</strong> Uses <strong>DTLS + SRTP over UDP</strong> (with ICE/STUN/TURN NAT traversal). Video codecs handle 1–2% packet loss gracefully using Forward Error Correction and keyframe requests—whereas TCP would freeze the entire video call waiting 400 ms to retransmit one stale frame!</li>
+<li><strong>VoIP (SIP Signaling + RTP Media):</strong> Human ears tolerate a 20 ms micro-blip far better than hearing delayed robotic audio buffered behind a TCP retransmit!</li>
+<li><strong>Fast-Paced FPS &amp; Multiplayer Online Gaming:</strong> Game servers broadcast world snapshots at <strong>60–128 Hz</strong>. If player position packet #40 drops, nobody wants TCP stalling packets #41–#45 for 200 ms to recover stale position #40—state snapshot #41 already supersedes #40!</li>
+</ol>
+
+<div class="table-wrap"><table><thead><tr><th>Dimension</th><th>TCP</th><th>UDP</th><th>QUIC (HTTP/3 over UDP)</th></tr></thead><tbody><tr><td><strong>Connection Setup</strong></td><td>1-RTT TCP + 1–2 RTT TLS = 2–3 RTT</td><td>0-RTT (Connectionless)</td><td><strong>1-RTT combined</strong> (0-RTT on repeat visits!)</td></tr><tr><td><strong>Header Overhead</strong></td><td>20–60 bytes (kernel managed)</td><td>Fixed <strong>8 bytes</strong></td><td>UDP (8B) + QUIC encrypted header</td></tr><tr><td><strong>Reliability &amp; Ordering</strong></td><td>Strict single-stream ordered delivery</td><td>None built-in (best-effort)</td><td>Reliable &amp; ordered <strong>per independent stream</strong></td></tr><tr><td><strong>Head-of-Line (HOL) Blocking</strong></td><td>Yes (1 lost segment stalls all HTTP/2 streams)</td><td>None</td><td><strong>Eliminated across streams!</strong></td></tr><tr><td><strong>Connection Migration</strong></td><td>Breaks if client IP changes (4-tuple tied to IP)</td><td>Stateless</td><td><strong>Survives Wi-Fi &harr; 5G IP swap</strong> via Connection ID!</td></tr><tr><td><strong>Flow / Congestion Control</strong></td><td>Built-in kernel (CUBIC / BBR)</td><td>None (app must throttle!)</td><td>User-space BBR/CUBIC + per-stream flow control</td></tr></tbody></table></div>
+
+<div class="worked-card"><h4 id="worked-example-why-1-packet-loss-ruins-60-hz-fps-gaming-over-tcp">Worked Example: Why 1% Packet Loss Ruins 60 Hz FPS Gaming Over TCP<a class="heading-anchor" href="#worked-example-why-1-packet-loss-ruins-60-hz-fps-gaming-over-tcp" aria-label="Link to section">#</a></h4>
+<p>Suppose a shooter game server sends world snapshots every <code>16.6 ms</code> (60 Hz) across a <code>40 ms</code> RTT link:</p>
+<ul class="def-list">
+<li><strong>Over UDP:</strong> Packet #100 drops (1% loss). Packet #101 arrives cleanly 16.6 ms later—player position jumps smoothly by 1 tick with zero stall!</li>
+<li><strong>Over TCP:</strong> Packet #100 drops. Packets #101, #102, #103 arrive on time at the client's OS kernel, <strong>yet TCP refuses to deliver #101–#103 to the game engine</strong> until the server receives Dup ACKs and retransmits stale #100 (~60–100 ms later)! The screen freezes completely, then fast-forwards everything in a jarring teleport burst!</li>
+</ul>
+</div>
+
+<div class="code-wrap"><div class="code-toolbar"><span>PYTHON</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-kw">import</span> socket
+
+<span class="tok-cmt"># Minimal UDP Echo Server preserving exact datagram boundaries (no listen/accept!)</span>
+sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+sock.bind((<span class="tok-str">&quot;127.0.0.1&quot;</span>, <span class="tok-num">9090</span>))
+
+<span class="tok-kw">while</span> True:
+    data, client_addr = sock.recvfrom(<span class="tok-num">2048</span>)  <span class="tok-cmt"># 1 recvfrom == 1 complete datagram</span>
+    sock.sendto(data.upper(), client_addr)</code></pre></div>
+
+<div class="pros-cons-grid"><div class="pros-box"><h4 id="udp-advantages">✓ UDP Advantages<a class="heading-anchor" href="#udp-advantages" aria-label="Link to section">#</a></h4><ul><li><strong>UDP:</strong> Ultra-low 8-byte overhead, 0-RTT immediate transmit, preserves discrete message boundaries, supports IP multicast/broadcast (DHCP/mDNS), empowers user-space innovation like QUIC &amp; WebRTC.</li></ul></div><div class="cons-box"><h4 id="udp-engineering-risks">✗ UDP Engineering Risks<a class="heading-anchor" href="#udp-engineering-risks" aria-label="Link to section">#</a></h4><ul><li><strong>UDP Risks:</strong> Zero congestion control by default (naive retry loops cause congestion collapse!), vulnerable to spoofed source-IP UDP Amplification DDoS (DNS/NTP/Memcached), and strict enterprise firewalls sometimes throttle non-443 UDP.</li></ul></div></div>
+
+<blockquote class="callout-warn"><span class="callout-label">⚠ Common Misconceptions — UDP &amp; QUIC</span><ul><li><strong>Misconception:</strong> "HTTP/3 is unreliable because it runs on UDP." <strong>Truth:</strong> QUIC implements full reliability, ACKs, flow control, congestion control, and TLS 1.3 in user space <em>on top of UDP</em>—giving per-stream reliability WITHOUT TCP's cross-stream Head-of-Line lock!</li><li><strong>Misconception:</strong> "UDP delivers corrupted bytes straight to applications." <strong>Truth:</strong> UDP verifies its 16-bit checksum (mandatory in IPv6) and silently drops bit-corrupted datagrams in the kernel.</li></ul></blockquote>
+
+<details class="qa-card"><summary id="cn-qa-10-1"><span><span class="qa-tag">Conceptual</span>List 5 major real-world protocols/applications built on UDP and explain why TCP would hurt each.</span></summary><div class="qa-card-body"><p>(1) <strong>DNS:</strong> 1-packet query finishes in 1 RTT instead of TCP handshake+teardown. (2) <strong>HTTP/3 (QUIC):</strong> Eliminates TCP Head-of-Line blocking across streams &amp; supports mobile IP migration. (3) <strong>WebRTC / Zoom:</strong> Prefers dropping a frame over freezing audio/video during retransmission. (4) <strong>VoIP (SIP/RTP):</strong> Stale retransmitted voice is useless. (5) <strong>FPS Gaming:</strong> Newer 60 Hz state snapshots overwrite lost older ones immediately.</p></div></details>
+<details class="qa-card"><summary id="cn-qa-10-2"><span><span class="qa-tag qa-tag-scenario">Scenario</span>You're building a multiplayer telemetry pipeline where every client emits 100-byte state packets every 50 ms. When would you choose UDP vs TCP?</span></summary><div class="qa-card-body"><p>If only the <em>latest</em> state matters (live drone/player position) and stale ticks shouldn't stall newer ones, choose <strong>UDP</strong> (with app-level sequence numbers to discard out-of-order stale ticks). If <em>every single event</em> is financial/audit telemetry where zero loss is mandatory, choose <strong>TCP</strong> (or QUIC) to avoid reinventing congestion control and ARQ badly.</p></div></details>
+<details class="qa-card"><summary id="cn-qa-10-3"><span><span class="qa-tag qa-tag-trap">Tricky Follow-up</span>Why did Google build QUIC atop UDP instead of modifying TCP or inventing IP Protocol #145?</span></summary><div class="qa-card-body"><p>Middlebox Ossification! Millions of consumer routers, NATs, and enterprise firewalls drop unknown IP protocol numbers or strip unfamiliar TCP options—yet almost every router already forwards <strong>UDP</strong> (for DNS/video). Layering encrypted QUIC atop UDP port 443 passes cleanly through existing hardware while enabling rapid user-space updates!</p></div></details>
+<details class="qa-card"><summary id="cn-qa-10-4"><span><span class="qa-tag qa-tag-company">Product Company</span>Why do corporate VPNs (WireGuard, OpenVPN-UDP) strongly prefer UDP over TCP for encapsulating tunneled TCP traffic?</span></summary><div class="qa-card-body"><p><strong>TCP-over-TCP Meltdown!</strong> If an outer TCP tunnel wraps inner TCP streams and a packet drops, <em>both</em> the outer tunnel and inner connections run independent retransmission timers and backoff windows—causing cascading duplicate retransmissions and severe throughput collapse. UDP tunnels avoid outer Head-of-Line stalls completely!</p></div></details>
+
+<div class="quick-revision-box"><h4 id="quick-revision-notes-key-takeaways-2">📝 Quick Revision Notes &amp; Key Takeaways<a class="heading-anchor" href="#quick-revision-notes-key-takeaways-2" aria-label="Link to section">#</a></h4><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem">Fast Memory Checklist:</p><ul style="margin:0 0 12px"><li>UDP Header = 8 bytes (SrcPort, DstPort, Length, Checksum). Connectionless, preserves datagram boundaries.</li><li>Top UDP Apps: DNS, HTTP/3 (QUIC), WebRTC, VoIP, Real-time FPS Gaming, DHCP, NTP, WireGuard VPN.</li><li>QUIC = User-space reliable multiplexed streams + built-in TLS 1.3 + Connection ID over UDP.</li></ul><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem;color:var(--success)">Critical Interview Takeaways:</p><ul style="margin:0"><li>Never tunnel TCP inside TCP (TCP-over-TCP meltdown); use UDP for VPN tunnels.</li><li>If an app uses raw UDP and needs reliability, it MUST implement congestion pacing—not blind retry floods!</li></ul></div>
+
+<section class="topic-mcq-section" id="mcqs-topic-cn-10" data-mcq-topic="cn-10" data-mcq-title="10. UDP &amp; TCP vs. UDP"></section>
+
+<hr>
+<h2 id="11-tcp-flow-control-and-congestion-control" class="topic-banner">11. TCP Flow Control, Congestion Control &amp; Modern BBR<a class="heading-anchor" href="#11-tcp-flow-control-and-congestion-control" aria-label="Link to section">#</a></h2>
+
+<div class="topic-prereq-bar"><p><strong>Why it exists:</strong> A 10 Gbps server can overwhelm either a slow receiver's 64 KB buffer OR a congested 100 Mbps router in milliseconds. <strong>How it works:</strong> TCP balances two closed-loop feedback controls simultaneously: <code>rwnd</code> (Flow Control protecting the receiver) and <code>cwnd</code> (Congestion Control protecting shared Internet queues), keeping in-flight bytes &le; <code>min(cwnd, rwnd)</code>. <strong>When it matters:</strong> Explains Slow Start warm-up delays, why packet loss slashes CDN speeds, and why BBR outperforms CUBIC on lossy mobile links.</p><div class="topic-prereq-list"><span class="prereq-pill">Prereq: 1. Bandwidth-Delay Product (BDP)</span><span class="prereq-pill">Prereq: 9. TCP Sequence &amp; ACK Mechanics</span></div></div>
+
+<figure class="visual-figure"><img src="../assets/diagrams/cn/10-tcp-flow-congestion.svg" alt="Diagram 5.3 — Sliding Window Flow Control (rwnd) vs. TCP Congestion Control (cwnd)" loading="lazy"><figcaption>Diagram 5.3 — Sliding Window Flow Control (rwnd) vs. TCP Congestion Control (cwnd)</figcaption></figure>
+
+<h3 id="flow-control-and-arq">Flow Control &amp; ARQ Protocols (Protecting the Receiver)<a class="heading-anchor" href="#flow-control-and-arq" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Stop-and-Wait ARQ:</strong> Send 1 packet, block until its ACK returns. On a 1 Gbps link with 50 ms RTT, sending 1,500B (<code>12 &mu;s</code>) then sitting idle for <code>50,000 &mu;s</code> yields <code>12 / 50012 = <strong>0.024% utilization</strong></code>!</li>
+<li><strong>Sliding Window Protocol:</strong> Lets sender transmit up to <code>W</code> bytes unacknowledged continuously, keeping the entire Bandwidth-Delay Product pipe full. As ACKs arrive for left-edge bytes, the window slides rightward!</li>
+<li><strong>Go-Back-N vs. Selective Repeat (TCP SACK):</strong>
+  <ul>
+  <li><strong>Go-Back-N ARQ:</strong> Receiver only accepts strictly in-order packets (receive window = 1). If packet #4 drops while #5–#10 arrive, receiver discards #5–#10 and sender must retransmit ALL of #4–#10!</li>
+  <li><strong>Selective Repeat ARQ (TCP SACK — RFC 2018):</strong> Receiver buffers valid out-of-order segments #5–#10 and advertises Selective ACK (SACK) block ranges in TCP options; sender retransmits <strong>ONLY missing packet #4</strong>!</li>
+  </ul>
+</li>
+<li><strong>Window Scaling (RFC 7323):</strong> TCP's header Window field is 16 bits (max <code>65,535 bytes = 64 KB</code>)—far too tiny for modern gigabit fiber! Negotiated in the 3-way handshake, Window Scale shifts that 16-bit number left by up to 14 bits (<code>64 KB &times; 2^14 = <strong>1 GB</strong></code> max window!).</li>
+<li><strong>Zero Window &amp; Persist Timer:</strong> If receiver's app stalls (e.g., busy DB disk write) and its kernel receive buffer fills, receiver sends <code>rwnd = 0</code>. Sender pauses immediately! To prevent permanent deadlock if the later <code>rwnd &gt; 0</code> update ACK drops on the network, sender runs a <strong>Persist Timer</strong> emitting periodic 1-byte <strong>Zero-Window Probes</strong> until buffer reopens!</li>
+<li><strong>Silly Window Syndrome (SWS):</strong> Happens when a slow receiver frees just 1 byte at a time and keeps advertising <code>rwnd = 1</code>, causing the sender to waste 41-byte packets carrying 1 byte! <strong>Fix:</strong> <em>Clark's Receiver Solution</em> withholds advertising window updates until at least <code>min(MSS, buffer/2)</code> frees up, paired with Nagle on sender!</li>
+</ul>
+
+<h3 id="congestion-control-mechanisms">Congestion Control: Slow Start, AIMD, Fast Recovery, CUBIC &amp; BBR<a class="heading-anchor" href="#congestion-control-mechanisms" aria-label="Link to section">#</a></h3>
+<figure class="visual-figure"><img src="../assets/diagrams/cn/18-congestion-aimd-bbr.svg" alt="Diagram 5.4 — TCP Congestion Control Window: Slow Start, AIMD Sawtooth, 3-Dup-ACK vs. RTO Timeout" loading="lazy"><figcaption>Diagram 5.4 — TCP Congestion Control Window: Slow Start, AIMD Sawtooth, 3-Dup-ACK vs. RTO Timeout</figcaption></figure>
+<p><strong>Flow Control vs. Congestion Control:</strong> <em>Flow Control</em> (<code>rwnd</code>) stops a fast sender from overflowing ONE specific receiver's RAM. <em>Congestion Control</em> (<code>cwnd</code>) stops senders from flooding shared intermediate Internet routers! Effective send window = <code>min(cwnd, rwnd)</code>.</p>
+<ol class="step-list">
+<li><strong>1. Slow Start (Exponential Growth):</strong> Sender starts at Initial Congestion Window (<strong><code>IW = 10 MSS &approx; 14.6 KB</code></strong> on modern Linux per RFC 6928) and increments <code>cwnd += 1 MSS</code> for every ACK returned—causing <code>cwnd</code> to <strong>double every RTT</strong> (<code>10 &rarr; 20 &rarr; 40 &rarr; 80...</code>) until reaching Slow Start Threshold (<code>ssthresh</code>) or hitting loss!</li>
+<li><strong>2. Congestion Avoidance (AIMD — Linear Growth):</strong> Once <code>cwnd &ge; ssthresh</code>, TCP shifts to cautious <strong>Additive Increase</strong> (<code>+1 MSS</code> per full RTT) to probe extra spare capacity gently. On packet loss, TCP applies <strong>Multiplicative Decrease</strong> (halving window), producing the famous AIMD sawtooth wave that mathematically guarantees fair bandwidth sharing across competing flows!</li>
+<li><strong>3. Fast Retransmit &amp; Fast Recovery (3 Duplicate ACKs):</strong> Waiting ~200–1000 ms for a full Retransmission Timeout (RTO) destroys throughput. Instead, when 1 packet drops while later packets still get through, the receiver fires <strong>3 Duplicate ACKs</strong> (all repeating the missing byte sequence!). Sender knows the pipe is mostly intact (mild loss): it immediately resends the missing segment (<strong>Fast Retransmit</strong>), sets <code>ssthresh = cwnd / 2</code>, and resumes from <code>cwnd = ssthresh</code> (<strong>Fast Recovery</strong>) instead of resetting to 1!</li>
+<li><strong>4. Hard Timeout (RTO Expiry):</strong> If NO ACKs return at all before RTO fires, routers are severely congested! TCP drops <code>ssthresh = cwnd / 2</code> and resets <code>cwnd = 1 MSS</code> back into Slow Start.</li>
+<li><strong>5. Modern Congestion Control — Tahoe, Reno, CUBIC vs. Google BBR:</strong>
+  <ul>
+  <li><strong>Tahoe vs. Reno:</strong> Classic <em>TCP Tahoe</em> reset <code>cwnd = 1</code> on both timeouts and 3 duplicate ACKs; <em>TCP Reno</em> added Fast Recovery (<code>cwnd = ssthresh</code> on 3 Dup ACKs).</li>
+  <li><strong>TCP CUBIC (Linux Default):</strong> Replaces linear additive increase with a cubic curve centered around the last loss window <code>W_max</code>—climbing aggressively up to prior capacity, plateauing cautiously near saturation, then probing upward again (scales much faster on 10G+ long-distance fiber!).</li>
+  <li><strong>Google BBR (Bottleneck Bandwidth and RTT):</strong> Loss-based algorithms (Reno/CUBIC) deliberately keep inflating <code>cwnd</code> until router buffers fill completely and drop packets—causing severe <strong>Bufferbloat</strong> latency! <strong>BBR</strong> builds a model of maximum bottleneck bandwidth (<code>BtlBw</code>) and minimum unloaded RTT (<code>RTprop</code>), pacing packets directly at the exact BDP rate without bloating queues—slashing tail latency and surviving 1–2% random wireless packet loss cleanly!</li>
+  </ul>
+</li>
+</ol>
+
+<div class="worked-card"><h4 id="worked-trace-round-by-round-cwnd-evolution-tcp-reno">Worked Trace: Round-by-Round <code>cwnd</code> Evolution (TCP Reno)<a class="heading-anchor" href="#worked-trace-round-by-round-cwnd-evolution-tcp-reno" aria-label="Link to section">#</a></h4>
+<p>Suppose <code>MSS = 1</code> segment, initial <code>cwnd = 1</code>, <code>ssthresh = 8</code>:</p>
+<ul class="def-list">
+<li><strong>RTT 0 &rarr; 3 (Slow Start, 2&times;/RTT):</strong> <code>cwnd: 1 &rarr; 2 &rarr; 4 &rarr; 8</code> (hits <code>ssthresh = 8</code>!).</li>
+<li><strong>RTT 4 &rarr; 7 (Congestion Avoidance, +1/RTT):</strong> <code>cwnd: 9 &rarr; 10 &rarr; 11 &rarr; 12</code>.</li>
+<li><strong>Event A — 3 Duplicate ACKs at <code>cwnd = 12</code>:</strong> Mild loss! <code>ssthresh = 12 / 2 = 6</code>, <strong><code>cwnd = 6</code></strong> (Fast Recovery, skips Slow Start!), then climbs linearly <code>6 &rarr; 7 &rarr; 8</code>.</li>
+<li><strong>Event B — Full RTO Timeout at <code>cwnd = 8</code>:</strong> Severe congestion! <code>ssthresh = 8 / 2 = 4</code>, <strong><code>cwnd = 1</code></strong> (Hard Reset!), climbs exponentially <code>1 &rarr; 2 &rarr; 4</code> then linearly <code>5, 6...</code>!</li>
+</ul>
+</div>
+
+<div class="pros-cons-grid"><div class="pros-box"><h4 id="cubic-vs-bbr-strengths">✓ CUBIC vs. BBR Strengths<a class="heading-anchor" href="#cubic-vs-bbr-strengths" aria-label="Link to section">#</a></h4><ul><li><strong>Loss-Based (CUBIC):</strong> Dead simple, requires zero clock/pacing hardware timers, plays fairly with legacy Reno flows, saturates clean 10G fiber pipes smoothly.</li><li><strong>Model-Based (BBR):</strong> Cures Bufferbloat latency spikes, maintains high throughput even over lossy Wi-Fi/cellular links (doesn't blindly halve rate on random 1% RF noise!).</li></ul></div><div class="cons-box"><h4 id="congestion-control-trade-offs">✗ Congestion Control Trade-Offs<a class="heading-anchor" href="#congestion-control-trade-offs" aria-label="Link to section">#</a></h4><ul><li><strong>Loss-Based (CUBIC):</strong> Must cause buffer queues to overflow before slowing down (latency spikes!), and misinterprets random wireless bit drops as router congestion.</li><li><strong>Model-Based (BBR):</strong> BBR v1 could starve competing CUBIC flows in shallow buffers (addressed in BBRv2/v3 with loss/ECN awareness).</li></ul></div></div>
+
+<blockquote class="callout-warn"><span class="callout-label">⚠ Common Misconceptions — Flow &amp; Congestion Control</span><ul><li><strong>Misconception:</strong> "TCP Slow Start grows slowly (+1 per RTT)." <strong>Truth:</strong> Slow Start grows <strong>exponentially (doubling every RTT)</strong>! It's called 'Slow Start' only because it starts small (e.g., 10 MSS) rather than blasting at full link rate from packet #1.</li><li><strong>Misconception:</strong> "Flow Control and Congestion Control are the same thing." <strong>Truth:</strong> Flow control (<code>rwnd</code>) is advertised by the receiver to protect its own memory buffer; Congestion control (<code>cwnd</code>) is estimated by the sender to protect shared Internet routers!</li></ul></blockquote>
+
+<details class="qa-card"><summary id="cn-qa-11-1"><span><span class="qa-tag">Conceptual</span>Contrast Flow Control and Congestion Control in TCP, and show how the sender decides its actual window.</span></summary><div class="qa-card-body"><p><strong>Flow Control</strong> uses the receiver-advertised <code>rwnd</code> header field so the sender never overflows the destination application's receive buffer. <strong>Congestion Control</strong> uses the sender's inferred <code>cwnd</code> (via Slow Start / AIMD / BBR) so the sender never saturates intermediate Internet routers. At every instant, unacknowledged in-flight bytes are capped by <strong><code>min(cwnd, rwnd)</code></strong>.</p></div></details>
+<details class="qa-card"><summary id="cn-qa-11-2"><span><span class="qa-tag qa-tag-scenario">Scenario</span>Why does keeping idle HTTP connections warm (Connection Pooling) make APIs faster even beyond skipping the 3-way TCP handshake?</span></summary><div class="qa-card-body"><p>Because brand-new TCP connections begin in <strong>Slow Start</strong> (<code>IW = 10 MSS &approx; 14.6 KB</code>)! Transferring a 200 KB API payload on a cold socket wastes multiple extra RTTs doubling <code>cwnd</code> (<code>14 KB &rarr; 29 KB &rarr; 58 KB &rarr; 116 KB</code>), whereas a warm pooled connection already has an expanded <code>cwnd</code> ready to burst all 200 KB in 1 RTT!</p></div></details>
+<details class="qa-card"><summary id="cn-qa-11-3"><span><span class="qa-tag qa-tag-trap">Tricky Follow-up</span>Explain Silly Window Syndrome and Zero Window Probes.</span></summary><div class="qa-card-body"><p>If a receiver's buffer is full (<code>rwnd = 0</code>), sender stops and runs a <strong>Persist Timer</strong> sending 1-byte Zero-Window Probes so it never deadlocks if the later window-open ACK gets lost. <strong>Silly Window Syndrome</strong> happens if the receiver advertises tiny 1-byte openings repeatedly—fixed by <em>Clark's rule</em> (wait until <code>MSS</code> or 50% buffer frees before advertising) + Nagle on the sender.</p></div></details>
+<details class="qa-card"><summary id="cn-qa-11-4"><span><span class="qa-tag qa-tag-company">Product Company</span>Why did YouTube/Cloudflare switch Linux servers from TCP CUBIC to Google BBR, especially for mobile users?</span></summary><div class="qa-card-body"><p>CUBIC equates <em>any</em> packet drop with router congestion and halves throughput—devastating mobile users on 4G/5G/Wi-Fi where 1% random RF noise triggers constant window cuts, while bloated ISP buffers spike CUBIC latency by hundreds of milliseconds! <strong>BBR</strong> estimates real bottleneck bandwidth and min-RTT separately, keeping queues shallow and streaming 4K smoothly across lossy wireless networks.</p></div></details>
+
+<div class="quick-revision-box"><h4 id="quick-revision-notes-key-takeaways-3">📝 Quick Revision Notes &amp; Key Takeaways<a class="heading-anchor" href="#quick-revision-notes-key-takeaways-3" aria-label="Link to section">#</a></h4><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem">Fast Memory Checklist:</p><ul style="margin:0 0 12px"><li>Effective In-Flight Limit = <code>min(cwnd, rwnd)</code>. Window Scaling lifts <code>rwnd</code> from 64 KB up to 1 GB.</li><li>Slow Start = exponential <code>2x/RTT</code> up to <code>ssthresh</code>; AIMD = linear <code>+1/RTT</code>, <code>&times;0.5</code> on loss.</li><li>3 Dup ACKs = Fast Retransmit + Fast Recovery (<code>cwnd = ssthresh</code>); RTO Timeout = Hard Reset (<code>cwnd = 1</code>).</li><li>SACK (Selective Repeat) recovers single dropped packets without re-sending later buffered segments.</li></ul><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem;color:var(--success)">Critical Interview Takeaways:</p><ul style="margin:0"><li>BBR paces sends by measured Bottleneck Bandwidth &times; min-RTT instead of filling queues to packet loss (cures Bufferbloat).</li><li>Warm pooled connections bypass both 3-way handshakes AND cold Slow Start ramp-up delays.</li></ul></div>
+
+<section class="topic-mcq-section" id="mcqs-topic-cn-11" data-mcq-topic="cn-11" data-mcq-title="11. Flow Control &amp; Congestion Control"></section>
+
+      </article>
+      <nav class="pager-nav">
+        <a class="pager-card prev" href="./04-network-protocols-and-routing.html"><span class="pager-label">&larr; Previous</span><span class="pager-title">4. DHCP, NAT, ICMP &amp; Routing</span></a>
+        <a class="pager-card next" href="./06-application-layer-http-dns.html"><span class="pager-label">Next &rarr;</span><span class="pager-title">6. HTTP, HTTPS/TLS &amp; DNS</span></a>
+      </nav>
+    </main>
+    <aside class="toc-rail">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-list">
+        <li class="toc-h2"><a href="#9-tcp-transmission-control-protocol">9. TCP: Connection Setup, Kernel Queues, Optimization &amp; Termination</a></li>
+<li class="toc-h3"><a href="#tcp-fundamentals">TCP Header Anatomy &amp; Core Guarantees</a></li>
+<li class="toc-h3"><a href="#tcp-three-way-handshake">TCP Three-Way Handshake (Step-by-Step)</a></li>
+<li class="toc-h3"><a href="#tcp-kernel-internals-and-optimization">TCP Kernel Internals &amp; Production Tuning (Queues, Nagle, Ports)</a></li>
+<li class="toc-h3"><a href="#tcp-four-way-termination">TCP 4-Way Connection Termination (TIME_WAIT vs. CLOSE_WAIT)</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-cn-9">📝 Practice MCQs (9)</a></li>
+<li class="toc-h2"><a href="#10-udp-and-quic">10. UDP, Header Structure, Real-World Applications &amp; QUIC</a></li>
+<li class="toc-h3"><a href="#udp-header-and-features">UDP Header Anatomy (8 Bytes) &amp; Core Properties</a></li>
+<li class="toc-h3"><a href="#udp-real-world-applications">5 Major Real-World Applications of UDP (Why TCP Fails Each)</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-cn-10">📝 Practice MCQs (10)</a></li>
+<li class="toc-h2"><a href="#11-tcp-flow-control-and-congestion-control">11. TCP Flow Control, Congestion Control &amp; Modern BBR</a></li>
+<li class="toc-h3"><a href="#flow-control-and-arq">Flow Control &amp; ARQ Protocols (Protecting the Receiver)</a></li>
+<li class="toc-h3"><a href="#congestion-control-mechanisms">Congestion Control: Slow Start, AIMD, Fast Recovery, CUBIC &amp; BBR</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-cn-11">📝 Practice MCQs (11)</a></li>
+      </ul>
+    </aside>
+  </div>
+  <script src="../assets/search-index.js"></script>
+  <script src="../assets/data/mcqs-cn.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phase 11: System Calls and Interrupts | Operating Systems | SDE Mastery Book</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-root-prefix="../" data-subject="os">
+  <div id="read-progress"></div>
+<header class="topbar">
+  <div class="topbar-left">
+    <button id='menu-toggle' class='icon-btn menu-toggle' type='button'>☰ Menu</button>
+    <a class="brand" href="../index.html">
+      <span class="brand-badge">CS</span>
+      <span>SDE Mastery Book</span>
+    </a>
+    <nav class="topbar-nav">
+      <a class="nav-pill " href="../index.html">All 7 Subjects</a>
+      <a class="nav-pill " href="../os/index.html">OS Index</a>
+      <a class="nav-pill " href="../practice.html?subject=os">Practice Bank</a>
+      <a class="nav-pill hide-mobile " href="../diagrams.html?subject=os">Visual Diagrams</a>
+      <a class="nav-pill hide-mobile " href="../revision.html">Revision Hub</a>
+    </nav>
+  </div>
+  <div class="topbar-controls">
+    <button id="search-open-btn" class="icon-btn" type="button" title="Quick Search Across All 7 Subjects (Ctrl+K or /)">Search (/)</button>
+    <button id="font-dec" class="icon-btn" type="button" title="Decrease font size">A-</button>
+    <button id="font-inc" class="icon-btn" type="button" title="Increase font size">A+</button>
+    <button id="theme-toggle" class="icon-btn" type="button" title="Switch color mode">☀ Light</button>
+    <button id="focus-toggle" class="icon-btn" type="button" title="Toggle focus reading mode (F)">Focus (F)</button>
+  </div>
+</header>
+<div id="search-modal-backdrop" class="search-modal-backdrop">
+  <div class="search-modal">
+    <div class="search-modal-head">
+      <span>🔎</span>
+      <input id="search-modal-input" class="search-modal-input" type="text" placeholder="Search any topic across OS, CN, DBMS, OOP, LLD, HLD, DSA... (Esc to close)">
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</div>
+  <div class="study-shell">
+    <aside id="sidebar" class="sidebar">
+  <div class="sidebar-section-title">Switch Subject</div>
+  <div class="subject-switcher-pills"><a class="subj-chip active" href="../os/index.html" title="Operating Systems">OS</a><a class="subj-chip " href="../cn/index.html" title="Computer Networks">CN</a><a class="subj-chip " href="../dbms/index.html" title="Database Management Systems">DBMS</a><a class="subj-chip " href="../oop/index.html" title="Object-Oriented Programming">OOP</a><a class="subj-chip " href="../lld/index.html" title="Low-Level Design">LLD</a><a class="subj-chip " href="../hld/index.html" title="High-Level System Design">HLD</a><a class="subj-chip " href="../dsa/index.html" title="Data Structures &amp; Algorithms">DSA</a></div>
+  <div class="sidebar-section-title">OS Navigation</div>
+  <a class="sidebar-link" href="../index.html"><span>📚 All 7 Subjects Home</span></a>
+  <a class="sidebar-link" href="./index.html"><span>📖 OS Subject &amp; Topic Index</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=os#mcqs-section"><span>📝 OS MCQs</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=os#interview-section"><span>💬 OS Interview Qs</span></a>
+  <a class="sidebar-link" href="../diagrams.html?subject=os"><span>🎨 OS Visual Diagrams</span></a>
+  <div class="sidebar-section-title">Chapters (1–19)</div>
+  <a class="sidebar-link " href="./01-os-fundamentals.html"><span>1. OS Fundamentals</span><span class="done-dot" data-phase-dot="os:1"></span></a><a class="sidebar-link " href="./02-processes-and-threads.html"><span>2. Processes &amp; Threads</span><span class="done-dot" data-phase-dot="os:2"></span></a><a class="sidebar-link " href="./03-cpu-scheduling.html"><span>3. CPU Scheduling</span><span class="done-dot" data-phase-dot="os:3"></span></a><a class="sidebar-link " href="./04-process-synchronization.html"><span>4. Synchronization</span><span class="done-dot" data-phase-dot="os:4"></span></a><a class="sidebar-link " href="./05-deadlocks.html"><span>5. Deadlocks</span><span class="done-dot" data-phase-dot="os:5"></span></a><a class="sidebar-link " href="./06-memory-management.html"><span>6. Memory Management</span><span class="done-dot" data-phase-dot="os:6"></span></a><a class="sidebar-link " href="./07-virtual-memory.html"><span>7. Virtual Memory</span><span class="done-dot" data-phase-dot="os:7"></span></a><a class="sidebar-link " href="./08-file-systems.html"><span>8. File Systems</span><span class="done-dot" data-phase-dot="os:8"></span></a><a class="sidebar-link " href="./09-disk-scheduling.html"><span>9. Disk &amp; RAID</span><span class="done-dot" data-phase-dot="os:9"></span></a><a class="sidebar-link " href="./10-ipc.html"><span>10. IPC</span><span class="done-dot" data-phase-dot="os:10"></span></a><a class="sidebar-link active" href="./11-system-calls-and-interrupts.html"><span>11. Syscalls &amp; Interrupts</span><span class="done-dot" data-phase-dot="os:11"></span></a><a class="sidebar-link " href="./12-io-management.html"><span>12. I/O Management</span><span class="done-dot" data-phase-dot="os:12"></span></a><a class="sidebar-link " href="./13-protection-and-security.html"><span>13. Protection &amp; Security</span><span class="done-dot" data-phase-dot="os:13"></span></a><a class="sidebar-link " href="./14-linux-fundamentals.html"><span>14. Linux Fundamentals</span><span class="done-dot" data-phase-dot="os:14"></span></a><a class="sidebar-link " href="./15-advanced-os-concepts.html"><span>15. Advanced OS</span><span class="done-dot" data-phase-dot="os:15"></span></a><a class="sidebar-link " href="./16-os-comparisons.html"><span>16. All 40 Comparisons</span><span class="done-dot" data-phase-dot="os:16"></span></a><a class="sidebar-link " href="./17-interview-practice-and-scenarios.html"><span>17. Practice &amp; Scenarios</span><span class="done-dot" data-phase-dot="os:17"></span></a><a class="sidebar-link " href="./18-study-plan-and-roadmap.html"><span>18. 21-Day Study Plan</span><span class="done-dot" data-phase-dot="os:18"></span></a><a class="sidebar-link " href="./19-extra-topics-and-formulas.html"><span>19. Extra Topics &amp; Formulas</span><span class="done-dot" data-phase-dot="os:19"></span></a>
+</aside>
+    <main class="doc-main">
+      <div class="doc-header-bar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <a class="nav-pill" href="./index.html">&larr; OS Index</a>
+          <span class="badge badge-high">Priority: High</span>
+          <a class="nav-pill" href="../practice.html?subject=os&amp;phase=os:11#mcqs-section">Practice Ch.11 Qs &rarr;</a>
+        </div>
+        <button type="button" class="phase-complete-btn" data-toggle-phase="os:11">○ Mark Completed</button>
+      </div>
+      <article class="doc-content">
+        <h1 id="phase-11-system-calls-and-interrupts">Phase 11: System Calls and Interrupts</h1>
+<p><strong>Priority:</strong> High   <strong>Core Goal:</strong> Trace the exact hardware and kernel execution flow of a system call, master the 12 core Linux system calls, and clearly differentiate hardware interrupts, software interrupts (traps), and CPU exceptions.</p>
+<hr>
+<h2 id="25-system-calls" class="topic-banner">25. System Calls<a class="heading-anchor" href="#25-system-calls" aria-label="Link to section">#</a></h2>
+<figure class="visual-figure"><img src="../assets/illustrations/illust-security-syscalls.jpg" alt="Visual Concept — System Call Gate Separating User Space (Ring 3) from Privileged Kernel Space (Ring 0)" loading="lazy"><figcaption>Visual Concept — System Call Gate Separating User Space (Ring 3) from Privileged Kernel Space (Ring 0)</figcaption></figure>
+<h3 id="what-is-a-system-call-and-why-it-is-required">What is a System Call and Why It Is Required<a class="heading-anchor" href="#what-is-a-system-call-and-why-it-is-required" aria-label="Link to section">#</a></h3>
+<p>A <strong>System Call (syscall)</strong> is the programmatic <strong>controlled gateway</strong> through which a user-mode application requests a privileged service from the OS kernel (reading files, allocating memory via <code>mmap</code>/<code>brk</code>, spawning processes, opening network sockets).</p>
+<p><strong>Why required:</strong> User applications run in unprivileged <strong>User Mode (Ring 3)</strong> and are blocked by hardware from talking directly to disks, RAM mappings, NICs, or other processes. System calls let the kernel act as a trusted gatekeeper that <strong>validates permissions and pointers</strong> before performing privileged work in <strong>Kernel Mode (Ring 0)</strong>.</p>
+<hr>
+<h3 id="system-call-execution-flow-step-by-step">System-Call Execution Flow (Step-by-Step)<a class="heading-anchor" href="#system-call-execution-flow-step-by-step" aria-label="Link to section">#</a></h3>
+<p>Suppose your C program calls <code>read(fd, buf, 100)</code>:</p>
+<figure class="visual-figure"><img src="../assets/diagrams/os/d35-syscall-flow.svg" alt="Diagram 11.1 — System Call Execution Flow (Ring 3 &lt;-&gt; Ring 0)" loading="lazy"><figcaption>Diagram 11.1 — System Call Execution Flow (Ring 3 &lt;-&gt; Ring 0)</figcaption></figure>
+<p><em>(Note on <code>errno</code>: If the kernel returns a negative error code like <code>-ENOENT</code> (<code>-2</code>), the <code>libc</code> wrapper stores <code>2</code> in thread-local <code>errno</code> and returns <code>-1</code> to your C program!)</em></p>
+<hr>
+<h3 id="system-call-vs-function-call">System Call vs. Function Call<a class="heading-anchor" href="#system-call-vs-function-call" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Dimension</th><th>Normal Function Call (e.g., <code>strlen()</code>)</th><th>System Call (e.g., <code>read()</code>, <code>fork()</code>)</th></tr></thead><tbody><tr><td><strong>Execution Mode</strong></td><td>Stays entirely in <strong>User Mode</strong></td><td>Transitions <strong>User Mode → Kernel Mode → User Mode</strong></td></tr>
+<tr><td><strong>Stack Used</strong></td><td>Current thread&#x27;s user stack</td><td>Switches to thread&#x27;s protected <strong>Kernel Stack</strong></td></tr>
+<tr><td><strong>Mechanism</strong></td><td>Simple CPU <code>CALL</code> / <code>RET</code> instruction</td><td>Special trap instruction (<code>syscall</code>, <code>svc</code>, <code>int 0x80</code>)</td></tr>
+<tr><td><strong>Latency / Overhead</strong></td><td><strong>~1–5 nanoseconds</strong> (inlineable!)</td><td><strong>~100–500+ nanoseconds</strong> (mode switch, register save, Spectre/Meltdown mitigations, validation)</td></tr>
+<tr><td><strong>Argument Validation</strong></td><td>Minimal (trusts caller)</td><td><strong>Strict security validation</strong> (<code>copy_from_user</code>, pointer bounds, UID permissions)</td></tr></tbody></table></div>
+<hr>
+<h3 id="system-call-interface-glibc-posix-vdso">System-Call Interface (glibc, POSIX, vDSO)<a class="heading-anchor" href="#system-call-interface-glibc-posix-vdso" aria-label="Link to section">#</a></h3>
+<p>Applications rarely invoke raw assembly <code>syscall</code> instructions directly—they call portable <strong>API wrappers</strong> (<code>libc</code> / POSIX on Unix/Linux, Win32 API on Windows) that marshal registers cleanly across architectures.</p>
+<ul class="def-list">
+<li><strong>Library Call <span class="math-inline">&ne;</span> System Call Always:</strong> <code>printf()</code> buffers text in user space and only invokes <code>write()</code> syscall occasionally when the buffer flushes; <code>malloc()</code> manages a large heap pool in user space and only calls <code>brk()</code> / <code>mmap()</code> occasionally when out of memory!</li>
+<li><strong>vDSO (Virtual Dynamic Shared Object):</strong> A clever Linux kernel optimization! For ultra-frequent read-only syscalls like <code>gettimeofday()</code> or <code>clock_gettime()</code>, the kernel maps a read-only kernel memory page directly into user space containing updating time counters—so calling <code>clock_gettime()</code> completes in <strong>nanoseconds with ZERO Ring 0 context switch!</strong></li>
+</ul>
+<hr>
+<h3 id="system-call-categories">System-Call Categories<a class="heading-anchor" href="#system-call-categories" aria-label="Link to section">#</a></h3>
+<ol class="step-list">
+<li><strong>Process Control:</strong> <code>fork()</code>, <code>execve()</code>, <code>waitpid()</code>, <code>exit()</code>, <code>clone()</code>, <code>kill()</code>, <code>getpid()</code>.</li>
+<li><strong>File Management:</strong> <code>open()</code>, <code>read()</code>, <code>write()</code>, <code>close()</code>, <code>lseek()</code>, <code>stat()</code>, <code>unlink()</code>, <code>mkdir()</code>.</li>
+<li><strong>Device Management:</strong> <code>ioctl()</code>, <code>read()</code>, <code>write()</code> (on <code>/dev/*</code> device nodes).</li>
+<li><strong>Information Maintenance:</strong> <code>time()</code>, <code>gettimeofday()</code>, <code>uname()</code>, <code>getrlimit()</code>, <code>sleep()</code>/<code>nanosleep()</code>.</li>
+<li><strong>Communication (IPC &amp; Networking):</strong> <code>pipe()</code>, <code>shm_open()</code>, <code>mmap()</code>, <code>socket()</code>, <code>bind()</code>, <code>connect()</code>, <code>send()</code>, <code>recv()</code>.</li>
+<li><strong>Protection &amp; Security:</strong> <code>chmod()</code>, <code>chown()</code>, <code>umask()</code>, <code>setuid()</code>, <code>setgid()</code>, <code>mprotect()</code>.</li>
+</ol>
+<hr>
+<h3 id="12-essential-linux-system-calls">12 Essential Linux System Calls<a class="heading-anchor" href="#12-essential-linux-system-calls" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>System Call</th><th>Signature / Role</th><th>Crucial Interview Details</th></tr></thead><tbody><tr><td><strong><code>fork()</code></strong></td><td><code>pid_t fork(void);</code></td><td>Creates child clone using Copy-on-Write. Returns <code>0</code> in child, <code>child_pid</code> in parent, <code>-1</code> on error.</td></tr>
+<tr><td><strong><code>exec()</code> family</strong></td><td><code>execve(path, argv, envp)</code> (underlying syscall) + wrappers <code>execl</code>, <code>execv</code>, <code>execvp</code>, <code>execlp</code></td><td>Replaces current process image (text/data/heap/stack) with a new binary. Keeps same PID &amp; open FDs (unless <code>FD_CLOEXEC</code>). Only returns on failure!</td></tr>
+<tr><td><strong><code>wait()</code> / <code>waitpid()</code></strong></td><td><code>pid_t waitpid(pid, &amp;status, opts)</code></td><td>Suspends parent until child terminates/stops, collects exit status (<code>WEXITSTATUS</code>), and <strong>reaps zombie PCB</strong>.</td></tr>
+<tr><td><strong><code>exit()</code> / <code>_exit()</code></strong></td><td><code>void _exit(int status)</code></td><td><code>_exit()</code> is the direct syscall terminating immediately; C&#x27;s <code>exit()</code> flushes <code>stdio</code> buffers first then calls <code>_exit()</code>.</td></tr>
+<tr><td><strong><code>open()</code></strong></td><td><code>int open(path, flags, mode)</code></td><td>Resolves path, checks permissions, opens file in system open-file table, returns lowest unused integer FD.</td></tr>
+<tr><td><strong><code>read()</code></strong></td><td><code>ssize_t read(fd, buf, count)</code></td><td>Reads up to <code>count</code> bytes from FD into user buffer <code>buf</code>. Returns bytes read (<code>0</code> = EOF, <code>-1</code> = error). May read fewer bytes on pipes/sockets!</td></tr>
+<tr><td><strong><code>write()</code></strong></td><td><code>ssize_t write(fd, buf, count)</code></td><td>Writes up to <code>count</code> bytes from <code>buf</code> to FD (usually buffered into kernel Page Cache first!).</td></tr>
+<tr><td><strong><code>close()</code></strong></td><td><code>int close(fd)</code></td><td>Removes FD from process FD table; decrements open-file refcount and releases inode/resources when refcount hits 0.</td></tr>
+<tr><td><strong><code>mmap()</code></strong></td><td><code>void *mmap(addr, len, prot, flags, fd, off)</code></td><td>Maps a file or anonymous zero-filled memory (<code>MAP_ANONYMOUS</code>) directly into virtual address space (powers dynamic libs, <code>malloc</code> large allocs, shared memory).</td></tr>
+<tr><td><strong><code>pipe()</code></strong></td><td><code>int pipe(int pipefd[2])</code></td><td>Creates kernel unidirectional FIFO buffer: <code>pipefd[0]</code> for reading, <code>pipefd[1]</code> for writing.</td></tr>
+<tr><td><strong><code>dup2()</code></strong></td><td><code>int dup2(oldfd, newfd)</code></td><td>Atomically closes <code>newfd</code> (if open) and makes it point to the <strong>same open file entry</strong> as <code>oldfd</code>—the exact engine behind shell redirection <code>cmd &gt; file</code> (<code>dup2(file_fd, STDOUT_FILENO)</code>)!</td></tr>
+<tr><td><strong><code>kill()</code></strong></td><td><code>int kill(pid_t pid, int sig)</code></td><td>Sends any signal (<code>SIGTERM</code>, <code>SIGKILL</code>, <code>SIGUSR1</code>) to a process or process group—doesn&#x27;t necessarily mean &quot;terminate&quot; unless signal defaults to termination!</td></tr></tbody></table></div>
+<section class="topic-mcq-section" id="mcqs-topic-25" data-mcq-topic="os-25" data-mcq-title="25. System Calls"></section>
+
+<hr>
+<h2 id="26-interrupts-and-exceptions" class="topic-banner">26. Interrupts and Exceptions<a class="heading-anchor" href="#26-interrupts-and-exceptions" aria-label="Link to section">#</a></h2>
+<h3 id="what-is-an-interrupt">What is an Interrupt?<a class="heading-anchor" href="#what-is-an-interrupt" aria-label="Link to section">#</a></h3>
+<p>An <strong>interrupt</strong> is a hardware or software event that forces the CPU to pause its current instruction stream immediately, save execution state, switch to <strong>Kernel Mode</strong>, and jump to a specialized kernel handler routine.</p>
+<hr>
+<h3 id="hardware-interrupts-vs-software-interrupts-vs-exceptions-vs-traps">Hardware Interrupts vs. Software Interrupts vs. Exceptions vs. Traps<a class="heading-anchor" href="#hardware-interrupts-vs-software-interrupts-vs-exceptions-vs-traps" aria-label="Link to section">#</a></h3>
+<figure class="visual-figure"><img src="../assets/diagrams/os/d36-interrupts-exceptions-tree.svg" alt="Diagram 11.2 — CPU Control-Flow Transfers: Interrupts, Traps &amp; Exceptions" loading="lazy"><figcaption>Diagram 11.2 — CPU Control-Flow Transfers: Interrupts, Traps &amp; Exceptions</figcaption></figure>
+<ol class="step-list">
+<li><strong>Hardware Interrupts:</strong> Triggered <strong>asynchronously</strong> at any random time by external hardware devices asserting an IRQ line or APIC/MSI message (network packet arrival, timer tick, NVMe completion, key press).<ul>
+<li><em>Maskable:</em> Can be temporarily deferred by setting the CPU interrupt-disable flag (<code>CLI</code>) during ultra-critical kernel sections.</li>
+<li><em>Non-Maskable (NMI):</em> Cannot be disabled; reserved for catastrophic hardware errors (RAM parity failure, watchdog reset).</li>
+</ul></li>
+<li><strong>Software Interrupts / Traps:</strong> <strong>Synchronously</strong> and <strong>intentionally</strong> triggered by the running instruction itself—primarily <strong>system calls</strong> (<code>syscall</code>, <code>int 0x80</code>) and <strong>debugger breakpoints</strong> (<code>int 3</code>). After handling, execution resumes at the <strong>next instruction</strong> (<code>PC + len</code>).</li>
+<li><strong>Exceptions:</strong> <strong>Synchronously</strong> triggered when the CPU detects an error or special condition while executing an instruction:<ul>
+<li><strong>Fault (Recoverable):</strong> e.g., <strong>Page Fault</strong> — OS loads the missing page and <strong>restarts the exact same faulting instruction</strong>!</li>
+<li><strong>Trap (Intentional):</strong> Overflow check or debugger breakpoint — advances past the instruction.</li>
+<li><strong>Abort (Unrecoverable):</strong> Severe hardware fault (double fault, machine check) — process/kernel terminates!</li>
+</ul></li>
+</ol>
+<hr>
+<h3 id="interrupt-vector-table-ivt-idt-and-isr">Interrupt Vector Table (IVT, IDT) and ISR<a class="heading-anchor" href="#interrupt-vector-table-ivt-idt-and-isr" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Interrupt Vector Table (IVT) / Interrupt Descriptor Table (IDT):</strong> An array in kernel memory indexed by <strong>Interrupt Vector Number (<code>0–255</code> on x86)</strong> storing the privilege flags and memory address of each handler (e.g., Vector <code>0</code> = Divide Error, Vector <code>14</code> = Page Fault, Vectors <code>32–255</code> = external device IRQs &amp; syscalls).</li>
+<li><strong>Interrupt Service Routine (ISR) / Interrupt Handler:</strong> The specific kernel C/assembly function registered for a given interrupt vector that services the hardware device or exception as fast as possible.</li>
+</ul>
+<hr>
+<h3 id="interrupt-handling-mechanism-top-half-vs-bottom-half">Interrupt Handling Mechanism (Top Half vs. Bottom Half)<a class="heading-anchor" href="#interrupt-handling-mechanism-top-half-vs-bottom-half" aria-label="Link to section">#</a></h3>
+<p>Hardware interrupts often disable further interrupts on that CPU core while running—if an ISR took 10 milliseconds processing an entire TCP packet while interrupts were masked, keyboard events and timer ticks would drop!</p>
+<p><strong>Linux solves this with Split Interrupt Handling:</strong></p>
+<ol class="step-list">
+<li><strong>Top Half (Hard IRQ Handler):</strong> Runs immediately with interrupts disabled (or same IRQ line masked). Does the <strong>strict minimum</strong> urgent work in microseconds (acknowledges hardware device, copies ring-buffer metadata, schedules the bottom half) and exits fast!</li>
+<li><strong>Bottom Half (Deferred Work — <code>softirq</code>, <code>tasklet</code>, <code>workqueue</code>):</strong> Runs shortly afterward <strong>with hardware interrupts re-enabled</strong>, doing the heavy work (TCP/IP stack processing, filesystem updates):<ul>
+<li><strong><code>softirq</code> / <code>tasklet</code>:</strong> Runs in interrupt context (fast, <strong>cannot sleep/block</strong>).</li>
+<li><strong><code>workqueue</code>:</strong> Runs inside dedicated <strong>kernel threads</strong> (<code>kworker</code>) in process context (<strong>can sleep, lock mutexes, allocate memory!</strong>).</li>
+</ul></li>
+</ol>
+<hr>
+<h3 id="interrupts-vs-polling">Interrupts vs. Polling<a class="heading-anchor" href="#interrupts-vs-polling" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Dimension</th><th>Polling (Busy Waiting)</th><th>Interrupt-Driven I/O</th></tr></thead><tbody><tr><td><strong>How It Works</strong></td><td>CPU repeatedly queries device status register in a loop (<code>while (!ready);</code>)</td><td>CPU does other work; device raises an electrical IRQ when ready</td></tr>
+<tr><td><strong>CPU Efficiency (Low/Medium Load)</strong></td><td><strong>Poor</strong> (wastes CPU polling idle devices)</td><td><strong>Excellent</strong> (zero wasted checks)</td></tr>
+<tr><td><strong>Behavior Under Extreme High Load (e.g., 10 Gbps NIC)</strong></td><td><strong>Predictable!</strong> Handles packets smoothly in batches</td><td><strong>Interrupt Livelock / Storm!</strong> CPU spends 100% of time saving/restoring ISR contexts and zero time processing packets!</td></tr>
+<tr><td><strong>Best Real-World Design</strong></td><td>Tiny embedded microcontrollers or polling-mode drivers (DPDK)</td><td><strong>Hybrid (Linux NAPI!):</strong> Uses <strong>interrupt</strong> for the first packet, masks NIC interrupts and <strong>polls</strong> all queued packets in a batch, then re-enables interrupts when empty!</td></tr></tbody></table></div>
+<hr>
+<h3 id="synchronous-vs-asynchronous-events-and-comparisons">Synchronous vs. Asynchronous Events and Comparisons<a class="heading-anchor" href="#synchronous-vs-asynchronous-events-and-comparisons" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Synchronous Event:</strong> Occurs directly because of, and at the exact instruction boundary of, the currently executing instruction (<strong>System calls, Page faults, Divide-by-zero</strong>).</li>
+<li><strong>Asynchronous Event:</strong> Occurs independently of the running instruction stream (<strong>Hardware timer IRQ, NIC packet arrival, Unix Signals from another process</strong>).</li>
+</ul>
+<div class="table-wrap"><table><thead><tr><th>Feature</th><th>System Call</th><th>Hardware Interrupt</th><th>CPU Exception (Fault)</th></tr></thead><tbody><tr><td><strong>Origin</strong></td><td>User program executing <code>syscall</code></td><td>External hardware device (Timer, Disk, NIC)</td><td>CPU detecting error during instruction</td></tr>
+<tr><td><strong>Timing</strong></td><td>Synchronous &amp; intentional</td><td>Asynchronous &amp; unpredictable</td><td>Synchronous &amp; unintentional</td></tr>
+<tr><td><strong>Resumption Address</strong></td><td>Instruction <em>after</em> <code>syscall</code></td><td>Exact interrupted instruction</td><td><em>Restarts</em> faulting instruction (for faults like Page Fault) or aborts (<code>SIGSEGV</code>)</td></tr>
+<tr><td><strong>Example</strong></td><td><code>read()</code>, <code>fork()</code>, <code>mmap()</code></td><td>Keyboard press, timer tick</td><td>Page fault, divide by zero, segfault</td></tr></tbody></table></div>
+<hr>
+<h3 id="timer-interrupts-and-preemptive-context-switching">Timer Interrupts and Preemptive Context Switching<a class="heading-anchor" href="#timer-interrupts-and-preemptive-context-switching" aria-label="Link to section">#</a></h3>
+<p>How does an OS regain control if a user program runs an infinite loop <code>while (1) {}</code> without ever making a system call?</p>
+<p><strong>The Hardware Programmable Timer (APIC Timer / PIT):</strong></p>
+<ol class="step-list">
+<li>Before returning to User Mode, the kernel sets a hardware countdown timer (e.g., every <code>1–10 ms</code>).</li>
+<li>Even if the user process runs tight CPU math forever, <strong>when the timer hits 0, the hardware forces an asynchronous Timer Interrupt</strong>!</li>
+<li>CPU jumps into Kernel Mode → Timer ISR increments OS tick counters, updates the running process&#x27;s CPU usage (<code>vruntime</code> in Linux CFS), and checks if its time quantum expired.</li>
+<li>If preemption is needed, the OS invokes the <strong>scheduler</strong> to perform a <strong>context switch</strong>—giving another waiting process its turn on the core!</li>
+</ol>
+<p><em>(Without hardware timer interrupts, true preemptive multitasking would be physically impossible!)</em></p>
+      
+<section class="topic-mcq-section" id="mcqs-topic-26" data-mcq-topic="os-26" data-mcq-title="26. Interrupts and Exceptions"></section>
+      </article>
+      <nav class="pager-nav">
+        <a class="pager-card prev" href="./10-ipc.html"><span class="pager-label">&larr; Previous</span><span class="pager-title">10. IPC</span></a>
+        <a class="pager-card next" href="./12-io-management.html"><span class="pager-label">Next &rarr;</span><span class="pager-title">12. I/O Management</span></a>
+      </nav>
+    </main>
+    <aside class="toc-rail">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-list">
+        <li class="toc-h2"><a href="#25-system-calls">25. System Calls</a></li>
+<li class="toc-h3"><a href="#what-is-a-system-call-and-why-it-is-required">What is a System Call and Why It Is Required</a></li>
+<li class="toc-h3"><a href="#system-call-execution-flow-step-by-step">System-Call Execution Flow (Step-by-Step)</a></li>
+<li class="toc-h3"><a href="#system-call-vs-function-call">System Call vs. Function Call</a></li>
+<li class="toc-h3"><a href="#system-call-interface-glibc-posix-vdso">System-Call Interface (glibc, POSIX, vDSO)</a></li>
+<li class="toc-h3"><a href="#system-call-categories">System-Call Categories</a></li>
+<li class="toc-h3"><a href="#12-essential-linux-system-calls">12 Essential Linux System Calls</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-25">📝 Practice MCQs (25)</a></li>
+<li class="toc-h2"><a href="#26-interrupts-and-exceptions">26. Interrupts and Exceptions</a></li>
+<li class="toc-h3"><a href="#what-is-an-interrupt">What is an Interrupt?</a></li>
+<li class="toc-h3"><a href="#hardware-interrupts-vs-software-interrupts-vs-exceptions-vs-traps">Hardware Interrupts vs. Software Interrupts vs. Exceptions vs. Traps</a></li>
+<li class="toc-h3"><a href="#interrupt-vector-table-ivt-idt-and-isr">Interrupt Vector Table (IVT, IDT) and ISR</a></li>
+<li class="toc-h3"><a href="#interrupt-handling-mechanism-top-half-vs-bottom-half">Interrupt Handling Mechanism (Top Half vs. Bottom Half)</a></li>
+<li class="toc-h3"><a href="#interrupts-vs-polling">Interrupts vs. Polling</a></li>
+<li class="toc-h3"><a href="#synchronous-vs-asynchronous-events-and-comparisons">Synchronous vs. Asynchronous Events and Comparisons</a></li>
+<li class="toc-h3"><a href="#timer-interrupts-and-preemptive-context-switching">Timer Interrupts and Preemptive Context Switching</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-26">📝 Practice MCQs (26)</a></li>
+      </ul>
+    </aside>
+  </div>
+  <script src="../assets/search-index.js"></script>
+  <script src="../assets/data/mcqs-os.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

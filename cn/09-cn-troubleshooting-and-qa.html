@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit 8B &amp; 9: Linux Network Troubleshooting + 45 Interview Q&amp;As | Computer Networks | SDE Mastery Book</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-root-prefix="../" data-subject="cn">
+  <div id="read-progress"></div>
+<header class="topbar">
+  <div class="topbar-left">
+    <button id='menu-toggle' class='icon-btn menu-toggle' type='button'>☰ Menu</button>
+    <a class="brand" href="../index.html">
+      <span class="brand-badge">CS</span>
+      <span>SDE Mastery Book</span>
+    </a>
+    <nav class="topbar-nav">
+      <a class="nav-pill " href="../index.html">All 7 Subjects</a>
+      <a class="nav-pill " href="../cn/index.html">CN Index</a>
+      <a class="nav-pill " href="../practice.html?subject=cn">Practice Bank</a>
+      <a class="nav-pill hide-mobile " href="../diagrams.html?subject=cn">Visual Diagrams</a>
+      <a class="nav-pill hide-mobile " href="../revision.html">Revision Hub</a>
+    </nav>
+  </div>
+  <div class="topbar-controls">
+    <button id="search-open-btn" class="icon-btn" type="button" title="Quick Search Across All 7 Subjects (Ctrl+K or /)">Search (/)</button>
+    <button id="font-dec" class="icon-btn" type="button" title="Decrease font size">A-</button>
+    <button id="font-inc" class="icon-btn" type="button" title="Increase font size">A+</button>
+    <button id="theme-toggle" class="icon-btn" type="button" title="Switch color mode">☀ Light</button>
+    <button id="focus-toggle" class="icon-btn" type="button" title="Toggle focus reading mode (F)">Focus (F)</button>
+  </div>
+</header>
+<div id="search-modal-backdrop" class="search-modal-backdrop">
+  <div class="search-modal">
+    <div class="search-modal-head">
+      <span>🔎</span>
+      <input id="search-modal-input" class="search-modal-input" type="text" placeholder="Search any topic across OS, CN, DBMS, OOP, LLD, HLD, DSA... (Esc to close)">
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</div>
+  <div class="study-shell">
+    <aside id="sidebar" class="sidebar">
+  <div class="sidebar-section-title">Switch Subject</div>
+  <div class="subject-switcher-pills"><a class="subj-chip " href="../os/index.html" title="Operating Systems">OS</a><a class="subj-chip active" href="../cn/index.html" title="Computer Networks">CN</a><a class="subj-chip " href="../dbms/index.html" title="Database Management Systems">DBMS</a><a class="subj-chip " href="../oop/index.html" title="Object-Oriented Programming">OOP</a><a class="subj-chip " href="../lld/index.html" title="Low-Level Design">LLD</a><a class="subj-chip " href="../hld/index.html" title="High-Level System Design">HLD</a><a class="subj-chip " href="../dsa/index.html" title="Data Structures &amp; Algorithms">DSA</a></div>
+  <div class="sidebar-section-title">CN Navigation</div>
+  <a class="sidebar-link" href="../index.html"><span>📚 All 7 Subjects Home</span></a>
+  <a class="sidebar-link" href="./index.html"><span>📖 CN Subject &amp; Topic Index</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=cn#mcqs-section"><span>📝 CN MCQs</span></a>
+  <a class="sidebar-link" href="../practice.html?subject=cn#interview-section"><span>💬 CN Interview Qs</span></a>
+  <a class="sidebar-link" href="../diagrams.html?subject=cn"><span>🎨 CN Visual Diagrams</span></a>
+  <div class="sidebar-section-title">Chapters (1–10)</div>
+  <a class="sidebar-link " href="./01-network-fundamentals.html"><span>1. Fundamentals &amp; OSI/TCP-IP</span><span class="done-dot" data-phase-dot="cn:1"></span></a><a class="sidebar-link " href="./02-physical-and-data-link.html"><span>2. Physical &amp; Data Link Layer</span><span class="done-dot" data-phase-dot="cn:2"></span></a><a class="sidebar-link " href="./03-network-layer-ip-subnetting.html"><span>3. IP Addressing &amp; Subnetting</span><span class="done-dot" data-phase-dot="cn:3"></span></a><a class="sidebar-link " href="./04-network-protocols-and-routing.html"><span>4. DHCP, NAT, ICMP &amp; Routing</span><span class="done-dot" data-phase-dot="cn:4"></span></a><a class="sidebar-link " href="./05-transport-layer-tcp-udp.html"><span>5. TCP, UDP &amp; Congestion Control</span><span class="done-dot" data-phase-dot="cn:5"></span></a><a class="sidebar-link " href="./06-application-layer-http-dns.html"><span>6. HTTP, HTTPS/TLS &amp; DNS</span><span class="done-dot" data-phase-dot="cn:6"></span></a><a class="sidebar-link " href="./07-network-security.html"><span>7. Network Security &amp; Attacks</span><span class="done-dot" data-phase-dot="cn:7"></span></a><a class="sidebar-link " href="./08-practical-web-networking.html"><span>8. Web, Sockets &amp; Distributed Net</span><span class="done-dot" data-phase-dot="cn:8"></span></a><a class="sidebar-link active" href="./09-cn-troubleshooting-and-qa.html"><span>9. Troubleshooting &amp; 45 Q&amp;As</span><span class="done-dot" data-phase-dot="cn:9"></span></a><a class="sidebar-link " href="./10-cn-comparisons-and-roadmap.html"><span>10. Revision &amp; 10-Day Plan</span><span class="done-dot" data-phase-dot="cn:10"></span></a>
+</aside>
+    <main class="doc-main">
+      <div class="doc-header-bar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <a class="nav-pill" href="./index.html">&larr; CN Index</a>
+          <span class="badge badge-vhigh">Priority: Very High</span>
+          <a class="nav-pill" href="../practice.html?subject=cn&amp;phase=cn:9#mcqs-section">Practice Ch.9 Qs &rarr;</a>
+        </div>
+        <button type="button" class="phase-complete-btn" data-toggle-phase="cn:9">○ Mark Completed</button>
+      </div>
+      <article class="doc-content">
+        <h1 id="unit-8b-9-linux-network-troubleshooting-45-interview-qas">Unit 8B &amp; 9: Linux Network Troubleshooting + 45 Interview Q&amp;As</h1>
+<p><strong>Priority:</strong> Very High &nbsp;&bull;&nbsp; <strong>Core Goal:</strong> Diagnose real-world DNS, routing, socket, TLS, and packet-loss incidents from the terminal and answer all 45 CN SDE interview questions fluently.</p>
+<hr>
+<h2 id="20-network-troubleshooting" class="topic-banner">20. Linux Network Troubleshooting &amp; Packet Analysis<a class="heading-anchor" href="#20-network-troubleshooting" aria-label="Link to section">#</a></h2>
+
+<div class="topic-prereq-bar"><p><strong>Why it exists:</strong> Production systems fail silently across DNS timeouts, firewall drops, full TCP Accept Queues, leaked <code>CLOSE_WAIT</code> sockets, and expired TLS certs. <strong>How it works:</strong> Systematic bottom-up or top-down terminal probing isolates the exact failing OSI layer in 60 seconds. <strong>When it matters:</strong> SRE/Backend interviews routinely give broken production scenarios and ask which Linux commands you'd run first and what output proves the root cause.</p><div class="topic-prereq-list"><span class="prereq-pill">Prereq: 7. ICMP ping/traceroute</span><span class="prereq-pill">Prereq: 9. TCP States &amp; Queues</span><span class="prereq-pill">Prereq: 14. DNS</span></div></div>
+
+<h3 id="linux-networking-toolkit">Complete 15-Command Linux Diagnostic Toolkit<a class="heading-anchor" href="#linux-networking-toolkit" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Command</th><th>Layer &amp; Purpose</th><th>Production Flag Recipe &amp; What It Reveals</th></tr></thead><tbody><tr><td><code>ping</code></td><td>L3 ICMP Echo connectivity &amp; RTT/loss</td><td><code>ping -c 4 -i 0.2 8.8.8.8</code> — verifies IP routing &amp; jitter (<code>mdev</code>); fails if ICMP blocked!</td></tr><tr><td><code>traceroute</code> / <code>mtr</code></td><td>L3 Hop-by-hop path &amp; continuous loss</td><td><code>traceroute -n api.example.com</code> &amp; <code>mtr -rwbz api.example.com</code> — locates exact failing hop &amp; intermittent packet loss.</td></tr><tr><td><code>ip addr</code></td><td>L2/L3 NIC link state, MACs &amp; assigned IPs</td><td><code>ip -br addr show</code> — checks if interface is <code>UP</code> and holds expected IP/subnet.</td></tr><tr><td><code>ip route</code></td><td>L3 Kernel routing table &amp; default gateway</td><td><code>ip route get 10.0.2.50</code> — shows exact egress NIC, source IP &amp; next-hop gateway.</td></tr><tr><td><code>ss</code> / <code>netstat</code></td><td>L4 Active sockets, queues &amp; TCP states</td><td><code>ss -tulpn</code> (listening PIDs) &amp; <code>ss -tan state close-wait</code> (<code>ss</code> replaces slower legacy <code>netstat</code>!).</td></tr><tr><td><code>dig</code> / <code>nslookup</code></td><td>L7 DNS records, TTL &amp; delegation trace</td><td><code>dig +trace google.com A</code> — walks Root &rarr; TLD &rarr; Authoritative; <code>nslookup</code> is quick cross-platform check.</td></tr><tr><td><code>curl</code> / <code>wget</code></td><td>L4–L7 TCP/TLS/HTTP inspection &amp; fetch</td><td><code>curl -Iv https://example.com</code> — checks DNS, TCP, TLS cert chain, headers; <code>wget</code> downloads files/mirrors recursively.</td></tr><tr><td><code>tcpdump</code></td><td>L2–L7 Live raw packet capture (.pcap)</td><td><code>sudo tcpdump -nn -i eth0 port 443 -w cap.pcap</code> — captures wire frames, SYN/RST/FIN flags &amp; retransmits.</td></tr><tr><td><code>nmap</code></td><td>L3/L4 Port discovery &amp; firewall probing</td><td><code>nmap -Pn -p 80,443,5432 10.0.2.50</code> — distinguishes <code>open</code> vs <code>closed</code> (RST) vs <code>filtered</code> (firewall DROP!).</td></tr><tr><td><code>hostname</code> / <code>ethtool</code></td><td>Host IPs &amp; L1/L2 NIC hardware stats</td><td><code>hostname -I</code> (local non-loopback IPs) &amp; <code>ethtool -S eth0</code> (NIC duplex, link speed &amp; ring buffer drops).</td></tr></tbody></table></div>
+
+<h3 id="worked-cli-and-wireshark-analysis">Worked CLI Diagnostics, Port Testing &amp; Wireshark Basics<a class="heading-anchor" href="#worked-cli-and-wireshark-analysis" aria-label="Link to section">#</a></h3>
+<div class="code-wrap"><div class="code-toolbar"><span>BASH</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-cmt"># 1. Verify local NIC IP &amp; routing table:</span>
+$ ip -br addr show
+eth0             UP             <span class="tok-num">10.0</span>.<span class="tok-num">1.15</span>/<span class="tok-num">24</span>
+$ ip route get <span class="tok-num">10.0</span>.<span class="tok-num">2.50</span>
+<span class="tok-num">10.0</span>.<span class="tok-num">2.50</span> via <span class="tok-num">10.0</span>.<span class="tok-num">1.1</span> dev eth0 src <span class="tok-num">10.0</span>.<span class="tok-num">1.15</span>
+
+<span class="tok-cmt"># 2. Check open listening sockets &amp; inspect any CLOSE_WAIT leaks:</span>
+$ ss -tulpn | grep :<span class="tok-num">8080</span>
+tcp   LISTEN <span class="tok-num">0</span>   <span class="tok-num">4096</span>   <span class="tok-num">0.0</span>.<span class="tok-num">0.0</span>:<span class="tok-num">8080</span>   <span class="tok-num">0.0</span>.<span class="tok-num">0.0</span>:*   users:((<span class="tok-str">&quot;api-server&quot;</span>,pid=<span class="tok-num">1842</span>,fd=<span class="tok-num">7</span>))
+$ ss -tan state close-wait | wc -l
+<span class="tok-num">412</span>   <span class="tok-cmt"># ALERT: App PID 1842 is leaking unclosed HTTP/DB client sockets!</span>
+
+<span class="tok-cmt"># 3. Inspect TLS + HTTP headers + latency breakdown via curl:</span>
+$ curl -sS -o /dev/null -w <span class="tok-str">&quot;dns=%{time_namelookup}s tcp=%{time_connect}s tls=%{time_appconnect}s ttfb=%{time_starttransfer}s code=%{http_code}\n&quot;</span> https:<span class="tok-cmt">//api.example.com/health</span>
+dns=<span class="tok-num">0</span>.004s tcp=<span class="tok-num">0</span>.016s tls=<span class="tok-num">0</span>.032s ttfb=<span class="tok-num">0</span>.089s code=<span class="tok-num">200</span>
+
+<span class="tok-cmt"># 4. Capture SYN/RST/FIN handshake glitches live on the wire:</span>
+$ sudo tcpdump -nn -i eth0 <span class="tok-str">&#x27;host 10.0.2.50 and port 5432 and tcp[tcpflags] &amp; (tcp-syn|tcp-rst|tcp-fin) != 0&#x27;</span>
+<span class="tok-num">12</span>:<span class="tok-num">04</span>:<span class="tok-num">11.001204</span> IP <span class="tok-num">10.0</span>.<span class="tok-num">1.15</span>.<span class="tok-num">49210</span> &gt; <span class="tok-num">10.0</span>.<span class="tok-num">2.50</span>.<span class="tok-num">5432</span>: Flags [S], seq <span class="tok-num">3129041</span>
+<span class="tok-num">12</span>:<span class="tok-num">04</span>:<span class="tok-num">11.001480</span> IP <span class="tok-num">10.0</span>.<span class="tok-num">2.50</span>.<span class="tok-num">5432</span> &gt; <span class="tok-num">10.0</span>.<span class="tok-num">1.15</span>.<span class="tok-num">49210</span>: Flags [R.], seq <span class="tok-num">0</span>, ack <span class="tok-num">3129042</span>  <span class="tok-cmt"># Immediate RST -&gt; Nothing listening on :5432!</span></code></pre></div>
+
+<ul class="def-list">
+<li><strong>Port Connectivity Testing (<code>open</code> vs <code>closed</code> vs <code>filtered</code>):</strong> Running <code>nc -zv host 5432</code> or <code>nmap -p 5432 host</code> distinguishes three critical states:
+  <ul>
+  <li><strong>Open (SYN &rarr; SYN-ACK):</strong> Server process is listening and firewall permits traffic.</li>
+  <li><strong>Closed / Connection Refused (SYN &rarr; immediate <code>RST</code>):</strong> Traffic reached the target host cleanly, NO firewall dropped it—the server daemon simply isn't listening on port 5432!</li>
+  <li><strong>Filtered / Timeout (SYN &rarr; silence):</strong> A firewall/Security Group is silently <code>DROP</code>ping packets (or target host is down / unroutable)!</li>
+  </ul>
+</li>
+<li><strong>Wireshark &amp; TCP Packet Analysis Filters:</strong> After capturing <code>cap.pcap</code> via <code>tcpdump</code>, open in Wireshark and apply display filters:
+  <ul>
+  <li><code>tcp.analysis.retransmission || tcp.analysis.duplicate_ack</code> &mdash; spots packet loss, link drops, and Fast Retransmits instantly.</li>
+  <li><code>tcp.flags.reset == 1</code> &mdash; finds abrupt server/firewall <code>RST</code> kills.</li>
+  <li><code>tcp.window_size == 0</code> &mdash; spots receiver buffer stalls (Zero Window freezes!).</li>
+  <li><code>dns || tls.handshake.type == 1</code> &mdash; checks DNS NXDOMAIN/timeouts and TLS SNI/cipher negotiation!</li>
+  </ul>
+</li>
+</ul>
+
+<div class="worked-card"><h4 id="worked-incident-triage-sudden-504-gateway-timeout-under-load">Worked Incident Triage: Sudden <code>504 Gateway Timeout</code> Under Load<a class="heading-anchor" href="#worked-incident-triage-sudden-504-gateway-timeout-under-load" aria-label="Link to section">#</a></h4>
+<ol class="step-list">
+<li><strong>Check Layer 3 &amp; DNS:</strong> <code>dig +short backend.internal</code> resolves cleanly and <code>ping -c 3 10.0.2.50</code> shows <code>0.4 ms</code> RTT &rarr; L1–L3 and DNS are completely healthy!</li>
+<li><strong>Check Listening Sockets &amp; Queues:</strong> Run <code>ss -lnt</code> on the backend host: <code>Recv-Q = 128, Send-Q = 128</code> (Accept Queue is 100% saturated!) AND <code>netstat -s | grep -i overflow</code> climbs rapidly! Meanwhile <code>ss -tan state close-wait</code> shows 800 stuck sockets!</li>
+<li><strong>Root Cause &amp; Fix:</strong> Backend worker threads got leaked waiting on an external un-timeouted socket (leaving <code>CLOSE_WAIT</code> FDs!), starving <code>accept()</code> calls so the tiny <code>128</code> Accept Queue overflowed and dropped Nginx's new TCP connections! Fix the unclosed client stream + add read timeouts + raise <code>somaxconn = 4096</code>!</li>
+</ol>
+</div>
+
+<div class="pros-cons-grid"><div class="pros-box"><h4 id="modern-cli-tooling-ss-dig-ip">✓ Modern CLI Tooling (ss, dig, ip)<a class="heading-anchor" href="#modern-cli-tooling-ss-dig-ip" aria-label="Link to section">#</a></h4><ul><li><strong><code>ss</code> &amp; <code>dig</code>:</strong> <code>ss</code> reads kernel netlink directly in milliseconds even with 100k sockets (where <code>netstat</code> hangs parsing <code>/proc/net/tcp</code>); <code>dig</code> prints full DNS flags, TTLs, and authoritative chains.</li></ul></div><div class="cons-box"><h4 id="production-capture-gotchas">✗ Production Capture Gotchas<a class="heading-anchor" href="#production-capture-gotchas" aria-label="Link to section">#</a></h4><ul><li><strong><code>tcpdump</code> Caution:</strong> Running unbounded <code>tcpdump</code> without host/port BPF filters on a 10 Gbps NIC can drop captured packets or fill disk instantly—always scope BPF filters and <code>-c</code> packet counts!</li></ul></div></div>
+
+<blockquote class="callout-warn"><span class="callout-label">⚠ Common Misconceptions — Network Troubleshooting</span><ul><li><strong>Misconception:</strong> "<code>ping</code> failing proves the web server is down." <strong>Truth:</strong> Many cloud Security Groups and load balancers block ICMP Echo completely while serving port 443 normally! Always test TCP reachability directly on the target port (<code>curl -vkI</code> / <code>nc -zv</code>).</li><li><strong>Misconception:</strong> "<code>Connection refused</code> means a firewall blocked me." <strong>Truth:</strong> Usually the opposite! Firewalls typically silently <code>DROP</code> (causing a timeout); an instant <code>Connection refused</code> proves packets reached the destination host's OS kernel via TCP <code>RST</code>—meaning no process is listening on that port!</li></ul></blockquote>
+
+<details class="qa-card"><summary id="cn-qa-20-1"><span><span class="qa-tag qa-tag-scenario">Scenario</span>Running <code>curl https://api.internal.com/v1/pay</code> hangs for 30s and times out, whereas <code>curl https://10.0.5.12/v1/pay -k</code> responds in 10 ms. Where is the bug?</span></summary><div class="qa-card-body"><p>Direct IP access succeeds immediately, proving L1–L3 routing, firewall port 443, and the app server all work! The hang is strictly in <strong>DNS resolution</strong> (broken <code>/etc/resolv.conf</code>, dead internal CoreDNS pod, or stale firewall blocking UDP/TCP port 53). Verify with <code>dig api.internal.com</code>.</p></div></details>
+<details class="qa-card"><summary id="cn-qa-20-2"><span><span class="qa-tag">Conceptual</span>How do you use <code>tcpdump</code> and Wireshark to distinguish between a firewall dropping packets vs a crashed server process?</span></summary><div class="qa-card-body"><p>Capture with <code>tcpdump -nn port &lt;P&gt;</code>. If you see outgoing <code>[S]</code> (SYN) packets followed by retransmissions and <strong>zero replies</strong>, an intermediate firewall is silently dropping traffic (or route is blackholed). If you see an immediate <code>[R.]</code> (RST+ACK) from the destination IP, packets reached the host cleanly, and no server process is listening on that port!</p></div></details>
+<details class="qa-card"><summary id="cn-qa-20-3"><span><span class="qa-tag qa-tag-trap">Tricky Follow-up</span>Why should you prefer <code>ss -tan</code> and <code>ip addr</code> over legacy <code>netstat</code> and <code>ifconfig</code> on modern Linux servers?</span></summary><div class="qa-card-body"><p><code>netstat</code> and <code>ifconfig</code> belong to the deprecated <code>net-tools</code> package (absent on minimal containers): <code>netstat</code> slowly parses text files in <code>/proc</code> (freezing servers with 100k sockets), and <code>ifconfig</code> hides secondary IPs and policy routes. <code>ss</code> and <code>ip</code> query kernel netlink sockets directly in <code>O(1)</code> batches.</p></div></details>
+
+<div class="quick-revision-box"><h4 id="quick-revision-notes-key-takeaways">📝 Quick Revision Notes &amp; Key Takeaways<a class="heading-anchor" href="#quick-revision-notes-key-takeaways" aria-label="Link to section">#</a></h4><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem">Fast Memory Checklist:</p><ul style="margin:0 0 12px"><li>Diagnostic Ladder: <code>ip addr</code> (NIC) &rarr; <code>ip route</code> (Gateway) &rarr; <code>ping</code> (L3) &rarr; <code>dig +trace</code> (DNS) &rarr; <code>ss -tulpn</code> (Ports/Queues) &rarr; <code>curl -Iv</code> (TLS/HTTP) &rarr; <code>tcpdump</code> (Raw Packets).</li><li><code>Connection Refused (RST)</code> = host reachable, port closed; <code>Timeout</code> = firewall DROP or host unreachable.</li></ul><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem;color:var(--success)">Critical Interview Takeaways:</p><ul style="margin:0"><li>Check <code>ss -lnt</code> Recv-Q/Send-Q for Accept Queue saturation and <code>ss -tan state close-wait</code> for unclosed-socket app bugs.</li><li>Use <code>curl -w</code> timing format to split DNS, TCP, TLS, and server TTFB latency in one command.</li></ul></div>
+
+<section class="topic-mcq-section" id="mcqs-topic-cn-20" data-mcq-topic="cn-20" data-mcq-title="20. Linux Network Troubleshooting"></section>
+
+<hr>
+<h2 id="45-must-know-cn-interview-questions" class="qa-banner-h2">Unit 9: Top 45 SDE Computer Networks Interview Questions &amp; Model Answers<a class="heading-anchor" href="#45-must-know-cn-interview-questions" aria-label="Link to section">#</a></h2>
+<p>All 45 high-frequency Computer Networks SDE interview questions (Fundamentals, Network Layer, Transport Layer, Application Layer &amp; Advanced Backend Networking). Practice explaining each answer aloud before expanding:</p>
+<details class="qa-card"><summary id="cn-iq-1">1. Explain the 7 layers of the OSI model.</summary><div class="qa-card-body"><p>Physical (bits) &rarr; Data Link (MAC frames, switches) &rarr; Network (IP routing, routers) &rarr; Transport (TCP/UDP ports, reliability) &rarr; Session (dialog checkpoints) &rarr; Presentation (TLS encryption, compression) &rarr; Application (HTTP, DNS, SMTP).</p></div></details>
+<details class="qa-card"><summary id="cn-iq-2">2. Difference between OSI and TCP/IP?</summary><div class="qa-card-body"><p>OSI is a 7-layer theoretical reference model separating Session and Presentation cleanly; TCP/IP is the 4-layer practical Internet stack merging OSI layers 5–7 into Application and layers 1–2 into Network Access.</p></div></details>
+<details class="qa-card"><summary id="cn-iq-3">3. What is encapsulation?</summary><div class="qa-card-body"><p>Each layer going down the sender's stack wraps the payload from above with its own protocol header (and L2 CRC trailer): Data &rarr; Segment &rarr; Packet &rarr; Frame &rarr; Bits.</p></div></details>
+<details class="qa-card"><summary id="cn-iq-4">4. Hub vs. Switch vs. Router?</summary><div class="qa-card-body"><p><strong>Hub (L1):</strong> Broadcasts electrical bits to all ports (1 collision &amp; 1 broadcast domain). <strong>Switch (L2):</strong> Learns MAC-to-port table (splits collision domains per port, 1 broadcast domain). <strong>Router (L3):</strong> Forwards across subnets by IP routing table (splits BOTH collision and broadcast domains).</p></div></details>
+<details class="qa-card"><summary id="cn-iq-5">5. MAC Address vs. IP Address?</summary><div class="qa-card-body"><p>MAC is a burned-in 48-bit physical link address used hop-by-hop on the local LAN; IP is a 32/128-bit logical network address identifying the end-to-end host across global routers.</p></div></details>
+<details class="qa-card"><summary id="cn-iq-6">6. Bandwidth vs. Throughput vs. Latency?</summary><div class="qa-card-body"><p>Bandwidth is max theoretical channel capacity (bps); Throughput is real achieved delivery rate; Latency is travel time (ms) from sender to receiver (Processing + Queueing + Transmission + Propagation).</p></div></details>
+<details class="qa-card"><summary id="cn-iq-7">7. What happens when two devices communicate on different networks?</summary><div class="qa-card-body"><p>Sender masks destination IP against its own subnet, sees a mismatch, ARPs for its <strong>Default Gateway's MAC</strong>, sends the frame to the router, and routers hop-by-hop forward the IP packet by decrementing TTL and rewriting L2 MAC headers until the final subnet router ARPs the target's MAC.</p></div></details>
+<details class="qa-card"><summary id="cn-iq-8">8. What is ARP?</summary><div class="qa-card-body"><p>Address Resolution Protocol broadcasts an ARP Request on the local LAN to discover the 48-bit MAC address corresponding to a known local IPv4 address, receiving a unicast ARP Reply so L2 Ethernet frames can be addressed.</p></div></details>
+<details class="qa-card"><summary id="cn-iq-9">9. What is DHCP?</summary><div class="qa-card-body"><p>Dynamic Host Configuration Protocol auto-assigns IP, Subnet Mask, Default Gateway, and DNS server via 4-step <strong>DORA</strong>: Discover (broadcast) &rarr; Offer &rarr; Request (broadcast) &rarr; Acknowledge.</p></div></details>
+<details class="qa-card"><summary id="cn-iq-10">10. What is NAT?</summary><div class="qa-card-body"><p>Network Address Translation rewrites private RFC-1918 LAN IPs into public routable IPs at the border router; PAT (Port Address Translation) maps thousands of internal <code>IP:Port</code> sessions onto one shared public IP.</p></div></details>
+<details class="qa-card"><summary id="cn-iq-11">11. What is Subnetting?</summary><div class="qa-card-body"><p>Borrowing host bits to carve one IP block into smaller isolated networks, shrinking broadcast domains, enforcing security boundaries, and conserving IPs (usable hosts = <code>2^h &minus; 2</code>).</p></div></details>
+<details class="qa-card"><summary id="cn-iq-12">12. How does routing work?</summary><div class="qa-card-body"><p>Routers match destination IP against routing table entries using <strong>Longest Prefix Match</strong>, decrement TTL, forward to the Next-Hop router's MAC via outgoing interface, or drop and return ICMP Time Exceeded if TTL hits 0.</p></div></details>
+<details class="qa-card"><summary id="cn-iq-13">13. What is the difference between IPv4 and IPv6?</summary><div class="qa-card-body"><p>IPv4 = 32-bit (~4.3B addresses, needs NAT, variable 20–60B header + checksum, uses broadcast/ARP); IPv6 = 128-bit (3.4&times;10^38 addresses, no NAT needed, fixed 40B header without checksum, zero broadcast, SLAAC, NDP, native IPsec).</p></div></details>
+<details class="qa-card"><summary id="cn-iq-14">14. Explain TCP three-way handshake.</summary><div class="qa-card-body"><p>Client sends <code>SYN(seq=x)</code> &rarr; Server sends <code>SYN-ACK(seq=y, ack=x+1)</code> &rarr; Client sends <code>ACK(ack=y+1)</code>. Synchronizes both sides' random Initial Sequence Numbers and verifies bidirectional reachability before exchanging payload.</p></div></details>
+<details class="qa-card"><summary id="cn-iq-15">15. Explain TCP connection termination.</summary><div class="qa-card-body"><p>Because TCP is full-duplex, each direction closes independently via 4-way handshake: <code>FIN &rarr; ACK (CLOSE_WAIT) &rarr; FIN &rarr; ACK (TIME_WAIT)</code>.</p></div></details>
+<details class="qa-card"><summary id="cn-iq-16">16. Why is TCP reliable?</summary><div class="qa-card-body"><p>Byte sequence numbers, cumulative/selective ACKs (SACK), 16-bit checksums, retransmission on timeout or 3 duplicate ACKs, out-of-order reassembly, flow control (<code>rwnd</code>), and congestion control (<code>cwnd</code>).</p></div></details>
+<details class="qa-card"><summary id="cn-iq-17">17. TCP vs. UDP?</summary><div class="qa-card-body"><p>TCP: connection-oriented, reliable, ordered byte stream, 20B+ header, flow/congestion control (HTTP, DBs). UDP: connectionless, fast 8B header, preserves datagram boundaries, no delivery guarantee (DNS, VoIP, FPS gaming, WebRTC, HTTP/3 QUIC).</p></div></details>
+<details class="qa-card"><summary id="cn-iq-18">18. What is the sliding window protocol?</summary><div class="qa-card-body"><p>Allows sender to have up to <code>W</code> unacknowledged segments in flight simultaneously instead of waiting 1 RTT per packet (Stop-and-Wait), keeping high-BDP pipes saturated.</p></div></details>
+<details class="qa-card"><summary id="cn-iq-19">19. Flow control vs. Congestion control?</summary><div class="qa-card-body"><p>Flow Control (<code>rwnd</code>) prevents overflowing one receiver's memory buffer; Congestion Control (<code>cwnd</code>) prevents overloading shared Internet routers. In-flight limit = <code>min(cwnd, rwnd)</code>.</p></div></details>
+<details class="qa-card"><summary id="cn-iq-20">20. Explain TCP slow start.</summary><div class="qa-card-body"><p>Begins at an initial window (<code>IW=10 MSS</code>) and doubles <code>cwnd</code> exponentially every RTT until hitting <code>ssthresh</code>, then switches to cautious linear AIMD congestion avoidance.</p></div></details>
+<details class="qa-card"><summary id="cn-iq-21">21. What is TIME_WAIT?</summary><div class="qa-card-body"><p>Active closer lingers for <code>2 * MSL</code> (~60s on Linux) after sending the final ACK so it can re-ACK if the 4th ACK dropped AND let delayed stray packets expire before reusing the 4-tuple port.</p></div></details>
+<details class="qa-card"><summary id="cn-iq-22">22. What is a port number?</summary><div class="qa-card-body"><p>A 16-bit unsigned integer (<code>0–65535</code>) at Layer 4 identifying a specific application process/service socket on a host (e.g., 80 HTTP, 443 HTTPS, 5432 Postgres).</p></div></details>
+<details class="qa-card"><summary id="cn-iq-23">23. What happens when a TCP packet is lost?</summary><div class="qa-card-body"><p>Receiver buffers later packets and sends <strong>Duplicate ACKs</strong> (+ SACK ranges). After <strong>3 Dup ACKs</strong>, sender triggers immediate Fast Retransmit + Fast Recovery (halving <code>cwnd</code>); if no later packets arrive before RTO expires, sender hard-resets <code>cwnd = 1 MSS</code> and retransmits.</p></div></details>
+<details class="qa-card"><summary id="cn-iq-24">24. Explain DNS resolution.</summary><div class="qa-card-body"><p>Browser/OS cache &amp; <code>/etc/hosts</code> &rarr; Recursive Query to Resolver (<code>8.8.8.8</code>) &rarr; Iterative Queries to Root (<code>.</code>) &rarr; TLD (<code>.com</code>) &rarr; Authoritative NS &rarr; returns IP + TTL for caching.</p></div></details>
+<details class="qa-card"><summary id="cn-iq-25">25. What happens when you enter a URL in a browser?</summary><div class="qa-card-body"><p>Browser cache/HSTS check &rarr; DNS resolution &rarr; TCP 3-way handshake (or QUIC for HTTP/3) &rarr; TLS 1.3 handshake &rarr; encrypted HTTP GET &rarr; CDN/LB/App/DB response &rarr; browser DOM/CSSOM parse and pixel render.</p></div></details>
+<details class="qa-card"><summary id="cn-iq-26">26. HTTP vs. HTTPS?</summary><div class="qa-card-body"><p>HTTP sends cleartext vulnerable to passive sniffing and MITM tampering; HTTPS wraps HTTP inside TLS, ensuring Confidentiality (AES/ChaCha20), Integrity (AEAD), and Server Authentication (X.509 CA chain).</p></div></details>
+<details class="qa-card"><summary id="cn-iq-27">27. Explain the TLS handshake.</summary><div class="qa-card-body"><p>TLS 1.3 completes in <strong>1 RTT</strong>: Client sends <code>ClientHello</code> (SNI + cipher suites + ECDHE <code>KeyShare</code>); Server replies <code>ServerHello</code> + <code>KeyShare</code> + encrypted Cert Chain + <code>CertificateVerify</code> signature + <code>Finished</code>; Client verifies CA chain and sends encrypted HTTP data using shared symmetric keys (guaranteeing Perfect Forward Secrecy).</p></div></details>
+<details class="qa-card"><summary id="cn-iq-28">28. HTTP/1.1 vs. HTTP/2 vs. HTTP/3?</summary><div class="qa-card-body"><p>HTTP/1.1 uses text over TCP (sequential HOL blocking, 6 sockets/origin). HTTP/2 multiplexes binary streams + HPACK on 1 TCP socket (TCP HOL blocking remains). HTTP/3 runs QUIC over UDP (zero TCP HOL blocking, 1-RTT/0-RTT TLS 1.3, mobile Connection ID roaming).</p></div></details>
+<details class="qa-card"><summary id="cn-iq-29">29. GET vs. POST?</summary><div class="qa-card-body"><p><code>GET</code> is a safe, idempotent, cacheable read with parameters in URL and no body. <code>POST</code> submits payloads to create resources or trigger non-idempotent state mutations.</p></div></details>
+<details class="qa-card"><summary id="cn-iq-30">30. PUT vs. PATCH?</summary><div class="qa-card-body"><p><code>PUT</code> idempotently replaces the <em>entire</em> target resource at a known URI. <code>PATCH</code> applies a <em>partial</em> modification to specific fields only.</p></div></details>
+<details class="qa-card"><summary id="cn-iq-31">31. What are HTTP status codes?</summary><div class="qa-card-body"><p>3-digit response families: <code>2xx</code> success (200 OK, 201 Created, 204 No Content), <code>3xx</code> redirect/cache (301 Perm, 302 Temp, 304 Not Modified), <code>4xx</code> client error (400 Bad Req, 401 UnauthN, 403 Forbidden, 404 Not Found, 429 Rate Limit), <code>5xx</code> server error (500 Crash, 502 Bad GW, 503 Unavailable, 504 GW Timeout).</p></div></details>
+<details class="qa-card"><summary id="cn-iq-32">32. What is CORS?</summary><div class="qa-card-body"><p>Cross-Origin Resource Sharing uses response headers (<code>Access-Control-Allow-Origin</code>) and browser-triggered <code>OPTIONS</code> preflights to safely relax the Same-Origin Policy (<code>scheme + host + port</code>) across trusted web origins.</p></div></details>
+<details class="qa-card"><summary id="cn-iq-33">33. Cookies vs. Sessions?</summary><div class="qa-card-body"><p><strong>Cookie:</strong> Small browser-stored key-value pair sent automatically on domain requests (protect with <code>HttpOnly</code>, <code>Secure</code>, <code>SameSite</code>). <strong>Session:</strong> Server-side state stored in Redis/DB referenced via an opaque <code>session_id</code> cookie.</p></div></details>
+<details class="qa-card"><summary id="cn-iq-34">34. What is WebSocket?</summary><div class="qa-card-body"><p>A protocol upgrading HTTP/1.1 (<code>101 Switching Protocols</code>) into a persistent, low-overhead, full-duplex bidirectional frame socket for chat, live feeds, and multiplayer collaboration.</p></div></details>
+<details class="qa-card"><summary id="cn-iq-35">35. What is a CDN?</summary><div class="qa-card-body"><p>Content Delivery Network: geographically distributed Anycast edge PoP caches storing static assets, media, and cached API responses close to users—slashing RTT latency and absorbing Origin/DDoS load.</p></div></details>
+<details class="qa-card"><summary id="cn-iq-36">36. What is a socket?</summary><div class="qa-card-body"><p>An OS kernel file descriptor representing a bidirectional network communication endpoint bound to Protocol + Local/Remote IP + Port.</p></div></details>
+<details class="qa-card"><summary id="cn-iq-37">37. What is a reverse proxy?</summary><div class="qa-card-body"><p>An intermediary sitting in front of backend servers (e.g., Nginx, Envoy) that receives client requests to terminate TLS, cache static responses, compress payloads, enforce WAF rules, and shield internal origin IPs.</p></div></details>
+<details class="qa-card"><summary id="cn-iq-38">38. What is load balancing?</summary><div class="qa-card-body"><p>Distributing incoming client traffic across a pool of healthy backend instances (at L4 TCP or L7 HTTP) via algorithms like Round Robin, Least Connections, or IP Hash, backed by active health checks.</p></div></details>
+<details class="qa-card"><summary id="cn-iq-39">39. What is connection pooling?</summary><div class="qa-card-body"><p>Pre-maintaining a warm pool of persistent, already-authenticated TCP/TLS sockets to databases or downstream APIs so requests skip handshake/auth latency, avoid Slow Start, and prevent <code>TIME_WAIT</code> port exhaustion.</p></div></details>
+<details class="qa-card"><summary id="cn-iq-40">40. What is a persistent HTTP connection?</summary><div class="qa-card-body"><p>HTTP Keep-Alive reuses a single open TCP connection sequentially across multiple HTTP request/response cycles instead of tearing down and re-handshaking TCP per asset.</p></div></details>
+<details class="qa-card"><summary id="cn-iq-41">41. What is a firewall?</summary><div class="qa-card-body"><p>A network security barrier enforcing allow/deny rules across trust zones—Stateless packet filters check headers independently, Stateful firewalls track active sessions, and L7 WAFs inspect decrypted HTTP payloads.</p></div></details>
+<details class="qa-card"><summary id="cn-iq-42">42. What is a VPN?</summary><div class="qa-card-body"><p>Virtual Private Network: creates an encrypted tunnel (via IPsec or WireGuard/TLS) over the untrusted public Internet so remote devices or branch offices communicate privately as if on a single LAN.</p></div></details>
+<details class="qa-card"><summary id="cn-iq-43">43. What is a DDoS attack?</summary><div class="qa-card-body"><p>Distributed Denial of Service: thousands of compromised botnet devices flood a target's bandwidth, SYN/Accept queues, or application CPU simultaneously—mitigated via Anycast CDNs, SYN Cookies, WAF/rate limiting, and autoscaling.</p></div></details>
+<details class="qa-card"><summary id="cn-iq-44">44. What is a packet?</summary><div class="qa-card-body"><p>The Layer-3 Network PDU wrapping Transport segments with source/destination IP addresses, TTL, protocol number, and header checksum for hop-by-hop routing across subnets.</p></div></details>
+<details class="qa-card"><summary id="cn-iq-45">45. What is a three-way handshake's role in preventing half-open connections?</summary><div class="qa-card-body"><p>If a stale delayed <code>SYN</code> from a dead connection arrives at a server, the server responds <code>SYN-ACK</code> waiting in <code>SYN_RCVD</code>. Because the genuine client knows it never initiated that ISN, it replies with an immediate <code>RST</code> instead of leaving a phantom <code>ESTABLISHED</code> connection dangling forever (unlike a naive 2-way handshake)!</p></div></details>
+      </article>
+      <nav class="pager-nav">
+        <a class="pager-card prev" href="./08-practical-web-networking.html"><span class="pager-label">&larr; Previous</span><span class="pager-title">8. Web, Sockets &amp; Distributed Net</span></a>
+        <a class="pager-card next" href="./10-cn-comparisons-and-roadmap.html"><span class="pager-label">Next &rarr;</span><span class="pager-title">10. Revision &amp; 10-Day Plan</span></a>
+      </nav>
+    </main>
+    <aside class="toc-rail">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-list">
+        <li class="toc-h2"><a href="#20-network-troubleshooting">20. Linux Network Troubleshooting &amp; Packet Analysis</a></li>
+<li class="toc-h3"><a href="#linux-networking-toolkit">Complete 15-Command Linux Diagnostic Toolkit</a></li>
+<li class="toc-h3"><a href="#worked-cli-and-wireshark-analysis">Worked CLI Diagnostics, Port Testing &amp; Wireshark Basics</a></li>
+<li class="toc-h3"><a href="#mcqs-topic-cn-20">📝 Practice MCQs (20)</a></li>
+<li class="toc-h2"><a href="#45-must-know-cn-interview-questions">Unit 9: Top 45 SDE Computer Networks Interview Questions &amp; Model Answers</a></li>
+      </ul>
+    </aside>
+  </div>
+  <script src="../assets/search-index.js"></script>
+  <script src="../assets/data/mcqs-cn.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>
