@@ -181,6 +181,15 @@
 <li><strong>Fix:</strong> <strong>Aging</strong> (periodically right-shifting counts by 1 bit <code>count &gt;&gt;= 1</code>, decaying old frequencies exponentially).</li>
 </ul>
 <hr>
+<h3 id="mru-most-recently-used">MRU (Most Recently Used)<a class="heading-anchor" href="#mru-most-recently-used" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Mechanism:</strong> Exact opposite of LRU—evicts the page accessed <strong>most recently</strong> (keeps oldest pages resident in RAM).</li>
+<li><strong>When MRU Beats LRU (Cyclic Sequential Scan Trap!):</strong> Suppose RAM holds <code>3</code> frames and a program repeatedly loops over <code>4</code> pages: <code>1, 2, 3, 4, 1, 2, 3, 4, ...</code><br>&bull; Under <strong>LRU:</strong> Every single access faults (<strong>100% miss rate!</strong>) because loading <code>4</code> evicts <code>1</code>—the exact page needed next!<br>&bull; Under <strong>MRU:</strong> Loading <code>4</code> evicts <code>3</code> (most recently used!), keeping <code>1</code> and <code>2</code> warm in RAM—hitting on <code>1</code> and <code>2</code> immediately!</li>
+<li><strong>Real-World Application:</strong> Database Buffer Pools (PostgreSQL / Oracle ring buffers) switch to MRU-like sequential-scan eviction so one huge <code>SELECT * FROM 50GB_table</code> scan never flushes hot B+ tree index root pages!</li>
+<li><strong>Belady&rsquo;s Anomaly:</strong> Like LRU and OPT, MRU satisfies the <strong>Stack Inclusion Property</strong>, so it is <strong>immune</strong> to Belady&rsquo;s Anomaly.</li>
+</ul>
+<blockquote class="callout-warn"><span class="callout-label">Common Misconception — &ldquo;MRU Is Never Useful&rdquo;</span><p>While terrible for general pointer-chasing workloads with strong temporal locality, MRU strictly outperforms LRU whenever a workload cycles sequentially over a working set slightly larger than available RAM (<code>N = M + 1</code> frames).</p></blockquote>
+<hr>
 <h3 id="second-chance-and-clock-algorithms">Second Chance and Clock Algorithms<a class="heading-anchor" href="#second-chance-and-clock-algorithms" aria-label="Link to section">#</a></h3>
 <p>Practical approximations of LRU using <strong>1 hardware Reference (<code>R</code>) bit per PTE</strong>:</p>
 <ul class="def-list">
@@ -377,6 +386,7 @@
 <li class="toc-h3"><a href="#optimal-page-replacement-opt">Optimal Page Replacement (OPT)</a></li>
 <li class="toc-h3"><a href="#lru-least-recently-used">LRU (Least Recently Used)</a></li>
 <li class="toc-h3"><a href="#lfu-least-frequently-used">LFU (Least Frequently Used)</a></li>
+<li class="toc-h3"><a href="#mru-most-recently-used">MRU (Most Recently Used)</a></li>
 <li class="toc-h3"><a href="#second-chance-and-clock-algorithms">Second Chance and Clock Algorithms</a></li>
 <li class="toc-h3"><a href="#nru-not-recently-used">NRU (Not Recently Used)</a></li>
 <li class="toc-h3"><a href="#beladys-anomaly">Belady&#x27;s Anomaly</a></li>
