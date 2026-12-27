@@ -72,6 +72,8 @@
       </div>
       <article class="doc-content">
         <h1 id="phase-13-protection-and-security">Phase 13: Protection and Security</h1>
+<div class="topic-prereq-bar"><p><strong>Why It Matters:</strong> A single compromised process must not read kernel memory, sniff peer credentials, or wipe shared disks.<br><strong>How It Works:</strong> Protection defines internal policy (access matrix, ACLs, capabilities, least privilege); Security defends against external threats (spoofing, privilege escalation, side-channels).<br><strong>When Asked:</strong> ACL vs. Capability Lists, Principle of Least Privilege, and sandboxing (seccomp/namespaces).</p><div class="topic-prereq-list"><span class="prereq-pill">Prereq: Ch 1: Privilege Rings</span><span class="prereq-pill">Prereq: Ch 8: POSIX File Permissions</span></div></div>
+
 <p><strong>Priority:</strong> Medium   <strong>Core Goal:</strong> Understand internal OS protection vs. external security, authentication vs. authorization, ACLs vs. capabilities, memory safety mitigations (ASLR, NX, Stack Canaries), Secure Boot, and isolation boundaries across processes, sandboxes, containers, and VMs.</p>
 <hr>
 <h2 id="28-os-protection-and-security" class="topic-banner">28. OS Protection and Security<a class="heading-anchor" href="#28-os-protection-and-security" aria-label="Link to section">#</a></h2>
@@ -162,6 +164,20 @@
 <tr><td><strong>MicroVM / Full VM</strong></td><td><strong>Hardware CPU virtualization (VT-x/AMD-V)</strong> + separate Guest Kernel</td><td>Tiny hypervisor VM interface only (<strong>strongest boundary!</strong>)</td><td>AWS Firecracker, KVM, VMware ESXi</td></tr></tbody></table></div>
       
 <section class="topic-mcq-section" id="mcqs-topic-28" data-mcq-topic="os-28" data-mcq-title="28. OS Protection and Security"></section>
+<hr>
+<section data-os-14-enriched="1">
+<h2 id="os-study-blueprint-summary" class="topic-banner">Deep-Dive Summary, Trade-offs &amp; Rapid Revision</h2>
+<blockquote class="callout-analogy"><span class="callout-label">Real-World Analogy — Door Guest List (ACL) vs. Hotel Keycard (Capability)</span><p>An <strong>ACL</strong> hangs a list on every hotel door naming which guests may enter (easy per-file revocation). A <strong>Capability List</strong> hands each guest a tamper-proof keycard listing exactly which rooms they can open (easy least-privilege delegation!).</p></blockquote><div class="code-wrap"><div class="code-toolbar"><span>BASH</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-cmt"># Linux Least-Privilege Hardening Commands (No Full root Needed!)</span>
+<span class="tok-cmt"># 1. Grant nginx ONLY port &lt;1024 binding capability instead of running as root:</span>
+sudo setcap <span class="tok-str">&#x27;cap_net_bind_service=+ep&#x27;</span> /usr/sbin/nginx
+
+<span class="tok-cmt"># 2. Verify POSIX file permissions + sticky bit on shared /tmp (only owner deletes):</span>
+stat -c <span class="tok-str">&#x27;%a %U:%G %n&#x27;</span> /tmp        <span class="tok-cmt"># Expect: 1777 root:root /tmp</span>
+
+<span class="tok-cmt"># 3. Inspect active process Linux capabilities (CapEff = 0000000000000000 is non-priv):</span>
+grep -E <span class="tok-str">&#x27;Uid|Gid|CapEff|NoNewPrivs&#x27;</span> /proc/self/status</code></pre></div><div class="pros-cons-grid"><div class="pros-box"><h4>✓ Advantages &amp; Strengths</h4><ul><li><strong>ACLs:</strong> Intuitive &ldquo;who can access this file?&rdquo; auditing and instant group revocation.</li><li><strong>Capabilities:</strong> Eliminates Confused Deputy bugs &amp; enforces fine-grained least privilege (Linux caps, Android permissions).</li></ul></div><div class="cons-box"><h4>✗ Disadvantages &amp; Trade-offs</h4><ul><li><strong>ACLs:</strong> Hard to answer &ldquo;what can User X touch across 10M files?&rdquo; without scanning everything.</li><li><strong>Capabilities:</strong> Harder to revoke a keycard already delegated downstream unless tracked via indirect handles.</li></ul></div></div><blockquote class="callout-warn"><span class="callout-label">Common OS Security Misconceptions</span><ul><li><strong>&ldquo;Authentication and Authorization are the same&rdquo;:</strong> AuthN proves <em>who</em> you are (password/SSH key/OIDC); AuthZ decides <em>what</em> you may do (POSIX bits, ACLs, RBAC, Linux capabilities).</li><li><strong>&ldquo;Running apps as root inside Docker is safe&rdquo;:</strong> False! Without user namespaces/seccomp, container breakouts land attackers straight on host root!</li></ul></blockquote><details class="qa-card"><summary id="os13-iq-1"><span><span class="qa-tag">Conceptual</span>Explain the Principle of Least Privilege using Linux Capabilities.</span></summary><div class="qa-card-body"><p>Historically Linux granted all-or-nothing <code>root</code> UID 0 just to bind port 80. <strong>Capabilities</strong> split root into ~40 discrete privileges (<code>CAP_NET_BIND_SERVICE</code>, <code>CAP_SYS_TIME</code>) so compromised web servers cannot load kernel modules or read <code>/etc/shadow</code>!</p></div></details><details class="qa-card"><summary id="os13-iq-2"><span><span class="qa-tag qa-tag-scenario">Scenario</span>What is a TOCTOU (Time-of-Check to Time-of-Use) race condition vulnerability?</span></summary><div class="qa-card-body"><p>Checking <code>if (access(path, W_OK) == 0)</code> and then calling <code>open(path, O_WRONLY)</code> leaves a microsecond window where an attacker swaps <code>path</code> with a symlink to <code>/etc/passwd</code>! Fix by opening the descriptor once with <code>O_NOFOLLOW</code> and checking <code>fstat(fd)</code> on the handle.</p></div></details><div class="quick-revision-box"><h4>📝 Quick Revision Notes &amp; Key Takeaways</h4><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem">Fast Memory Checklist:</p><ul style="margin:0 0 12px"><li>Protection = internal resource policy (Access Matrix, ACL, Capabilities); Security = defending external attacks.</li><li>POSIX bits: <code>r=4, w=2, x=1</code>; Sticky bit (<code>1777</code> on <code>/tmp</code>); SetUID runs binary with owner&rsquo;s EUID.</li><li>Defense in depth: ASLR, NX/DEP non-executable stack, seccomp syscall filters, least-privilege caps.</li></ul><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem;color:var(--success)">Critical Interview Takeaways:</p><ul style="margin:0"><li>Know ACL (column of access matrix) vs Capability List (row of access matrix).</li><li>Always pair AuthN vs AuthZ and explain TOCTOU cleanly.</li></ul></div>
+</section>
+
       </article>
       <nav class="pager-nav">
         <a class="pager-card prev" href="./12-io-management.html"><span class="pager-label">&larr; Previous</span><span class="pager-title">12. I/O Management</span></a>
@@ -182,6 +198,7 @@
 <li class="toc-h3"><a href="#buffer-overflows-kernel-vulnerabilities-and-privilege-escalation">Buffer Overflows, Kernel Vulnerabilities, and Privilege Escalation</a></li>
 <li class="toc-h3"><a href="#sandboxing-containers-and-virtualization-based-isolation">Sandboxing, Containers, and Virtualization-Based Isolation</a></li>
 <li class="toc-h3"><a href="#mcqs-topic-28">📝 Practice MCQs (28)</a></li>
+<li class="toc-h2"><a href="#os-study-blueprint-summary">Deep-Dive Summary, Trade-offs &amp; Rapid Revision</a></li>
       </ul>
     </aside>
   </div>

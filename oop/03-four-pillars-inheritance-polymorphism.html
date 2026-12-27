@@ -185,6 +185,12 @@
 <details class="qa-card"><summary id="oop5-iq-4"><span><span class="qa-tag qa-tag-company">Company / Advanced</span>Why can an overriding method return a subtype (Covariant Return Type) yet cannot take a subtype parameter?</span></summary><div class="qa-card-body"><p>By Liskov Substitution, a caller expecting <code>Animal</code> from <code>Parent.create()</code> seamlessly accepts a returned <code>Dog</code> (every <code>Dog</code> IS-A <code>Animal</code>). However, if Child narrowed a parameter from <code>Animal</code> to <code>Dog</code>, callers holding a <code>Parent</code> reference and passing a <code>Cat</code> would break—so changing parameter types creates an <em>overload</em>, not an override!</p></div></details>
 <div class="quick-revision-box"><h4 id="quick-revision-notes-key-takeaways-2">📝 Quick Revision Notes &amp; Key Takeaways<a class="heading-anchor" href="#quick-revision-notes-key-takeaways-2" aria-label="Link to section">#</a></h4><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem">Fast Memory Checklist:</p><ul style="margin:0 0 12px"><li><strong>Overloading (Compile-time):</strong> Same name, differing parameter list; resolution order = exact &rarr; widening &rarr; boxing &rarr; varargs.</li><li><strong>Overriding (Runtime):</strong> Exact parameter signature, same/covariant return, equal/wider access, equal/narrower checked exceptions.</li><li><strong>Object Header:</strong> Mark Word (hash, GC age, lock) + Klass Ptr &rarr; Vtable (<code>invokevirtual</code>) / Itable (<code>invokeinterface</code>).</li><li><strong>Non-Polymorphic:</strong> <code>static</code> methods (Method Hiding), <code>private</code>/<code>final</code> methods, and instance fields (bound by reference type).</li></ul><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem;color:var(--success)">Critical Interview Takeaways:</p><ul style="margin:0"><li>Never invoke non-final overridable methods inside constructors (uninitialized Child field trap!).</li><li>Always attach <code>@Override</code> so the compiler catches accidental overloading mistakes immediately.</li></ul></div>
 <section class="topic-mcq-section" id="mcqs-topic-oop-5" data-mcq-topic="oop-5" data-mcq-title="5. Polymorphism: Overloading &amp; Overriding"></section>
+<hr>
+<section data-14-enriched="1">
+<h2 id="study-blueprint-reinforcement-oop" class="topic-banner">Intuition, Analogies &amp; Key Trade-Offs<a class="heading-anchor" href="#study-blueprint-reinforcement-oop" aria-label="Link to section">#</a></h2>
+<blockquote class="callout-analogy"><span class="callout-label">Real-World Analogy — Universal &#x27;Play&#x27; Button Across Devices</span><p>Polymorphism lets one single caller invoke <code>media.play()</code> without <code>if/else</code> checks—a <code>Video</code> streams pixels, a <code>Podcast</code> plays audio, and a <code>Playlist</code> queues tracks. The exact object on the heap determines behavior at runtime via dynamic vtable dispatch!</p></blockquote>
+</section>
+
       </article>
       <nav class="pager-nav">
         <a class="pager-card prev" href="./02-four-pillars-encapsulation-abstraction.html"><span class="pager-label">&larr; Previous</span><span class="pager-title">2. Encapsulation &amp; Abstraction</span></a>
@@ -205,6 +211,7 @@
 <li class="toc-h3"><a href="#object-header-vtable-internals">JVM Internals: Object Header (Mark Word + Klass Ptr) &amp; Vtable Dispatch</a></li>
 <li class="toc-h3"><a href="#oop-5-interview-qa">Topic 5 Interview Questions</a></li>
 <li class="toc-h3"><a href="#mcqs-topic-oop-5">📝 Practice MCQs (5)</a></li>
+<li class="toc-h2"><a href="#study-blueprint-reinforcement-oop">Intuition, Analogies &amp; Key Trade-Offs</a></li>
       </ul>
     </aside>
   </div>

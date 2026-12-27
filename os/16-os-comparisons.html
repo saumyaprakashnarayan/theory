@@ -72,6 +72,8 @@
       </div>
       <article class="doc-content">
         <h1 id="phase-16-frequently-asked-os-comparison-questions-all-40-comparisons">Phase 16: Frequently Asked OS Comparison Questions (All 40 Comparisons)</h1>
+<div class="topic-prereq-bar"><p><strong>Why It Matters:</strong> Interviews often fire rapid contrast questions (&ldquo;Mutex vs. Semaphore?&rdquo;, &ldquo;Paging vs. Segmentation?&rdquo;)—crisp side-by-side recall wins points immediately.<br><strong>How To Use:</strong> Scan each table right before interviews, then test yourself by covering the right two columns.</p><div class="topic-prereq-list"><span class="prereq-pill">Prereq: Ch 1–15: Core OS Concepts</span></div></div>
+
 <p><strong>Priority:</strong> Very High — Rapid Revision Cheat Sheet   <strong>Core Goal:</strong> Prepare crisp, accurate, nuanced answers for all <strong>40 high-frequency comparison questions</strong> directly tested in technical interviews.</p>
 <hr>
 <h2 id="quick-navigation-1-to-40">Quick Navigation (1 to 40)<a class="heading-anchor" href="#quick-navigation-1-to-40" aria-label="Link to section">#</a></h2>
@@ -271,6 +273,12 @@
 <tr><td><strong>Resolution</strong></td><td>Parent calls <code>wait()</code>/<code>waitpid()</code> (cannot <code>kill -9</code> a zombie!)</td><td>Immediately <strong>adopted (reparented) by <code>PID 1</code> (<code>init</code>/<code>systemd</code>)</strong></td></tr></tbody></table></div>
       
 <section class="topic-mcq-section" id="mcqs-phase-16" data-mcq-topic="os-p16" data-mcq-title="Phase 16: 40 Core OS Comparisons"></section>
+<hr>
+<section data-os-14-enriched="1">
+<h2 id="os-study-blueprint-summary" class="topic-banner">Deep-Dive Summary, Trade-offs &amp; Rapid Revision</h2>
+<blockquote class="callout-analogy"><span class="callout-label">Real-World Analogy — Interview Flashcard Deck</span><p>Treat this chapter like a pilot&rsquo;s <strong>pre-flight checklist</strong>: rapid side-by-side contrasts burn away ambiguity between close twins (Process vs. Thread, Mutex vs. Semaphore, Paging vs. Segmentation, Hard vs. Soft Link).</p></blockquote><blockquote class="callout-warn"><span class="callout-label">Trap While Memorizing Tables</span><p>Never recite just one bullet blindly in interviews! Always anchor every contrast with <strong>one real production consequence</strong> (e.g., &ldquo;Paging avoids external fragmentation, which is why modern Linux uses 4-level paging with huge pages&rdquo;).</p></blockquote><div class="quick-revision-box"><h4>📝 Quick Revision Notes &amp; Key Takeaways</h4><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem">Fast Memory Checklist:</p><ul style="margin:0 0 12px"><li>Top 6 Rapid Contrasts: Process vs Thread, Mutex vs Semaphore, Paging vs Segmentation, Hard vs Soft Link, Blocking vs Non-Blocking, Container vs VM.</li><li>Pair every definition with its cost (TLB flush, kernel copy, lock contention, or fragmentation).</li></ul><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem;color:var(--success)">Critical Interview Takeaways:</p><ul style="margin:0"><li>If blanking during a contrast question, compare 4 axes: Scope/Memory, Speed/Cost, Synchronization/Safety, and Real Example.</li></ul></div>
+</section>
+
       </article>
       <nav class="pager-nav">
         <a class="pager-card prev" href="./15-advanced-os-concepts.html"><span class="pager-label">&larr; Previous</span><span class="pager-title">15. Advanced OS</span></a>
@@ -322,6 +330,7 @@
 <li class="toc-h3"><a href="#39-thread-pool-vs-creating-threads-repeatedly">39. Thread Pool vs. Creating Threads Repeatedly</a></li>
 <li class="toc-h3"><a href="#40-zombie-process-vs-orphan-process">40. Zombie Process vs. Orphan Process</a></li>
 <li class="toc-h3"><a href="#mcqs-phase-16">📝 Practice MCQs (Phase 16: 40 Core OS Comparisons)</a></li>
+<li class="toc-h2"><a href="#os-study-blueprint-summary">Deep-Dive Summary, Trade-offs &amp; Rapid Revision</a></li>
       </ul>
     </aside>
   </div>

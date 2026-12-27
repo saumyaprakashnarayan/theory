@@ -190,6 +190,12 @@ $ sudo tcpdump -nn -i eth0 <span class="tok-str">&#x27;host 10.0.2.50 and port 5
 <details class="qa-card"><summary id="cn-iq-43">43. What is a DDoS attack?</summary><div class="qa-card-body"><p>Distributed Denial of Service: thousands of compromised botnet devices flood a target's bandwidth, SYN/Accept queues, or application CPU simultaneously—mitigated via Anycast CDNs, SYN Cookies, WAF/rate limiting, and autoscaling.</p></div></details>
 <details class="qa-card"><summary id="cn-iq-44">44. What is a packet?</summary><div class="qa-card-body"><p>The Layer-3 Network PDU wrapping Transport segments with source/destination IP addresses, TTL, protocol number, and header checksum for hop-by-hop routing across subnets.</p></div></details>
 <details class="qa-card"><summary id="cn-iq-45">45. What is a three-way handshake's role in preventing half-open connections?</summary><div class="qa-card-body"><p>If a stale delayed <code>SYN</code> from a dead connection arrives at a server, the server responds <code>SYN-ACK</code> waiting in <code>SYN_RCVD</code>. Because the genuine client knows it never initiated that ISN, it replies with an immediate <code>RST</code> instead of leaving a phantom <code>ESTABLISHED</code> connection dangling forever (unlike a naive 2-way handshake)!</p></div></details>
+<hr>
+<section data-14-enriched="1">
+<h2 id="study-blueprint-reinforcement-cn" class="topic-banner">Intuition, Analogies &amp; Key Trade-Offs<a class="heading-anchor" href="#study-blueprint-reinforcement-cn" aria-label="Link to section">#</a></h2>
+<blockquote class="callout-analogy"><span class="callout-label">Real-World Analogy — Doctor&#x27;s Vital-Signs Check (L1 → L7)</span><p>When a patient feels ill, doctors check pulse &rarr; blood pressure &rarr; labs systematically rather than guessing surgery. Network debugging follows the exact same order: NIC link (<code>ip/ethtool</code>) &rarr; routing (<code>ping/mtr</code>) &rarr; DNS (<code>dig</code>) &rarr; ports (<code>ss/nmap</code>) &rarr; TLS/HTTP (<code>curl -Iv</code>).</p></blockquote>
+</section>
+
       </article>
       <nav class="pager-nav">
         <a class="pager-card prev" href="./08-practical-web-networking.html"><span class="pager-label">&larr; Previous</span><span class="pager-title">8. Web, Sockets &amp; Distributed Net</span></a>
@@ -204,6 +210,7 @@ $ sudo tcpdump -nn -i eth0 <span class="tok-str">&#x27;host 10.0.2.50 and port 5
 <li class="toc-h3"><a href="#worked-cli-and-wireshark-analysis">Worked CLI Diagnostics, Port Testing &amp; Wireshark Basics</a></li>
 <li class="toc-h3"><a href="#mcqs-topic-cn-20">📝 Practice MCQs (20)</a></li>
 <li class="toc-h2"><a href="#45-must-know-cn-interview-questions">Unit 9: Top 45 SDE Computer Networks Interview Questions &amp; Model Answers</a></li>
+<li class="toc-h2"><a href="#study-blueprint-reinforcement-cn">Intuition, Analogies &amp; Key Trade-Offs</a></li>
       </ul>
     </aside>
   </div>

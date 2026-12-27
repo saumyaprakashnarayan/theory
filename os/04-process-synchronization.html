@@ -72,6 +72,8 @@
       </div>
       <article class="doc-content">
         <h1 id="phase-4-process-synchronization">Phase 4: Process Synchronization</h1>
+<div class="topic-prereq-bar"><p><strong>Why It Matters:</strong> Preemptive multitasking turns naive shared-memory updates (<code>count++</code>) into silent data corruption.<br><strong>How It Works:</strong> Atomic CPU instructions (CAS / Test-and-Set) build mutexes, semaphores, monitors, and condition variables to enforce mutual exclusion and ordering.<br><strong>When Asked:</strong> Producer-Consumer, Dining Philosophers, Reader-Writer, and Java/C++ concurrency rounds.</p><div class="topic-prereq-list"><span class="prereq-pill">Prereq: Ch 2: Shared Thread Memory</span><span class="prereq-pill">Prereq: Ch 3: Preemptive Scheduling</span></div></div>
+
 <p><strong>Priority:</strong> Very High   <strong>Core Goal:</strong> Understand race conditions down to machine instructions, master mutexes, semaphores, monitors, condition variables, classical concurrency problems, and modern hardware/lock-free synchronization primitives.</p>
 <hr>
 <h2 id="8-critical-section-problem" class="topic-banner">8. Critical Section Problem<a class="heading-anchor" href="#8-critical-section-problem" aria-label="Link to section">#</a></h2>
@@ -587,6 +589,12 @@ pthread_mutex_unlock(&amp;mutex);</code></pre></div>
 <details class="qa-card" open><summary id="9-why-should-condition-variable-waits-usually-be-placed-inside-a-loop">9. Why should condition-variable waits usually be placed inside a loop?</summary><div class="qa-card-body">
 <p>Under <strong>Mesa semantics</strong> (used by POSIX, C++, Java), calling <code>signal()</code> wakes a waiting thread without immediately handing it the mutex; another thread can run first, take the mutex, and make the condition false again before the woken thread enters. Additionally, OS kernels allow <strong>spurious wakeups</strong> (waking without a signal), and <code>broadcast()</code> wakes multiple threads competing for one resource. Re-checking <code>while (!predicate)</code> guarantees the condition truly holds before proceeding.</p>
 </div></details>
+<hr>
+<section data-os-14-enriched="1">
+<h2 id="os-study-blueprint-summary" class="topic-banner">Deep-Dive Summary, Trade-offs &amp; Rapid Revision</h2>
+<blockquote class="callout-analogy"><span class="callout-label">Real-World Analogy — Single-Key Bathroom vs. Parking Lot Counter</span><p>A <strong>Mutex</strong> is a bathroom key owned strictly by the person inside—only <em>they</em> can unlock it leaving. A <strong>Counting Semaphore</strong> is a parking-lot entry counter (<code>N=50</code> spots) where exiting cars release a permit and entering cars decrement it, with no individual ownership.</p></blockquote><div class="worked-card"><h4>Why Naive <code>count++</code> Loses Updates Across Two Cores</h4><p><code>count++</code> compiles to 3 separate machine instructions: <code>LOAD r1, [count]</code> &rarr; <code>ADD r1, 1</code> &rarr; <code>STORE [count], r1</code>. If Core A &amp; Core B both <code>LOAD 10</code> before either stores, both write <code>11</code>—silently losing an increment! Fix via hardware atomic <code>LOCK XADD</code> / CAS or a Mutex critical section.</p></div><div class="pros-cons-grid"><div class="pros-box"><h4>✓ Advantages &amp; Strengths</h4><ul><li><strong>Spinlock:</strong> Zero sleep/wakeup context-switch cost for nanosecond critical sections on multi-core CPUs.</li><li><strong>Mutex / Blocking Lock:</strong> Yields CPU to other runnable threads when waiting milliseconds (saves power &amp; throughput).</li></ul></div><div class="cons-box"><h4>✗ Disadvantages &amp; Trade-offs</h4><ul><li><strong>Spinlock:</strong> Burns 100% CPU core spinning—catastrophic on single-core CPUs or long I/O locks!</li><li><strong>Mutex / Blocking Lock:</strong> Context-switch overhead (~1–5 &micro;s) plus risk of Priority Inversion (fix: Priority Inheritance).</li></ul></div></div><div class="quick-revision-box"><h4>📝 Quick Revision Notes &amp; Key Takeaways</h4><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem">Fast Memory Checklist:</p><ul style="margin:0 0 12px"><li>Critical section must satisfy: Mutual Exclusion, Progress, Bounded Waiting.</li><li>Spinlock for short kernel multi-core waits; Mutex for ownership; Semaphore for signaling/resource counts.</li><li>Always call <code>wait()</code> inside a <code>while (!cond)</code> loop—never <code>if</code>—to defeat spurious wakeups!</li></ul><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem;color:var(--success)">Critical Interview Takeaways:</p><ul style="margin:0"><li>Explain Mutex vs Binary Semaphore ownership difference clearly.</li><li>Know Mars Pathfinder Priority Inversion &amp; Priority Inheritance fix.</li></ul></div>
+</section>
+
       </article>
       <nav class="pager-nav">
         <a class="pager-card prev" href="./03-cpu-scheduling.html"><span class="pager-label">&larr; Previous</span><span class="pager-title">3. CPU Scheduling</span></a>
@@ -630,6 +638,7 @@ pthread_mutex_unlock(&amp;mutex);</code></pre></div>
 <li class="toc-h3"><a href="#priority-inversion-and-priority-inheritance">Priority Inversion and Priority Inheritance</a></li>
 <li class="toc-h3"><a href="#mcqs-topic-12">📝 Practice MCQs (12)</a></li>
 <li class="toc-h2"><a href="#phase-4-interview-questions-and-model-answers">Phase 4 Interview Questions and Model Answers</a></li>
+<li class="toc-h2"><a href="#os-study-blueprint-summary">Deep-Dive Summary, Trade-offs &amp; Rapid Revision</a></li>
       </ul>
     </aside>
   </div>

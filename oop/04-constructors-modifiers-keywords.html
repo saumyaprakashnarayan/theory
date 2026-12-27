@@ -163,6 +163,12 @@
 <details class="qa-card"><summary id="oop7-iq-4"><span><span class="qa-tag qa-tag-company">Company / Advanced</span>What happens if a <code>try</code> block executes <code>return 1;</code> while its <code>finally</code> block executes <code>return 2;</code> (or throws an exception)?</span></summary><div class="qa-card-body"><p>The <code>finally</code> block overrides the pending return value or exception! Calling <code>return 2;</code> inside <code>finally</code> returns <code>2</code> AND silently swallows any exception thrown inside <code>try</code>—which is why returning or throwing inside <code>finally</code> is considered a severe anti-pattern.</p></div></details>
 <div class="quick-revision-box"><h4 id="quick-revision-notes-key-takeaways-2">📝 Quick Revision Notes &amp; Key Takeaways<a class="heading-anchor" href="#quick-revision-notes-key-takeaways-2" aria-label="Link to section">#</a></h4><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem">Fast Memory Checklist:</p><ul style="margin:0 0 12px"><li><strong>Visibility Ladder:</strong> <code>private</code> (class) &lt; default (package) &lt; <code>protected</code> (pkg + subclass inheritance) &lt; <code>public</code> (world).</li><li><strong><code>static</code>:</strong> Class-wide; no <code>this</code>; static nested classes prevent outer-instance memory leaks.</li><li><strong><code>volatile</code> vs <code>synchronized</code>:</strong> <code>volatile</code> = visibility + ordering (single reads/writes); <code>synchronized</code> = atomicity + visibility.</li><li><strong><code>transient</code>:</strong> Skipped during Java serialization; resets to 0/null on deserialization.</li></ul><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem;color:var(--success)">Critical Interview Takeaways:</p><ul style="margin:0"><li>Memorize the cross-package <code>protected</code> rule: <code>childRef.field</code> works, <code>parentRef.field</code> fails!</li><li>Never confuse <code>final</code> reference locking with deep object immutability.</li></ul></div>
 <section class="topic-mcq-section" id="mcqs-topic-oop-7" data-mcq-topic="oop-7" data-mcq-title="7. Access Modifiers &amp; Java Keywords"></section>
+<hr>
+<section data-14-enriched="1">
+<h2 id="study-blueprint-reinforcement-oop" class="topic-banner">Intuition, Analogies &amp; Key Trade-Offs<a class="heading-anchor" href="#study-blueprint-reinforcement-oop" aria-label="Link to section">#</a></h2>
+<blockquote class="callout-analogy"><span class="callout-label">Real-World Analogy — Building a House Top-to-Bottom</span><p>Java builds a subclass strictly from the foundation up: <code>static</code> utility plans run once when the neighborhood opens &rarr; parent foundation (<code>super()</code>) + parent fields finish first &rarr; only then does the child floor constructor decorate its rooms!</p></blockquote>
+</section>
+
       </article>
       <nav class="pager-nav">
         <a class="pager-card prev" href="./03-four-pillars-inheritance-polymorphism.html"><span class="pager-label">&larr; Previous</span><span class="pager-title">3. Inheritance &amp; Polymorphism</span></a>
@@ -182,6 +188,7 @@
 <li class="toc-h3"><a href="#essential-java-keywords-deep-dive">Essential Java Keywords Deep Dive</a></li>
 <li class="toc-h3"><a href="#oop-7-interview-qa">Topic 7 Interview Questions</a></li>
 <li class="toc-h3"><a href="#mcqs-topic-oop-7">📝 Practice MCQs (7)</a></li>
+<li class="toc-h2"><a href="#study-blueprint-reinforcement-oop">Intuition, Analogies &amp; Key Trade-Offs</a></li>
       </ul>
     </aside>
   </div>

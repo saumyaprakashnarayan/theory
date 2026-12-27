@@ -215,6 +215,12 @@
 <details class="qa-card"><summary id="oop3-iq-4"><span><span class="qa-tag qa-tag-company">Company / Advanced</span>Compare a Marker Interface (e.g., <code>Serializable</code>) vs. a Runtime Annotation (e.g., <code>@Entity</code>). When might you still prefer a Marker Interface?</span></summary><div class="qa-card-body"><p>A Marker Interface defines a compile-time <strong>Java type</strong>, allowing you to restrict method parameters (<code>void save(Serializable obj)</code>) so invalid types fail at compile time rather than runtime! Annotations offer richer metadata key-value attributes and apply to methods/fields too, which Marker Interfaces cannot.</p></div></details>
 <div class="quick-revision-box"><h4 id="quick-revision-notes-key-takeaways-2">📝 Quick Revision Notes &amp; Key Takeaways<a class="heading-anchor" href="#quick-revision-notes-key-takeaways-2" aria-label="Link to section">#</a></h4><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem">Fast Memory Checklist:</p><ul style="margin:0 0 12px"><li><strong>Abstraction vs Encapsulation:</strong> Encapsulation hides <em>data/state</em> inside a capsule; Abstraction hides <em>implementation complexity</em> behind contracts.</li><li><strong>Abstract Class:</strong> Single inheritance, has constructors &amp; mutable state, shares base code.</li><li><strong>Interface:</strong> Multi-implementable contract, constants only (<code>public static final</code>), supports <code>default</code> (Java 8), <code>static</code> (Java 8), <code>private</code> (Java 9).</li><li><strong>Special Interfaces:</strong> Functional (1 abstract method, enables Lambdas) &amp; Marker (0 methods, compile-time type tag).</li></ul><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem;color:var(--success)">Critical Interview Takeaways:</p><ul style="margin:0"><li>Always know why Java 8 added <code>default</code> methods (backward-compatible interface evolution like <code>Collection.stream()</code>).</li><li>Effective Java rule: <strong>Prefer Interfaces over Abstract Classes</strong> for defining extensible contracts—pair with abstract skeletal implementations if needed.</li></ul></div>
 <section class="topic-mcq-section" id="mcqs-topic-oop-3" data-mcq-topic="oop-3" data-mcq-title="3. Abstraction, Abstract Classes &amp; Interfaces"></section>
+<hr>
+<section data-14-enriched="1">
+<h2 id="study-blueprint-reinforcement-oop" class="topic-banner">Intuition, Analogies &amp; Key Trade-Offs<a class="heading-anchor" href="#study-blueprint-reinforcement-oop" aria-label="Link to section">#</a></h2>
+<blockquote class="callout-analogy"><span class="callout-label">Real-World Analogy — Car Dashboard (Abstraction) vs. Locked Hood (Encapsulation)</span><p><strong>Abstraction</strong> shows only steering wheel, gas, and brake pedals while hiding combustion physics. <strong>Encapsulation</strong> locks the engine hood behind <code>private</code> state + validated methods so no caller can manually pour negative fuel straight into <code>balance = -500</code>!</p></blockquote>
+</section>
+
       </article>
       <nav class="pager-nav">
         <a class="pager-card prev" href="./01-oop-paradigms-classes-objects.html"><span class="pager-label">&larr; Previous</span><span class="pager-title">1. Paradigms, Classes &amp; Objects</span></a>
@@ -234,6 +240,7 @@
 <li class="toc-h3"><a href="#abstraction-worked-implementations">Practical Implementations: Payment Gateway &amp; Abstract Template ATM/Vehicle</a></li>
 <li class="toc-h3"><a href="#oop-3-interview-qa">Topic 3 Interview Questions</a></li>
 <li class="toc-h3"><a href="#mcqs-topic-oop-3">📝 Practice MCQs (3)</a></li>
+<li class="toc-h2"><a href="#study-blueprint-reinforcement-oop">Intuition, Analogies &amp; Key Trade-Offs</a></li>
       </ul>
     </aside>
   </div>

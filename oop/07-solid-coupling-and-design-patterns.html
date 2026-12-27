@@ -232,6 +232,12 @@
 <details class="qa-card"><summary id="oop13-iq-3"><span><span class="qa-tag">Conceptual</span>Compare Mediator, Memento, and Visitor patterns with concrete real-world software examples.</span></summary><div class="qa-card-body"><p><strong>Mediator</strong> centralizes many-to-many peer interactions into one hub (e.g., UI dialog coordinator or ChatRoom hub so widgets don't hold references to each other). <strong>Memento</strong> exports opaque state snapshots to a Caretaker so an Originator supports Undo/Rollback without exposing private fields. <strong>Visitor</strong> performs double dispatch to add new operations (like Compiler AST TypeChecker or JSON Exporter) onto stable node classes without modifying node source files.</p></div></details>
 <div class="quick-revision-box"><h4 id="quick-revision-notes-key-takeaways-2">📝 Quick Revision Notes &amp; Key Takeaways<a class="heading-anchor" href="#quick-revision-notes-key-takeaways-2" aria-label="Link to section">#</a></h4><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem">Fast Memory Checklist:</p><ul style="margin:0 0 12px"><li><strong>Creational:</strong> Singleton (<code>enum</code> / <code>volatile</code> DCL), Factory Method, Abstract Factory, Builder (fluent immutable), Prototype.</li><li><strong>Structural:</strong> Adapter (translate), Decorator (enhance same interface), Facade (simplify subsystem), Proxy (control access), Composite (tree), Bridge (2D decouple), Flyweight (share intrinsic state).</li><li><strong>Behavioral:</strong> Strategy, Observer, State, Command, Template Method, Iterator, Chain of Responsibility, Mediator, Memento, Visitor.</li></ul><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem;color:var(--success)">Critical Interview Takeaways:</p><ul style="margin:0"><li>Explain <strong>why <code>volatile</code> fixes instruction reordering</strong> in DCL Singleton.</li><li>Contrast <strong>Strategy vs State</strong> and <strong>Decorator vs Proxy vs Adapter</strong> fluently.</li></ul></div>
 <section class="topic-mcq-section" id="mcqs-topic-oop-13" data-mcq-topic="oop-13" data-mcq-title="13. Core Design Patterns Overview"></section>
+<hr>
+<section data-14-enriched="1">
+<h2 id="study-blueprint-reinforcement-oop" class="topic-banner">Intuition, Analogies &amp; Key Trade-Offs<a class="heading-anchor" href="#study-blueprint-reinforcement-oop" aria-label="Link to section">#</a></h2>
+<blockquote class="callout-analogy"><span class="callout-label">Real-World Analogy — Wall Electrical Outlet (DIP)</span><p>Your laptop charger plugs into a standard socket interface—it doesn&rsquo;t get soldered straight into coal vs. solar power plants (<strong>Dependency Inversion</strong>). Adding a new wind turbine never forces rewriting appliances (<strong>Open/Closed</strong>)!</p></blockquote>
+</section>
+
       </article>
       <nav class="pager-nav">
         <a class="pager-card prev" href="./06-memory-gc-and-immutability.html"><span class="pager-label">&larr; Previous</span><span class="pager-title">6. Memory, GC &amp; Immutability</span></a>
@@ -251,6 +257,7 @@
 <li class="toc-h3"><a href="#structural-and-behavioral-patterns">2. Structural (7) &amp; Behavioral (10) Patterns Overview</a></li>
 <li class="toc-h3"><a href="#oop-13-interview-qa">Topic 13 Interview Questions</a></li>
 <li class="toc-h3"><a href="#mcqs-topic-oop-13">📝 Practice MCQs (13)</a></li>
+<li class="toc-h2"><a href="#study-blueprint-reinforcement-oop">Intuition, Analogies &amp; Key Trade-Offs</a></li>
       </ul>
     </aside>
   </div>

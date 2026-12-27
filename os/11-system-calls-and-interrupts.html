@@ -72,6 +72,8 @@
       </div>
       <article class="doc-content">
         <h1 id="phase-11-system-calls-and-interrupts">Phase 11: System Calls and Interrupts</h1>
+<div class="topic-prereq-bar"><p><strong>Why It Matters:</strong> Every network packet, timer tick, file read, and <code>malloc</code> expansion crosses the user/kernel boundary via syscalls or interrupts.<br><strong>How It Works:</strong> User code loads a syscall number into a register and executes <code>syscall</code>/trap; CPU switches Ring 3 &rarr; Ring 0, saves context, runs handler, and returns via <code>sysret</code>.<br><strong>When Asked:</strong> Why syscalls cost more than function calls, hardware interrupts vs. traps, and signal safety.</p><div class="topic-prereq-list"><span class="prereq-pill">Prereq: Ch 1: Ring 0/3 &amp; Booting</span><span class="prereq-pill">Prereq: Ch 2: PCB Context</span></div></div>
+
 <p><strong>Priority:</strong> High   <strong>Core Goal:</strong> Trace the exact hardware and kernel execution flow of a system call, master the 12 core Linux system calls, and clearly differentiate hardware interrupts, software interrupts (traps), and CPU exceptions.</p>
 <hr>
 <h2 id="25-system-calls" class="topic-banner">25. System Calls<a class="heading-anchor" href="#25-system-calls" aria-label="Link to section">#</a></h2>
@@ -189,6 +191,37 @@
 <p><em>(Without hardware timer interrupts, true preemptive multitasking would be physically impossible!)</em></p>
       
 <section class="topic-mcq-section" id="mcqs-topic-26" data-mcq-topic="os-26" data-mcq-title="26. Interrupts and Exceptions"></section>
+<hr>
+<section data-os-14-enriched="1">
+<h2 id="os-study-blueprint-summary" class="topic-banner">Deep-Dive Summary, Trade-offs &amp; Rapid Revision</h2>
+<blockquote class="callout-analogy"><span class="callout-label">Real-World Analogy — Bank Teller Window &amp; Fire Alarm</span><p>A <strong>System Call</strong> is voluntarily walking up to a bulletproof bank teller window with a form (<code>read/write</code>)—the teller validates your ID before opening the vault. A <strong>Hardware Interrupt</strong> is a doorbell/alarm pulling the teller&rsquo;s attention mid-task so events get handled immediately without polling the door every second.</p></blockquote><div class="code-wrap"><div class="code-toolbar"><span>C</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-cmt">#include &lt;errno.h&gt;</span>
+<span class="tok-cmt">#include &lt;signal.h&gt;</span>
+<span class="tok-cmt">#include &lt;string.h&gt;</span>
+<span class="tok-cmt">#include &lt;unistd.h&gt;</span>
+
+<span class="tok-cmt">// Minimal async-signal-safe SIGINT handler using raw write() syscall (NOT printf!)</span>
+<span class="tok-kw">static</span> <span class="tok-kw">volatile</span> sig_atomic_t stop_flag = <span class="tok-num">0</span>;
+
+<span class="tok-kw">static</span> <span class="tok-kw">void</span> handle_sigint(<span class="tok-type">int</span> sig) {
+    (<span class="tok-kw">void</span>)sig;
+    stop_flag = <span class="tok-num">1</span>;
+    <span class="tok-kw">const</span> <span class="tok-type">char</span> msg[] = <span class="tok-str">&quot;\nCaught SIGINT safely via write() syscall\n&quot;</span>;
+    ssize_t ignored = write(STDOUT_FILENO, msg, <span class="tok-kw">sizeof</span>(msg) - <span class="tok-num">1</span>);
+    (<span class="tok-kw">void</span>)ignored;
+}
+
+<span class="tok-type">int</span> main(<span class="tok-kw">void</span>) {
+    <span class="tok-kw">struct</span> sigaction sa;
+    memset(&amp;sa, <span class="tok-num">0</span>, <span class="tok-kw">sizeof</span>(sa));
+    sa.sa_handler = handle_sigint;
+    sigemptyset(&amp;sa.sa_mask);
+    sigaction(SIGINT, &amp;sa, <span class="tok-kw">NULL</span>);   <span class="tok-cmt">// Prefer sigaction() over legacy signal()</span>
+
+    <span class="tok-kw">while</span> (!stop_flag) { pause(); } <span class="tok-cmt">// Sleeps with 0% CPU until signal arrives</span>
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></div><div class="pros-cons-grid"><div class="pros-box"><h4>✓ Advantages &amp; Strengths</h4><ul><li><strong>Interrupt-Driven Handlers:</strong> 0% idle CPU wait while devices remain quiet.</li><li><strong>vDSO (<code>gettimeofday</code>):</strong> Lets Linux serve read-only kernel data straight in Ring 3 with zero mode-switch trap!</li></ul></div><div class="cons-box"><h4>✗ Disadvantages &amp; Trade-offs</h4><ul><li><strong>Syscall Storm Overhead:</strong> Calling 1-byte <code>read()</code> a million times traps Ring 3&harr;0 a million times—always buffer (<code>stdio</code>/64 KB)!</li></ul></div></div><blockquote class="callout-warn"><span class="callout-label">Common Signal &amp; Syscall Misconceptions</span><ul><li><strong>&ldquo;Calling <code>printf()</code> or <code>malloc()</code> inside a signal handler is fine&rdquo;:</strong> Dangerous! Both acquire internal glibc locks—if the signal interrupted <code>malloc()</code> on the same thread, the handler <strong>deadlocks permanently</strong>! Only use async-signal-safe syscalls like <code>write()</code> or set a <code>volatile sig_atomic_t</code> flag.</li><li><strong>&ldquo;<code>SIGKILL</code> (9) can be caught for graceful shutdown&rdquo;:</strong> False! Neither <code>SIGKILL</code> (9) nor <code>SIGSTOP</code> (19) can be caught, blocked, or ignored.</li></ul></blockquote><details class="qa-card"><summary id="os11-iq-1"><span><span class="qa-tag">Conceptual</span>Contrast Hardware Interrupts, Traps (Syscalls), and Exceptions/Faults.</span></summary><div class="qa-card-body"><p><strong>Hardware Interrupts</strong> are <em>asynchronous</em> external signals (NIC packet arrived, timer tick). <strong>Traps (Syscalls)</strong> are <em>synchronous</em> intentional CPU instructions requesting Ring 0 kernel service. <strong>Exceptions/Faults</strong> are <em>synchronous</em> errors (divide-by-zero, page fault)—faults restart the offending instruction once resolved!</p></div></details><details class="qa-card"><summary id="os11-iq-2"><span><span class="qa-tag qa-tag-scenario">Scenario</span>Why does a C function call take ~1 ns while a <code>getpid()</code> syscall takes ~100–300 ns?</span></summary><div class="qa-card-body"><p>A syscall forces privilege transition (Ring 3 &rarr; Ring 0), stack swap, saving/restoring CPU registers, validating pointers, kernel mitigations (KPTI/Spectre barriers), and cache disruption. Buffering I/O and batching (<code>io_uring</code>, <code>writev</code>) amortizes that boundary cost.</p></div></details><div class="quick-revision-box"><h4>📝 Quick Revision Notes &amp; Key Takeaways</h4><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem">Fast Memory Checklist:</p><ul style="margin:0 0 12px"><li>Syscall path: libc wrapper &rarr; load syscall # in register &rarr; <code>syscall</code> trap &rarr; Kernel dispatch table &rarr; Ring 3 return.</li><li>Prefer <code>sigaction()</code> over legacy <code>signal()</code>; never call non-async-signal-safe functions inside handlers.</li><li>Use <code>strace -c ./app</code> to spot syscall bottlenecks instantly.</li></ul><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem;color:var(--success)">Critical Interview Takeaways:</p><ul style="margin:0"><li>Top-half IRQ runs fast with interrupts disabled; bottom-half (softirq/tasklet/workqueue) defers heavy work.</li><li><code>vDSO</code> eliminates traps for hot calls like <code>clock_gettime()</code>.</li></ul></div>
+</section>
+
       </article>
       <nav class="pager-nav">
         <a class="pager-card prev" href="./10-ipc.html"><span class="pager-label">&larr; Previous</span><span class="pager-title">10. IPC</span></a>
@@ -215,6 +248,7 @@
 <li class="toc-h3"><a href="#synchronous-vs-asynchronous-events-and-comparisons">Synchronous vs. Asynchronous Events and Comparisons</a></li>
 <li class="toc-h3"><a href="#timer-interrupts-and-preemptive-context-switching">Timer Interrupts and Preemptive Context Switching</a></li>
 <li class="toc-h3"><a href="#mcqs-topic-26">📝 Practice MCQs (26)</a></li>
+<li class="toc-h2"><a href="#os-study-blueprint-summary">Deep-Dive Summary, Trade-offs &amp; Rapid Revision</a></li>
       </ul>
     </aside>
   </div>

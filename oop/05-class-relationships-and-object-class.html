@@ -188,6 +188,12 @@
 <details class="qa-card"><summary id="oop9-iq-3"><span><span class="qa-tag qa-tag-trap">Follow-up Trap</span>Why does <code>Cloneable</code> have zero methods inside it, and how does <code>Object.clone()</code> behave if you forget <code>implements Cloneable</code>?</span></summary><div class="qa-card-body"><p><code>Cloneable</code> is a historical Java 1.0 <strong>Marker Interface</strong>. <code>Object.clone()</code> is a protected native method that checks at runtime whether <code>this instanceof Cloneable</code>—if not, it immediately throws <code>CloneNotSupportedException</code>. Because this violates normal interface contracts and requires no constructor, prefer Copy Constructors (<code>new Foo(existingFoo)</code>).</p></div></details>
 <div class="quick-revision-box"><h4 id="quick-revision-notes-key-takeaways-2">📝 Quick Revision Notes &amp; Key Takeaways<a class="heading-anchor" href="#quick-revision-notes-key-takeaways-2" aria-label="Link to section">#</a></h4><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem">Fast Memory Checklist:</p><ul style="margin:0 0 12px"><li><strong><code>==</code> vs <code>equals()</code>:</strong> <code>==</code> compares pointer addresses; <code>equals()</code> compares logical content (always annotate <code>@Override</code>!).</li><li><strong>Contract:</strong> Equal objects MUST yield equal <code>hashCode()</code>s; equal <code>hashCode()</code>s do NOT imply equality.</li><li><strong>HashMap Treeify:</strong> Bucket &gt;= 8 AND capacity &gt;= 64 &rarr; Red-Black Tree; shrinks &lt;= 6 &rarr; Linked List.</li><li><strong>Cloning:</strong> <code>super.clone()</code> = Shallow; Copy Constructor = idiomatic Deep Copy.</li></ul><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem;color:var(--success)">Critical Interview Takeaways:</p><ul style="margin:0"><li>Never put mutable fields inside <code>hashCode()</code>/<code>equals()</code> for keys stored in a <code>HashMap</code>/<code>HashSet</code>.</li><li>Always defend against the <code>equals(MyClass o)</code> overloading mistake using <code>@Override</code>.</li></ul></div>
 <section class="topic-mcq-section" id="mcqs-topic-oop-9" data-mcq-topic="oop-9" data-mcq-title="9. Object Class, Equality &amp; Cloning"></section>
+<hr>
+<section data-14-enriched="1">
+<h2 id="study-blueprint-reinforcement-oop" class="topic-banner">Intuition, Analogies &amp; Key Trade-Offs<a class="heading-anchor" href="#study-blueprint-reinforcement-oop" aria-label="Link to section">#</a></h2>
+<blockquote class="callout-analogy"><span class="callout-label">Real-World Analogy — Heart (Composition) vs. Playlist Song (Aggregation)</span><p>A <code>Human</code> <strong>composes</strong> a <code>Heart</code> (destroy the human, the heart lifecycle ends). A <code>Playlist</code> <strong>aggregates</strong> <code>Song</code>s (delete the playlist, the songs still live happily in the library!). And <code>equals()</code>/<code>hashCode()</code> ensure two identical library cards land in the exact same filing cabinet drawer (bucket).</p></blockquote>
+</section>
+
       </article>
       <nav class="pager-nav">
         <a class="pager-card prev" href="./04-constructors-modifiers-keywords.html"><span class="pager-label">&larr; Previous</span><span class="pager-title">4. Constructors &amp; Keywords</span></a>
@@ -208,6 +214,7 @@
 <li class="toc-h3"><a href="#cloning-shallow-deep-copy-constructor">Cloning: Shallow Copy vs. Deep Copy vs. Copy Constructor vs. Serialization</a></li>
 <li class="toc-h3"><a href="#oop-9-interview-qa">Topic 9 Interview Questions</a></li>
 <li class="toc-h3"><a href="#mcqs-topic-oop-9">📝 Practice MCQs (9)</a></li>
+<li class="toc-h2"><a href="#study-blueprint-reinforcement-oop">Intuition, Analogies &amp; Key Trade-Offs</a></li>
       </ul>
     </aside>
   </div>

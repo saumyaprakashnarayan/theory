@@ -72,6 +72,8 @@
       </div>
       <article class="doc-content">
         <h1 id="phase-10-inter-process-communication-ipc">Phase 10: Inter-Process Communication (IPC)</h1>
+<div class="topic-prereq-bar"><p><strong>Why It Matters:</strong> Microservices, browser sandboxes, shells (<code>ls | grep</code>), and databases must move data safely across isolated process address spaces.<br><strong>How It Works:</strong> Two paradigms—<strong>Shared Memory</strong> (zero-copy RAM speed, needs sync) and <strong>Message Passing</strong> (kernel-copied pipes/sockets/queues, safer).<br><strong>When Asked:</strong> Comparing pipes, named FIFOs, Unix domain sockets, TCP loopback, and <code>mmap</code>.</p><div class="topic-prereq-list"><span class="prereq-pill">Prereq: Ch 2: Process Isolation</span><span class="prereq-pill">Prereq: Ch 4: Synchronization Primitives</span></div></div>
+
 <p><strong>Priority:</strong> High   <strong>Core Goal:</strong> Master shared memory vs. message passing, direct vs. indirect communication, synchronous vs. asynchronous IPC, and every major IPC mechanism (pipes, FIFOs, message queues, shared memory, mmap, signals, Unix/network sockets, and RPC).</p>
 <hr>
 <h2 id="24-ipc-fundamentals" class="topic-banner">24. IPC Fundamentals<a class="heading-anchor" href="#24-ipc-fundamentals" aria-label="Link to section">#</a></h2>
@@ -217,6 +219,38 @@
 </ol>
       
 <section class="topic-mcq-section" id="mcqs-topic-24" data-mcq-topic="os-24" data-mcq-title="24. IPC Fundamentals"></section>
+<hr>
+<section data-os-14-enriched="1">
+<h2 id="os-study-blueprint-summary" class="topic-banner">Deep-Dive Summary, Trade-offs &amp; Rapid Revision</h2>
+<blockquote class="callout-analogy"><span class="callout-label">Real-World Analogy — Shared Whiteboard vs. Sealed Envelopes</span><p><strong>Shared Memory</strong> is two coworkers editing the exact same whiteboard directly—blazing instant speed, though they must wave a baton (mutex/semaphore) so they don&rsquo;t smudge each other&rsquo;s words. <strong>Message Passing</strong> is mailing sealed envelopes via a courier (OS kernel)—zero accidental smudges, slightly slower copy overhead.</p></blockquote><div class="code-wrap"><div class="code-toolbar"><span>C</span><button type="button" class="copy-btn">Copy</button></div><pre><code><span class="tok-cmt">#include &lt;stdio.h&gt;</span>
+<span class="tok-cmt">#include &lt;stdlib.h&gt;</span>
+<span class="tok-cmt">#include &lt;string.h&gt;</span>
+<span class="tok-cmt">#include &lt;unistd.h&gt;</span>
+<span class="tok-cmt">#include &lt;sys/wait.h&gt;</span>
+
+<span class="tok-cmt">// Classic Anonymous Pipe IPC: Parent -&gt; Child unidirectional byte stream</span>
+<span class="tok-type">int</span> main(<span class="tok-kw">void</span>) {
+    <span class="tok-type">int</span> fd[<span class="tok-num">2</span>];                    <span class="tok-cmt">// fd[0] = read end, fd[1] = write end</span>
+    <span class="tok-kw">if</span> (pipe(fd) == -<span class="tok-num">1</span>) { perror(<span class="tok-str">&quot;pipe&quot;</span>); <span class="tok-kw">return</span> <span class="tok-num">1</span>; }
+
+    pid_t pid = fork();
+    <span class="tok-kw">if</span> (pid == <span class="tok-num">0</span>) {               <span class="tok-cmt">// Child: reader</span>
+        close(fd[<span class="tok-num">1</span>]);             <span class="tok-cmt">// MUST close unused write end so EOF arrives!</span>
+        <span class="tok-type">char</span> buf[<span class="tok-num">64</span>];
+        ssize_t n = read(fd[<span class="tok-num">0</span>], buf, <span class="tok-kw">sizeof</span>(buf) - <span class="tok-num">1</span>);
+        <span class="tok-kw">if</span> (n &gt; <span class="tok-num">0</span>) { buf[n] = <span class="tok-str">&#x27;\0&#x27;</span>; printf(<span class="tok-str">&quot;Child received: %s\n&quot;</span>, buf); }
+        close(fd[<span class="tok-num">0</span>]);
+        _exit(<span class="tok-num">0</span>);
+    }
+    close(fd[<span class="tok-num">0</span>]);                 <span class="tok-cmt">// Parent: writer closes unused read end</span>
+    <span class="tok-kw">const</span> <span class="tok-type">char</span> *msg = <span class="tok-str">&quot;hello via kernel pipe buffer&quot;</span>;
+    write(fd[<span class="tok-num">1</span>], msg, strlen(msg));
+    close(fd[<span class="tok-num">1</span>]);                 <span class="tok-cmt">// Sends EOF to child reader</span>
+    waitpid(pid, <span class="tok-kw">NULL</span>, <span class="tok-num">0</span>);
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></div><div class="worked-card"><h4>Why Closing Unused Pipe Ends Prevents Deadlocks</h4><p>In the C example above, if the child forgets <code>close(fd[1])</code>, its own open write end keeps the pipe&rsquo;s writer refcount at <code>1</code> even after the parent closes <code>fd[1]</code>! Consequently the child&rsquo;s <code>read()</code> blocks forever waiting for EOF that never arrives.</p></div><div class="pros-cons-grid"><div class="pros-box"><h4>✓ Advantages &amp; Strengths</h4><ul><li><strong>Shared Memory (<code>shm_open</code>/<code>mmap</code>):</strong> Fastest IPC—zero kernel data copy after setup.</li><li><strong>Pipes / Unix Domain Sockets:</strong> Built-in kernel synchronization, framing/ordering, and clean process-boundary safety.</li></ul></div><div class="cons-box"><h4>✗ Disadvantages &amp; Trade-offs</h4><ul><li><strong>Shared Memory:</strong> Zero built-in mutual exclusion; one rogue process can corrupt shared bytes.</li><li><strong>Message Passing:</strong> Double copy overhead (user &rarr; kernel &rarr; user) for multi-GB payloads.</li></ul></div></div><details class="qa-card"><summary id="os10-iq-1"><span><span class="qa-tag">Conceptual</span>Why are Unix Domain Sockets (UDS) faster than TCP <code>127.0.0.1</code> loopback for local IPC?</span></summary><div class="qa-card-body"><p>TCP loopback still walks the full network stack (IP headers, TCP checksums, congestion windows, routing lookup). UDS bypasses L2–L4 headers entirely—copying directly between kernel socket buffers (and even passing open File Descriptors via <code>SCM_RIGHTS</code>!).</p></div></details><details class="qa-card"><summary id="os10-iq-2"><span><span class="qa-tag qa-tag-scenario">Scenario</span>How would you stream 60 FPS 4K raw video frames from a camera daemon to a local AI inference process with &lt;2 ms latency?</span></summary><div class="qa-card-body"><p>Use a <strong>Shared Memory Ring Buffer</strong> (<code>shm_open</code> + <code>mmap</code>) paired with lock-free atomic head/tail indices (or eventfd/futex notification)—avoiding copying 24 MB/frame through pipes or TCP loopback!</p></div></details><div class="quick-revision-box"><h4>📝 Quick Revision Notes &amp; Key Takeaways</h4><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem">Fast Memory Checklist:</p><ul style="margin:0 0 12px"><li>Anonymous Pipe (related procs, unidirectional), FIFO (unrelated procs via filesystem path), Message Queue (typed messages), SHM (fastest, zero copy), Sockets (local UDS or networked TCP/UDP).</li><li>Always close unused pipe ends or risk hanging EOF forever.</li></ul><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem;color:var(--success)">Critical Interview Takeaways:</p><ul style="margin:0"><li>Pick Shared Memory for bulk low-latency local data + Pipes/UDS for clean structured control messages.</li><li>Signals carry no arbitrary payload—only interrupt notifications (prefer <code>signalfd</code> or flags).</li></ul></div>
+</section>
+
       </article>
       <nav class="pager-nav">
         <a class="pager-card prev" href="./09-disk-scheduling.html"><span class="pager-label">&larr; Previous</span><span class="pager-title">9. Disk &amp; RAID</span></a>
@@ -240,6 +274,7 @@
 <li class="toc-h3"><a href="#comprehensive-comparison-of-ipc-mechanisms">Comprehensive Comparison of IPC Mechanisms</a></li>
 <li class="toc-h3"><a href="#which-ipc-mechanism-is-fastest">Which IPC Mechanism Is Fastest?</a></li>
 <li class="toc-h3"><a href="#mcqs-topic-24">📝 Practice MCQs (24)</a></li>
+<li class="toc-h2"><a href="#os-study-blueprint-summary">Deep-Dive Summary, Trade-offs &amp; Rapid Revision</a></li>
       </ul>
     </aside>
   </div>

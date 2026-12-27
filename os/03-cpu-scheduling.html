@@ -72,6 +72,8 @@
       </div>
       <article class="doc-content">
         <h1 id="phase-3-cpu-scheduling">Phase 3: CPU Scheduling</h1>
+<div class="topic-prereq-bar"><p><strong>Why It Matters:</strong> Single-core and multi-core CPUs must juggle thousands of runnable threads fairly without starving interactive tasks.<br><strong>How It Works:</strong> The dispatcher switches contexts using policies like SJF, Round Robin, MLFQ, and Linux CFS/EEVDF tracking virtual runtime.<br><strong>When Asked:</strong> Gantt chart numericals, turnaround/waiting formulas, and Linux scheduler internals.</p><div class="topic-prereq-list"><span class="prereq-pill">Prereq: Ch 2: Process States &amp; Context Switching</span></div></div>
+
 <p><strong>Priority:</strong> Very High   <strong>Core Goal:</strong> Master CPU scheduling concepts, criteria, all major scheduling algorithms, real-time scheduling, and step-by-step Gantt chart numerical problem solving.</p>
 <hr>
 <h2 id="6-cpu-scheduling-fundamentals" class="topic-banner">6. CPU Scheduling Fundamentals<a class="heading-anchor" href="#6-cpu-scheduling-fundamentals" aria-label="Link to section">#</a></h2>
@@ -480,6 +482,12 @@
 </ul></li>
 </ol>
 </div>
+<hr>
+<section data-os-14-enriched="1">
+<h2 id="os-study-blueprint-summary" class="topic-banner">Deep-Dive Summary, Trade-offs &amp; Rapid Revision</h2>
+<blockquote class="callout-analogy"><span class="callout-label">Real-World Analogy — ER Triage Desk &amp; Time-Sliced Barista</span><p><strong>SJF</strong> clears quick coffee orders first to slash average wait time, while <strong>Round Robin</strong> gives every customer 10 seconds at a busy help desk so nobody freezes behind a 2-hour request. <strong>MLFQ</strong> promotes quick interactive taps above heavy batch renders automatically.</p></blockquote><div class="pros-cons-grid"><div class="pros-box"><h4>✓ Advantages &amp; Strengths</h4><ul><li><strong>Round Robin:</strong> Bounded response time, zero starvation for interactive workloads.</li><li><strong>SJF / SRTF:</strong> Provably minimizes average waiting time across all jobs.</li></ul></div><div class="cons-box"><h4>✗ Disadvantages &amp; Trade-offs</h4><ul><li><strong>Round Robin:</strong> Tiny quantum explodes context-switch overhead; huge quantum degrades to FCFS.</li><li><strong>SJF / SRTF:</strong> Needs unknown future burst time; long jobs suffer starvation.</li></ul></div></div><details class="qa-card"><summary id="os03-iq-1"><span><span class="qa-tag">Conceptual</span>Why does Shortest Job First (SJF) minimize average waiting time, yet cannot be implemented purely in general-purpose OSes?</span></summary><div class="qa-card-body"><p>Completing a shorter job before a longer one removes the shorter burst from every subsequent job&rsquo;s wait time (exchange argument). However, an OS cannot know a process&rsquo;s exact future CPU burst length in advance—it approximates it using exponential moving averages (<code>&tau;<sub>n+1</sub> = &alpha;t<sub>n</sub> + (1&minus;&alpha;)&tau;<sub>n</sub></code>) or uses MLFQ heuristics!</p></div></details><details class="qa-card"><summary id="os03-iq-2"><span><span class="qa-tag qa-tag-scenario">Scenario</span>A 64-core server shows sluggish interactive SSH typing while batch video encoders run. Which scheduling knob or design fixes it?</span></summary><div class="qa-card-body"><p>Classic <strong>Convoy / Priority</strong> issue. Linux CFS/EEVDF boosts interactive/I/O-bound sleepers (short wake-up latency, low <code>vruntime</code>) and supports <code>nice</code> values / CPU cgroups (<code>cpu.weight</code>) or isolating batch jobs via <code>taskset</code> CPU pinning so interactive shells keep responsive cores!</p></div></details><details class="qa-card"><summary id="os03-iq-3"><span><span class="qa-tag qa-tag-trap">Follow-up Trap</span>If context-switch cost is 5 &micro;s and Round Robin quantum is 10 &micro;s, what happens to effective CPU throughput?</span></summary><div class="qa-card-body"><p>CPU spends <strong>5 / (10 + 5) = 33.3%</strong> of wall time purely saving/restoring registers and thrashing L1/L2/TLB caches! A practical rule of thumb keeps context-switch overhead &lt; 1–5% (typical Linux slices: ~1–6 ms).</p></div></details><div class="quick-revision-box"><h4>📝 Quick Revision Notes &amp; Key Takeaways</h4><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem">Fast Memory Checklist:</p><ul style="margin:0 0 12px"><li>TAT = Completion - Arrival; Waiting = TAT - Burst; Response = First CPU - Arrival.</li><li>Convoy Effect kills FCFS; Starvation kills Priority/SJF (fix via Aging); Quantum tradeoff governs RR.</li><li>Linux CFS tracks <code>vruntime</code> in a Red-Black Tree; newer EEVDF (6.6+) optimizes deadline lag fairness.</li></ul><p style="margin:0 0 6px;font-weight:700;font-size:0.86rem;color:var(--success)">Critical Interview Takeaways:</p><ul style="margin:0"><li>Check Gantt chart tie-breaking rules (arrival order vs PID) and remember idle CPU gaps!</li><li>Know difference between <em>Preemptive</em> (SRTF, RR) and <em>Non-Preemptive</em> (FCFS, SJF).</li></ul></div>
+</section>
+
       </article>
       <nav class="pager-nav">
         <a class="pager-card prev" href="./02-processes-and-threads.html"><span class="pager-label">&larr; Previous</span><span class="pager-title">2. Processes &amp; Threads</span></a>
@@ -514,6 +522,7 @@
 <li class="toc-h3"><a href="#master-process-set-comparison">Master Process Set Comparison</a></li>
 <li class="toc-h3"><a href="#convoy-effect-numerical-demonstration">Convoy Effect Numerical Demonstration</a></li>
 <li class="toc-h3"><a href="#real-time-scheduling-numerical">Real-Time Scheduling Numerical</a></li>
+<li class="toc-h2"><a href="#os-study-blueprint-summary">Deep-Dive Summary, Trade-offs &amp; Rapid Revision</a></li>
       </ul>
     </aside>
   </div>
