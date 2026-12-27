@@ -4,6 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Phase 19: Extra Topics &amp; Master Formula Sheet | Operating Systems | SDE Mastery Book</title>
+  <meta name="description" content="Phase 19: Extra Topics &amp; Master Formula Sheet — comprehensive Operating Systems textbook notes, diagrams, code examples, and SDE interview practice.">
+  <meta name="theme-color" content="#4f46e5">
+  <meta property="og:site_name" content="CS &amp; SDE Complete Study Book">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Phase 19: Extra Topics &amp; Master Formula Sheet | Operating Systems | SDE Mastery Book">
+  <meta property="og:description" content="Phase 19: Extra Topics &amp; Master Formula Sheet — comprehensive Operating Systems textbook notes, diagrams, code examples, and SDE interview practice.">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="manifest" href="../manifest.json">
   <link rel="stylesheet" href="../assets/styles.css">
 </head>
 <body data-root-prefix="../" data-subject="os">
@@ -319,6 +327,9 @@ perf top                                     <span class="tok-cmt"># Live CPU ho
 <section class="topic-mcq-section" id="mcqs-topic-41" data-mcq-topic="os-41" data-mcq-title="41. Signals, Side-Channel Attacks, Modern Filesystems, Unikernels and Diagnostics"></section>
 
 <hr>
+<h3 id="essential-linux-cli-diagnostics">Essential Linux Performance &amp; Networking Diagnostics Cheat Sheet<a class="heading-anchor" href="#essential-linux-cli-diagnostics" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Command</th><th>What It Inspects</th><th>Go-To Interview / Production Usage</th></tr></thead><tbody><tr><td><code>uptime</code></td><td>System up duration &amp; 1/5/15-min load averages</td><td>Spot CPU/I/O saturation when load average &gt; number of CPU cores</td></tr><tr><td><code>iostat -xz 1</code></td><td>Per-device CPU %iowait, disk IOPS, await latency &amp; %util</td><td>Prove whether slow queries come from disk queue bottlenecks</td></tr><tr><td><code>netstat -tulnp</code></td><td>Active TCP/UDP sockets, listening ports &amp; owning PIDs (modern alias: <code>ss -tulnp</code>)</td><td>Debug port conflicts (<code>EADDRINUSE</code>) and <code>TIME_WAIT</code> storms</td></tr><tr><td><code>curl -vI URL</code></td><td>Raw HTTP/TLS headers, redirects, DNS/connect/TTFB timings</td><td>Verify REST APIs, health endpoints, CORS headers, and TLS certs</td></tr><tr><td><code>wget -O file URL</code></td><td>Non-interactive HTTP/HTTPS/FTP download with resume (<code>-c</code>)</td><td>Fetch packages, artifacts, or check mirror reachability from headless servers</td></tr></tbody></table></div>
+<hr>
 <h2 id="42-master-os-formula-sheet-and-extra-interview-scenarios" class="topic-banner">42. Master OS Formula Sheet and Extra Interview Scenarios<a class="heading-anchor" href="#42-master-os-formula-sheet-and-extra-interview-scenarios" aria-label="Link to section">#</a></h2>
 <h3 id="consolidated-master-formula-sheet">Consolidated Master Formula Sheet<a class="heading-anchor" href="#consolidated-master-formula-sheet" aria-label="Link to section">#</a></h3>
 <h4 id="cpu-scheduling--concurrency">CPU Scheduling &amp; Concurrency<a class="heading-anchor" href="#cpu-scheduling--concurrency" aria-label="Link to section">#</a></h4>
@@ -428,6 +439,7 @@ perf top                                     <span class="tok-cmt"># Live CPU ho
 <li class="toc-h3"><a href="#exokernels-and-unikernels">Exokernels and Unikernels</a></li>
 <li class="toc-h3"><a href="#os-crash-handling-and-linux-diagnostic-toolkit">OS Crash Handling and Linux Diagnostic Toolkit</a></li>
 <li class="toc-h3"><a href="#mcqs-topic-41">📝 Practice MCQs (41)</a></li>
+<li class="toc-h3"><a href="#essential-linux-cli-diagnostics">Essential Linux Performance &amp; Networking Diagnostics Cheat Sheet</a></li>
 <li class="toc-h2"><a href="#42-master-os-formula-sheet-and-extra-interview-scenarios">42. Master OS Formula Sheet and Extra Interview Scenarios</a></li>
 <li class="toc-h3"><a href="#consolidated-master-formula-sheet">Consolidated Master Formula Sheet</a></li>
 <li class="toc-h3"><a href="#extra-interview-scenarios-11-to-13">Extra Interview Scenarios (11 to 13)</a></li>

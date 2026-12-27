@@ -231,18 +231,103 @@
     }, { passive: true });
   }
 
+  function copyTextWithFallback(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+    }
+    return fallbackCopy(text);
+  }
+
+  function fallbackCopy(text) {
+    return new Promise((resolve, reject) => {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        ok ? resolve() : reject(new Error("copy failed"));
+      } catch (err) {
+        reject(err);
+      }
+    });
+  }
+
   function initCodeCopy() {
     document.querySelectorAll(".copy-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         const pre = btn.closest(".code-wrap")?.querySelector("pre");
         if (!pre) return;
-        navigator.clipboard?.writeText(pre.innerText).then(() => {
-          const orig = btn.textContent;
+        const orig = btn.textContent;
+        copyTextWithFallback(pre.innerText).then(() => {
           btn.textContent = "Copied!";
           setTimeout(() => { btn.textContent = orig; }, 1200);
-        }).catch(() => {});
+        }).catch(() => {
+          btn.textContent = "Select & Copy";
+          setTimeout(() => { btn.textContent = orig; }, 1400);
+        });
       });
     });
+  }
+
+  function exportStudyProgress() {
+    const payload = {
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      theme: loadJSON(STORAGE_KEYS.theme, "light"),
+      fontSize: loadJSON(STORAGE_KEYS.fontSize, 16.5),
+      completed: loadJSON(STORAGE_KEYS.completed, {}),
+      mcqAnswers: loadJSON(STORAGE_KEYS.mcqAnswers, {}),
+      iqMastered: loadJSON(STORAGE_KEYS.iqMastered, {}),
+      bookmarks: loadJSON(STORAGE_KEYS.bookmarks, {})
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `sde-mastery-progress-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function initProgressBackup() {
+    const exportBtns = Array.from(document.querySelectorAll("[data-export-progress]"));
+    const importBtns = Array.from(document.querySelectorAll("[data-import-progress]"));
+    const fileInput = document.getElementById("import-progress-file");
+    exportBtns.forEach(btn => btn.addEventListener("click", exportStudyProgress));
+    if (importBtns.length && fileInput) {
+      importBtns.forEach(btn => btn.addEventListener("click", () => {
+        fileInput.value = "";
+        fileInput.click();
+      }));
+      fileInput.addEventListener("change", () => {
+        const file = fileInput.files && fileInput.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const data = JSON.parse(String(reader.result || "{}"));
+            if (!data || typeof data !== "object") throw new Error("Invalid JSON backup");
+            if (data.theme) applyTheme(data.theme);
+            if (typeof data.fontSize === "number") applyFontSize(data.fontSize);
+            if (data.completed && typeof data.completed === "object") saveJSON(STORAGE_KEYS.completed, data.completed);
+            if (data.mcqAnswers && typeof data.mcqAnswers === "object") saveJSON(STORAGE_KEYS.mcqAnswers, data.mcqAnswers);
+            if (data.iqMastered && typeof data.iqMastered === "object") saveJSON(STORAGE_KEYS.iqMastered, data.iqMastered);
+            if (data.bookmarks && typeof data.bookmarks === "object") saveJSON(STORAGE_KEYS.bookmarks, data.bookmarks);
+            document.dispatchEvent(new CustomEvent("sde-progress-updated"));
+            alert("Progress backup restored cleanly!");
+          } catch (err) {
+            alert("Could not import backup file: " + (err && err.message ? err.message : "Invalid JSON"));
+          }
+        };
+        reader.readAsText(file);
+      });
+    }
   }
 
   // ---- Multi-Subject Chapter Completion & KPI Stats ----
@@ -252,30 +337,46 @@
     const mastered = loadJSON(STORAGE_KEYS.iqMastered, {});
 
     function refreshAll() {
+      const curCompleted = loadJSON(STORAGE_KEYS.completed, {});
+      const curAnswers = loadJSON(STORAGE_KEYS.mcqAnswers, {});
+      const curMastered = loadJSON(STORAGE_KEYS.iqMastered, {});
+
       document.querySelectorAll("[data-toggle-phase]").forEach(btn => {
         const id = btn.getAttribute("data-toggle-phase");
-        const isDone = !!completed[id];
+        const isDone = !!curCompleted[id];
         btn.classList.toggle("completed", isDone);
         btn.innerHTML = isDone ? "✓ Completed" : "○ Mark Completed";
       });
       document.querySelectorAll("[data-phase-dot]").forEach(dot => {
         const id = dot.getAttribute("data-phase-dot");
-        dot.classList.toggle("completed", !!completed[id]);
+        dot.classList.toggle("completed", !!curCompleted[id]);
       });
 
       const totalChaptersAll = Object.values(SUBJECTS).reduce((acc, s) => acc + s.totalChapters, 0);
-      const doneTotal = Object.entries(completed).filter(([, v]) => !!v).length;
+      const doneTotal = Object.entries(curCompleted).filter(([, v]) => !!v).length;
 
       const globalChapEl = document.getElementById("stat-chapters-done");
       if (globalChapEl) {
         const tot = parseInt(globalChapEl.dataset.total || String(totalChaptersAll), 10);
         globalChapEl.textContent = `${doneTotal} / ${tot}`;
       }
+      const mcqStatEl = document.getElementById("stat-mcqs-done");
+      if (mcqStatEl) {
+        const answeredCount = Object.keys(curAnswers).length;
+        const totalMcqs = parseInt(mcqStatEl.dataset.total || String((window.STUDY_MCQS || []).length), 10);
+        mcqStatEl.textContent = `${answeredCount} / ${totalMcqs}`;
+      }
+      const iqStatEl = document.getElementById("stat-iq-done");
+      if (iqStatEl) {
+        const count = Object.values(curMastered).filter(Boolean).length;
+        const totalIq = parseInt(iqStatEl.dataset.total || String((window.STUDY_IQS || []).length), 10);
+        iqStatEl.textContent = `${count} / ${totalIq}`;
+      }
 
       // Per-subject progress cards & bars
       Object.values(SUBJECTS).forEach(subj => {
         const prefix = subj.id + ":";
-        const doneSubj = Object.entries(completed).filter(([k, v]) => v && k.startsWith(prefix)).length;
+        const doneSubj = Object.entries(curCompleted).filter(([k, v]) => v && k.startsWith(prefix)).length;
         const pct = subj.totalChapters > 0 ? Math.round((doneSubj / subj.totalChapters) * 100) : 0;
         document.querySelectorAll(`[data-subject-progress="${subj.id}"]`).forEach(el => {
           el.textContent = `${doneSubj} / ${subj.totalChapters} Chapters (${pct}%)`;
@@ -289,7 +390,7 @@
       const curSubj = document.body?.dataset?.subject;
       if (curSubj && SUBJECTS[curSubj]) {
         const prefix = curSubj + ":";
-        const doneSubj = Object.entries(completed).filter(([k, v]) => v && k.startsWith(prefix)).length;
+        const doneSubj = Object.entries(curCompleted).filter(([k, v]) => v && k.startsWith(prefix)).length;
         const subjChapEl = document.getElementById("subj-stat-chapters");
         if (subjChapEl) {
           subjChapEl.textContent = `${doneSubj} / ${SUBJECTS[curSubj].totalChapters}`;
@@ -297,13 +398,13 @@
         const subjMcqEl = document.getElementById("subj-stat-mcqs");
         if (subjMcqEl && Array.isArray(window.STUDY_MCQS)) {
           const items = window.STUDY_MCQS.filter(q => q.subject === curSubj);
-          const ans = items.filter(q => !!answers[q.id]).length;
+          const ans = items.filter(q => !!curAnswers[q.id]).length;
           subjMcqEl.textContent = `${ans} / ${items.length}`;
         }
         const subjIqEl = document.getElementById("subj-stat-iqs");
         if (subjIqEl && Array.isArray(window.STUDY_IQS)) {
           const items = window.STUDY_IQS.filter(q => q.subject === curSubj);
-          const mas = items.filter(q => !!mastered[q.id]).length;
+          const mas = items.filter(q => !!curMastered[q.id]).length;
           subjIqEl.textContent = `${mas} / ${items.length}`;
         }
       }
@@ -311,26 +412,15 @@
 
     document.querySelectorAll("[data-toggle-phase]").forEach(btn => {
       btn.addEventListener("click", () => {
+        const cur = loadJSON(STORAGE_KEYS.completed, {});
         const id = btn.getAttribute("data-toggle-phase");
-        completed[id] = !completed[id];
-        saveJSON(STORAGE_KEYS.completed, completed);
+        cur[id] = !cur[id];
+        saveJSON(STORAGE_KEYS.completed, cur);
         refreshAll();
       });
     });
 
-    const mcqStatEl = document.getElementById("stat-mcqs-done");
-    if (mcqStatEl) {
-      const answeredCount = Object.keys(answers).length;
-      const totalMcqs = parseInt(mcqStatEl.dataset.total || String((window.STUDY_MCQS || []).length), 10);
-      mcqStatEl.textContent = `${answeredCount} / ${totalMcqs}`;
-    }
-    const iqStatEl = document.getElementById("stat-iq-done");
-    if (iqStatEl) {
-      const count = Object.values(mastered).filter(Boolean).length;
-      const totalIq = parseInt(iqStatEl.dataset.total || String((window.STUDY_IQS || []).length), 10);
-      iqStatEl.textContent = `${count} / ${totalIq}`;
-    }
-
+    document.addEventListener("sde-progress-updated", refreshAll);
     refreshAll();
   }
 
@@ -374,8 +464,24 @@
       }).join("");
     }
 
+    let lastFocus = null;
+    let activeIdx = -1;
+
+    function updateActiveResult() {
+      const links = Array.from(resultsBox.querySelectorAll(".search-item"));
+      links.forEach((el, i) => {
+        const isAct = i === activeIdx;
+        el.classList.toggle("active", isAct);
+        if (isAct && el.scrollIntoView) el.scrollIntoView({ block: "nearest" });
+      });
+    }
+
     function openSearch() {
+      lastFocus = document.activeElement;
+      activeIdx = -1;
       modal.classList.add("open");
+      modal.setAttribute("aria-modal", "true");
+      modal.setAttribute("role", "dialog");
       input.value = "";
       renderResults("");
       setTimeout(() => input.focus(), 30);
@@ -383,6 +489,9 @@
 
     function closeSearch() {
       modal.classList.remove("open");
+      if (lastFocus && typeof lastFocus.focus === "function") {
+        lastFocus.focus();
+      }
     }
 
     openBtn?.addEventListener("click", openSearch);
@@ -392,7 +501,25 @@
     resultsBox.addEventListener("click", (e) => {
       if (e.target.closest("a")) closeSearch();
     });
-    input.addEventListener("input", () => renderResults(input.value));
+    input.addEventListener("input", () => {
+      activeIdx = -1;
+      renderResults(input.value);
+    });
+    input.addEventListener("keydown", (e) => {
+      const links = Array.from(resultsBox.querySelectorAll(".search-item"));
+      if (e.key === "ArrowDown" && links.length) {
+        e.preventDefault();
+        activeIdx = (activeIdx + 1) % links.length;
+        updateActiveResult();
+      } else if (e.key === "ArrowUp" && links.length) {
+        e.preventDefault();
+        activeIdx = activeIdx <= 0 ? links.length - 1 : activeIdx - 1;
+        updateActiveResult();
+      } else if (e.key === "Enter" && activeIdx >= 0 && links[activeIdx]) {
+        e.preventDefault();
+        links[activeIdx].click();
+      }
+    });
 
     document.addEventListener("keydown", (e) => {
       const tag = document.activeElement?.tagName;
@@ -812,6 +939,7 @@
     initReadProgress();
     initScrollSpy();
     initCodeCopy();
+    initProgressBackup();
     initPhaseCompletion();
     initQuickSearch();
     initMobileMenu();

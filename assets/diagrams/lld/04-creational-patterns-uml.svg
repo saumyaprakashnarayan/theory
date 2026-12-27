@@ -45,6 +45,6 @@
   <text x="743.0" y="171.0" text-anchor="middle" font-size="9.8" fill="#334155">Returns immutable object</text>
   <text x="743.0" y="184.8" text-anchor="middle" font-size="9.8" fill="#334155">(HttpRequest.builder())</text>
 <rect x="25" y="268" width="810" height="68" rx="9" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
-  <text x="430.0" y="295.0" text-anchor="middle" font-size="10.8" font-weight="700" fill="#334155">Prototype Pattern: Clone existing expensive objects via clone() / Copy Constructor + Prototype Registry instead of re-initializing from scratch!</text>
-  <text x="430.0" y="311.8" text-anchor="middle" font-size="9.5" fill="#334155">Factory vs Builder: Factory chooses WHICH subclass to instantiate in 1 step; Builder constructs ONE complex object step-by-step.</text>
+  <text x="430.0" y="294.9" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">Prototype Pattern: Clone objects via clone() / Copy Constructor + Registry instead of heavy init!</text>
+  <text x="430.0" y="311.4" text-anchor="middle" font-size="9.5" fill="#334155">Factory vs Builder: Factory chooses WHICH subclass to instantiate in 1 step; Builder constructs ONE complex object step-by-step.</text>
 </svg>

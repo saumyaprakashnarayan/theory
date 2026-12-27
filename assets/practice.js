@@ -17,7 +17,8 @@
     status: "all",     // all | unanswered | wrong
     query: "",
     revealed: {},
-    order: null
+    order: null,
+    renderLimit: 100
   };
 
   let mcqAnswers = loadJSON(STORAGE_KEYS.mcqAnswers, {});
@@ -112,6 +113,8 @@
       state.tab = "mcq";
     } else if (hash === "#interview-section" || hash === "#interview-questions") {
       state.tab = "iq";
+    } else if (hash === "#bookmarked") {
+      state.tab = "bookmarked";
     }
     const params = new URLSearchParams(window.location.search);
     const s = params.get("subject");
@@ -181,11 +184,10 @@
     if (!listEl) return;
 
     const items = getFilteredItems();
-    const maxRender = 150;
-    const visibleItems = items.slice(0, maxRender);
+    const visibleItems = items.slice(0, state.renderLimit);
     if (countEl) {
-      countEl.textContent = items.length > maxRender
-        ? `Showing first ${maxRender} of ${items.length} matching questions (total bank: ${ALL_ITEMS.length})`
+      countEl.textContent = items.length > state.renderLimit
+        ? `Showing ${visibleItems.length} of ${items.length} matching questions (total bank: ${ALL_ITEMS.length})`
         : `Showing ${items.length} of ${ALL_ITEMS.length} questions`;
     }
 
@@ -244,8 +246,12 @@
           </div>
         </article>`;
       }
-    }).join("") + (items.length > maxRender
-      ? `<div class="q-card" style="text-align:center;color:var(--text-muted)">Narrow filters by Subject, Chapter, Topic, or keyword to view specific questions beyond the first ${maxRender}.</div>`
+    }).join("") + (items.length > state.renderLimit
+      ? `<div class="q-card" style="text-align:center;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center">
+          <span style="color:var(--text-muted);font-size:0.9rem">${items.length - state.renderLimit} more matching question(s) available</span>
+          <button type="button" class="btn btn-primary" data-load-more="100">Show 100 More</button>
+          <button type="button" class="btn" data-load-more="all">Show All Remaining (${items.length})</button>
+        </div>`
       : "");
   }
 
@@ -253,6 +259,7 @@
     document.querySelectorAll("[data-tab]").forEach(btn => {
       btn.addEventListener("click", () => {
         state.tab = btn.getAttribute("data-tab");
+        state.renderLimit = 100;
         document.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("active", b === btn));
         render();
       });
@@ -262,17 +269,20 @@
       state.subject = e.target.value;
       state.phase = "all";
       state.topic = "all";
+      state.renderLimit = 100;
       populatePhaseDropdown();
       populateTopicDropdown();
       render();
     });
     document.getElementById("filter-phase")?.addEventListener("change", (e) => {
       state.phase = e.target.value;
+      state.renderLimit = 100;
       populateTopicDropdown();
       render();
     });
     document.getElementById("filter-topic")?.addEventListener("change", (e) => {
       state.topic = e.target.value;
+      state.renderLimit = 100;
       if (state.topic !== "all" && state.tab === "iq") {
         state.tab = "mcq";
         document.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("active", b.getAttribute("data-tab") === "mcq"));
@@ -281,14 +291,17 @@
     });
     document.getElementById("filter-diff")?.addEventListener("change", (e) => {
       state.diff = e.target.value;
+      state.renderLimit = 100;
       render();
     });
     document.getElementById("filter-status")?.addEventListener("change", (e) => {
       state.status = e.target.value;
+      state.renderLimit = 100;
       render();
     });
     document.getElementById("filter-search")?.addEventListener("input", (e) => {
       state.query = e.target.value;
+      state.renderLimit = 100;
       render();
     });
 
@@ -299,10 +312,17 @@
         [arr[i], arr[j]] = [arr[j], arr[i]];
       }
       state.order = arr;
+      state.renderLimit = 100;
       render();
     });
     document.getElementById("btn-reveal-all")?.addEventListener("click", () => {
-      getFilteredItems().slice(0, 150).forEach(it => { state.revealed[it.id] = true; });
+      getFilteredItems().slice(0, state.renderLimit).forEach(it => { state.revealed[it.id] = true; });
+      render();
+    });
+    document.addEventListener("sde-progress-updated", () => {
+      mcqAnswers = loadJSON(STORAGE_KEYS.mcqAnswers, {});
+      iqMastered = loadJSON(STORAGE_KEYS.iqMastered, {});
+      bookmarks = loadJSON(STORAGE_KEYS.bookmarks, {});
       render();
     });
     document.getElementById("btn-hide-all")?.addEventListener("click", () => {
@@ -322,6 +342,13 @@
     });
 
     document.getElementById("questions-list")?.addEventListener("click", (e) => {
+      const loadMoreBtn = e.target.closest("[data-load-more]");
+      if (loadMoreBtn) {
+        const mode = loadMoreBtn.getAttribute("data-load-more");
+        state.renderLimit = mode === "all" ? ALL_ITEMS.length : state.renderLimit + parseInt(mode, 10);
+        render();
+        return;
+      }
       const optBtn = e.target.closest("[data-choose-opt]");
       if (optBtn) {
         const [qid, idxStr] = optBtn.getAttribute("data-choose-opt").split(":");

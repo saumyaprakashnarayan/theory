@@ -44,5 +44,5 @@
   <text x="707.5" y="183.7" text-anchor="middle" font-size="9.3" fill="#334155">Near-O(1) amortized: O(alpha(N))</text>
   <text x="707.5" y="197.0" text-anchor="middle" font-size="9.3" fill="#334155">Dynamic connectivity &amp; Kruskal&#x27;s!</text>
 <rect x="25" y="280" width="810" height="58" rx="9" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
-  <text x="430.0" y="310.8" text-anchor="middle" font-size="10.8" font-weight="700" fill="#334155">Advanced Graphs: Tarjan&#x27;s Bridges (low[v] &gt; disc[u]) &amp; Articulation Points | Kosaraju&#x27;s Strongly Connected Components (2 DFS passes on transpose)</text>
+  <text x="430.0" y="310.7" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">Tarjan&#x27;s Bridges (low[v] &gt; disc[u]) &amp; Articulation Pts  |  Kosaraju&#x27;s SCC (2 DFS passes)</text>
 </svg>

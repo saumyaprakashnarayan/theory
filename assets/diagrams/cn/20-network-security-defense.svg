@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 322" width="100%" style="max-width:860px;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="860" height="322" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="430" y="28" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0f172a">Defense-in-Depth Network Security &amp; Zero Trust Architecture</text>
+  <rect x="25" y="58" width="195" height="188" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="122.5" y="124.2" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">Edge &amp; L3/L4 Defense</text>
+  <text x="122.5" y="142.2" text-anchor="middle" font-size="10" fill="#334155">Anycast DDoS Scrub</text>
+  <text x="122.5" y="156.2" text-anchor="middle" font-size="10" fill="#334155">SYN Cookies</text>
+  <text x="122.5" y="170.2" text-anchor="middle" font-size="10" fill="#334155">Stateless NACL +</text>
+  <text x="122.5" y="184.2" text-anchor="middle" font-size="10" fill="#334155">Stateful Firewall</text><line x1="220" y1="152" x2="236" y2="152" stroke="#dc2626" stroke-width="2" marker-end="url(#arr)"/><rect x="238" y="58" width="195" height="188" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="335.5" y="124.2" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">WAF &amp; API Gateway</text>
+  <text x="335.5" y="142.2" text-anchor="middle" font-size="10" fill="#334155">TLS 1.3 Termination</text>
+  <text x="335.5" y="156.2" text-anchor="middle" font-size="10" fill="#334155">Rate Limiting</text>
+  <text x="335.5" y="170.2" text-anchor="middle" font-size="10" fill="#334155">SQLi / XSS Rules</text>
+  <text x="335.5" y="184.2" text-anchor="middle" font-size="10" fill="#334155">JWT / OAuth Verify</text><line x1="433" y1="152" x2="449" y2="152" stroke="#d97706" stroke-width="2" marker-end="url(#arr)"/><rect x="451" y="58" width="195" height="188" rx="9" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="548.5" y="124.2" text-anchor="middle" font-size="12" font-weight="700" fill="#115e59">Zero-Trust Mesh</text>
+  <text x="548.5" y="142.2" text-anchor="middle" font-size="10" fill="#334155">DMZ / Private VPC</text>
+  <text x="548.5" y="156.2" text-anchor="middle" font-size="10" fill="#334155">Internal mTLS</text>
+  <text x="548.5" y="170.2" text-anchor="middle" font-size="10" fill="#334155">Least-Privilege IAM</text>
+  <text x="548.5" y="184.2" text-anchor="middle" font-size="10" fill="#334155">IPsec / WireGuard</text><line x1="646" y1="152" x2="662" y2="152" stroke="#0d9488" stroke-width="2" marker-end="url(#arr)"/><rect x="664" y="58" width="171" height="188" rx="9" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="749.5" y="124.2" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">App &amp; Data Tier</text>
+  <text x="749.5" y="142.2" text-anchor="middle" font-size="10" fill="#334155">HttpOnly Cookies</text>
+  <text x="749.5" y="156.2" text-anchor="middle" font-size="10" fill="#334155">CSP &amp; Anti-CSRF</text>
+  <text x="749.5" y="170.2" text-anchor="middle" font-size="10" fill="#334155">ARP DAI / DNSSEC</text>
+  <text x="749.5" y="184.2" text-anchor="middle" font-size="10" fill="#334155">AES-256 + Audit Log</text><rect x="25" y="260" width="810" height="44" rx="9" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+  <text x="430.0" y="284.2" text-anchor="middle" font-size="12" font-weight="700" fill="#3730a3">Golden Rule: Never trust internal network IPs alone — verify identity, encrypt in transit &amp; isolate blast radius!</text>
+</svg>

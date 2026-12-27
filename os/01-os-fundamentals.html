@@ -4,6 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Phase 1: Operating System Fundamentals | Operating Systems | SDE Mastery Book</title>
+  <meta name="description" content="Phase 1: Operating System Fundamentals — comprehensive Operating Systems textbook notes, diagrams, code examples, and SDE interview practice.">
+  <meta name="theme-color" content="#4f46e5">
+  <meta property="og:site_name" content="CS &amp; SDE Complete Study Book">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Phase 1: Operating System Fundamentals | Operating Systems | SDE Mastery Book">
+  <meta property="og:description" content="Phase 1: Operating System Fundamentals — comprehensive Operating Systems textbook notes, diagrams, code examples, and SDE interview practice.">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="manifest" href="../manifest.json">
   <link rel="stylesheet" href="../assets/styles.css">
 </head>
 <body data-root-prefix="../" data-subject="os">
@@ -403,6 +411,13 @@
 <tr><td><strong>Examples</strong></td><td>VMware ESXi, Microsoft Hyper-V, Xen, <strong>Linux KVM</strong>*</td><td>VirtualBox, VMware Workstation, Parallels</td></tr></tbody></table></div>
 <blockquote class="callout-tip"><span class="callout-label">💡 Key Insight</span><p><strong>\*Interview Nuance on KVM:</strong> Linux KVM turns the Linux kernel itself into a bare-metal Type 1 hypervisor (kernel module accessing VT-x/AMD-V directly with QEMU managing device emulation in user space), even though the host also runs Linux processes. Mentioning this impresses systems interviewers!</p></blockquote>
 <hr>
+<h3 id="para-virtualization">Full Virtualization vs. Para-Virtualization vs. Hardware-Assisted (VT-x)<a class="heading-anchor" href="#para-virtualization" aria-label="Link to section">#</a></h3>
+<ul class="def-list">
+<li><strong>Full Virtualization:</strong> Guest OS runs <em>unmodified</em>; hypervisor traps privileged instructions via binary translation (higher CPU overhead).</li>
+<li><strong>Para-Virtualization (e.g., Xen PV, virtio drivers):</strong> Guest OS kernel is <em>explicitly modified</em> to know it is virtualized, replacing expensive trapped privileged instructions with lightweight <strong>hypercalls</strong> straight into the hypervisor—achieving near-native I/O &amp; scheduling efficiency!</li>
+<li><strong>Hardware-Assisted Virtualization (Intel VT-x / AMD-V):</strong> CPU adds a non-root privilege mode so unmodified guests execute safely in hardware without binary translation overhead (standard in modern KVM, Hyper-V, VMware ESXi).</li>
+</ul>
+<hr>
 <h3 id="virtualization-vs-containerization">Virtualization vs. Containerization<a class="heading-anchor" href="#virtualization-vs-containerization" aria-label="Link to section">#</a></h3>
 <div class="table-wrap"><table><thead><tr><th>Aspect</th><th>Virtual Machines (Hypervisor Virtualization)</th><th>Containers (OS-Level Virtualization)</th></tr></thead><tbody><tr><td><strong>What is Virtualized?</strong></td><td><strong>Entire hardware stack</strong> (virtual BIOS, CPU, RAM, NIC)</td><td><strong>Operating System user space</strong> (processes &amp; rootfs)</td></tr>
 <tr><td><strong>OS Kernel</strong></td><td>Every VM runs its <strong>own full Guest OS kernel</strong></td><td>All containers <strong>share the single Host OS kernel</strong></td></tr>
@@ -506,6 +521,7 @@
 <li class="toc-h3"><a href="#monolithic-vs-microkernel-vs-hybrid-comparison">Monolithic vs. Microkernel vs. Hybrid Comparison</a></li>
 <li class="toc-h3"><a href="#virtual-machines-and-hypervisors">Virtual Machines and Hypervisors</a></li>
 <li class="toc-h3"><a href="#type-1-vs-type-2-hypervisors">Type 1 vs. Type 2 Hypervisors</a></li>
+<li class="toc-h3"><a href="#para-virtualization">Full Virtualization vs. Para-Virtualization vs. Hardware-Assisted (VT-x)</a></li>
 <li class="toc-h3"><a href="#virtualization-vs-containerization">Virtualization vs. Containerization</a></li>
 <li class="toc-h3"><a href="#docker-and-os-isolation-basics">Docker and OS Isolation Basics</a></li>
 <li class="toc-h3"><a href="#mcqs-topic-3">📝 Practice MCQs (3)</a></li>

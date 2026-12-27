@@ -2014,3 +2014,75 @@ tr:hover td { background: var(--accent-soft); }
   }
   .theme-picker-grid { grid-template-columns: 1fr; }
 }
+
+/* Keyboard Search Result Highlight */
+.search-item.active {
+  background: var(--accent-soft);
+  outline: 1.5px solid var(--accent);
+}
+
+/* Accessible Focus Outlines */
+:focus-visible {
+  outline: 2.5px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Respect Reduced Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Clean Mobile Controls Overflow Guard */
+@media (max-width: 640px) {
+  .topbar { padding: 0 10px; gap: 6px; }
+  .topbar-controls { overflow-x: auto; max-width: 58vw; scrollbar-width: none; }
+  .topbar-controls::-webkit-scrollbar { display: none; }
+  .doc-main { padding: 18px 14px 56px; }
+  .hero-card { padding: 20px 18px; }
+  .hero-title { font-size: 1.5rem; }
+  .pager-nav { grid-template-columns: 1fr; }
+}
+
+/* Print / PDF Textbook Stylesheet */
+@media print {
+  #read-progress,
+  .topbar,
+  .sidebar,
+  .toc-rail,
+  .search-modal-backdrop,
+  .copy-btn,
+  .phase-complete-btn,
+  .topic-mcq-toolbar,
+  .topic-mcq-reveal-bar,
+  .pager-nav,
+  .controls-bar {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 11pt !important;
+    line-height: 1.45 !important;
+  }
+  .study-shell { display: block !important; max-width: none !important; }
+  .doc-main, .index-container, .practice-container {
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .doc-content a { color: #111111 !important; text-decoration: none !important; }
+  .code-wrap, .visual-figure, .table-wrap, .qa-card, .worked-card, .pros-cons-grid, .quick-revision-box {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    box-shadow: none !important;
+  }
+  .code-wrap { background: #f8fafc !important; border: 1px solid #cbd5e1 !important; }
+  .code-wrap pre { color: #0f172a !important; white-space: pre-wrap !important; }
+  .topic-mcq-section.collapsed .topic-mcq-body { display: block !important; }
+  .hero-card, .subject-card, .phase-card { box-shadow: none !important; }
+}

@@ -4,6 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Unified Practice Bank (1722 MCQs &amp; 210 Interview Qs) | SDE Mastery Book</title>
+  <meta name="description" content="Interactive practice bank with 1722 topic-mapped MCQs and 210 curated SDE interview questions across OS, CN, DBMS, OOP, LLD, HLD, and DSA.">
+  <meta name="theme-color" content="#4f46e5">
+  <meta property="og:site_name" content="CS &amp; SDE Complete Study Book">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Unified Practice Bank (1722 MCQs &amp; 210 Interview Qs) | SDE Mastery Book">
+  <meta property="og:description" content="Interactive practice bank with 1722 topic-mapped MCQs and 210 curated SDE interview questions across OS, CN, DBMS, OOP, LLD, HLD, and DSA.">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="manifest" href="./manifest.json">
   <link rel="stylesheet" href="./assets/styles.css">
 </head>
 <body data-root-prefix="./">
@@ -112,6 +120,9 @@
           <button type="button" id="btn-shuffle" class="icon-btn">🔀 Shuffle</button>
           <button type="button" id="btn-reveal-all" class="icon-btn">▼ Reveal All</button>
           <button type="button" id="btn-hide-all" class="icon-btn">▲ Hide All</button>
+          <button type="button" class="icon-btn" data-export-progress title="Export saved attempts, mastered flags &amp; bookmarks">⤓ Export</button>
+          <button type="button" class="icon-btn" data-import-progress title="Import saved progress JSON backup">⤒ Import</button>
+          <input type="file" id="import-progress-file" accept=".json,application/json" style="display:none">
           <button type="button" id="btn-reset-progress" class="icon-btn">↺ Reset Progress</button>
         </div>
       </div>

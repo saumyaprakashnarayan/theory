@@ -53,7 +53,7 @@
 <line x1="575" y1="187" x2="611" y2="170" stroke="#4f46e5" stroke-width="2" marker-end="url(#arr)"/>
 <rect x="455" y="240" width="355" height="80" rx="9" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
   <text x="632.5" y="259.6" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">Why NAT/PAT Saved IPv4</text>
-  <text x="632.5" y="276.6" text-anchor="middle" font-size="9.5" fill="#334155">Allows thousands of private LAN devices to share 1 public IP!</text>
-  <text x="632.5" y="290.1" text-anchor="middle" font-size="9.5" fill="#334155">Router tracks private IP:Port &lt;-&gt; mapped public Port in translation table.</text>
-  <text x="632.5" y="303.6" text-anchor="middle" font-size="9.5" fill="#334155">ICMP echo (ping) &amp; traceroute TTL=1..N bypass ports via ICMP ID.</text>
+  <text x="632.5" y="276.6" text-anchor="middle" font-size="9.5" fill="#334155">Thousands of private LAN hosts share 1 public IP!</text>
+  <text x="632.5" y="290.1" text-anchor="middle" font-size="9.5" fill="#334155">Tracks private IP:Port &lt;-&gt; mapped public Port.</text>
+  <text x="632.5" y="303.6" text-anchor="middle" font-size="9.5" fill="#334155">ICMP ping/traceroute uses ICMP ID instead of ports.</text>
 </svg>

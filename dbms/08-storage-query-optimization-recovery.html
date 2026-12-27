@@ -4,6 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Chapters 9–11: Storage Engine, Query Optimizer &amp; WAL Recovery | Database Management Systems | SDE Mastery Book</title>
+  <meta name="description" content="8 KB Slotted Pages, Heap/Sequential/Hash/Clustered files, Buffer Pool Pin Count &amp; Clock-Sweep/LRU-K, Query Lifecycle, Hash/Sort-Merge/Nested-Loop Joins,...">
+  <meta name="theme-color" content="#4f46e5">
+  <meta property="og:site_name" content="CS &amp; SDE Complete Study Book">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Chapters 9–11: Storage Engine, Query Optimizer &amp; WAL Recovery | Database Management Systems | SDE Mastery Book">
+  <meta property="og:description" content="8 KB Slotted Pages, Heap/Sequential/Hash/Clustered files, Buffer Pool Pin Count &amp; Clock-Sweep/LRU-K, Query Lifecycle, Hash/Sort-Merge/Nested-Loop Joins,...">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="manifest" href="../manifest.json">
   <link rel="stylesheet" href="../assets/styles.css">
 </head>
 <body data-root-prefix="../" data-subject="dbms">
@@ -119,6 +127,7 @@
   <li><strong>Subquery Unnesting &amp; View Expansion:</strong> Inlines Views/CTEs and rewrites correlated <code>IN</code>/<code>EXISTS</code> into flat Semi-Joins!</li>
   </ul>
 </li>
+<li><strong>SQL Parsing (Stage 1 of Query Execution):</strong> Before binding or optimization begins, the <strong>SQL Parser</strong> runs lexical scanning (<strong>Lexer</strong>) to tokenize keywords/identifiers/literals and syntax analysis to construct an <strong>Abstract Syntax Tree (AST)</strong>, rejecting malformed clauses early (e.g., <code>SELEC</code> or missing <code>FROM</code>) before touching buffer pool pages or locks.</li>
 <li><strong>4. Cost-Based Optimizer (CBO):</strong> Inspects table row counts, <strong>Histograms</strong>, Most Common Values (MCVs), and <strong>NDV (Number of Distinct Values)</strong> collected by <code>ANALYZE</code> to estimate selectivity (<code>|filtered| / |total|</code>), searches optimal <strong>Join Reordering</strong> (via Dynamic Programming—always filtering/joining the most selective small sets first!), and picks access paths (Seq Scan vs Index Scan vs Index-Only Scan) and Join algorithms!</li>
 <li><strong>5. Query Executor:</strong> Runs the chosen physical plan tree top-down using the <strong>Volcano Pull Iterator Model</strong> (<code>open()</code>, <code>next()</code>, <code>close()</code> streaming tuples lazily one at a time or in vectorized batches!).</li>
 </ol>
@@ -147,9 +156,10 @@
 <hr>
 <h2 id="dbms-19-database-crash-recovery-wal" class="topic-banner">19. Database Crash Recovery: WAL, Checkpoints &amp; ARIES 3-Phase Protocol<a class="heading-anchor" href="#dbms-19-database-crash-recovery-wal" aria-label="Link to section">#</a></h2>
 <div class="topic-prereq-bar"><p><strong>Why It Matters:</strong> Power outages and kernel panics happen while thousands of pages sit dirty inside volatile RAM. Understanding Write-Ahead Logging (WAL) and ARIES crash recovery explains how databases achieve <strong>Atomicity</strong> and <strong>Durability</strong> simultaneously without flushing random data files on every commit.<br><strong>How It Works:</strong> Sequential WAL log records store Undo/Redo images tagged with monotonic LSNs; Checkpoints bound log replay; ARIES recovers via Analysis &rarr; Redo &rarr; Undo.<br><strong>When Applied:</strong> Configuring WAL archiving/PITR backups, tuning checkpoint intervals, and systems internals interviews.</p><div class="topic-prereq-list"><span class="prereq-pill">Prereq: 12. ACID Properties</span><span class="prereq-pill">Prereq: 17. Buffer Pool Dirty Pages</span></div></div><figure class="visual-figure"><img src="../assets/diagrams/dbms/12-wal-crash-recovery.svg" alt="Diagram 8.4 — Write-Ahead Logging (WAL) &amp; ARIES Analysis-Redo-Undo Recovery" loading="lazy"><figcaption>Diagram 8.4 — Write-Ahead Logging (WAL) &amp; ARIES Analysis-Redo-Undo Recovery</figcaption></figure>
-<h3 id="failure-types-and-buffer-policies">Failures, Steal/No-Force Policies &amp; Recovery Techniques<a class="heading-anchor" href="#failure-types-and-buffer-policies" aria-label="Link to section">#</a></h3>
+<h3 id="failure-types-and-buffer-policies">Failures, Steal/No-Force Policies &amp; Log-Based Recovery<a class="heading-anchor" href="#failure-types-and-buffer-policies" aria-label="Link to section">#</a></h3>
 <ul class="def-list">
 <li><strong>Four Failure Classes:</strong> (1) <em>Transaction Failure</em> (logical error, constraint abort, deadlock victim—fixed via runtime Undo), (2) <em>System Crash</em> (power loss / OS panic wiping volatile RAM Buffer Pool while disks survive), (3) <em>Media / Disk Failure</em> (head crash / SSD failure—fixed via physical base backups + archived WAL logs!), (4) <em>Power / Catastrophic Failure</em> (fixed via multi-region replication &amp; off-site PITR backups).</li>
+<li><strong>Log-Based Recovery Fundamentals (Immediate vs. Deferred Log Records):</strong> Classic recovery logs append ordered records to stable storage before modifying disk pages: <code>&lt;T<sub>i</sub>, start&gt;</code>, <code>&lt;T<sub>i</sub>, X, old_val, new_val&gt;</code>, <code>&lt;T<sub>i</sub>, commit&gt;</code>, and <code>&lt;T<sub>i</sub>, abort&gt;</code>. On crash restart, transactions that wrote <code>commit</code> are <strong>REDO</strong>ne (reapplying <code>new_val</code> forward), while active uncommitted transactions without <code>commit</code> are <strong>UNDO</strong>ne (restoring <code>old_val</code> backward!).</li>
 <li><strong>Why Engines Choose <code>STEAL</code> + <code>NO-FORCE</code> Buffer Management:</strong>
   <ul>
   <li><strong><code>STEAL</code>:</strong> Allows Buffer Pool to evict and write an <em>uncommitted</em> dirty page to disk if RAM runs low &rarr; requires <strong>UNDO</strong> capability!</li>
@@ -203,7 +213,7 @@
 <li class="toc-h3"><a href="#topic-interview-questions-deep-dive-answers-2">Topic Interview Questions &amp; Deep-Dive Answers</a></li>
 <li class="toc-h3"><a href="#mcqs-topic-dbms-18">📝 Practice MCQs (18)</a></li>
 <li class="toc-h2"><a href="#dbms-19-database-crash-recovery-wal">19. Database Crash Recovery: WAL, Checkpoints &amp; ARIES 3-Phase Protocol</a></li>
-<li class="toc-h3"><a href="#failure-types-and-buffer-policies">Failures, Steal/No-Force Policies &amp; Recovery Techniques</a></li>
+<li class="toc-h3"><a href="#failure-types-and-buffer-policies">Failures, Steal/No-Force Policies &amp; Log-Based Recovery</a></li>
 <li class="toc-h3"><a href="#wal-checkpoints-and-aries">Write-Ahead Logging (WAL), Checkpoints &amp; ARIES 3-Phase Crash Recovery</a></li>
 <li class="toc-h3"><a href="#backups-and-pitr">Database Backups &amp; Point-in-Time Recovery (PITR)</a></li>
 <li class="toc-h3"><a href="#topic-interview-questions-deep-dive-answers-3">Topic Interview Questions &amp; Deep-Dive Answers</a></li>

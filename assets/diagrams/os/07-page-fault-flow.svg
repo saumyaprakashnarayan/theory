@@ -21,12 +21,12 @@
   <text x="244" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Demand Paging: What Happens on Valid = 0?</text>
   <g font-size="10.5" font-weight="600">
     <rect x="42" y="88" width="180" height="36" rx="6" fill="#e0e7ff" stroke="#4f46e5"/><text x="132" y="110" text-anchor="middle" fill="#3730a3">1. MMU sees Valid=0 → Trap</text>
-    <rect x="255" y="88" width="192" height="36" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="351" y="110" text-anchor="middle" fill="#92400e">2. Kernel checks VMA (Else SIGSEGV!)</text>
-    <rect x="42" y="142" width="180" height="36" rx="6" fill="#ccfbf1" stroke="#0d9488"/><text x="132" y="164" text-anchor="middle" fill="#115e59">3. Pick free/victim frame (Dirty?)</text>
+    <rect x="255" y="88" width="192" height="36" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="351" y="110" text-anchor="middle" fill="#92400e">2. Check VMA (Else SIGSEGV)</text>
+    <rect x="42" y="142" width="180" height="36" rx="6" fill="#ccfbf1" stroke="#0d9488"/><text x="132" y="164" text-anchor="middle" fill="#115e59">3. Pick victim frame (Dirty?)</text>
     <rect x="255" y="142" width="192" height="36" rx="6" fill="#e0e7ff" stroke="#4f46e5"/><text x="351" y="164" text-anchor="middle" fill="#3730a3">4. DMA Read Disk → RAM Frame</text>
-    <rect x="42" y="196" width="180" height="36" rx="6" fill="#f1f5f9" stroke="#64748b"/><text x="132" y="218" text-anchor="middle" fill="#334155">5. Process Blocks; CPU switches</text>
+    <rect x="42" y="196" width="180" height="36" rx="6" fill="#f1f5f9" stroke="#64748b"/><text x="132" y="218" text-anchor="middle" fill="#334155">5. Process blocks; CPU switch</text>
     <rect x="255" y="196" width="192" height="36" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="351" y="218" text-anchor="middle" fill="#166534">6. IRQ Done → Set PTE Valid=1</text>
-    <rect x="96" y="254" width="295" height="42" rx="8" fill="#0f172a"/><text x="243" y="279" text-anchor="middle" fill="#f8fafc">7-8. Ready Queue → Restart Faulting Instruction!</text>
+    <rect x="96" y="254" width="295" height="42" rx="8" fill="#0f172a"/><text x="243" y="279" text-anchor="middle" fill="#f8fafc">7-8. Ready Queue → Restart Instruction</text>
   </g>
   <line x1="222" y1="106" x2="251" y2="106" stroke="#4f46e5" stroke-width="1.8" marker-end="url(#arr)"/>
   <line x1="351" y1="124" x2="155" y2="140" stroke="#4f46e5" stroke-width="1.5" marker-end="url(#arr)"/>
