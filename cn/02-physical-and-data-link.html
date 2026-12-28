@@ -12,6 +12,7 @@
   <meta property="og:description" content="Analog/Digital signals, Simplex/Duplex, Guided/Unguided media, Circuit/Packet/Message switching, FDM/TDM/WDM, CRC-32 &amp; Hamming(7,4) math, MAC vs IP, ARP,...">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="manifest" href="../manifest.json">
+  <script>(function(){try{var m={"light":"#ffffff","warm-paper":"#fbf8f1","mint-sage":"#f5faf6","sepia":"#fcf8ef","daylight-tn":"#ffffff","dark-sepia":"#221a13","soft-charcoal":"#242629","nordic-slate":"#202a32","dark":"#111827","oled-night":"#0e0f13"};var t="light";try{t=JSON.parse(localStorage.getItem("sde_book_theme")||"\"light\"");}catch(e){}if(!m[t])t="light";document.documentElement.setAttribute("data-theme",t);var mc=document.querySelector('meta[name="theme-color"]');if(mc)mc.setAttribute("content",m[t]);}catch(e){}})();</script>
   <link rel="stylesheet" href="../assets/styles.css">
 </head>
 <body data-root-prefix="../" data-subject="cn">
@@ -26,7 +27,7 @@
     <nav class="topbar-nav">
       <a class="nav-pill " href="../index.html">All 7 Subjects</a>
       <a class="nav-pill " href="../cn/index.html">CN Index</a>
-      <a class="nav-pill " href="../practice.html?subject=cn">Practice Bank</a>
+      <a class="nav-pill " href="../practice.html?subject=cn">Practice<span class="hide-xs"> Bank</span></a>
       <a class="nav-pill hide-mobile " href="../diagrams.html?subject=cn">Visual Diagrams</a>
       <a class="nav-pill hide-mobile " href="../revision.html">Revision Hub</a>
     </nav>
@@ -153,12 +154,12 @@
 
 <div class="worked-card"><h4 id="worked-math-crc-modulo-2-division-hamming74-single-bit-correction">Worked Math: CRC Modulo-2 Division &amp; Hamming(7,4) Single-Bit Correction<a class="heading-anchor" href="#worked-math-crc-modulo-2-division-hamming74-single-bit-correction" aria-label="Link to section">#</a></h4>
 <p><strong>Part A — CRC Example:</strong> Data = <code>1101</code>, Generator <code>G = 1011</code> (degree 3 &rarr; append <code>3</code> zeros &rarr; <code>1101000</code>).</p>
-<pre><code>  1101000  &divide;  1011 (XOR at each leading 1):
+<div class="code-wrap"><div class="code-toolbar"><span>CRC Division Walkthrough</span><button class="copy-btn" type="button">Copy</button></div><pre><code>  1101000  &divide;  1011 (XOR at each leading 1):
 ^ 1011     &rarr;  01100
   ^1011    &rarr;   01110
    ^1011   &rarr;    01010
     ^1011  &rarr;     0001  &larr; 3-bit Remainder = 001!
-Transmitted Frame = 1101 + 001 = <strong>1101001</strong>. Receiver divides 1101001 by 1011 &rarr; Remainder = <strong>000</strong> (Valid!).</code></pre>
+Transmitted Frame = 1101 + 001 = <strong>1101001</strong>. Receiver divides 1101001 by 1011 &rarr; Remainder = <strong>000</strong> (Valid!).</code></pre></div>
 <p><strong>Part B — Hamming(7,4) Example:</strong> Encode 4 data bits <code>D = 1011</code> into 7 positions (1-indexed: parity at <code>1,2,4</code>; data at <code>3,5,6,7</code> = <code>1,0,1,1</code>):</p>
 <ul>
 <li><code>P1</code> checks indices <code>1,3,5,7</code> (<code>_,1,0,1</code>) &rarr; needs even parity &rarr; <code>P1 = 0</code>.</li>

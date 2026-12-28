@@ -45,19 +45,21 @@
 
   // ---- 10 Research-Backed Reading & Screen Color Modes ----
   const THEME_LIST = [
-    { id: "light", group: "day", icon: "☀", label: "Crisp Light", screenTip: "Bright rooms & standard IPS monitors", swatches: ["#f8fafc", "#4f46e5", "#0f172a"] },
-    { id: "warm-paper", group: "day", icon: "📄", label: "Warm Paper", screenTip: "Long study sessions • zero glare", swatches: ["#f4efe4", "#2e4f8f", "#262320"] },
-    { id: "mint-sage", group: "day", icon: "🌿", label: "Soft Mint", screenTip: "Visual stress & eye fatigue relief", swatches: ["#ecf3ed", "#1e6346", "#1b2820"] },
-    { id: "sepia", group: "day", icon: "📖", label: "Classic Sepia", screenTip: "Book-like low-blue parchment", swatches: ["#f6efe2", "#9a3412", "#2e241b"] },
-    { id: "daylight-tn", group: "day", icon: "🔆", label: "High-Clarity Matte", screenTip: "Matte LCD angles, E-Ink & daylight", swatches: ["#ffffff", "#1d4ed8", "#111111"] },
-    { id: "dark-sepia", group: "night", icon: "☕", label: "Dark Sepia", screenTip: "Late-night low blue light", swatches: ["#18120d", "#dc803d", "#ede0ce"] },
-    { id: "soft-charcoal", group: "night", icon: "🌑", label: "Soft Charcoal", screenTip: "Anti-halation matte dark", swatches: ["#1c1d1f", "#76a9fa", "#dcdad5"] },
-    { id: "nordic-slate", group: "night", icon: "🌲", label: "Nordic Dusk", screenTip: "Calm low-glare slate", swatches: ["#182026", "#58b8a8", "#d7e1e8"] },
-    { id: "dark", group: "night", icon: "☾", label: "Dark Slate", screenTip: "Balanced deep navy dark mode", swatches: ["#0b1120", "#818cf8", "#e2e8f0"] },
-    { id: "oled-night", group: "night", icon: "🌌", label: "OLED Night", screenTip: "OLED panels • warm cream ink", swatches: ["#060608", "#d99a52", "#d8cfbe"] }
+    { id: "light", group: "day", icon: "☀", label: "Crisp Light", screenTip: "Bright rooms & standard IPS monitors", swatches: ["#f8fafc", "#4f46e5", "#0f172a"], themeColor: "#ffffff" },
+    { id: "warm-paper", group: "day", icon: "📄", label: "Warm Paper", screenTip: "Long study sessions • zero glare", swatches: ["#f4efe4", "#2e4f8f", "#262320"], themeColor: "#fbf8f1" },
+    { id: "mint-sage", group: "day", icon: "🌿", label: "Soft Mint", screenTip: "Visual stress & eye fatigue relief", swatches: ["#ecf3ed", "#1e6346", "#1b2820"], themeColor: "#f5faf6" },
+    { id: "sepia", group: "day", icon: "📖", label: "Classic Sepia", screenTip: "Book-like low-blue parchment", swatches: ["#f6efe2", "#9a3412", "#2e241b"], themeColor: "#fcf8ef" },
+    { id: "daylight-tn", group: "day", icon: "🔆", label: "High-Clarity Matte", screenTip: "Matte LCD angles, E-Ink & daylight", swatches: ["#fafafa", "#1d4ed8", "#111111"], themeColor: "#ffffff" },
+    { id: "dark-sepia", group: "night", icon: "☕", label: "Dark Sepia", screenTip: "Late-night low blue light", swatches: ["#18120d", "#e59252", "#ede0ce"], themeColor: "#221a13" },
+    { id: "soft-charcoal", group: "night", icon: "🌑", label: "Soft Charcoal", screenTip: "Anti-halation matte dark", swatches: ["#1c1d1f", "#8bb8fc", "#dcdad5"], themeColor: "#242629" },
+    { id: "nordic-slate", group: "night", icon: "🌲", label: "Nordic Dusk", screenTip: "Calm low-glare slate", swatches: ["#182026", "#6cc9ba", "#d7e1e8"], themeColor: "#202a32" },
+    { id: "dark", group: "night", icon: "☾", label: "Dark Slate", screenTip: "Balanced deep navy dark mode", swatches: ["#0b1120", "#9aa4fb", "#e2e8f0"], themeColor: "#111827" },
+    { id: "oled-night", group: "night", icon: "🌌", label: "OLED Night", screenTip: "OLED panels • warm cream ink", swatches: ["#060608", "#d99a52", "#d8cfbe"], themeColor: "#0e0f13" }
   ];
   const THEMES = THEME_LIST.map(t => t.id);
   const THEME_MAP = Object.fromEntries(THEME_LIST.map(t => [t.id, t]));
+  let closeThemeMenu = () => {};
+  let isThemeMenuOpen = () => false;
 
   function escapeHtml(str) {
     return String(str).replace(/[&<>"']/g, c => ({
@@ -65,13 +67,20 @@
     }[c]));
   }
 
+  function syncThemeColorMeta(meta) {
+    const tc = document.querySelector && document.querySelector('meta[name="theme-color"]');
+    if (tc && meta && meta.themeColor) tc.setAttribute("content", meta.themeColor);
+  }
+
   function updateThemePickerUI(activeId) {
     const btn = document.getElementById("theme-toggle");
     const meta = THEME_MAP[activeId] || THEME_LIST[0];
     if (btn) {
-      btn.textContent = `${meta.icon} ${meta.label} ▾`;
+      btn.innerHTML = `<span class="btn-icon" aria-hidden="true">${meta.icon}</span><span class="theme-btn-text">${escapeHtml(meta.label)}</span><span class="btn-caret" aria-hidden="true">▾</span>`;
       btn.title = `Theme: ${meta.label} (${meta.screenTip}) — Click to choose or Shift+Click to cycle`;
+      btn.setAttribute("aria-label", `Theme: ${meta.label}. Click to choose color mode`);
     }
+    syncThemeColorMeta(meta);
     const menu = document.getElementById("theme-picker-menu");
     if (menu) {
       menu.querySelectorAll("[data-theme-choice]").forEach(opt => {
@@ -129,6 +138,7 @@
     menu.id = "theme-picker-menu";
     menu.className = "theme-picker-menu";
     menu.setAttribute("role", "menu");
+    menu.setAttribute("aria-label", "Reading and screen color modes");
     menu.innerHTML = `
       <div class="theme-picker-head">
         <div>
@@ -141,12 +151,35 @@
       <div class="theme-picker-grid">${renderGroup("day")}</div>
       <div class="theme-picker-group-label">🌙 Dim &amp; Night (Low Glare)</div>
       <div class="theme-picker-grid">${renderGroup("night")}</div>
+      <div class="theme-picker-font-row">
+        <span>Text Size</span>
+        <div class="theme-picker-font-btns">
+          <button type="button" class="icon-btn" data-font-step="-1" aria-label="Decrease font size">A-</button>
+          <span id="theme-font-size-val">16.5px</span>
+          <button type="button" class="icon-btn" data-font-step="1" aria-label="Increase font size">A+</button>
+        </div>
+      </div>
     `;
     wrap.appendChild(menu);
 
     function setMenuOpen(open) {
       menu.classList.toggle("open", open);
       btn.setAttribute("aria-expanded", open ? "true" : "false");
+      document.body.classList.toggle("theme-menu-open", open);
+    }
+
+    isThemeMenuOpen = () => menu.classList.contains("open");
+    closeThemeMenu = (restoreFocus) => {
+      if (!menu.classList.contains("open")) return;
+      const focusInside = menu.contains && menu.contains(document.activeElement);
+      setMenuOpen(false);
+      if (restoreFocus && focusInside && typeof btn.focus === "function") {
+        btn.focus();
+      }
+    };
+
+    function getMenuItems() {
+      return Array.from(menu.querySelectorAll("[data-theme-choice]"));
     }
 
     btn.addEventListener("click", (e) => {
@@ -158,24 +191,71 @@
       setMenuOpen(!menu.classList.contains("open"));
     });
 
+    btn.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        setMenuOpen(true);
+        const items = getMenuItems();
+        const target = e.key === "ArrowUp" ? items[items.length - 1] : items[0];
+        if (target && typeof target.focus === "function") target.focus();
+      }
+    });
+
     menu.addEventListener("click", (e) => {
       e.stopPropagation();
       if (e.target.closest("[data-theme-next]")) {
         cycleTheme();
         return;
       }
+      const fontBtn = e.target.closest("[data-font-step]");
+      if (fontBtn) {
+        const delta = parseFloat(fontBtn.getAttribute("data-font-step")) || 0;
+        applyFontSize(loadJSON(STORAGE_KEYS.fontSize, 16.5) + delta);
+        return;
+      }
       const choiceBtn = e.target.closest("[data-theme-choice]");
       if (choiceBtn) {
         applyTheme(choiceBtn.getAttribute("data-theme-choice"));
         setMenuOpen(false);
+        if (typeof btn.focus === "function") btn.focus();
+      }
+    });
+
+    menu.addEventListener("keydown", (e) => {
+      const items = getMenuItems();
+      if (!items.length) return;
+      const idx = items.indexOf(document.activeElement);
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        const next = items[(idx + 1) % items.length];
+        if (next && typeof next.focus === "function") next.focus();
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        const prev = items[(idx <= 0 ? items.length - 1 : idx - 1)];
+        if (prev && typeof prev.focus === "function") prev.focus();
+      } else if (e.key === "Home") {
+        e.preventDefault();
+        if (items[0] && typeof items[0].focus === "function") items[0].focus();
+      } else if (e.key === "End") {
+        e.preventDefault();
+        const last = items[items.length - 1];
+        if (last && typeof last.focus === "function") last.focus();
       }
     });
 
     document.addEventListener("click", (e) => {
-      if (!wrap.contains(e.target)) setMenuOpen(false);
+      if (!wrap.contains(e.target)) closeThemeMenu(false);
     });
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") setMenuOpen(false);
+      if (e.key === "Escape") closeThemeMenu(true);
+    });
+    window.addEventListener("storage", (e) => {
+      if (e.key === STORAGE_KEYS.theme) {
+        const next = loadJSON(STORAGE_KEYS.theme, "light");
+        const valid = THEMES.includes(next) ? next : "light";
+        document.documentElement.setAttribute("data-theme", valid);
+        updateThemePickerUI(valid);
+      }
     });
 
     updateThemePickerUI(document.documentElement.getAttribute("data-theme") || "light");
@@ -186,6 +266,8 @@
     px = Math.max(13, Math.min(22, px));
     document.documentElement.style.setProperty("--content-size", px + "px");
     saveJSON(STORAGE_KEYS.fontSize, px);
+    const readout = document.getElementById("theme-font-size-val");
+    if (readout) readout.textContent = `${px}px`;
   }
 
   function applyFocusMode(enabled) {
@@ -432,6 +514,19 @@
     const resultsBox = document.getElementById("search-results");
     if (!modal || !input || !resultsBox) return;
 
+    if (openBtn) {
+      openBtn.setAttribute("aria-label", "Quick search across all 7 subjects");
+      openBtn.innerHTML = `<span class="search-btn-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line></svg></span><span class="search-btn-label">Search (/)</span>`;
+    }
+
+    const modalCard = modal.querySelector(".search-modal");
+    if (modalCard && !modalCard.querySelector(".search-modal-foot")) {
+      const foot = document.createElement("div");
+      foot.className = "search-modal-foot";
+      foot.innerHTML = `<span><kbd>↑</kbd> <kbd>↓</kbd> navigate &middot; <kbd>↵</kbd> open &middot; <kbd>Esc</kbd> close</span><span>All 7 CS &amp; SDE subjects</span>`;
+      modalCard.appendChild(foot);
+    }
+
     const rootPrefix = getRootPrefix();
     const items = window.STUDY_SEARCH_INDEX || [];
 
@@ -477,6 +572,7 @@
     }
 
     function openSearch() {
+      closeThemeMenu(false);
       lastFocus = document.activeElement;
       activeIdx = -1;
       modal.classList.add("open");
@@ -532,7 +628,7 @@
         openSearch();
       } else if (e.key === "Escape") {
         if (modal.classList.contains("open")) closeSearch();
-      } else if (!typing && e.key.toLowerCase() === "f") {
+      } else if (!typing && e.key.toLowerCase() === "f" && !isThemeMenuOpen()) {
         e.preventDefault();
         applyFocusMode(!document.body.classList.contains("focus-mode"));
       }
@@ -889,8 +985,9 @@
   }
 
   function initDiagramLightbox() {
-    const imgs = Array.from(document.querySelectorAll(".doc-content .visual-figure img"));
-    if (!imgs.length) return;
+    const docImgs = Array.from(document.querySelectorAll(".doc-content .visual-figure img"));
+    const galleryFigs = Array.from(document.querySelectorAll("#diagrams-gallery-grid .visual-figure"));
+    if (!docImgs.length && !galleryFigs.length) return;
 
     const modal = document.createElement("div");
     modal.className = "img-lightbox";
@@ -916,24 +1013,43 @@
     const zoomBtn = modal.querySelector("#lightbox-zoom-btn");
     const closeBtn = modal.querySelector("#lightbox-close-btn");
 
+    function openLightbox(img) {
+      if (!lbImg || !img) return;
+      lbImg.src = img.currentSrc || img.src;
+      lbImg.alt = img.alt || "Diagram";
+      if (lbCap) lbCap.textContent = img.alt || "Diagram";
+      modal.classList.remove("zoomed");
+      if (zoomBtn) zoomBtn.textContent = "Zoom 1.8×";
+      modal.classList.add("open");
+      document.body.classList.add("drawer-open");
+    }
+
     function close() {
       modal.classList.remove("open", "zoomed");
       document.body.classList.remove("drawer-open");
       if (zoomBtn) zoomBtn.textContent = "Zoom 1.8×";
     }
 
-    imgs.forEach(img => {
+    docImgs.forEach(img => {
       img.classList.add("zoomable-img");
-      img.addEventListener("click", () => {
-        if (!lbImg) return;
-        lbImg.src = img.currentSrc || img.src;
-        lbImg.alt = img.alt || "Diagram";
-        if (lbCap) lbCap.textContent = img.alt || "Diagram";
-        modal.classList.remove("zoomed");
-        if (zoomBtn) zoomBtn.textContent = "Zoom 1.8×";
-        modal.classList.add("open");
-        document.body.classList.add("drawer-open");
+      img.addEventListener("click", () => openLightbox(img));
+    });
+
+    galleryFigs.forEach(fig => {
+      const img = fig.querySelector("img");
+      const capRow = fig.querySelector("figcaption > div");
+      if (!img || !capRow) return;
+      const zbtn = document.createElement("button");
+      zbtn.type = "button";
+      zbtn.className = "diagram-zoom-btn";
+      zbtn.textContent = "🔍 Zoom";
+      zbtn.setAttribute("aria-label", `Zoom ${img.alt || "diagram"}`);
+      zbtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        openLightbox(img);
       });
+      capRow.appendChild(zbtn);
     });
 
     zoomBtn?.addEventListener("click", () => {
@@ -1017,11 +1133,42 @@
     applyFilter();
   }
 
+  function initWideTables() {
+    document.querySelectorAll(".table-wrap").forEach(wrap => {
+      const ths = wrap.querySelectorAll("thead tr:first-child th");
+      if (ths && ths.length >= 6) wrap.classList.add("table-wide");
+    });
+  }
+
+  function initReadingTime() {
+    const content = document.querySelector(".doc-content");
+    const bar = document.querySelector(".doc-header-bar");
+    if (!content || !bar || bar.querySelector(".read-time-pill")) return;
+    const words = (content.textContent || "").trim().split(/\s+/).filter(Boolean).length;
+    if (words < 120) return;
+    const mins = Math.max(1, Math.round(words / 210));
+    const pill = document.createElement("span");
+    pill.className = "read-time-pill";
+    pill.textContent = `~${mins} min read`;
+    pill.title = `Estimated reading time (~${words.toLocaleString()} words at 210 wpm)`;
+    const leftGroup = bar.firstElementChild;
+    if (leftGroup && leftGroup.tagName === "DIV") {
+      leftGroup.appendChild(pill);
+    } else {
+      bar.appendChild(pill);
+    }
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     applyTheme(loadJSON(STORAGE_KEYS.theme, "light"));
     initThemePicker();
     applyFontSize(loadJSON(STORAGE_KEYS.fontSize, 16.5));
     applyFocusMode(loadJSON(STORAGE_KEYS.focus, false));
+    if (typeof requestAnimationFrame === "function") {
+      requestAnimationFrame(() => document.documentElement.classList.add("theme-ready"));
+    } else {
+      document.documentElement.classList.add("theme-ready");
+    }
 
     document.getElementById("font-dec")?.addEventListener("click", () => {
       applyFontSize(loadJSON(STORAGE_KEYS.fontSize, 16.5) - 1);
@@ -1037,6 +1184,8 @@
     initReadProgress();
     initScrollSpy();
     initCodeCopy();
+    initWideTables();
+    initReadingTime();
     initProgressBackup();
     initPhaseCompletion();
     initQuickSearch();
